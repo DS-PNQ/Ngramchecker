@@ -1,0 +1,737 @@
+[
+ {
+  "name": "bres_university-1652",
+  "tool": "get_benchmark_results",
+  "args": {
+   "benchmark_id_or_url": "university-1652",
+   "limit": 40
+  }
+ },
+ {
+  "name": "bres_sues-200",
+  "tool": "get_benchmark_results",
+  "args": {
+   "benchmark_id_or_url": "sues-200",
+   "limit": 40
+  }
+ },
+ {
+  "name": "bres_cvusa",
+  "tool": "get_benchmark_results",
+  "args": {
+   "benchmark_id_or_url": "cvusa",
+   "limit": 40
+  }
+ },
+ {
+  "name": "bres_euroc",
+  "tool": "get_benchmark_results",
+  "args": {
+   "benchmark_id_or_url": "euroc",
+   "limit": 40
+  }
+ },
+ {
+  "name": "ds_densuav",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "DenseUAV dense UAV self-localization dataset",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_sues",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "SUES-200 multi-height multi-scene cross-view benchmark",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_gta",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "GTA-UAV dataset partial matching",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_aerialvl",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "AerialVL dataset aerial visual localization",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_anyvisloc",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "AnyVisLoc UAV absolute visual localization benchmark",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_vpair",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "VPAIR aerial place recognition dataset",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_alto",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "ALTO aerial visual place recognition dataset",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_uavd4l",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAVD4L UAV 6-DoF localization dataset",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_boson",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal satellite dataset Boson nighttime UAV",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_uzhfpv",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UZH-FPV drone racing dataset event camera",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_tartan",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "TartanAir dataset visual SLAM simulation",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_blackbird",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "Blackbird UAV dataset",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_megadepth",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "AerialMegaDepth aerial ground reconstruction",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_matrixcity",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "MatrixCity city-scale dataset neural rendering aerial",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_weather",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "multi-weather University-160k drone geo-localization",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_text",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "GeoText-1652 drone natural language",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_video",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "drone video geo-localization dataset UAV satellite sequence",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_lowalt",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "low-altitude UAV dataset satellite localization multi-view oblique",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_mta",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "multiple tilt angle UAV satellite matching dataset",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_ul14",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV finding point satellite image dataset UL14",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_lodloc",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "LoD city model aerial localization dataset",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "ds_dataset_generic",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "new dataset for UAV geo-localization in GNSS-denied environments",
+   "search_type": "paper",
+   "limit": 8
+  }
+ },
+ {
+  "name": "pp_pilot",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_fc0a4c15fb08a655d4f0c53a1f281d09",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_pilot2",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_3c800bd5e0f76e7651f29316499d272c",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_ortholoc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_fcbc2f85b47e59554b49606eba20d000",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_orthotrack",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_e56948a364c73b7809785b5db812dae4",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_sthn",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_f5955f0cd4f34a97ad8c12a1f56edbd7",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_uasthn",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_d47313a03b2b4a48b452a543666a01f4",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_game4loc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_600abe2fb72a43edbf1e7e5092aaa91c",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_infogeo",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_9dc36ab5c849470cbbfa528fed9c67e1",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_continuloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_6c968e05e45e9198ff7a464cb10d3a62",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_beyondtiles",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_b78dfb4c36d8930fe5a8947cd597eef2",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_locsuff",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_fd9b1119a6218a031d51579944b56903",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_sprind",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_19cefb5c20e848849c4c5bafbfa806fc",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_foundloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_e7c9c1a016884b05b5d3408d4e82534f",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_beyondpaired",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_ac68b6a7ffa645dc8a8e24320b339ceb",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_swapf",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_c048b55a9cac473c94d006225102f3bf",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_hiermatch",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_31558b3b1ec84fd0932e1c57cc23a741",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_offnadir",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_4652d9e2ed5e5baae40680beb953567e",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_lodloc4",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_67e3027ddb0bf01bd506140cf09a4e96",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_visloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_3481df018c6e4aeaac693aa16c1dba5e",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_taco",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_973731e67a737c61c030aca7d7f1f78e",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_ctxenh",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_a93921564f364ac3bf7cf34d93a4cc9a",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_lowalt",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_680f2803ed254e089b51fdbc42ec6bad",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_geofuse",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_2027c94a0fa3de280367c3de1eae5b42",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_pixelwise",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_947280bd805e0fc5acafcd3266e1b16e",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_weatherprompt",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_9f33e037d42e44008e944fffef42eb0f",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_jointgl",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_146f571e6c754e5bbf9e8f5e1455ec6a",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_longthermal",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_2e2aa011ffb04623bd4e1979fa30966c",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_bevpf",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_8cba87c814bac14c130d70a354f3bfe6",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_mobilegeo",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_4a4ff7afb72b413b9cb81a322cb2304c",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_paul",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_d20e027bf156f599099ebe5fdfbc5e73",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_loc2",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_81ae00c0828b4b73847aefdd7e18e629",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "pp_unsup_render",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_7856622cb07c40a2915d0f6568296399",
+   "view": "context",
+   "figure_limit": 0,
+   "include_resources": true
+  }
+ },
+ {
+  "name": "hyp_7171744c0e678c0d",
+  "tool": "get_hypothesis",
+  "args": {
+   "hypothesis_id_or_url": "7171744c0e678c0d"
+  }
+ },
+ {
+  "name": "hyp_9849e1d114fa4aa9",
+  "tool": "get_hypothesis",
+  "args": {
+   "hypothesis_id_or_url": "9849e1d114fa4aa9"
+  }
+ },
+ {
+  "name": "hyp_eb44ab3bd71347f0",
+  "tool": "get_hypothesis",
+  "args": {
+   "hypothesis_id_or_url": "eb44ab3bd71347f0"
+  }
+ },
+ {
+  "name": "hyp_8c110cd236a5df94",
+  "tool": "get_hypothesis",
+  "args": {
+   "hypothesis_id_or_url": "8c110cd236a5df94"
+  }
+ },
+ {
+  "name": "hyp_2cc3a4e46c0aedb0",
+  "tool": "get_hypothesis",
+  "args": {
+   "hypothesis_id_or_url": "2cc3a4e46c0aedb0"
+  }
+ },
+ {
+  "name": "hyp_ae4ab9c11a00d234",
+  "tool": "get_hypothesis",
+  "args": {
+   "hypothesis_id_or_url": "ae4ab9c11a00d234"
+  }
+ },
+ {
+  "name": "h2_thermal",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal geo-localization satellite",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h2_ortho",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "orthophoto UAV pose",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h2_pf",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "particle filter visual localization",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h2_drone_sat",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "drone satellite matching",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h2_gnss",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "GNSS-denied navigation",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h2_aerial_loc",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "aerial localization",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h2_uncert",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "uncertainty geo-localization",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "c2_geo",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "geo-localization satellite imagery",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c2_drone",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "drone UAV aerial",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c2_aerial",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "aerial image localization",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c2_satellite",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "satellite image",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c2_homog",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "homography estimation",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "dir_25339",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "25339"
+  }
+ },
+ {
+  "name": "dir_25336",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "25336"
+  }
+ },
+ {
+  "name": "dir_14271",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "14271"
+  }
+ },
+ {
+  "name": "dir_24443",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "24443"
+  }
+ },
+ {
+  "name": "dir_7424",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "7424"
+  }
+ }
+]

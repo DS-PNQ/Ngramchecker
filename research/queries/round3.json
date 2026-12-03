@@ -1,0 +1,581 @@
+[
+ {
+  "name": "pw_A1",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "event camera geo-localization against satellite imagery for drones",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_A2",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "event-based absolute localization aerial map matching",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_A3",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "event camera satellite",
+   "search_type": "paper",
+   "limit": 10
+  }
+ },
+ {
+  "name": "pw_A4",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "training on edge maps of satellite images for cross-modal UAV localization without paired data",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_B1",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "time-of-day conditioned thermal image synthesis for geo-localization",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_B2",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal crossover diurnal contrast inversion localization",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_B3",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal image localization OpenStreetMap road network night",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_B4",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "visible to infrared translation conditioned on solar illumination",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_C1",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "particle filter likelihood from neural field map representation UAV localization",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_C2",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "recursive Bayesian filtering over continuous map embedding cross-view localization",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_C3",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "active localization perceptual aliasing information gain drone satellite",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_C4",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "uncertainty-aware cross-view geo-localization calibrated confidence reject",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_D1",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "monocular metric depth estimation terrain relative navigation digital elevation model matching UAV",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_D2",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "depth foundation model heightmap matching localization without LiDAR",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_D3",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "DEM digital elevation model UAV localization learned",
+   "search_type": "paper",
+   "limit": 10
+  }
+ },
+ {
+  "name": "pw_E1",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "learning drone geo-localization from noisy GPS-tagged flight logs weak supervision",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_E2",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "partial overlap weighted contrastive loss estimated overlap uncertainty cross-view",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_F1",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "uncertainty triggered absolute visual localization fused with visual inertial odometry UAV",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_F2",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "learned covariance visual inertial odometry fusion map-based correction drone",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "x_magnetic",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "magnetic anomaly navigation GNSS-denied",
+   "search_type": "paper",
+   "limit": 10
+  }
+ },
+ {
+  "name": "x_world",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "world model generate drone views from satellite image",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "x_vlm",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "vision language model UAV geo-localization reasoning",
+   "search_type": "paper",
+   "limit": 10,
+   "date_from": "2025",
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "x_survey",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "survey UAV visual localization GNSS-denied",
+   "search_type": "paper",
+   "limit": 10
+  }
+ },
+ {
+  "name": "x_onboard",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "real-time onboard embedded UAV geo-localization Jetson",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "ft_locsuff",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_fd9b1119a6218a031d51579944b56903",
+   "view": "fulltext",
+   "max_chars": 30000
+  }
+ },
+ {
+  "name": "ft_continuloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_6c968e05e45e9198ff7a464cb10d3a62",
+   "view": "fulltext",
+   "max_chars": 30000
+  }
+ },
+ {
+  "name": "ft_caevl",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_ac68b6a7ffa645dc8a8e24320b339ceb",
+   "view": "fulltext",
+   "max_chars": 30000
+  }
+ },
+ {
+  "name": "ft_uasthn",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_d47313a03b2b4a48b452a543666a01f4",
+   "view": "fulltext",
+   "max_chars": 30000
+  }
+ },
+ {
+  "name": "pp_solar",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_73c215b43f3a4a69be038d1937117828",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_worlduav",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_83903612f419c61ff08c0e05eda04171",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_anythermal",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_acb6ce7a6ff547b1922811b1e4e29f09",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_activecv",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_4ccf3f56004c25b78f411105a5840ea8",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_bgg",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_a89b9ab6cb5f3a1b3dc70ac3dac93aa1",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_jrngeo",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_be2e9171a8954e3fbfa6eeef592f5a71",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_vpair",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_77ca9bc880d64c73884e46ab0428e5b0",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_uavd4l",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_621ed867de054296b65ea771b16be17b",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_sues",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_07a5470f5de44cadaa67cb8d88a96445",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_univ",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_51b876ced54e4bce93ec9c58e74d4fe4",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_alto",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_73d955a196df4bd3b5133d0bcecfea6c",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_mta",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_02a3b2be4a51419f806971e8bdec4250",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_geotext",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_344f8bfdc7af40e8b9cdec11dad690af",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_video2bev",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_334229117dd44eae9dc57ff6cd4d38df",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_lodloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_9fba8b1fea954c9bb96ab102183b1f2d",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_anyloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_a5fc4828e92d44d1973ceb8ac909f6ee",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_midair",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_3a70e7512baf4e99aa3590dffa32b2f4",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_tartan",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_925d8f6ed8424f7b81be6e376d359c7f",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_blackbird",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_418a3ef157554501bce57a7437249fe2",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_caltech",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_6111c984e824469b822da4819e6f2e66",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_aerialmega",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_1adea7384d0b43cb949aab06f5074c88",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "pp_fred",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_f698e58b5b724e67b825c50c50b6cb9a",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "bm_visloc",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "UAV-VisLoc",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_gta",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "GTA-UAV",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_dense",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "DenseUAV",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_vpair",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "VPAIR",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_tartan",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "TartanAir",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_uzh",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "UZH-FPV",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_vigor",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "VIGOR",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_kitti",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "KITTI odometry",
+   "limit": 5
+  }
+ },
+ {
+  "name": "dir_25122",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "25122"
+  }
+ },
+ {
+  "name": "dir_9612",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "9612"
+  }
+ },
+ {
+  "name": "dir_25401",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "25401"
+  }
+ },
+ {
+  "name": "dir_18164",
+  "tool": "get_direction",
+  "args": {
+   "cluster_id_or_url": "18164"
+  }
+ },
+ {
+  "name": "dp_25122",
+  "tool": "get_direction_papers",
+  "args": {
+   "cluster_id_or_url": "25122",
+   "limit": 60
+  }
+ },
+ {
+  "name": "dp_25401",
+  "tool": "get_direction_papers",
+  "args": {
+   "cluster_id_or_url": "25401",
+   "limit": 60
+  }
+ }
+]

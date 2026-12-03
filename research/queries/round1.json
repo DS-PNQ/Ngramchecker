@@ -1,0 +1,440 @@
+[
+ {
+  "name": "p_uav_vis_loc",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV visual localization GPS-denied satellite imagery",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_uav_vis_loc_sem",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "estimating a drone's absolute position without GPS by matching onboard camera images to satellite maps",
+   "search_type": "paper",
+   "limit": 15,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "p_drone_geoloc",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "drone-view geo-localization drone satellite cross-view",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_cvgl_sem",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "cross-view geo-localization between UAV images and satellite images",
+   "search_type": "paper",
+   "limit": 15,
+   "date_from": "2024",
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "p_avl",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "absolute visual localization UAV orthophoto map matching",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_thermal",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal UAV geo-localization night satellite",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_thermal_sem",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal infrared aerial image localization at night against satellite maps",
+   "search_type": "paper",
+   "limit": 15,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "p_vio",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "visual inertial odometry drone GPS-denied",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_trn",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "terrain relative navigation aerial vehicle elevation map",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_vpr_aerial",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "aerial visual place recognition foundation model DINOv2",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_6dof",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV 6-DoF pose estimation 3D map render-and-compare",
+   "search_type": "paper",
+   "limit": 15,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "p_matching",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV satellite image registration feature matching LoFTR LightGlue",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_event",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "event camera drone localization",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_multi",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "multi-UAV collaborative localization GNSS-denied",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_language",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "language-guided drone geo-localization text",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_fine",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "fine-grained metric localization drone satellite meter-level",
+   "search_type": "paper",
+   "limit": 15
+  }
+ },
+ {
+  "name": "p_synthetic",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "synthetic game engine data drone geo-localization domain gap",
+   "search_type": "paper",
+   "limit": 15,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "p_seq",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "sequential drone geo-localization video temporal particle filter satellite",
+   "search_type": "paper",
+   "limit": 15,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "p_recent",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV geo-localization",
+   "search_type": "paper",
+   "limit": 25,
+   "sort": "year_desc"
+  }
+ },
+ {
+  "name": "c_cvgl",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "cross-view geo-localization",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c_uavnav",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV visual navigation localization",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c_vpr",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "visual place recognition",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c_vo",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "visual odometry SLAM",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "c_match",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "image matching feature matching",
+   "search_type": "cluster",
+   "limit": 8
+  }
+ },
+ {
+  "name": "d_uav_geo",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "drone satellite geo-localization dataset",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_univ1652",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "University-1652",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_sues",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "SUES-200",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_dense",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "DenseUAV",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_visloc",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV-VisLoc",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_gta",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "GTA-UAV",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_aerial",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "aerial visual localization",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_thermal",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal aerial",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_vio",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "visual inertial drone racing",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_tartan",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "TartanAir",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "d_vpair",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "VPAIR",
+   "search_type": "resource",
+   "resource_kind": "dataset",
+   "limit": 10
+  }
+ },
+ {
+  "name": "r_code_cvgl",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "cross-view geo-localization drone",
+   "search_type": "resource",
+   "resource_kind": "codebase",
+   "limit": 10
+  }
+ },
+ {
+  "name": "r_code_uavloc",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV localization satellite",
+   "search_type": "resource",
+   "resource_kind": "codebase",
+   "limit": 10
+  }
+ },
+ {
+  "name": "b_univ",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "University-1652",
+   "limit": 10
+  }
+ },
+ {
+  "name": "b_sues",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "SUES-200",
+   "limit": 10
+  }
+ },
+ {
+  "name": "b_geo",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "drone geo-localization",
+   "limit": 10
+  }
+ },
+ {
+  "name": "b_cvusa",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "CVUSA",
+   "limit": 10
+  }
+ },
+ {
+  "name": "b_vpr",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "visual place recognition",
+   "limit": 10
+  }
+ },
+ {
+  "name": "b_euroc",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "EuRoC",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h_uav",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "UAV geo-localization GPS-denied",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h_cvgl",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "cross-view geo-localization",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h_vpr",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "visual place recognition aerial",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ },
+ {
+  "name": "h_vio",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "visual inertial odometry",
+   "search_type": "hypothesis",
+   "limit": 10
+  }
+ }
+]

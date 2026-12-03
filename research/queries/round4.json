@@ -1,0 +1,237 @@
+[
+ {
+  "name": "pw_G1",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "thermal query image retrieval against RGB satellite database using distilled foundation model features",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_G2",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "zero-shot thermal UAV geo-localization without paired thermal satellite training data",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_G3",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "cross-spectral aerial place recognition thermal to visible",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_A5",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "event camera simulator synthetic events from orthophoto aerial imagery",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_A6",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "neuromorphic event vision UAV navigation GPS-denied",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_C5",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "sharply varying terrain distinctiveness benchmark visual localization featureless regions",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "pw_D4",
+  "tool": "search_lacuna",
+  "args": {
+   "query": "monocular depth uncertainty matching to elevation map aerial localization",
+   "search_type": "paper",
+   "limit": 10,
+   "ranking_profile": "semantic"
+  }
+ },
+ {
+  "name": "q_landing",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_060c7bf0c2724555ae3c8edde4c1d33a",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_autocompass",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_e7e0a657887653e8e7c32398e19857b2",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_unloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_a2c97409251b4aa09864f50347efe5af",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_aerialmetric",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_598fbe5131a10017696797d8584c57d4",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_seqloc",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_089f0009f221dfdd2a33afa0d4b96b55",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_tiger",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_5b8156a0306035d6476fc871615de968",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_mcl2018",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_768c417742984908a5139be86dbeca70",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_planimetric",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_3075f2db7beca7ca1cb0f7c9f01aac6e",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_denseuav",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_ccf32cc1b0c841a2bafdbe43accb170a",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "q_esim",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_7a77ac4ba7c84c0c90bbfd363ce7eb37",
+   "view": "context",
+   "figure_limit": 0
+  }
+ },
+ {
+  "name": "ft_anythermal",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_acb6ce7a6ff547b1922811b1e4e29f09",
+   "view": "fulltext",
+   "max_chars": 40000
+  }
+ },
+ {
+  "name": "ft_solar",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_73c215b43f3a4a69be038d1937117828",
+   "view": "fulltext",
+   "max_chars": 40000
+  }
+ },
+ {
+  "name": "ft_sthn",
+  "tool": "get_paper",
+  "args": {
+   "artifact_id_or_url": "art_f5955f0cd4f34a97ad8c12a1f56edbd7",
+   "view": "fulltext",
+   "max_chars": 40000
+  }
+ },
+ {
+  "name": "bm_anyvis",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "AnyVisLoc",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_alto",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "ALTO",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bm_densuav",
+  "tool": "search_benchmarks",
+  "args": {
+   "query": "DenseUAV",
+   "limit": 5
+  }
+ },
+ {
+  "name": "bres_denseuav",
+  "tool": "get_benchmark_results",
+  "args": {
+   "benchmark_id_or_url": "denseuav",
+   "limit": 40
+  }
+ },
+ {
+  "name": "bres_vigor",
+  "tool": "get_benchmark_results",
+  "args": {
+   "benchmark_id_or_url": "vigor",
+   "limit": 40
+  }
+ },
+ {
+  "name": "bres_tartanair",
+  "tool": "get_benchmark_results",
+  "args": {
+   "benchmark_id_or_url": "tartanair",
+   "limit": 40
+  }
+ }
+]

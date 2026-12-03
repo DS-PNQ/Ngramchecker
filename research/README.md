@@ -1,0 +1,52 @@
+# Research workspace: Lacuna Research MCP
+
+This project has the [Lacuna Research MCP](https://github.com/tiptreesystems/lacuna-research-mcp)
+installed. It searches a map of more than 2.29M machine-learning papers,
+research directions, benchmarks, datasets, and generated research proposals.
+
+## What is installed
+
+| File | Purpose |
+|---|---|
+| `.mcp.json` | Registers the `lacuna-research` server (stdio, `uvx lacuna-research-mcp`) for Claude Code in this project |
+| `.claude/settings.json` | Enables that server without a prompt (`enabledMcpjsonServers`) |
+| `.claude/skills/lacuna-prior-work/` | Upstream skill: check prior work for an idea |
+| `.claude/skills/lacuna-code-to-paper/` | Upstream skill: trace a repository, dataset, or model back to its papers |
+| `scripts/lacuna_call.py` | Batch client that starts the same server over stdio and saves each tool result as JSON |
+
+Requirements:
+- [uv](https://docs.astral.sh/uv/) (provides `uvx`) and Python 3.11 or newer.
+- Network access to `lacuna.tiptreesystems.com`. In a Claude Code cloud
+  environment, add that host to the environment's allowed hosts.
+
+Start a new Claude Code session in this folder. The tools then appear as
+`mcp__lacuna-research__*`, for example `search_lacuna`, `get_paper`, and
+`get_benchmark_results`. To check the setup:
+
+```bash
+claude mcp get lacuna-research
+```
+
+## Running batch queries without an agent
+
+```bash
+uv run --no-project --with "mcp>=2.3,<3" python scripts/lacuna_call.py --list-tools
+```
+
+```bash
+uv run --no-project --with "mcp>=2.3,<3" python scripts/lacuna_call.py research/queries/round1.json out/round1
+```
+
+Each entry in a call file has the form
+`{"name": "<label>", "tool": "<mcp tool>", "args": {...}}`, and each result is
+saved as `out/<label>.json`. The client passes the full environment to the
+server. That matters behind an HTTPS proxy, because the MCP SDK's default
+environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
+
+## Reports
+
+- [`uav-gnss-denied-localization.md`](uav-gnss-denied-localization.md): UAV
+  localization without GPS. Covers the six approaches, benchmark saturation,
+  datasets, a recommended system design, and five new cross-paper connections
+  with prior-work checks. The call lists for its 218 MCP calls are in
+  `queries/`.

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lacuna-research": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["lacuna-research-mcp"]
+    }
+  }
+}

@@ -84,9 +84,9 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   this mode).
 - [`notebooks/uav_new_connections_kaggle_t4x2.ipynb`](notebooks/uav_new_connections_kaggle_t4x2.ipynb):
   tests connections C8–C10 (report section 11). It needs the same Kaggle
-  settings. Allow 40–60 minutes; most of it is downloading UAV-VisLoc flight 03
-  and embedding its map.
-  - **Data.** UAV-VisLoc flights 03 and 10 (real photos; set `CFG["flights"]`
+  settings. Allow 45–75 minutes; most of it is downloading UAV-VisLoc flights 03
+  and 01 (5.3 GB) and embedding their maps.
+  - **Data.** UAV-VisLoc flights 03 and 01 (real photos; set `CFG["flights"]`
     for others), plus the Swiss area with three epochs: current map, 2018
     drone imagery, and 2021 archive.
   - **C8.** Recovery gated by a look-elsewhere-corrected significance test.

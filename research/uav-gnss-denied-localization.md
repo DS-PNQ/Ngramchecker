@@ -605,6 +605,22 @@ Things worth knowing before using the dataset, all checked against the files:
 - **Survey shape.** The flight is a lawnmower pattern with two headings (about
   125° and 310°) and no photos during the turns. Retrieval only ever sees two
   orientations of the map.
+- **Other flights are harder to use.** The same camera calibration was tried on
+  flights 01, 06 and 10 (December 2026, CPU):
+
+  | Flight | Photos | Frames aligned (opposite yaw sign) | Field of view | Status |
+  |---|---|---|---|---|
+  | 01 (Changjiang) | 817 at 405 m | 5/12 (0/12) | about 46° | Usable |
+  | 06 (Zhuxi) | 344 | 3/12 (2/12) | about 22° | Sign undecided |
+  | 10 (Huailai) | 144 | 0/12 | – | Failed |
+
+  - On flights 06 and 10 the logged height is probably above sea level. Flight
+    10 logs 772 m, but its photos show fields a few hundred metres across.
+  - Flight 10's map is five years newer and from a different season. Dense
+    matching found about 7 matching points per frame even at the true
+    position.
+  - Flight 01's `Phi1` differs from the GPS course by a median of 18° and an
+    interquartile range of 43°.
 
 ### 10d. First real-flight results (CPU, reduced scale)
 
@@ -672,7 +688,7 @@ The numbers come from CPU prototype runs at reduced scale:
 - Swiss area: 4 km on a 60 m grid, 240 frames.
 
 [`notebooks/uav_new_connections_kaggle_t4x2.ipynb`](notebooks/uav_new_connections_kaggle_t4x2.ipynb)
-runs the full-scale versions on Kaggle (2×T4): UAV-VisLoc flights 03 and 10 and
+runs the full-scale versions on Kaggle (2×T4): UAV-VisLoc flights 03 and 01 and
 the Swiss area, each over several seeds. Its CPU smoke test checks that the code
 runs end to end. Its numbers are too small to judge the ideas by.
 

@@ -485,5 +485,16 @@ is a runnable version of section 4's layered design, plus C3 and C6.
   re-evaluation on the untouched test area.
 
 A CPU smoke test (FAST mode: 2 km area, ViT-S, 60 frames, 3 DDP steps with two
-gloo processes) runs end to end. The full GPU configuration is meant to run on
-Kaggle.
+gloo processes) runs end to end in about 2 minutes. Its results are:
+
+| Method (FAST mode, 60 frames) | Median error, all frames | Median error, after frame 15 |
+|---|---|---|
+| Per-frame retrieval | 69 m | 71 m |
+| Cold-start particle filter | 17 m | 14 m |
+| Particle filter + dense refinement | 4.4 m | 3.6 m |
+
+SIFT rejected all six demo frames. Dense DINOv2 matching registered five of them
+(1.6–11 m residual). These numbers are a small, single-seed sanity check. With
+60 frames the localizability correlation is not significant (ρ = +0.17,
+p = 0.2), so the C3 test needs the full 240-frame GPU run. The full GPU
+configuration is meant to run on Kaggle.

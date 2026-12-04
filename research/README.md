@@ -50,3 +50,28 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   datasets, a recommended system design, and five new cross-paper connections
   with prior-work checks. The call lists for its 218 MCP calls are in
   `queries/`.
+  Section 9 adds the December 2026 update: recent papers, a DenseUAV correction,
+  and connections C6 and C7.
+
+## Notebooks
+
+- [`notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb`](notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb):
+  Kaggle notebook for **GPU T4 ×2** with Internet on. Allow 20–30 minutes.
+  - **Data.** Downloads two epochs of free swisstopo orthophotos, so the map is
+    about six years stale.
+  - **Flight.** Simulates a UAV flight with drifting VIO.
+  - **Retrieval.** Embeds the map with DINOv2 on both GPUs.
+  - **Filtering and refinement.** Runs a cold-start particle filter with
+    entropy tempering and recovery, then dense DINOv2 refinement.
+  - **C3 check.** Tests whether map-only localizability predicts failure.
+  - **Fine-tuning (optional).** Fine-tunes with DDP via
+    `torch.distributed.run --nproc_per_node 2`, then re-evaluates.
+
+  How to run it:
+  1. On Kaggle, use *File → Import notebook*.
+  2. Set Accelerator to *GPU T4 x2*.
+  3. Turn on Internet.
+  4. Choose *Run all*.
+
+  Without a GPU it switches to a small CPU configuration (`UAVLOC_FAST=1` forces
+  this mode).

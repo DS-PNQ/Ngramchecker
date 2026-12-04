@@ -10,9 +10,11 @@ caveats are at the end.
 - **The field has split into six approaches.** The best recent systems combine
   several of them rather than relying on any single one (see the landscape section).
 - **The classic benchmarks are saturated.** University-1652 and SUES-200 now
-  show 96–99% Recall@1. The best Recall@1 on DenseUAV, which looks like real
-  low-altitude city flight, is 52.4%. Report results on UAV-VisLoc, GTA-UAV
-  (cross-area), DenseUAV, AnyVisLoc, OffNadirLoc, and a night (thermal) set.
+  show 96–99% Recall@1. DenseUAV, which looks like real low-altitude city
+  flight, was thought open at 52.4%. SKYPART (NeurIPS 2026) now reports 91.85%
+  under its own protocol (see 9b). Report results on UAV-VisLoc, GTA-UAV
+  (cross-area), AnyVisLoc, OffNadirLoc, and a night (thermal) set. Measure
+  metric error over whole flights, not only Recall@1.
 - **The best overall design** is layered: visual-inertial odometry for relative
   motion, a belief filter over foundation-model descriptors for global position,
   6-DoF registration to orthophoto plus surface model (DSM) for precision, and an
@@ -24,6 +26,14 @@ caveats are at the end.
      from Solar-Flow (2026).
   2. **A targeted test of where "Localization Is Sufficient" breaks.** That paper
      names a regime its own benchmarks do not cover; existing datasets supply it.
+- **December 2026 update** (section 9):
+  - Twelve new papers.
+  - A DenseUAV correction.
+  - Two more connections: **C6**, a particle filter as the missing view-grouping
+    step for training-free GeoLIFT whitening, and **C7**, using DAWN's
+    thermal-translation uncertainty as a match mask.
+- **Kaggle notebook (2×T4)** (section 10). It runs the layered design end to end
+  on real multi-year Swiss orthophotos and includes DDP fine-tuning.
 
 ---
 
@@ -58,7 +68,7 @@ not one shared test.
 |---|---|---|---|
 | [University-1652](https://lacuna.tiptreesystems.com/benchmark/university-1652) (2020) | 96.7 (JRN-Geo) / 96.2 (BGG, drone→satellite); mAP 96.8 (BGG) | 2025–26 | Saturated. Its drone views are synthetic, and every query has a perfectly centered tile. |
 | [SUES-200](https://lacuna.tiptreesystems.com/benchmark/sues-200) (2023) | 99.3 (BGG), 98.8 (JRN-Geo) | 2025–26 | Saturated |
-| [DenseUAV](https://lacuna.tiptreesystems.com/benchmark/denseuav) (2022/23) | **52.4** (GeoFuse), 38.7 (original MSBA) | 2026 | Wide open: dense, low-altitude, real flights |
+| [DenseUAV](https://lacuna.tiptreesystems.com/benchmark/denseuav) (2022/23) | 52.4 (GeoFuse, mean over weather, 80 m), 38.7 (original MSBA); **SKYPART reports 91.85 clean / 89.83 with weather** (not yet in the leaderboard) | 2026 | Was wide open; see the correction in 9b |
 | [VIGOR](https://lacuna.tiptreesystems.com/benchmark/vigor) (ground↔satellite) | 78.0 (CLNet) | 2025 | Still open; a related task |
 | [EuRoC](https://lacuna.tiptreesystems.com/benchmark/euroc) (VIO) | ATE about 0.014–0.024 m (Stereo-NEC, ORB-SLAM3, DROID-SLAM) | — | Indoor and short; says little about drift over kilometers |
 
@@ -75,7 +85,7 @@ longer separates methods.
 |---|---|---|---|---|
 | **UAV-VisLoc** | 2024 | Real multi-rotor and fixed-wing flights, 11 locations in China, orthorectified satellite maps, per-image latitude/longitude, altitude, and heading | Main real-flight benchmark for absolute localization; sequential flights | [paper](https://lacuna.tiptreesystems.com/work/uav-visloc-a-large-scale-dataset-for-uav/version/art_3481df018c6e4aeaac693aa16c1dba5e) · [github.com/IntelliSensing/UAV-VisLoc](https://github.com/intellisensing/UAV-VisLoc) |
 | **GTA-UAV** (Game4Loc) | 2024 | Synthetic (GTA V), about 81 km² of continuous area, varying altitude and camera attitude, partial-overlap ground truth | Cross-area generalization; partial-overlap training; pretraining | [paper](https://lacuna.tiptreesystems.com/work/game4loc-a-uav-geo-localization-benchmark-from-game/version/art_600abe2fb72a43edbf1e7e5092aaa91c) · [github.com/Yux1angJi/GTA-UAV](https://github.com/Yux1angJi/GTA-UAV) |
-| **DenseUAV** | 2022/23 | Low-altitude urban, 14 universities; train 6,768 UAV / 13,536 satellite images; gallery 9,099 / 18,198 | Dense self-positioning; best score 52%, so far from solved | [paper](https://lacuna.tiptreesystems.com/work/vision-based-uav-localization-system-in-denial-environments/version/art_ccf32cc1b0c841a2bafdbe43accb170a) · [github.com/Dmmm1997/DenseUAV](https://github.com/Dmmm1997/DenseUAV); the mirrors disagree on whether downloads are open or by request |
+| **DenseUAV** | 2022/23 | Low-altitude urban, 14 universities; train 6,768 UAV / 13,536 satellite images; gallery 9,099 / 18,198 | Dense self-positioning; leaderboard best 52%, but SKYPART (NeurIPS 2026) reports 91.85% (section 9b) | [paper](https://lacuna.tiptreesystems.com/work/vision-based-uav-localization-system-in-denial-environments/version/art_ccf32cc1b0c841a2bafdbe43accb170a) · [github.com/Dmmm1997/DenseUAV](https://github.com/Dmmm1997/DenseUAV); the mirrors disagree on whether downloads are open or by request |
 | **AnyVisLoc** | 2025 | 18,000 low-altitude oblique images, 15 cities, PDM@K metric | Oblique, low-altitude absolute localization | [paper](https://lacuna.tiptreesystems.com/work/exploring-the-best-way-for-uav-visual-localization/version/art_680f2803ed254e089b51fdbc42ec6bad) |
 | **OffNadirLoc** | 2026 | Large off-nadir (steeply tilted) views | Robustness to camera tilt | [paper](https://lacuna.tiptreesystems.com/work/offnadirloc-benchmark-and-framework-for-challenging-uav) |
 | **MTA-Dataset** | 2026 | UAV–satellite pairs at several tilt angles | Image matching under tilt | [paper](https://lacuna.tiptreesystems.com/work/mta-dataset-multiple-tilt-angle-dataset-for-uavsatellite/version/art_02a3b2be4a51419f806971e8bdec4250) |
@@ -347,6 +357,7 @@ call lists are in `research/queries/round{1..4}.json` and can be re-run.
 | 2 | 81 | Leaderboards (University-1652, SUES-200, CVUSA, EuRoC). 22 dataset-paper searches. 32 paper contexts. 6 hypotheses, plus 7 more hypothesis searches. 5 direction searches and 5 direction contexts |
 | 3 | 64 | Prior-work checks for six candidate connections (semantic plus lexical), 4 full texts, 22 paper and dataset contexts, 8 benchmark searches, 4 directions, 2 direction-paper pages |
 | 4 | 26 | Second-pass prior-work checks (thermal, events, depth, terrain), 3 full texts, 10 contexts, 3 benchmark searches, DenseUAV / VIGOR / TartanAir leaderboards |
+| 5 (Dec 2026 update) | 22 | Native MCP tools: 6 date-filtered paper searches (from 2026-06), 1 NeurIPS 2026 schedule search, 12 paper summaries, 2 prior-work checks for C6/C7, DenseUAV leaderboard |
 
 Web sources used for the novelty and dataset checks:
 - [SCC-Loc (arXiv 2604.03120)](https://arxiv.org/abs/2604.03120)
@@ -358,3 +369,121 @@ Web sources used for the novelty and dataset checks:
 - [DenseUAV (arXiv 2201.09201)](https://arxiv.org/abs/2201.09201)
 - [AerialVL record](https://udspace.udel.edu/items/338c0b7c-993b-476c-a095-6820c6f1c031)
 - [UAV-VisLoc (arXiv 2405.11936)](https://arxiv.org/abs/2405.11936v1)
+
+## 9. December 2026 update: recent papers (July–December 2026)
+
+Searched 2026-12-03/04 with the installed Lacuna MCP (native tools this time):
+six `search_lacuna` paper searches restricted to `date_from` 2026-06/07/08,
+one NeurIPS 2026 schedule search (no matching sessions), 12 paper summaries,
+two prior-work checks and the DenseUAV leaderboard. I read summaries only, not
+full texts, so verify any number below in the paper before relying on it.
+
+### 9a. What changed
+
+| Approach | Paper (Lacuna) | What is new | Numbers reported |
+|---|---|---|---|
+| A, retrieval | [SKYPART: prototype-based semantic parts (NeurIPS 2026)](https://lacuna.tiptreesystems.com/work/weather-robust-cross-view-geo-localization-via-prototype) | 12 learnable part prototypes on DINOv2 ViT-S/14, a graph-attention layout branch, altitude FiLM used only in training, uncertainty-weighted multi-task loss; 26.95M parameters, single pass | Recall@1 98.74 SUES-200, 96.47 University-1652, **91.85 DenseUAV**; with 10 weather conditions 94.71 / 90.36 / 89.83 (WeatherPrompt 62.52 on SUES-200, Sample4Geo 71.60 on DenseUAV). Uses 448 px inputs, larger than most baselines |
+| A, retrieval | [GeoCoM, warp-free consensus mining (2026)](https://lacuna.tiptreesystems.com/work/warp-free-cross-view-geo-localization-via-feature) | A joint-view attention pathway and shared "pattern probes" used only during training; inference cost unchanged | University-1652 drone→satellite Recall@1 97.42; VIGOR cross-area 73.60 |
+| A′, post-processing | [Diagnose, Then Correct / GeoLIFT (2026)](https://lacuna.tiptreesystems.com/work/diagnose-then-correct-training-free-post-processing) | Training-free: PCA whitening, multi-view mean fusion, Sinkhorn de-hubbing on a frozen encoder | SUES-200 Recall@1 +5.3 to +12.1 points; University-1652 98.29 with 54 views; UAV-VisLoc single frame within 100 m 14.63% → 16.73%, median error 3.29 → 2.57 km, +2.8 ms per frame. **Averaging consecutive frames on a straight flight makes UAV-VisLoc worse**, and grouping views during continuous flight is left open |
+| B, fine registration | [SkyReg, pixel-wise geo-registration (2026)](https://lacuna.tiptreesystems.com/work/pixel-wise-geo-registration-of-drone-and-satellite) | MASt3R/DUSt3R-style feed-forward 3-D reconstruction of the drone image and satellite tile, then per-pixel coordinates. No flat-ground homography | Mean geodetic error 44.88 m urban (RoMa 133.06 m), 21.34 m suburban (RoMa 112.10 m); within 20 m: 78.78% urban, 74.94% suburban; SuperPoint+SuperGlue below 2% in urban scenes. New SkyReg-Train/Bench data (LiDAR-derived dense labels) |
+| B, fine registration | [Match Before You Merge (2026)](https://lacuna.tiptreesystems.com/work/match-before-you-merge-region-evidence) | Match each satellite patch to the drone grid **before** pooling; analytic, zero-initialised readout | Same accuracy in 5.8–7.0× fewer updates than GAGeo; +1.34 points when converged; gains concentrate at IoU ≥ 0.9 (CMA-Loc) |
+| D, sequential | [SeqLoc (2026)](https://lacuna.tiptreesystems.com/work/seqloc-beyond-the-single-frame-for-cross-view) | Training-free online belief over a pose volume: entropy-tempered updates, map-shaped recovery prior, peak-anchored sub-grid readout | Rural CV-FSS: 5 m position recall 10.6% → 75.0%, 3° heading recall 18.4% → 86.2%. **Ground vehicles with OpenStreetMap**, not UAVs |
+| D, sequential | [X²Localizer (2026)](https://lacuna.tiptreesystems.com/work/x-2-localizer-cross-grained-alignment-for-progressive) | Streaming ("progressive") video localization, with sliding-window re-localization for recovery | Single frame +4.7 Recall@1 and +11.5 Recall@10 over GAReT on GAMa (ground video) |
+| C, 3-D geodata | [SOAR: LiDAR relocalization for UAVs (NeurIPS 2026)](https://lacuna.tiptreesystems.com/work/soar-regression-based-lidar-relocalization-for-uavs) | Map-free scene-coordinate regression from LiDAR that drops raw coordinates (coordinate-independent serialisation), so it tolerates yaw and altitude changes | New **UAVLoc** dataset (128-beam Ouster, 4 scenes, 13 irregular paths, 40–90 m altitude): mean 2.26 m / 2.03°, 91.96% within 5 m and 5° (RALoc 48.90%) |
+| E, thermal | [DAWN (2026)](https://lacuna.tiptreesystems.com/work/dawn-regression-and-flow-matching-on-lora-tuned) | Thermal-to-visible translation through a bilateral grid plus coarse colour, predicted by LoRA-tuned DINOv3; a flow-matching variant gives per-pixel uncertainty from 8 samples | 20.48 dB L* PSNR, about 90 FPS; frame-level uncertainty ranks true error with Spearman 0.77. **Daytime only**; night is untested |
+| Ground robots | [Meridian (2026)](https://lacuna.tiptreesystems.com/work/meridian-metric-semantic-primitive-matching-for-cross-view-9tv8) | SAM + DINOv2 primitives (points, bounded line segments) matched to aerial imagery; robust pose graph | 2.4 m average trajectory error over 19 km of parks and camps; with **1.5-year-old** imagery 2.91 m vs 2.38 m |
+| VIO | [Not Losing Your Way (2026)](https://lacuna.tiptreesystems.com/work/not-losing-your-way-mitigating-visual-inertial-odometry) | The UAV drops markers or paints walls when an EKF information metric shows VIO is degrading | −35% RMSE in a white-cloth corridor; divergence 76% → 4% at 0.5 m/s in simulation |
+
+Also new, seen as titles only (not read): [OffNadirLoc (CVPR 2026 Findings)](https://lacuna.tiptreesystems.com/work/offnadirloc-benchmark-and-framework-for-challenging-uav),
+[MatchCityLoc](https://lacuna.tiptreesystems.com/work/matchcityloc-aerial-localization-in-lod-city-models) and
+[PlanarCityLoc](https://lacuna.tiptreesystems.com/work/planarcityloc-breaking-silhouette-ambiguity-in-lod-aerial) (LoD city models),
+[SemCityLoc](https://lacuna.tiptreesystems.com/work/semcityloc-aerial-6dof-localization-using-semantic-3d-city),
+[UniGeo (text-guided cross-view localization with an MLLM)](https://lacuna.tiptreesystems.com/work/unigeo-a-multi-modal-large-language-model),
+[Geo2 (CVPR 2026)](https://lacuna.tiptreesystems.com/work/geo2-geometry-guided-cross-view-geo-localization),
+[SplatTether (VIO against Gaussian-splat maps)](https://lacuna.tiptreesystems.com/work/splattether-tightly-coupled-visual-inertial-localization),
+[Towards Active Cross-View Object Geo-Localization](https://lacuna.tiptreesystems.com/work/towards-active-cross-view-object-geo-localization).
+
+### 9b. Correction to the benchmark section
+
+Section 2 called DenseUAV "wide open" at 52.4 Recall@1. Lacuna's DenseUAV
+leaderboard holds only two papers: GeoFuse's 52.43, a mean over weather
+conditions at 80 m altitude, and the original MSBA's 38.65. SKYPART now reports
+91.85 clean and 89.83 averaged over its own DenseUAV weather extension. The
+protocols differ (input size, which weather pipeline), so the numbers are not
+directly comparable. Even so, DenseUAV retrieval is no longer an unsolved
+benchmark. The open problems sit downstream: metric error over real flights,
+stale maps, night, and oblique views.
+
+### 9c. New datasets worth adding
+
+| Dataset | What it is | Where |
+|---|---|---|
+| **SkyReg-Train / SkyReg-Bench** (2026) | Drone–satellite pairs with **per-pixel** geodetic labels from USGS LiDAR (Seattle, San Francisco) and SfM (83 landmarks); held-out Chicago (urban) and WRIVA-style suburban and disaster-affected areas | [paper](https://lacuna.tiptreesystems.com/work/pixel-wise-geo-registration-of-drone-and-satellite) |
+| **UAVLoc** (SOAR, 2026) | UAV LiDAR relocalization: 128-beam Ouster, 4 scenes, 13 irregular paths, 40–90 m, aggressive yaw | [paper](https://lacuna.tiptreesystems.com/work/soar-regression-based-lidar-relocalization-for-uavs) |
+| DenseUAV weather extension (SKYPART, 2026) | WeatherPrompt's 9 corruptions applied to DenseUAV queries | [paper](https://lacuna.tiptreesystems.com/work/weather-robust-cross-view-geo-localization-via-prototype) |
+| CV-FSS (SeqLoc, 2026) | 34.8k panoramic frames on rural routes with OpenStreetMap tiles; ground vehicle, but the right shape for feature-sparse sequential tests | [paper](https://lacuna.tiptreesystems.com/work/seqloc-beyond-the-single-frame-for-cross-view) |
+| **SWISSIMAGE time series** (swisstopo) | Free national orthophotos re-flown about every 3 years; the WMTS archive serves every epoch back to the 1990s for the same tile. Gives **real map staleness** for free | `https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage-product/default/{year}/3857/{z}/{x}/{y}.jpeg` (used by the notebook) |
+| CVW500k (2026) | 500k limited-FoV ground-to-satellite pairs from 225 countries (ground level, not UAV) | [paper](https://lacuna.tiptreesystems.com/work/seeing-less-in-a-sparse-world-cross-view) |
+| Titles only: Subterra (GNSS-denied tunnels), GOOSELoc (ground-to-aerial off-road), OpenCVL, MultiFly | | Lacuna search results, 2026-08 to 2026-11 |
+
+### 9d. Two more connections from the new papers
+
+**C6. The particle filter is the missing "view grouping" step in GeoLIFT. Novelty: medium.**
+- GeoLIFT shows two things: training-free whitening helps frozen encoders, and
+  naive multi-view averaging *hurts* during straight flight on UAV-VisLoc,
+  because consecutive frames show different ground. It leaves "automatically
+  grouping views during continuous flight" open.
+- A belief filter over position (*Localization Is Sufficient*) groups views
+  correctly by construction: the VIO motion model moves each hypothesis before
+  the next frame's evidence is applied. SeqLoc supplies the missing weighting,
+  tempering each frame by its own similarity-map entropy, but it was built for
+  cars on OpenStreetMap.
+- **Combination.** Whitening fitted on map crops only, plus entropy-tempered
+  particle-filter updates over DINOv2 descriptors, with augmented-MCL recovery.
+  That is GeoLIFT's whitening and SeqLoc's tempering inside *Localization Is
+  Sufficient*'s filter. The Kaggle notebook implements exactly this and reports
+  each piece as an ablation.
+- **Prior-work check.** A semantic Lacuna search for UAV filters that weight
+  frames by retrieval entropy returned OrthoTrack, OrthoLoC, UASTHN, PiLoT and
+  SeqLoc itself, and none of them combine these pieces. The components are
+  individually known, which is why novelty is only medium.
+
+**C7. Use DAWN's per-pixel uncertainty as the match mask for thermal-to-satellite registration (extends C1). Novelty: medium–high.**
+- STHN generates thermal *references* from satellite images with pix2pix.
+  UASTHN estimates the uncertainty of the *homography*. Neither knows which
+  pixels of a thermal frame carry trustworthy visible-domain structure.
+- DAWN-Flow outputs per-pixel lightness and colour spread for a thermal frame
+  translated to visible. Its frame-level uncertainty ranks true error with
+  Spearman 0.77, at about 47 FPS.
+- **Combination.** Translate the thermal frame with DAWN-Flow, down-weight
+  high-spread pixels in dense matching against the satellite map, and feed the
+  remaining uncertainty to UASTHN's gate.
+- **Caveat.** DAWN is trained and tested on **daytime** frames only. Its own
+  limitation, that night breaks the solar-heating cue, is the gap C1's
+  time-of-day conditioning is meant to close, so C1 and C7 should be tested
+  together.
+- **Prior-work check.** A semantic Lacuna search returned UASTHN, STHN,
+  DiffusionUavLoc and GeoFuse, with no paper that uses translation uncertainty
+  for matching.
+
+## 10. Kaggle notebook (2×T4)
+
+[`research/notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb`](notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb)
+is a runnable version of section 4's layered design, plus C3 and C6.
+- **Data.** Real swisstopo orthophotos for a 4 km × 4 km area near Burgdorf.
+  The drone sees the 2018 flight; the map is the current one.
+- **Flight.** Simulated: pinhole camera, ±2.5° gimbal error, drifting VIO,
+  biased compass, noisy barometer.
+- **Retrieval.** DINOv2 ViT-B/14 descriptors computed on both GPUs in parallel,
+  with and without map-only PCA whitening.
+- **Filter.** A cold-start particle filter with entropy tempering and
+  augmented-MCL recovery.
+- **Refinement.** SIFT versus dense DINOv2 patch matching across the six-year gap.
+- **C3 test.** A map-only localizability map, checked against per-frame error.
+- **Fine-tuning.** Optional DDP fine-tuning on two other Swiss regions with
+  `torch.distributed.run` on both T4s (AMP fp16, overlap-weighted InfoNCE), then
+  re-evaluation on the untouched test area.
+
+A CPU smoke test (FAST mode: 2 km area, ViT-S, 60 frames, 3 DDP steps with two
+gloo processes) runs end to end. The full GPU configuration is meant to run on
+Kaggle.

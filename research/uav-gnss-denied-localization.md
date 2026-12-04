@@ -690,7 +690,19 @@ The numbers come from CPU prototype runs at reduced scale:
 [`notebooks/uav_new_connections_kaggle_t4x2.ipynb`](notebooks/uav_new_connections_kaggle_t4x2.ipynb)
 runs the full-scale versions on Kaggle (2×T4): UAV-VisLoc flights 03 and 01 and
 the Swiss area, each over several seeds. Its CPU smoke test checks that the code
-runs end to end. Its numbers are too small to judge the ideas by.
+runs end to end (10 minutes on 4 cores). Its numbers are mostly too small to
+judge the ideas by. It did, however, give a first look at the second real
+flight, 01:
+- every second photo;
+- camera calibration weak, with 3 of 12 frames aligned;
+- two seeds.
+
+On it, both ideas held:
+- **C8.** Photos more than 500 m off dropped from 19% with AMCL to 2% with the
+  look-elsewhere test. The median got slightly worse, 79 → 85 m.
+- **C9.** Retrieval more than 400 m from any label improved from 553 m to
+  447 m, against 455 m with true labels. The filter median went from 85 m to
+  71 m.
 
 | | Connection | Novelty | Result at reduced scale |
 |---|---|---|---|

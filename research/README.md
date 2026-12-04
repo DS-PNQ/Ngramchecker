@@ -82,3 +82,20 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
 
   Without a GPU it switches to a small CPU configuration (`UAVLOC_FAST=1` forces
   this mode).
+- [`notebooks/uav_new_connections_kaggle_t4x2.ipynb`](notebooks/uav_new_connections_kaggle_t4x2.ipynb):
+  tests connections C8–C10 (report section 11). It needs the same Kaggle
+  settings. Allow 40–60 minutes; most of it is downloading UAV-VisLoc flight 03
+  and embedding its map.
+  - **Data.** UAV-VisLoc flights 03 and 10 (real photos; set `CFG["flights"]`
+    for others), plus the Swiss area with three epochs: current map, 2018
+    drone imagery, and 2021 archive.
+  - **C8.** Recovery gated by a look-elsewhere-corrected significance test.
+    The notebook checks calibration on map windows that do not contain the
+    drone, then compares six recovery rules over several seeds.
+  - **C9.** An adapter trained during the flight on the filter's own
+    dense-matching fixes, checked against the same adapter on true labels and
+    at places the drone has not labelled.
+  - **C10.** A likelihood weighted by change between archive and current map,
+    compared with simply searching both epochs.
+  - **Verdicts.** The last cell prints a table of verdicts filled in from the
+    run.

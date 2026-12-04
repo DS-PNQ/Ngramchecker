@@ -40,6 +40,17 @@ caveats are at the end.
     results are about 30–50 m.
   - **Dataset pitfalls:** its `Phi2` heading is the GPS course, which leaks
     GNSS, and the photo centres sit about 15 m ahead of the logged positions.
+- **Three more connections, tested** (section 11), with a second Kaggle
+  notebook. Results so far are from CPU runs at reduced scale:
+  - **C8, look-elsewhere-corrected recovery.** Supported. Adapted from a
+    tracking hypothesis on Lacuna, it cut the real-flight jumps (photos more
+    than 500 m off) from 15% to 0–3%.
+  - **C9, dense-matching fixes as free labels.** Supported. Fixes made during
+    the flight train an adapter that improves retrieval at places the drone
+    has not labelled yet, as well as true labels do.
+  - **C10, archive-change-aware likelihood.** Its premise holds: archive change
+    predicts failures, ρ = +0.42. The weighting itself adds little beyond
+    carrying the archive epoch.
 
 ---
 
@@ -373,6 +384,7 @@ call lists are in `research/queries/round{1..4}.json` and can be re-run.
 | 3 | 64 | Prior-work checks for six candidate connections (semantic plus lexical), 4 full texts, 22 paper and dataset contexts, 8 benchmark searches, 4 directions, 2 direction-paper pages |
 | 4 | 26 | Second-pass prior-work checks (thermal, events, depth, terrain), 3 full texts, 10 contexts, 3 benchmark searches, DenseUAV / VIGOR / TartanAir leaderboards |
 | 5 (Dec 2026 update) | 22 | Native MCP tools: 6 date-filtered paper searches (from 2026-06), 1 NeurIPS 2026 schedule search, 12 paper summaries, 2 prior-work checks for C6/C7, DenseUAV leaderboard |
+| 6 (C8–C10, section 11) | 16 | Native MCP tools: 13 paper and hypothesis searches (recovery significance, conformal and extreme-value scores, test-time adaptation, change-aware maps, multi-epoch references), 2 hypothesis contexts, 1 paper context |
 
 Web sources used for the novelty and dataset checks:
 - [SCC-Loc (arXiv 2604.03120)](https://arxiv.org/abs/2604.03120)
@@ -646,3 +658,184 @@ A CPU smoke test of the whole notebook (`UAVLOC_FAST=1`: 2 km Swiss area,
 ViT-S, 60 frames, 3 DDP steps on two gloo processes, every 4th VisLoc photo on a
 100 m grid) runs end to end in about 8 minutes on 4 cores, including the
 UAV-VisLoc section.
+
+## 11. Three more connections, tested (C8–C10)
+
+The UAV-VisLoc run (10d) showed a failure the simulated flight never did:
+recovery that trusts one confident retrieval peak. A second round of Lacuna
+searches looked for ideas from other fields that address it, or that use what
+a GNSS-denied drone has during a flight. Three are tested below.
+
+The numbers come from CPU prototype runs at reduced scale:
+- ViT-S/14 at 224 px.
+- Flight 03: every 4th photo on an 80 m grid.
+- Swiss area: 4 km on a 60 m grid, 240 frames.
+
+[`notebooks/uav_new_connections_kaggle_t4x2.ipynb`](notebooks/uav_new_connections_kaggle_t4x2.ipynb)
+runs the full-scale versions on Kaggle (2×T4): UAV-VisLoc flights 03 and 10 and
+the Swiss area, each over several seeds. Its CPU smoke test checks that the code
+runs end to end. Its numbers are too small to judge the ideas by.
+
+| | Connection | Novelty | Result at reduced scale |
+|---|---|---|---|
+| C8 | Look-elsewhere-corrected recovery | medium–high | Supported. Photos more than 500 m off: 15% → 0–3% |
+| C9 | Registration fixes as free labels for in-flight adaptation | medium | Supported. Retrieval at unseen places: 126 → 98 m |
+| C10 | Archive-change-aware likelihood | medium | Premise supported (ρ = +0.42); the weighting itself adds little |
+
+### C8. Look-elsewhere-corrected recovery. Novelty: **medium–high**
+
+- **Sources.**
+  - The Lacuna hypothesis [*Counting Trials Before Reacquiring: Look-Elsewhere-Corrected Recovery for UAV Trackers*](https://lacuna.tiptreesystems.com/hypothesis/counting-trials-before-reacquiring-look-elsewhere-corrected-recovery-for-uav-dc068424869eadc5).
+    It concerns target re-detection in UAV object tracking. It borrows the
+    trials factor from the Telescope Array hotspot analysis and frame
+    coincidence from multimessenger astronomy. It is untested.
+  - It replaces augmented Monte Carlo localization (AMCL; Thrun, Burgard and
+    Fox), the recovery step used in section 10.
+- **Connection.** Recovery in a map-based filter makes the same decision as
+  re-acquisition in a tracker: trust the best-scoring place in a search area.
+  The best score in an area grows with the area even when the true place is
+  not in it. The trap is bigger for map localization: flight 03's map holds
+  about 600 independent 280 m places. The test computes a corrected p-value
+  for each frame's peak:
+  - the background is every place farther than one crop from the peak, with
+    an exponential tail above its 90th percentile;
+  - the number of independent places is the window area divided by one
+    correlation cell of the similarity map;
+  - recovery may only draw on frames that pass.
+- **Prior-work check.** Lacuna searches for look-elsewhere, trials-factor and
+  extreme-value significance tests in place recognition, loop closure and
+  localization returned nothing on point. The closest,
+  [Visual Loop Closure Detection Through Deep Graph Consensus (2025)](https://lacuna.tiptreesystems.com/work/visual-loop-closure-detection-through-deep-graph-consensus),
+  verifies loop closures by graph consensus, not significance. This rules out
+  only what the searches cover.
+- **Calibration test (flight 03).** Take windows of the similarity maps that
+  exclude the true position, so their best peak is always a false candidate.
+  The raw-score and peak-to-sidelobe (PSR) thresholds were matched to the test
+  in the 500 m window.
+
+  | Window side | 0.5 km | 1 km | 2 km | 4 km | 7 km |
+  |---|---|---|---|---|---|
+  | Raw score accepts | 17% | 46% | 79% | 99% | 100% |
+  | PSR accepts | 17% | 42% | 74% | 98% | 100% |
+  | Look-elsewhere test accepts (α = 0.05) | 17% | 16% | 10% | 4% | 1% |
+
+  The test is somewhat liberal in small windows, but it does not degrade with
+  area, which is the property recovery needs. A generalized-Pareto tail fitted
+  per frame failed badly (73–95% accepted at α = 0.05). Its fitted tail was
+  bounded, every peak fell beyond the endpoint, and every peak looked
+  infinitely significant.
+- **Ranking test.** Area under the ROC curve for telling right single-frame
+  peaks (within 100 m) from wrong ones:
+
+  | Score | Raw score | PSR | Entropy | Look-elsewhere p-value |
+  |---|---|---|---|---|
+  | AUROC | 0.64 | 0.71 | 0.75 | 0.77 |
+
+- **Filter test (flight 03, four seeds, no refinement).**
+
+  | Recovery rule | Photos > 500 m off | Median per seed |
+  |---|---|---|
+  | AMCL | 15% | 34–66 m |
+  | 1% outlier floor, 10% cap (section 10d) | 2% | 39–78 m |
+  | Look-elsewhere test, α = 0.05 | 3% | 34–68 m |
+  | Look-elsewhere test, α = 0.01 | 0% | 33–60 m |
+
+  Particles injected per run fell from 47,300 to 9,900 and 2,252. With
+  refinement added (one seed), the α = 0.05 filter reached a 29 m median over
+  the whole flight.
+- **Negative result.** Stacking 3–5 frames along the VIO track before testing,
+  the hypothesis's coincidence idea, did worse: 8% of photos more than 500 m
+  off. More wrong places passed. Two likely reasons:
+  - the averaged map has a smoother background, so its peaks look more
+    significant;
+  - on a lawnmower survey, a wrong strip parallel to the true one stays
+    consistent with the motion.
+- **Verdict.** Supported on one real flight at reduced scale. Still needed:
+  - the full-scale run in the notebook;
+  - more flights;
+  - an adaptive-window version that searches near the dead-reckoned position
+    and grows the window with time since the last fix, where the trials factor
+    matters most.
+
+### C9. Registration fixes as free labels for in-flight adaptation. Novelty: **medium**
+
+- **Sources.**
+  - [Tune your Place Recognition: Self-Supervised Domain Calibration via Robust SLAM (2022)](https://lacuna.tiptreesystems.com/work/tune-your-place-recognition-self-supervised-domain/version/art_92639dbf3ee14b078bacff05f216b05d).
+    Loop closures that survive robust pose-graph optimization label image
+    pairs, and the place-recognition network is fine-tuned on them after a
+    scouting run.
+  - The dense refinement layer of section 4.
+- **Connection.** A map-based drone needs neither a scouting run nor revisits.
+  Every fix the dense matcher accepts places a photo on the map to within tens
+  of metres, during the same flight. Each accepted fix is a free label from
+  photo to map cell, and a small adapter can be trained on them as the flight
+  goes on.
+- **Prior-work check.** The closest are Tune your Place Recognition (offline,
+  needs loop closures) and
+  [Online Descriptor Enhancement via Self-Labelling Triplets (2020)](https://lacuna.tiptreesystems.com/work/online-descriptor-enhancement-via-self-labelling-triplets/version/art_571f7b5c1e924001abbe60ecbe1480c7)
+  (data association, no map). The searches found no in-flight adaptation of
+  drone-to-satellite retrieval from the filter's own registration fixes.
+- **Test (flight 03).**
+  - **Labels.** The filter with look-elsewhere recovery and dense refinement
+    on every third photo accepted 47 fixes: median error 15.7 m, none over
+    100 m.
+  - **Adapter.** A linear map on the query descriptors, trained with InfoNCE
+    against every map cell and refitted every 12 photos on the labels so far.
+    Each photo is scored only with labels from earlier photos.
+
+  | Retrieval | Median | Within 100 m | Median, photos > 400 m from any label | Within 100 m, same photos |
+  |---|---|---|---|---|
+  | Zero-shot | 100 m | 49% | 126 m | 35% |
+  | Adapter on fix labels | 76 m | 57% | 98 m | 51% |
+  | Adapter on true labels, same photos | 75 m | 58% | – | – |
+
+  - **What did not work.** Mean-offset and ridge-regression adapters did
+    nothing (99–105 m). The negatives, all the other map cells, are what
+    matter.
+  - **In the filter** (three seeds, look-elsewhere recovery, no refinement):
+    the median after photo 60 went from 44/50/73 m to 42–45/41–42/60–66 m
+    (the range is over four adapter settings), and photos more than 500 m off
+    went from 0–3% to 0%.
+- **Verdict.** Supported at reduced scale. Label noise is not the limit: fix
+  labels did as well as true labels. The next step is a bigger adapter (LoRA
+  on the last blocks) on GPU, and an online loop in which the improved filter
+  produces more and better fixes.
+
+### C10. Archive-change-aware likelihood. Novelty: **medium**
+
+- **Sources.**
+  - [Belief Roadmaps with Uncertain Landmark Evanescence (2025)](https://lacuna.tiptreesystems.com/work/belief-roadmaps-with-uncertain-landmark-evanescence/version/art_7ddd29f8648f4aa78c8a69d4faddeba5)
+    plans with landmarks that may have disappeared.
+  - Lifelong localization in changing environments, for example
+    [A General Framework for Lifelong Localization and Mapping in Changing Environment (2021)](https://lacuna.tiptreesystems.com/work/a-general-framework-for-lifelong-localization-and-mapping/version/art_cad8b0a0261e492d88a0b58fcf795544),
+    mostly with LiDAR.
+  - The C3 result of section 10a: failures follow map change.
+- **Connection.** A drone can carry an older archive flight of its map and
+  measure, before take-off, where the map changed between archive and current.
+  Where a place keeps changing, a poor match says little, so its likelihood is
+  flattened. The weight runs from 1 for the least-changed half of the places
+  down to 0.3 for the most-changed.
+- **Prior-work check.** Lacuna found change-aware map management for LiDAR and
+  ground robots, but nothing that uses archive orthophoto epochs to weight a
+  UAV's retrieval likelihood.
+- **Premise test (Swiss area, 2018 imagery against the current map).** Change
+  between the 2021 archive and the current map, at the true place, correlates
+  with per-frame retrieval error: Spearman ρ = +0.42 (p = 8×10⁻¹²). This is the
+  fair version of the staleness signal from 10a, and it works. The drone can
+  know before take-off where its map is likely stale. It also answers the open
+  C3 question from 10b, at reduced scale.
+- **Using the archive directly does most of the good.**
+
+  | Retrieval | Median error |
+  |---|---|
+  | Current map | 60 m |
+  | Best of both epochs at each place | 49 m |
+  | Mean descriptor of both epochs | 45 m |
+
+- **The weight itself added little.** Filter median over four seeds:
+  - current map: 30/22/22/24 m → 29/22/22/23 m;
+  - best of both epochs: no change.
+- **Verdict.** The premise is supported; the likelihood weighting is not, or
+  is too small to matter here. In practice: carry the archive epochs and fuse
+  their descriptors, and use the change map for route planning (C3), not in
+  the likelihood.

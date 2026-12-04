@@ -766,6 +766,14 @@ runs end to end. Its numbers are too small to judge the ideas by.
     significant;
   - on a lawnmower survey, a wrong strip parallel to the true one stays
     consistent with the motion.
+
+  The notebook's CPU smoke run (two seeds on a 100 m grid) disagreed: there,
+  stacking had the lowest median on flight 03 (44 m) and 1% of photos over
+  500 m. Treat stacking as open.
+- **Where recovery is not needed.** On the small simulated Swiss flight in the
+  smoke run, the plain filter without recovery was best (21 m median, against
+  34–44 m for the recovery rules). Gating limits how much recovery can hurt;
+  it does not make recovery free.
 - **Verdict.** Supported on one real flight at reduced scale. Still needed:
   - the full-scale run in the notebook;
   - more flights;
@@ -839,7 +847,10 @@ runs end to end. Its numbers are too small to judge the ideas by.
   with per-frame retrieval error: Spearman ρ = +0.42 (p = 8×10⁻¹²). This is the
   fair version of the staleness signal from 10a, and it works. The drone can
   know before take-off where its map is likely stale. It also answers the open
-  C3 question from 10b, at reduced scale.
+  C3 question from 10b, at reduced scale. In the notebook's smaller smoke run
+  (2 km, 60 frames) the correlation was weaker and not significant
+  (ρ = +0.21, p = 0.11), against +0.55 for the true change. The full
+  configuration repeats the 4 km, 240-frame setting.
 - **Using the archive directly does most of the good.**
 
   | Retrieval | Median error |

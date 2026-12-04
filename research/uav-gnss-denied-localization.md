@@ -34,6 +34,12 @@ caveats are at the end.
     thermal-translation uncertainty as a match mask.
 - **Kaggle notebook (2×T4)** (section 10). It runs the layered design end to end
   on real multi-year Swiss orthophotos and includes DDP fine-tuning.
+  - **First full GPU run:** 6.1 m median error with dense refinement and 3.6 m
+    with the fine-tuned encoder, from a cold start.
+  - **Real UAV-VisLoc flight:** the notebook now also runs on one. First CPU
+    results are about 30–50 m.
+  - **Dataset pitfalls:** its `Phi2` heading is the GPS course, which leaks
+    GNSS, and the photo centres sit about 15 m ahead of the logged positions.
 
 ---
 
@@ -83,7 +89,7 @@ longer separates methods.
 
 | Dataset | Year | What it is | Use it for | Where |
 |---|---|---|---|---|
-| **UAV-VisLoc** | 2024 | Real multi-rotor and fixed-wing flights, 11 locations in China, orthorectified satellite maps, per-image latitude/longitude, altitude, and heading | Main real-flight benchmark for absolute localization; sequential flights | [paper](https://lacuna.tiptreesystems.com/work/uav-visloc-a-large-scale-dataset-for-uav/version/art_3481df018c6e4aeaac693aa16c1dba5e) · [github.com/IntelliSensing/UAV-VisLoc](https://github.com/intellisensing/UAV-VisLoc) |
+| **UAV-VisLoc** | 2024 | Real multi-rotor and fixed-wing flights, 11 locations in China, orthorectified satellite maps, per-image latitude/longitude, altitude, and heading | Main real-flight benchmark for absolute localization; sequential flights. Practical notes in section 10. | [paper](https://lacuna.tiptreesystems.com/work/uav-visloc-a-large-scale-dataset-for-uav/version/art_3481df018c6e4aeaac693aa16c1dba5e) · [github.com/IntelliSensing/UAV-VisLoc](https://github.com/intellisensing/UAV-VisLoc) |
 | **GTA-UAV** (Game4Loc) | 2024 | Synthetic (GTA V), about 81 km² of continuous area, varying altitude and camera attitude, partial-overlap ground truth | Cross-area generalization; partial-overlap training; pretraining | [paper](https://lacuna.tiptreesystems.com/work/game4loc-a-uav-geo-localization-benchmark-from-game/version/art_600abe2fb72a43edbf1e7e5092aaa91c) · [github.com/Yux1angJi/GTA-UAV](https://github.com/Yux1angJi/GTA-UAV) |
 | **DenseUAV** | 2022/23 | Low-altitude urban, 14 universities; train 6,768 UAV / 13,536 satellite images; gallery 9,099 / 18,198 | Dense self-positioning; leaderboard best 52%, but SKYPART (NeurIPS 2026) reports 91.85% (section 9b) | [paper](https://lacuna.tiptreesystems.com/work/vision-based-uav-localization-system-in-denial-environments/version/art_ccf32cc1b0c841a2bafdbe43accb170a) · [github.com/Dmmm1997/DenseUAV](https://github.com/Dmmm1997/DenseUAV); the mirrors disagree on whether downloads are open or by request |
 | **AnyVisLoc** | 2025 | 18,000 low-altitude oblique images, 15 cities, PDM@K metric | Oblique, low-altitude absolute localization | [paper](https://lacuna.tiptreesystems.com/work/exploring-the-best-way-for-uav-visual-localization/version/art_680f2803ed254e089b51fdbc42ec6bad) |
@@ -255,6 +261,15 @@ the Lacuna results or a web search. It does **not** prove that none exists.
 - **Prediction.** Detours pay off only when the change in distinctiveness within
   reach outweighs the staleness term. Either outcome is informative: one
   confirms the bound, the other limits it.
+- **First test (December 2026, notebook section 5, full 2×T4 run).** The
+  map-only localizability score did **not** predict where single-frame
+  retrieval fails (Spearman ρ = −0.04, p = 0.6, 240 frames). How much the place
+  changed between the drone's imagery and the map did (ρ = −0.45,
+  p = 2×10⁻¹³), but the drone cannot know that. So in this setting the hard
+  places are the stale ones, not the look-alike ones. The usable version of that
+  signal is the change between two *archive* map flights, which the notebook
+  now tests (2021 against current). If it holds up, C3's "sharply varying
+  margin" routes should be built from staleness, not from distinctiveness.
 
 ### C4. Event-camera geo-localization trained only on satellite imagery. Novelty: **medium**, because a commercial system already exists
 
@@ -447,6 +462,19 @@ stale maps, night, and oblique views.
   frames by retrieval entropy returned OrthoTrack, OrthoLoC, UASTHN, PiLoT and
   SeqLoc itself, and none of them combine these pieces. The components are
   individually known, which is why novelty is only medium.
+- **First evidence (notebook, full 2×T4 run, one seed).** The plain particle
+  filter latched onto a wrong place about 2 km away and never recovered
+  (median error 1,982 m). With tempering and recovery it also latched on
+  wrongly at first, but locked on at frame 23, meaning ten frames in a row
+  within 50 m (median 21 m; 6.1 m with dense refinement). More seeds and the real UAV-VisLoc flight are needed before
+  calling it a general result.
+- **Real flight (UAV-VisLoc flight 03, CPU, reduced scale; section 10d).** The
+  result did not carry over cleanly. The plain filter mostly held on, and
+  recovery caused most of the large errors: it pulled particles towards runs of
+  confidently wrong retrievals over uniform farmland. A robust likelihood with
+  capped recovery cut the share of photos more than 500 m off from about 15% to
+  1–5%, at the cost of a worse median. Recovery should probably draw only from
+  retrieval peaks that stay consistent across frames.
 
 **C7. Use DAWN's per-pixel uncertainty as the match mask for thermal-to-satellite registration (extends C1). Novelty: medium–high.**
 - STHN generates thermal *references* from satellite images with pix2pix.
@@ -471,30 +499,150 @@ stale maps, night, and oblique views.
 [`research/notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb`](notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb)
 is a runnable version of section 4's layered design, plus C3 and C6.
 - **Data.** Real swisstopo orthophotos for a 4 km × 4 km area near Burgdorf.
-  The drone sees the 2018 flight; the map is the current one.
-- **Flight.** Simulated: pinhole camera, ±2.5° gimbal error, drifting VIO,
-  biased compass, noisy barometer.
+  The drone sees the 2018 flight; the map is the current one. Section 10 of the
+  notebook adds a real flight from UAV-VisLoc (10c below).
+- **Flight.** Simulated on the Swiss data: pinhole camera, ±2.5° gimbal error,
+  drifting VIO, biased compass, noisy barometer.
 - **Retrieval.** DINOv2 ViT-B/14 descriptors computed on both GPUs in parallel,
   with and without map-only PCA whitening.
 - **Filter.** A cold-start particle filter with entropy tempering and
   augmented-MCL recovery.
 - **Refinement.** SIFT versus dense DINOv2 patch matching across the six-year gap.
-- **C3 test.** A map-only localizability map, checked against per-frame error.
+- **C3 test.** Map-only scores (localizability, and the change between the 2021
+  archive flight and the current map) checked against per-frame error.
 - **Fine-tuning.** Optional DDP fine-tuning on two other Swiss regions with
   `torch.distributed.run` on both T4s (AMP fp16, overlap-weighted InfoNCE), then
   re-evaluation on the untouched test area.
 
-A CPU smoke test (FAST mode: 2 km area, ViT-S, 60 frames, 3 DDP steps with two
-gloo processes) runs end to end in about 2 minutes. Its results are:
+### 10a. Results of the first full 2×T4 run
 
-| Method (FAST mode, 60 frames) | Median error, all frames | Median error, after frame 15 |
+From one run on Kaggle (ViT-B/14 at 280 px, 40 m grid stride, 240 frames,
+one seed):
+
+| Method (Swiss test area, 240 frames) | Median error | Within 25 m | Locked on at frame |
+|---|---|---|---|
+| VIO only (known start) | 106 m | 7% | – |
+| Per-frame retrieval (whitened) | 46 m | 24% | – |
+| Plain particle filter, cold start | 1,982 m | 0% | never |
+| + entropy tempering + recovery | 21 m | 56% | 23 |
+| + dense DINOv2 refinement | 6.1 m | 93% | 7 |
+| + retrieval fine-tuned with DDP | 3.6 m | 97% | 8 |
+
+- **Two GPUs.** Embedding ran at 252 images/s on both T4s against 131 on one.
+  DDP fine-tuning took 493 s.
+- **Fine-tuning** brought single-frame retrieval from a 45.6 m to a 29.5 m
+  median, and from 79% to 95% within 100 m.
+- **Refinement.** Dense matching gave 199 accepted fixes with a 4.3 m median
+  error. SIFT rejected every frame.
+- **Failures.** Frames 170–180 are a stretch where every method degrades.
+- **C3 and C6.** The first results are in the C3 and C6 entries above.
+
+### 10b. Fixed after that run
+
+- **Learnable temperature.** The InfoNCE temperature stayed at its starting
+  value (0.050) for the whole fine-tuning run. Adam moves each parameter by
+  about one learning rate per step, and at the encoder's learning rate the
+  log-scale could not move. It now has its own learning rate (5e-3).
+- **A fair C3 test.** The change score that predicted failures in the run
+  compared the map with the drone's own imagery year, which a drone cannot do.
+  Section 5 now also scores change between the 2021 archive flight and the
+  current map, which is known before take-off. Each score gets a Spearman ρ with
+  a block-bootstrap confidence interval (20-frame blocks, 500 resamples).
+  This has not been run on GPU yet.
+
+### 10c. UAV-VisLoc in practice
+
+The notebook's section 10 runs the same pipeline on flight 03 of
+[UAV-VisLoc](https://github.com/intellisensing/UAV-VisLoc): Taizhou, 768 photos
+over 74 km at 466 m in October 2018, with a satellite map from April 2021.
+Things worth knowing before using the dataset, all checked against the files:
+
+- **Access.** Two zips on the authors' Google Drive: an "example" zip (2.0 GB,
+  flight 03 only) and the full set (16.4 GB, flights 01–11). Google Drive
+  serves both with HTTP range requests. The notebook reads the zip index
+  remotely and fetches only one flight's files (3.4 GB for flight 03,
+  CRC-checked). The README gives no licence.
+- **File quirks.**
+  - The coordinate file is `satellite_ coordinates_range.csv`, with a space.
+  - Map names in it are `03.tif` in the example zip and `satellite03.tif` in
+    the full one.
+  - Flight 09's map is four tiles.
+  - Flight 07 has no attitude columns.
+  - Flights 05 and 11 log height above sea level and up to 13° of tilt.
+  - The maps are EPSG:4326 with equal-angle pixels (about 0.25 m × 0.30 m
+    on the ground at 32°N), so they must be resampled before metric work.
+- **Yaw is clockwise from north.** The paper's footnote says 0° is east. The
+  data disagree.
+- **`Phi2` is the GPS course.** It matches the direction between consecutive
+  GPS fixes (median difference 0.0°, interquartile range 1.4°). Using it as a
+  compass leaks GNSS into a GNSS-denied test. `Phi1` differs from the course by
+  a few degrees of wind crab (median 4.3°), as a real yaw should, and is the one
+  to use.
+- **No EXIF.** The 3976 × 2652 JPEGs carry no camera metadata. The notebook
+  calibrates the camera on 12–16 frames with known positions, by dense matching
+  against the map:
+  - image-up = `Phi1` − 4.3°;
+  - horizontal field of view 52.3°, so the footprint is about 458 m × 305 m;
+  - this yaw sign aligned 11 of 12 frames, against 5 of 12 for the opposite
+    sign.
+- **The photo centre is not the logged position.** The registered photo centres
+  sit 15–18 m ahead of the logged GPS position in both flight directions, and
+  about 5 m to the right. That is about 1.1–1.4 s of flight at 13.6 m/s, or a
+  camera tilted about 2° forward. The dataset does not document it. Removing it
+  lowers the median fix error from 20.6 m to 18.2 m in the CPU test.
+- **Survey shape.** The flight is a lawnmower pattern with two headings (about
+  125° and 310°) and no photos during the turns. Retrieval only ever sees two
+  orientations of the map.
+
+### 10d. First real-flight results (CPU, reduced scale)
+
+These come from CPU prototype runs, not the GPU configuration:
+- every 4th photo (192 of 768);
+- ViT-S/14 at 224 px with whitening;
+- 80 m grid stride;
+- dense refinement every 3rd photo;
+- simulated VIO, as on the Swiss data.
+
+They are a first look, not a benchmark result.
+
+| Method (flight 03, 192 photos) | Median error after photo 20, per seed | Photos > 500 m off |
 |---|---|---|
-| Per-frame retrieval | 69 m | 71 m |
-| Cold-start particle filter | 17 m | 14 m |
-| Particle filter + dense refinement | 4.4 m | 3.6 m |
+| Per-frame retrieval (whitened; raw: 206 m) | 107 m (47% within 100 m) | – |
+| Plain particle filter, cold start | 39–62 m (4 seeds) | 0–2% |
+| + entropy tempering + recovery | 39–55 m (4 seeds) | about 15% |
+| + dense refinement | 33–43 m (3 seeds) | 13–15% |
+| + robust likelihood and capped recovery | 36–53 m (3 seeds) | 1–5% |
 
-SIFT rejected all six demo frames. Dense DINOv2 matching registered five of them
-(1.6–11 m residual). These numbers are a small, single-seed sanity check. With
-60 frames the localizability correlation is not significant (ρ = +0.17,
-p = 0.2), so the C3 test needs the full 240-frame GPU run. The full GPU
-configuration is meant to run on Kaggle.
+- **Harder than the Swiss case.** Retrieval is about twice as far off. Accepted
+  fixes land about 18 m from the logged position, against 4.3 m on the Swiss
+  data. Likely causes:
+  - the different camera, and the fact that its field of view had to be
+    estimated;
+  - uncompensated tilt;
+  - ortho errors in the satellite map;
+  - October against April.
+- **A new failure mode.** Near the north-west end of the survey, over uniform
+  farmland, retrieval was confidently wrong (1.2–2.7 km off) for about ten
+  photos in a row. Augmented-MCL recovery then replaced 25% of the particles per
+  photo from those wrong peaks, and the filter followed them with a spread under
+  100 m. It came back only when retrieval became right again. The U-turns
+  themselves were not the cause: VIO steps and roll were normal there.
+- **Tempering and recovery helped less here.** In one Swiss run, tempering and
+  recovery rescued a filter that the plain version lost. On flight 03, the plain
+  filter mostly did not fail, and recovery caused most of the large errors. This
+  is the C6 caveat in concrete form: recovery that trusts one confident peak
+  becomes a liability when retrieval is confidently wrong several times in a row.
+- **The robust variant**, now a row in the notebook, mixes a 1% outlier floor
+  into the likelihood (so one frame can lower a hypothesis by at most a factor
+  of 100) and caps recovery at 10% of the particles. It cut the large errors but
+  raised the median and accepted fewer fixes. A better fix is probably to let
+  recovery draw only where retrieval agrees with itself across several frames.
+
+The full GPU configuration (ViT-B, 280 px, 40 m stride, all 768 photos,
+refinement on every photo, plus the encoder fine-tuned on Swiss data) has not
+been run yet. The notebook runs it by default on Kaggle.
+
+A CPU smoke test of the whole notebook (`UAVLOC_FAST=1`: 2 km Swiss area,
+ViT-S, 60 frames, 3 DDP steps on two gloo processes, every 4th VisLoc photo on a
+100 m grid) runs end to end in about 8 minutes on 4 cores, including the
+UAV-VisLoc section.

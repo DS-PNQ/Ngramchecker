@@ -56,16 +56,23 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
 ## Notebooks
 
 - [`notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb`](notebooks/uav_gnss_denied_localization_kaggle_t4x2.ipynb):
-  Kaggle notebook for **GPU T4 ×2** with Internet on. Allow 20–30 minutes.
+  Kaggle notebook for **GPU T4 ×2** with Internet on. Allow 30–40 minutes.
   - **Data.** Downloads two epochs of free swisstopo orthophotos, so the map is
     about six years stale.
   - **Flight.** Simulates a UAV flight with drifting VIO.
   - **Retrieval.** Embeds the map with DINOv2 on both GPUs.
   - **Filtering and refinement.** Runs a cold-start particle filter with
     entropy tempering and recovery, then dense DINOv2 refinement.
-  - **C3 check.** Tests whether map-only localizability predicts failure.
+  - **C3 check.** Tests whether map-only scores (localizability, and change
+    between two archive map flights) predict where localization fails.
   - **Fine-tuning (optional).** Fine-tunes with DDP via
     `torch.distributed.run --nproc_per_node 2`, then re-evaluates.
+  - **Real flight (UAV-VisLoc).** Fetches one flight of the UAV-VisLoc dataset
+    (flight 03 by default, 3.4 GB) straight from the authors' Google Drive zip,
+    calibrates the unknown camera from the photos, and runs the same pipeline on
+    real drone images. To use another flight, set `VL["source"] = "full"` and
+    `VL["flight"]`; only that flight's files are downloaded. If you attach the
+    dataset as a Kaggle Dataset, it is found under `/kaggle/input` instead.
 
   How to run it:
   1. On Kaggle, use *File → Import notebook*.

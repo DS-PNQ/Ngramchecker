@@ -1016,3 +1016,67 @@ labels on both flights, and the adapter improves the filter on both.
   descriptors averaged over the archive epochs. The change weight and frame
   stacking are dropped.
 
+### 11b. How the full run compares with the current state of the art
+
+The fairest comparison is
+[ContinuLoc (NeurIPS 2026)](https://lacuna.tiptreesystems.com/work/continuloc-continuous-pose-inference-over-neural-fields).
+Its "Taizhou03" scene is UAV-VisLoc flight 03, the flight used here.
+
+Its protocol differs from ours in four ways (from the full text, Table 3,
+Table 4 and Appendix Table 8):
+- **Training on the flight.** It trains its encoder (DINOv2 with adapters and
+  SALAD) on 80% of flight 03's own photos, with ground truth. The "cross-area"
+  split trains on the first 80% of the trajectory and tests on the last 20%.
+- **Single frames.** Every photo is localized on its own, with no motion
+  model, over about 150 test photos.
+- **Heading and scale.** It estimates heading and scale as well as position.
+  Our runs take heading from the drone's yaw (`Phi1`) and altitude from its
+  log.
+- **Metric.** It reports recall within 100 m, plus the median error over the
+  photos that succeed.
+
+| Flight 03 | Labels from flight 03 | Sequence | Within 100 m | Median error |
+|---|---|---|---|---|
+| ContinuLoc's discrete retrieval baselines (DenseUAV, QDFL, NetVLAD, SALAD, SeLaVPR) | 80% of the flight | no | 29–32% | 72–75 m (successes only) |
+| **ContinuLoc**, same-area / cross-area | 80% of the flight | no | **91.3% / 87.3%** | 31 / 36 m (successes only) |
+| ContinuLoc + GIM refinement | 80% of the flight | no | **99.3%** | – |
+| Ours: zero-shot retrieval (DINOv2 ViT-B, whitened) | none | no | 57% | 76 m (all photos) |
+| Ours: retrieval + C9 adapter on the filter's own fixes | none (self-labelled) | no | 74% | 50 m (all photos) |
+| Ours: particle filter + look-elsewhere recovery + C9 adapter | none (self-labelled) | yes, simulated VIO | over 90% (p90 is 75 m) | **34 m** (all photos) |
+| Ours: pass 1 with dense refinement | none | yes, simulated VIO | – | 20 m; accepted fixes 12.6 m |
+
+What this says:
+- **Coarse localization is on par.** Staying within 100 m over the whole
+  flight from a cold start, the filter matches ContinuLoc's single-frame recall
+  without any ground truth from the flight. It owes this to things ContinuLoc
+  does not use: a sequence, VIO, and a known heading. Our VIO is simulated from
+  the true track with 2–4% scale bias and gyro drift, which is kinder than a
+  real VIO over farmland.
+- **Single-frame retrieval is behind but competitive for zero-shot.** 57%
+  zero-shot and 74% self-adapted, against 87–91% for an encoder trained on the
+  same flight. We beat ContinuLoc's discrete baselines (29–32%), but they
+  must also search heading, so part of the gap is that we are given it.
+- **Fine accuracy is the gap.** ContinuLoc with GIM reaches 99% within 100 m.
+  [OrthoTrack (2026)](https://lacuna.tiptreesystems.com/work/orthotrack-continuous-6-dof-uav-trajectory-estimation)
+  reports 1.51 m trajectory error on real UAVScenes flights and 0.67 m on
+  MovingDrone, and [SkyReg (2026)](https://lacuna.tiptreesystems.com/work/pixel-wise-geo-registration-of-drone-and-satellite)
+  21–45 m mean per-pair error. Both are different data and settings:
+  OrthoTrack uses an orthophoto plus a surface model at low altitude. Our
+  dense fixes are 12.6 m on flight 03 (4.3 m on the Swiss data). The
+  refinement layer, not the filter, is what to upgrade: GIM or RoMa matching,
+  and PnP against a DSM where one exists.
+- **Flight 01 is not at the state of the art.** Its filter median is 67 m and
+  16% of its photos are more than 500 m off. ContinuLoc's main paper does not
+  report this scene (Changjiang-20), so there is no direct comparison.
+- **Other UAV-VisLoc numbers use other protocols.** GeoLIFT (9a) reports
+  14.6–16.7% within 100 m and a 2.6–3.3 km median for single frames. It must
+  search a much larger area, so its numbers cannot be set beside ours.
+- **What is new here.** None of these systems adapts during the flight
+  without labels (C9), or gates recovery by significance (C8). Both plug into
+  a ContinuLoc-style system: its compatibility landscape is the similarity
+  map that C8 tests, and its encoder could take the C9 adapter.
+
+Caveats: one run, one flight with good calibration, simulated VIO, and test
+photos that differ from ContinuLoc's 20% split. A like-for-like test would run
+our filter on ContinuLoc's test split with a real or replayed VIO.
+

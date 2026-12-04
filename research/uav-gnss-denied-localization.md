@@ -41,16 +41,21 @@ caveats are at the end.
   - **Dataset pitfalls:** its `Phi2` heading is the GPS course, which leaks
     GNSS, and the photo centres sit about 15 m ahead of the logged positions.
 - **Three more connections, tested** (section 11), with a second Kaggle
-  notebook. Results so far are from CPU runs at reduced scale:
-  - **C8, look-elsewhere-corrected recovery.** Supported. Adapted from a
-    tracking hypothesis on Lacuna, it cut the real-flight jumps (photos more
-    than 500 m off) from 15% to 0–3%.
-  - **C9, dense-matching fixes as free labels.** Supported. Fixes made during
-    the flight train an adapter that improves retrieval at places the drone
-    has not labelled yet, as well as true labels do.
+  notebook, now run at full scale on 2×T4 (section 11a):
+  - **C8, look-elsewhere-corrected recovery.** Supported on the well-calibrated
+    flight. Adapted from a tracking hypothesis on Lacuna, it cut flight 03's
+    jumps (photos more than 500 m off) from 21% with AMCL to 3%. On the harder
+    flight 01 it beat AMCL but not a simpler robust rule. Its p-values are too
+    optimistic: false peaks pass 9–58% of the time at α = 0.05, though that
+    rate no longer grows with the search area.
+  - **C9, dense-matching fixes as free labels.** The strongest result. Fixes
+    made during the flight train an adapter that cuts flight 03's retrieval
+    median from 76 m to 50 m, as well as true labels do (51 m), and its
+    filter median from 43 m to 34 m.
   - **C10, archive-change-aware likelihood.** Its premise holds: archive change
-    predicts failures, ρ = +0.42. The weighting itself adds little beyond
-    carrying the archive epoch.
+    predicts failures (ρ = +0.28 at full scale, +0.42 in the prototype). The
+    weighting itself does nothing. Averaging each place's descriptor over the
+    archive and current map does the good: retrieval 46 → 37 m.
 
 ---
 
@@ -704,11 +709,11 @@ On it, both ideas held:
   447 m, against 455 m with true labels. The filter median went from 85 m to
   71 m.
 
-| | Connection | Novelty | Result at reduced scale |
-|---|---|---|---|
-| C8 | Look-elsewhere-corrected recovery | medium–high | Supported. Photos more than 500 m off: 15% → 0–3% |
-| C9 | Registration fixes as free labels for in-flight adaptation | medium | Supported. Retrieval at unseen places: 126 → 98 m |
-| C10 | Archive-change-aware likelihood | medium | Premise supported (ρ = +0.42); the weighting itself adds little |
+| | Connection | Novelty | Result at reduced scale (CPU) | Result of the full 2×T4 run (11a) |
+|---|---|---|---|---|
+| C8 | Look-elsewhere-corrected recovery | medium–high | Supported. Photos more than 500 m off: 15% → 0–3% | Supported on flight 03 (21% → 3%). On flight 01 it beats AMCL but not the simpler robust rule. P-values too optimistic |
+| C9 | Registration fixes as free labels for in-flight adaptation | medium | Supported. Retrieval at unseen places: 126 → 98 m | Supported on both flights. Flight 03 retrieval 76 → 50 m (true labels 51 m), filter 43 → 34 m |
+| C10 | Archive-change-aware likelihood | medium | Premise supported (ρ = +0.42); the weighting itself adds little | Premise supported (ρ = +0.28, p = 1.5×10⁻⁵); weighting has no effect; fusing epochs 46 → 37 m |
 
 ### C8. Look-elsewhere-corrected recovery. Novelty: **medium–high**
 
@@ -786,8 +791,13 @@ On it, both ideas held:
   smoke run, the plain filter without recovery was best (21 m median, against
   34–44 m for the recovery rules). Gating limits how much recovery can hurt;
   it does not make recovery free.
-- **Verdict.** Supported on one real flight at reduced scale. Still needed:
-  - the full-scale run in the notebook;
+- **Verdict.** Supported on one real flight at reduced scale, and at full
+  scale on flight 03 (11a). The full run also showed two limits: on the
+  weakly calibrated flight 01 the test is no better than the simple robust
+  rule, and its p-values are too optimistic in absolute terms. Stacking hurt
+  again at full scale, so it is dropped. Still needed:
+  - a better-calibrated null (a background drawn from the search window, or
+    the number of independent places learnt from target-absent windows);
   - more flights;
   - an adaptive-window version that searches near the dead-reckoned position
     and grows the window with time since the last fix, where the trials factor
@@ -832,8 +842,9 @@ On it, both ideas held:
     the median after photo 60 went from 44/50/73 m to 42–45/41–42/60–66 m
     (the range is over four adapter settings), and photos more than 500 m off
     went from 0–3% to 0%.
-- **Verdict.** Supported at reduced scale. Label noise is not the limit: fix
-  labels did as well as true labels. The next step is a bigger adapter (LoRA
+- **Verdict.** Supported at reduced scale, and at full scale on both real
+  flights (11a). Label noise is not the limit: fix labels did as well as true
+  labels. The next step is a bigger adapter (LoRA
   on the last blocks) on GPU, and an online loop in which the improved filter
   produces more and better fixes.
 
@@ -874,7 +885,134 @@ On it, both ideas held:
 - **The weight itself added little.** Filter median over four seeds:
   - current map: 30/22/22/24 m → 29/22/22/23 m;
   - best of both epochs: no change.
-- **Verdict.** The premise is supported; the likelihood weighting is not, or
-  is too small to matter here. In practice: carry the archive epochs and fuse
+- **Verdict.** The premise is supported, at full scale too (11a); the
+  likelihood weighting is not, or is too small to matter here. In practice: carry the archive epochs and fuse
   their descriptors, and use the change map for route planning (C3), not in
   the likelihood.
+
+### 11a. Full-scale run on Kaggle (2×T4)
+
+The connections notebook ran end to end on Kaggle with two T4 GPUs and no
+errors:
+- ViT-B/14 at 280 px;
+- 4,000 particles, four seeds;
+- dense refinement on every second photo;
+- UAV-VisLoc flights 03 and 01, every photo on a 40 m grid;
+- the Swiss area (4 km, 240 frames, three epochs).
+
+**Data.**
+
+| Dataset | Photos | Map | Camera calibration | Single-frame retrieval median | Within 100 m |
+|---|---|---|---|---|---|
+| Flight 03 (Taizhou) | 768 over 74 km | 8.9 × 7.2 km, 37,410 crops | 18 of 24 frames aligned, FOV 52.8° | 76 m | 58% |
+| Flight 01 (Changjiang) | 817 over 66 km | 2.5 × 8.0 km, 10,944 crops | 8 of 24 frames aligned, FOV 49.3° | 300 m | 29% |
+| Swiss (simulated flight) | 240 | 4 × 4 km, 8,649 crops | – | 46 m | 79% |
+
+Flight 01 is the hard case: its calibration is weak and its retrieval is
+four times worse than flight 03's. Its results are reported separately.
+
+**C8, calibration.** Share of target-absent windows whose peak passes at
+α = 0.05. The raw and PSR thresholds are matched to the test in the 500 m
+window.
+
+| Window side | 0.5 km | 1 km | 2 km | 4 km | 8 km |
+|---|---|---|---|---|---|
+| Flight 03: raw score | 31% | 60% | 87% | 100% | 100% |
+| Flight 03: look-elsewhere | 31% | 28% | 30% | 21% | 9% |
+| Flight 01: raw score | 30% | 55% | 86% | 99% | 100% |
+| Flight 01: look-elsewhere | 30% | 28% | 25% | 19% | 12% |
+| Swiss: raw score | 41% | 78% | 100% | 100% | – |
+| Swiss: look-elsewhere | 41% | 52% | 58% | 28% | – |
+
+The correction does what recovery needs most: its false-acceptance rate does
+not grow with the search area, while raw scores reach 100%. In absolute terms
+it is too liberal. At α = 0.05 a false peak should pass about 5% of the time,
+and it passes 9–58%. The CPU prototype (17% falling to 1%) looked better.
+The likely causes are the whole-map background, which is a poor null for a
+window, and the count of independent places. Among peaks that pass, 18% are
+wrong on flight 03 and 53% on flight 01.
+
+**C8, ranking.** AUROC for telling right single-frame peaks (within 100 m)
+from wrong ones:
+
+| Dataset | Raw | PSR | Entropy | Look-elsewhere |
+|---|---|---|---|---|
+| Flight 03 | 0.67 | 0.78 | 0.83 | 0.82 |
+| Flight 01 | 0.74 | 0.64 | 0.73 | 0.73 |
+| Swiss | 0.73 | 0.72 | 0.84 | 0.79 |
+
+At full scale the p-value ranks about as well as the posterior entropy, not
+better.
+
+**C8, filter.** Four seeds, no refinement; error after the first 10% of
+frames.
+
+| Recovery rule | Flight 03: median | p90 | > 500 m | Flight 01: median | p90 | > 500 m | Swiss: median | > 500 m |
+|---|---|---|---|---|---|---|---|---|
+| None | 263 m | 795 m | 28% | 219 m | 705 m | 22% | 1962 m | 100% |
+| AMCL | 44 m | 1743 m | 21% | 101 m | 1556 m | 29% | 21 m | 0% |
+| Robust (1% floor, 10% cap) | 56 m | 1496 m | 18% | 89 m | 849 m | 18% | 19 m | 0% |
+| Look-elsewhere, α = 0.05 | **43 m** | **153 m** | **3%** | 89 m | 944 m | 20% | 21 m | 0% |
+| Look-elsewhere, α = 0.01 | 53 m | 217 m | 3% | 128 m | 668 m | 16% | 19 m | 0% |
+| Stacked ×3, then look-elsewhere | 47 m | 1042 m | 14% | 85 m | 1097 m | 21% | 20 m | 0% |
+
+- **Flight 03:** a clear win. The look-elsewhere rule removes almost all large
+  jumps (p90 1743 m → 153 m) at no cost to the median, and injects about a
+  third as many particles as AMCL.
+- **Flight 01:** it beats AMCL but not the simpler robust rule. With retrieval
+  this weak, too many wrong peaks pass.
+- **Swiss:** every recovery rule works; there is nothing to fix.
+- **Stacking:** worse than the plain test on flight 03 (14% against 3%). Two of
+  three runs now say it hurts, so it is dropped.
+
+**C9.** Pass 1 (look-elsewhere recovery plus refinement) accepted 287 fixes on
+flight 03 (median error 12.6 m, none over 100 m) and 87 on flight 01
+(19.3 m, none over 100 m).
+
+| Retrieval | Flight 03: median | Within 100 m | Far photos: median | Flight 01: median | Within 100 m | Far photos: median |
+|---|---|---|---|---|---|---|
+| Zero-shot | 76 m | 57% | 1710 m | 314 m | 28% | 592 m |
+| Adapter on fix labels | **50 m** | **74%** | 850 m | **168 m** | **41%** | 480 m |
+| Adapter on true labels | 51 m | 73% | 1084 m | 163 m | 41% | 541 m |
+
+"Far" photos are more than 400 m from every labelled photo: 24 on flight 03,
+so its far-photo numbers are mostly noise, and 217 on flight 01.
+
+| Filter (look-elsewhere recovery, four seeds) | Flight 03: median | p90 | > 500 m | Flight 01: median | p90 | > 500 m |
+|---|---|---|---|---|---|---|
+| Zero-shot retrieval | 43 m | 153 m | 3% | 89 m | 944 m | 20% |
+| Adapted retrieval (fix labels) | **34 m** | **75 m** | **0%** | **67 m** | 869 m | 16% |
+
+C9 is the strongest result of the three. Fix labels are as good as true
+labels on both flights, and the adapter improves the filter on both.
+
+**C10.** Swiss area, 2018 imagery against the current map.
+- **Premise.** Change between the 2021 archive and the current map at the true
+  place correlates with retrieval error: Spearman ρ = +0.28 (p = 1.5×10⁻⁵).
+  The true change, which a drone cannot know, gives +0.41.
+- **Retrieval.**
+
+  | Map | Median | Within 50 m | Within 100 m |
+  |---|---|---|---|
+  | Current map | 46 m | 55% | 79% |
+  | Best of current and 2021 at each place | 41 m | 62% | 85% |
+  | Mean descriptor of current and 2021 | **37 m** | **69%** | **91%** |
+
+- **Filter, with and without the change weight** (four seeds, look-elsewhere
+  recovery): current map 21 → 20 m, best of both epochs 18 → 18 m, mean of
+  both epochs 17 → 17 m. The weight has no effect; fusing the epochs takes the
+  filter from 21 m to 17 m.
+
+**Changes after this run.**
+- The notebook's verdicts are stricter:
+  - C8 counts as supported only if the look-elsewhere rule also has fewer large
+    jumps than the robust rule;
+  - its calibration counts only if target-absent windows pass at most 2α;
+  - C9 flags far-photo results based on fewer than 50 photos.
+  The run above had called C8 on flight 01 and all three calibrations
+  "supported".
+- **Recommended pipeline from these results:** look-elsewhere recovery at
+  α = 0.05, the C9 adapter trained on the filter's own fixes, and map
+  descriptors averaged over the archive epochs. The change weight and frame
+  stacking are dropped.
+

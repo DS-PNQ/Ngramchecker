@@ -71,6 +71,11 @@ caveats are at the end.
     which is within noise of 100%. Our median error is about 5 m, against its
     31–36 m without GIM. We use no ground truth from the flight, and the
     protocols differ (see 12a).
+  - **Second flight, Taizhou04 (flight 04), settings unchanged.** Single
+    photos reach 100% (same-area) and 82.4% (cross-area) within 100 m,
+    against 88.03% and 81.12% for ContinuLoc with GIM. That is a clear win on
+    same-area and a tie on cross-area. The filter keeps 737 of 738 photos
+    within 100 m (median 8.9 m), missing only the first photo (12a-2).
 
 ---
 
@@ -1096,7 +1101,7 @@ Caveats: one run, one flight with good calibration, simulated VIO, and test
 photos that differ from ContinuLoc's 20% split. A like-for-like test would run
 our filter on ContinuLoc's test split with a real or replayed VIO.
 
-## 12. Five more connections (C11–C15), and every photo of flight 03 within 100 m
+## 12. Five more connections (C11–C15), every photo of flight 03 within 100 m, and a second flight
 
 Section 11b left two gaps against the state of the art. The recovery gate's
 p-values were too optimistic, and fine accuracy was far behind: our dense fixes
@@ -1112,7 +1117,7 @@ during a flight. Five were tested on CPU. The paper in
 | C12 | Conformal self-calibration of the recovery gate, from the filter's own fixes | Split-conformal inference (Vovk; Angelopoulos and Bates) | **Supported.** False acceptance near nominal at every window size (1.3–8.1% at α = 0.05, against C8's 20% → 2%). In the filter at α = 0.10: median 60 → 54 m, p90 155 → 130 m, photos more than 500 m off 3% → 1% |
 | C13 | The filter's own track as labels for the in-flight adapter, with no dense matcher | Robust-back-end-tuned place recognition (Lajoie and Beltrame 2022) | **Supported.** 187 labels (14% wrong) beat 47 fix labels and 47 true labels: retrieval median 66 m against 76 m and 75 m |
 | C14 | The adapter's contrastive loss also smooths the landscape the gate tests | ContinuLoc's observation that the loss shapes the compatibility landscape | **Supported.** Right peaks 46% → 52%, AUROC of the gate 0.790 → 0.812, right peaks passing 44% → 51%, gate calibration unchanged |
-| C15 | Verified registration and verified recovery, with an acceptance threshold set at known-wrong places, and a photo-to-photo fallback for photos the map cannot verify | The C12 idea (calibrate on known-wrong places) applied to geometric verification; GIM top-5 refinement in ContinuLoc | **Supported.** Every photo within 100 m on both of our stand-ins for ContinuLoc's test sets, single photo and in the filter (below) |
+| C15 | Verified registration and verified recovery, with an acceptance threshold set at known-wrong places, and a photo-to-photo fallback for photos the map cannot verify | The C12 idea (calibrate on known-wrong places) applied to geometric verification; GIM top-5 refinement in ContinuLoc | **Supported.** Every photo within 100 m on both of our stand-ins for ContinuLoc's test sets, single photo and in the filter (below). On flight 04, with the same settings: 100% and 82.4% single photo, 99.9% in the filter |
 
 ### C15. Verified registration and verified recovery. Novelty: **low–medium**
 
@@ -1198,7 +1203,7 @@ safeguards removed that (4 re-anchorings in
 alone showed what drift tracking does: median 12.6 →
 5.9 m and p90 139.4 → 12.9 m.
 
-### 12a. Against the state of the art on flight 03
+### 12a. Against the state of the art on flights 03 and 04
 
 | Flight 03 ("Taizhou03") | Labels from the flight | Sequence | Same-area within 100 m | Median@Success | Cross-area within 100 m | Median@Success |
 |---|---|---|---|---|---|---|
@@ -1223,11 +1228,58 @@ alone showed what drift tracking does: median 12.6 →
     GIM.
 - **No ground truth, modest hardware.** C15 uses no ground truth from the
   flight beyond the 24 calibration photos, and runs on four CPU cores.
+- **A second flight (12a-2).** On Taizhou04, run with the flight-03
+  settings, C15 beats ContinuLoc with GIM clearly on the same-area split
+  (100% against 88.03%), ties it on cross-area single photos (82.4% against
+  81.12%), and in the filter keeps every photo of both test sets within 100 m.
 - **What this does not show.** It does not show that C15 beats ContinuLoc in
   general:
   - the test photos are not the same;
   - we are given heading and attitude, which ContinuLoc must search;
-  - the same-area split rewards any method that sees the training photos.
+  - the same-area split rewards any method that sees the training photos;
+  - on Taizhou04's cross-area split, single photos only tie ContinuLoc with GIM;
+  - ContinuLoc's Zurich and Zuchwil areas could not be tested.
+
+### 12a-2. Second flight: ContinuLoc's Taizhou04 (UAV-VisLoc flight 04)
+
+Flight 04 was run last, with every setting fixed on flight 03. Only the camera
+calibration (23 of 24 photos registered) and the wrong-place
+null studies were redone. Its null is less clean than flight 03's: wrong places
+reached 35 inliers at ±200 m and 80 at ±280 m,
+so the thresholds rise to 70 and 160. On held-out
+photos, 57 of 61 registered, with a median error of
+10.0 m. The test sets are every 5th photo and the last 20%
+(148 photos each).
+
+| Flight 04 ("Taizhou04") | Labels from the flight | Sequence | Same-area within 100 m | Median@Success | Cross-area within 100 m | Median@Success |
+|---|---|---|---|---|---|---|
+| Retrieval baselines, from ContinuLoc's paper | 80%, ground truth | no | 14–20% | – | 12.5–16.8% | – |
+| ContinuLoc | 80%, ground truth | no | 83.10% | 48.53 m | 58.04% | 41.65 m |
+| ContinuLoc + GIM on its top 5 | 80%, ground truth | no | 88.03% | – | 81.12% | – |
+| C15, single photo, top 5 verified (map only) | self-labelled | no | 93.2% | 10.4 m | 80.4% | 10.3 m |
+| **C15, single photo, + photo-to-photo fallback** | self-labelled | no | **100%** | **10.4 m** | **82.4%** | **10.2 m** |
+| **C15 in the filter (one seed)** | none | yes (simulated VIO) | **100%** | **8.9 m** | **100%** | **8.9 m** |
+
+- **Same-area: a clear win.** Single photos reach 100%,
+  against 88.03% for ContinuLoc with GIM. The gap is 12 points, about 18
+  photos, well outside sampling noise. The fallback recovered all
+  13 photos that the map could not verify.
+- **Cross-area, single photo: a tie.** 82.4% against 81.12%
+  with GIM, a difference of about two photos. That is 24 points above
+  ContinuLoc without GIM (58.04%).
+  - Retrieval is the bottleneck here: top-1 puts only 47.3%
+    within 100 m.
+  - The fallback recovered only 5 of 35
+    unverified photos, because the last fifth of the flight overlaps little
+    with the training photos.
+- **In the filter, nothing is lost.** 99.9% of all 738 photos are
+  within 100 m, with a median of 8.9 m. The only miss is photo 0,
+  before the first fix. Both stand-in test sets are at 100%.
+- **Accuracy.** Median@Success is 10.4 m and
+  10.2 m, against 48.53 m and 41.65 m for ContinuLoc without
+  GIM. ContinuLoc reports no median after GIM.
+- **Not testable.** ContinuLoc's other two areas, Zurich and Zuchwil, use
+  Wingtra survey imagery that we could not obtain.
 
 How far to trust this:
 - **In our favour:**

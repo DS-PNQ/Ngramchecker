@@ -11,28 +11,30 @@ import fine as F, uavloc_utils as U, uavloc_conn as C
 
 split = sys.argv[1] if len(sys.argv) > 1 else "same"
 adapt = sys.argv[2] if len(sys.argv) > 2 else "self"
-run = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "-" else "cache/p_v2_cold_s0.npz"
+import os
+FL = os.environ.get("FL", "03"); RT = F.ROOTS[FL]; SUF = "" if FL == "03" else f"_{FL}"
+run = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "-" else ("cache/p_v2_cold_s0.npz" if FL == "03" else f"cache/p_v2_{FL}_cold_s0_tb2.npz")
 SEARCH_ARG = sys.argv[4] if len(sys.argv) > 4 else "200"
 CASCADE = "+" in SEARCH_ARG                                     # e.g. "200+280": all candidates at 200, then all at 280
 PASSES = [float(x) for x in SEARCH_ARG.split("+")]
 SEARCH = PASSES[-1]                                             # registration search radius around each candidate
 REFINE = len(sys.argv) > 5 and sys.argv[5] == "refine"         # second, fine registration around a wide-window result
-prep = json.load(open("p_v2_prep.json")); cal = prep["calibration"]
+prep = json.load(open(f"p_v2_prep{SUF}.json")); cal = prep["calibration"]
 K = 5
 def thr_for(sr):
     """Twice the largest inlier count at known-wrong places for this search radius, floor 40 (p_null.py RADIUS)."""
     import os
-    f = f"p_null{int(sr)}.json"
+    f = f"p_null{int(sr)}{SUF}.json"
     if not os.path.exists(f):
         assert sr <= 150, f"run p_null.py {int(sr)} first"
-        f = "p_v2_prep.json"
+        f = f"p_v2_prep{SUF}.json"
         return int(max(40, 2 * json.load(open(f))["null_inliers"]["max"]))
     return int(max(40, 2 * json.load(open(f))["max"]))
 
 
 THR = thr_for(SEARCH)
-gm, b = U.load_visloc_map("../visloc", "03", gsd=0.8, cache_dir="cache")
-df = pd.read_csv("../visloc/03/03.csv"); df.columns = [c.strip() for c in df.columns]
+gm, b = U.load_visloc_map(RT, FL, gsd=0.8, cache_dir="cache")
+df = pd.read_csv(f"{RT}/{FL}/{FL}.csv"); df.columns = [c.strip() for c in df.columns]
 T = len(df)
 gt = U.visloc_latlon_to_en(gm, b, df["lat"], df["lon"])
 alt = df["height"].to_numpy(float); yaw = df["Phi1"].to_numpy(float)
@@ -43,7 +45,7 @@ grid = U.RefGrid(gm, 280.0, 80.0)
 import os
 QFILE = os.environ.get("QFILE", "cache/q03_s1.npy")      # query descriptors; q03_v2.npy = calibrated camera + attitude, 3 crop sides
 QTAG = os.environ.get("QTAG", "")
-G_raw = np.load("cache/grid_280_80.npy"); Q_raw = np.load(QFILE)
+G_raw = np.load("cache/grid_280_80.npy" if FL == "03" else f"cache/grid{FL}_280_80.npy"); Q_raw = np.load(QFILE)
 mu, W = U.fit_whitening(G_raw, 0.5)
 G = U.apply_whitening(G_raw, mu, W); Q = U.apply_whitening(Q_raw, mu, W)
 
@@ -89,7 +91,7 @@ for i, k in enumerate(test):
     cands = peaks(S[i], K)
     top1 = cands[0] - lever[k]
     pos, src, n_reg, inl_acc, r_acc = top1, "top1", 0, 0, 0.0
-    ph = F.load_photo("03", df["filename"][k], 2)
+    ph = F.load_photo(FL, df["filename"][k], 2)
     for sr in PASSES:
         thr = thr_for(sr)
         for c in cands:
@@ -128,5 +130,5 @@ res.update(search_m=SEARCH, passes=PASSES, refine=REFINE, thr=THR, thr_per_pass=
 suf = "" if SEARCH == 200 and not REFINE and not CASCADE else f"_r{'c'.join(str(int(x)) for x in PASSES)}{'f' if REFINE else ''}"
 res.update(qfile=QFILE)
 suf += QTAG
-json.dump(res, open(f"p_v2_single_{split}_{adapt}{suf}.json", "w"), indent=1)
-np.save(f"cache/p_v2_single_{split}_{adapt}{suf}.npy", a)
+json.dump(res, open(f"p_v2_single{SUF}_{split}_{adapt}{suf}.json", "w"), indent=1)
+np.save(f"cache/p_v2_single{SUF}_{split}_{adapt}{suf}.npy", a)

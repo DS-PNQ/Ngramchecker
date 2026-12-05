@@ -7,7 +7,7 @@ import uavloc_utils as U
 
 torch.set_num_threads(int(os.environ.get("THREADS", "4")))
 ROOT = "../visloc"
-ROOTS = {"03": "../visloc", "01": "../visloc_full"}
+ROOTS = {"03": "../visloc", "01": "../visloc_full", "04": "../visloc_full"}
 
 
 def load_photo(flight, fn, reduce=2):

@@ -15,9 +15,10 @@ import fine as F, uavloc_utils as U
 
 split, run_npy = sys.argv[1], sys.argv[2]
 QFILE = os.environ.get("QFILE", "cache/q03_v2.npy")
-prep = json.load(open("p_v2_prep.json")); cal = prep["calibration"]
-gm, b = U.load_visloc_map("../visloc", "03", gsd=0.8, cache_dir="cache")
-df = pd.read_csv("../visloc/03/03.csv"); df.columns = [c.strip() for c in df.columns]
+FL = os.environ.get("FL", "03"); RT = F.ROOTS[FL]; SUF = "" if FL == "03" else f"_{FL}"
+prep = json.load(open(f"p_v2_prep{SUF}.json")); cal = prep["calibration"]
+gm, b = U.load_visloc_map(RT, FL, gsd=0.8, cache_dir="cache")
+df = pd.read_csv(f"{RT}/{FL}/{FL}.csv"); df.columns = [c.strip() for c in df.columns]
 T = len(df)
 gt = U.visloc_latlon_to_en(gm, b, df["lat"], df["lon"])
 alt = df["height"].to_numpy(float); yaw = df["Phi1"].to_numpy(float)
@@ -27,11 +28,11 @@ lever = U.lever_offset(head, cal["fwd"], cal["right"])
 test = np.arange(2, T, 5) if split == "same" else np.arange(int(0.8 * T), T)
 train = np.setdiff1d(np.arange(T), test)
 
-z = np.load("cache/p_v2_cold_s0.npz")
+z = np.load("cache/p_v2_cold_s0.npz" if FL == "03" else f"cache/p_v2_{FL}_cold_s0_tb2.npz")
 fk, fp = z["fix_k"], z["fix_pos"]
 use = np.isin(fk, train)
 lab_k = fk[use]; lab_nadir = fp[use] + lever[lab_k]           # labelled training photos: nadir position from the fix
-G_raw = np.load("cache/grid_280_80.npy"); Q_raw = np.load(QFILE)
+G_raw = np.load("cache/grid_280_80.npy" if FL == "03" else f"cache/grid{FL}_280_80.npy"); Q_raw = np.load(QFILE)
 mu, W = U.fit_whitening(G_raw, 0.5); Q = U.apply_whitening(Q_raw, mu, W)
 Q = Q / np.linalg.norm(Q, axis=1, keepdims=True)
 
@@ -44,7 +45,7 @@ _photo = {}
 
 def photo(k):
     if k not in _photo:
-        _photo[k] = F.load_photo("03", df["filename"][k], 2)
+        _photo[k] = F.load_photo(FL, df["filename"][k], 2)
     return _photo[k]
 
 

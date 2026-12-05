@@ -10,7 +10,8 @@ so they are not packaged. Each one is short, and each reads and writes files rel
   nbdev/          uavloc_utils.py, uavloc_conn.py, uavloc_fine.py (this folder's nbdev/)
   proto/          the scripts (this folder's proto/); run them from here
   proto/cache/    maps, descriptors and run outputs (created by the scripts)
-  visloc/03/      UAV-VisLoc flight 03: 03.csv, drone/, satellite03.tif (and 01/ for flight 01)
+  visloc/03/      UAV-VisLoc flight 03: 03.csv, drone/, satellite03.tif
+  visloc_full/01/, visloc_full/04/   flights 01 and 04, same layout (paths in proto/fine.py ROOTS)
 ```
 
 Get UAV-VisLoc from its authors and put each flight under `visloc/`. `nbdev/uavloc_utils.py` has `visloc_fetch`,
@@ -29,9 +30,11 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | single photo, V2 queries | `QFILE=cache/q03_v2.npy QTAG=_qv2 python p_v2_single.py SPLIT self - 200+280 refine` | `p_v2_single_SPLIT_self_r200c280f_qv2.json` |
 | photo-to-photo fallback with label propagation | `HOPS=2 QFILE=cache/q03_v2.npy python p_d2d.py SPLIT cache/p_v2_single_SPLIT_self_r200c280f_qv2.npy` | `p_d2d_*_hop2.json` |
 | flight 01 | `FL=01 python p_v2_prep_fl.py`, `FL=01 python p_null.py 200`, `FL=01 python p_v2_fl.py 0 cold _tb2` | `*_01*.json` |
+| flight 04 (ContinuLoc's Taizhou04), protocol unchanged | `bash qI.sh` (calibration, null studies, V2 queries, filter, single photo, fallback) | `*_04*.json` |
 | collect for the paper | `python collect_v2.py` | `../../paper/data/v2_results.json`, `v2_errors.npz` |
+| collect flight 04 for the paper | `python collect_fl04.py` | `../../paper/data/v2_fl04.tex`, `v2_fl04.json` |
 
-`qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01). Then, from `research/paper`, run
+`qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04. Then, from `research/paper`, run
 `python figures/make_v2_tables.py` and `python figures/make_v2_figures.py`.
 
 The older scripts (`p_c8*.py` to `p_c13*.py`, `topk*.py`, `t_*.py`) are the C8–C14 prototypes and small checks

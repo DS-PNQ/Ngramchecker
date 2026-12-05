@@ -41,7 +41,7 @@ def thr_r(r):
 K_VERIFY, FIX_SD, NP, BETA, ALPHA = 5, 8.0, 2000, 40.0, 0.05
 
 FL = os.environ.get("FL", "03"); RT = F.ROOTS[FL]
-INIT = {"03": (356.0, 52.8), "01": (353.9, 49.3)}[FL]
+INIT = {"03": (356.0, 52.8), "01": (353.9, 49.3), "04": (356.0, 52.8)}[FL]   # 04: same camera as 03, no separate guess
 gm, b = U.load_visloc_map(RT, FL, gsd=0.8, cache_dir="cache")
 df = pd.read_csv(f"{RT}/{FL}/{FL}.csv"); df.columns = [c.strip() for c in df.columns]
 T = len(df)

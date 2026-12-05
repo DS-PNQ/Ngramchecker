@@ -52,6 +52,13 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   `queries/`.
   Section 9 adds the December 2026 update: recent papers, a DenseUAV correction,
   and connections C6 and C7.
+  Section 11 tests connections C8–C10. Section 12 tests C11–C15 and compares
+  the resulting system with the state of the art on UAV-VisLoc flight 03.
+- [`paper/main.pdf`](paper/main.pdf): the paper written from these experiments
+  (LaTeX sources in `paper/`). Rebuild it with
+  `pdflatex main && bibtex main && pdflatex main && pdflatex main` in `paper/`.
+  The C15 tables, numbers and figures are generated from `paper/data/v2_results.json`
+  by `paper/figures/make_v2_tables.py` and `paper/figures/make_v2_figures.py`.
 
 ## Notebooks
 
@@ -99,3 +106,20 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
     compared with simply searching both epochs.
   - **Verdicts.** The last cell prints a table of verdicts filled in from the
     run.
+- [`notebooks/uav_v2_verified_kaggle_t4x2.ipynb`](notebooks/uav_v2_verified_kaggle_t4x2.ipynb):
+  connection C15 (report section 12), verified registration and verified
+  recovery, at full scale. It needs the same Kaggle settings.
+  - **Data.** UAV-VisLoc flights 03 and 01.
+  - **Calibration.** Calibrates the camera and the attitude axes from a few
+    photos with known positions.
+  - **Null study.** Measures what a registration at a known-wrong place
+    scores, for each search radius, and sets the acceptance thresholds from it.
+  - **Held-out precision.** Registers held-out photos.
+  - **Filter.** Runs the cold-start filter with verified recovery over four
+    seeds.
+  - **Single photos.** Runs ContinuLoc's single-photo protocol (same-area and
+    cross-area splits, top five candidates verified).
+  - **Comparison.** Prints the comparison with ContinuLoc.
+
+  Registration uses SuperPoint + LightGlue from `transformers`. The SuperPoint
+  weights are licensed for non-commercial use only.

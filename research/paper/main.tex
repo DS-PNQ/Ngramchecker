@@ -11,13 +11,16 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,calc}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 \newcommand{\cc}[1]{\textsf{#1}}
 \newcommand{\pp}{p_{\mathrm{post}}}
 \newcommand{\neff}{n_{\mathrm{eff}}}
+\input{data/v2_numbers.tex}
+\newcommand{\tbd}[1]{\textbf{[TBD: #1]}}
 
-\title{Free Supervision in Flight: Self-Calibrated Recovery and Filter-Taught Retrieval\\for UAV Localization on Stale Satellite Maps}
+\title{Verify, Then Trust: Self-Calibrated Recovery, Filter-Taught Retrieval\\and Verified Registration for UAV Localization on Satellite Maps}
 \author{Anonymous authors}
 \date{December 2026 --- preprint draft}
 
@@ -25,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-A drone that has lost GNSS can localize by matching its camera images against a satellite map and fusing the matches over time in a particle filter. Two problems limit such systems on real flights. First, the filter's recovery step, which re-seeds particles at the best-matching place when the belief seems lost, trusts peaks that are good only by chance, because the best of thousands of candidate places is always high. Second, the retrieval model is trained elsewhere and never adapts to the flight. We show that the filter's own accepted position fixes are free supervision for both problems. For recovery, we treat the decision as a multiple-testing problem: a look-elsewhere-corrected test counts the effective number of places searched, and conformal calibration on the filter's own fixes makes its false-acceptance rate match the nominal level at every search-window size. For retrieval, a linear adapter trained during the flight on the filter's own outputs improves single-frame retrieval as much as one trained on ground-truth positions, and it does so even when the labels are just the filter's track, with no dense matcher. On a real 74-km UAV-VisLoc flight with a cold start over a 64-km$^2$ map, the look-elsewhere gate reduces frames more than 500\,m off from 21\% to 3\% and the 90th-percentile error from 1743\,m to 153\,m; adding the in-flight adapter brings the median error to 34\,m and the 90th percentile to 75\,m without any ground truth from the flight. We also report what did not work: random-field-theory corrections are far too conservative because similarity maps are not Gaussian fields, local background subtraction discards the regional cue that retrieval relies on, and down-weighting places that changed between map epochs has no effect, while averaging the epochs' descriptors does. All experiments use free data and run on two consumer GPUs.
+A drone that has lost GNSS can localize by matching its camera images against a satellite map and fusing the matches over time in a particle filter. Such a system makes three decisions it cannot check directly: when to re-localize, how to adapt retrieval to the flight, and which match to trust. We show that the filter's own outputs, and registrations at places known to be wrong, calibrate all three. Recovery trusts peaks that are good only by chance, because the best of thousands of candidate places is always high. We treat it as a multiple-testing problem: a look-elsewhere-corrected test counts the effective number of places searched, and conformal calibration on the filter's own fixes makes its false-acceptance rate match the nominal level at every window size. A linear retrieval adapter trained during the flight on the filter's outputs improves retrieval as much as one trained on ground truth. Finally, candidate places are verified geometrically: photos are orthorectified with their logged attitude and registered to the map with SuperPoint and LightGlue, and a registration counts only above an inlier threshold set from registrations at wrong places, which reached at most \vNullMidMax\ inliers against a median of \vHoInl\ at right places. On a real 74-km UAV-VisLoc flight with a cold start over a 64-km$^2$ map, the full system keeps every photo within 100\,m of the logged GPS position in every seed, with a median error of \vSeqFnAllMed\,m. \tbd{abstract single} We also report what did not work: random-field-theory corrections are far too conservative because similarity maps are not Gaussian fields, local background subtraction discards the regional cue that retrieval relies on, and down-weighting places that changed between map epochs has no effect, while averaging the epochs' descriptors does. All data are free, and the registration system runs on four CPU cores.
 \end{abstract}
 
 \section{Introduction}
@@ -36,14 +39,15 @@ Sequential filtering closes much of this gap. A particle filter (Monte Carlo loc
 
 The underlying issue is statistical. The best of $n$ candidate places is high even when none is right, and $n$ is in the thousands. Physicists call this the \emph{look-elsewhere effect}~\citep{gross2010lee}; neuroimaging handles the same problem for peaks in brain maps with random field theory~\citep{worsley1996unified}. A recovery step that ignores it will be fooled in proportion to the size of the search area.
 
-This paper makes four contributions, each tested on real flights:
+This paper makes five contributions, each tested on real flights:
 \begin{enumerate}
 \item \textbf{Look-elsewhere-corrected recovery (\cc{C8}).} Recovery may inject particles only on frames whose peak is significant after correcting for the effective number of independent places searched (Section~\ref{sec:c8}). The idea comes from a machine-generated research hypothesis about re-acquisition in UAV object tracking~\citep{lacuna2026lee}, which we transfer to map-based localization and test. On UAV-VisLoc flight~03 it cuts frames more than 500\,m off from 21\% (AMCL) to 3\%.
 \item \textbf{Conformal self-calibration of the gate (\cc{C12}).} The correction is right in relative terms but its p-values are too optimistic in small search windows. Using the filter's own accepted fixes as known positions, we collect what a false peak scores on this flight and calibrate the gate by split-conformal inference~\citep{vovk2005alrw,angelopoulos2021gentle}. False acceptance then matches the nominal level at every window size, and the filter improves further (Section~\ref{sec:c12}).
 \item \textbf{The filter as teacher (\cc{C9}, \cc{C13}).} Following the idea of calibrating place recognition with a robust SLAM back-end~\citep{lajoie2022tune}, we train a small adapter on the query descriptors during the flight, with the filter's outputs as labels. Labels from accepted dense-matching fixes are as good as ground truth; labels taken directly from the filter's track, 14\% of them wrong, are better still because there are more of them (Section~\ref{sec:c9}).
+\item \textbf{Verified registration and verified recovery (\cc{C15}).} The same principle, calibrating acceptance on known-wrong places, applied to geometric verification. Photos are orthorectified with their logged attitude and registered to the map with SuperPoint and LightGlue, and a registration is accepted only above an inlier threshold set from registrations at wrong places, which reached at most \vNullMidMax\ inliers against a median of \vHoInl\ at right places. The filter re-localizes only at verified peaks (Section~\ref{sec:c15}). From a cold start on flight~03, every one of 768 photos stays within 100\,m in every seed, with a median error of \vSeqFnAllMed\,m against the raw GPS log.
 \item \textbf{What the map's history can and cannot do (\cc{C10}), and three negative results.} Change between two archive epochs predicts where retrieval fails, but down-weighting changed places in the likelihood does nothing. Averaging the epochs' descriptors does help. Random-field-theory corrections, astronomy-style local background subtraction, and stacking frames along the VIO track all hurt (Section~\ref{sec:neg}).
 \end{enumerate}
-Section~\ref{sec:sota} compares the resulting system with ContinuLoc~\citep{zhou2026continuloc}, which evaluates on the same UAV-VisLoc flight.
+Section~\ref{sec:sota} compares the resulting system with ContinuLoc~\citep{zhou2026continuloc}, the best published system on the same UAV-VisLoc flight. \tbd{intro sota}
 
 \section{Related work}
 
@@ -166,13 +170,13 @@ Orthophoto programmes re-fly the same area every few years. With an archive epoc
 
 \paragraph{Registration.} The orthorectified photo (480\,m square) is placed in the middle of a black canvas the size of the map window (480\,m plus the search radius on each side), both at about 0.94\,m per pixel on $832\times832$ pixels. SuperPoint keypoints~\citep{detone2018superpoint} matched by LightGlue~\citep{lindenberger2023lightglue} give correspondences, and RANSAC~\citep{fischler1981ransac} fits a similarity transform (4-pixel threshold). The transform must have scale in $[0.85, 1.18]$ and rotation within $15^\circ$. The transformed canvas centre is the camera nadir. Subtracting the calibrated photo-centre lever gives a fix of the logged GPS position. We also tried EfficientLoFTR~\citep{wang2024eloftr}. It found five times fewer inliers on the same pairs and took three times longer on CPU.
 
-\paragraph{A null-calibrated acceptance threshold.} A fix is accepted only if it has at least $\theta$ RANSAC inliers. We set $\theta$ the same way \cc{C12} calibrates the gate: from what a registration at a known-wrong place scores. Each calibration photo is registered in four windows centred 600--1500\,m from its true position, and $\theta$ is twice the largest inlier count seen there, with a floor of 40.
+\paragraph{A null-calibrated acceptance threshold.} A fix is accepted only if it has at least $\theta$ RANSAC inliers. We set $\theta$ the same way \cc{C12} calibrates the gate: from what a registration at a known-wrong place scores. Each calibration photo is registered in four windows centred 600--1500\,m from its true position (680--1580\,m for the widest search), and $\theta$ is twice the largest inlier count seen there, with a floor of 40. The null study is repeated for every search radius studied ($\pm$150, 200 and 280\,m), since a larger window gives a wrong match more chances. A search of any radius uses the threshold of the smallest studied radius that covers it, and never less than that of a smaller radius.
 
-\paragraph{In the filter.} Every frame whose particle spread is below 250\,m is registered in a window centred at the filter estimate (search radius $\max(150, 2\sigma)$ capped at 250\,m). An accepted fix is fused as a Gaussian measurement with 8\,m standard deviation, about the registration error on the calibration photos.
+\paragraph{In the filter.} Every frame whose particle spread is below 250\,m is registered in a window centred at the filter estimate (search radius $\max(150, 2\sigma)$ capped at 250\,m). An accepted fix is fused as a Gaussian measurement with 8\,m standard deviation, about the registration error on the calibration photos. If an accepted fix lies more than $\max(25\,\mathrm{m}, 3\sigma)$ from the estimate, half the particles are first re-seeded around it (\emph{re-anchoring}). A tight particle cloud cannot reach a fix that far away by re-weighting alone, and the fix has passed the same threshold as a recovery.
 
-\paragraph{Verified recovery.} When the spread is 250\,m or more, or local registration has failed on two frames in a row, the five best retrieval peaks are registered in turn. Peaks closer than 400\,m to a better peak are suppressed first. If the best verified peak passes $\theta$, half the particles are re-seeded around it (10\,m standard deviation) and it is fused as a fix. The filter therefore never jumps to an unverified peak. \cc{C8}-gated AMCL still runs on frames without a fix, so the belief keeps moving towards significant peaks when registration is impossible, for example over water. The verification also covers a cold start: the filter is lost by definition at the first frame.
+\paragraph{Verified recovery.} When the spread is 250\,m or more, or local registration has failed on two frames in a row, the five best retrieval peaks are registered in turn. Peaks closer than 400\,m to a better peak are suppressed first. If the best verified peak passes $\theta$, half the particles are re-seeded around it (10\,m standard deviation) and it is fused as a fix. The verification also covers a cold start: the filter is lost by definition at the first frame. \cc{C8}-gated AMCL runs only when the filter is lost, that is when the spread is 250\,m or more or no photo has been fixed for 10 photos in a row, for example over water. The filter therefore never jumps to an unverified peak while it is tracking.
 
-\paragraph{Single-photo variant.} To compare with methods that localize photos one at a time, the same verification runs without the filter. The five best retrieval peaks are registered in order, and the first verified one gives the position; if none passes, the top-1 peak does. This mirrors the GIM refinement of the top five candidates in ContinuLoc~\citep{zhou2026continuloc,shen2024gim}.
+\paragraph{Single-photo variant.} To compare with methods that localize photos one at a time, the same verification runs without the filter. The five best retrieval peaks are registered in order with a $\pm$200\,m search, and the first verified one gives the position. If none passes, the five are tried again with a $\pm$280\,m search, which has its own null study. A verified result is refined by one more registration with a $\pm$100\,m search centred on it. If nothing verifies, the top-1 peak gives the position. This mirrors the GIM refinement of the top five candidates in ContinuLoc~\citep{zhou2026continuloc,shen2024gim}. For single photos, the query descriptor is computed from the photo warped with the calibrated camera and its logged attitude, and averaged over crops of side 250, 280 and 320\,m (Section~\ref{sec:res-c15}).
 
 \section{Experimental setup}
 
@@ -180,9 +184,9 @@ Orthophoto programmes re-fly the same area every few years. With an archive epoc
 
 \paragraph{Odometry.} UAV-VisLoc has no image sequence dense enough for VIO, so on all datasets VIO is simulated from the true track: a 2--4\% scale bias, 2\% per-step scale noise, and a gyro random walk of $0.5^\circ$ per step. Each seed $s$ draws its own VIO noise.
 
-\paragraph{Scales.} \emph{Full scale} is the Kaggle run on two NVIDIA T4 GPUs: ViT-B/14 at 280\,px, 40\,m grid stride (37,410 map crops on flight~03), 4,000 particles, four seeds, every photo. \emph{Reduced scale} is a CPU prototype on flight~03: ViT-S/14 at 224\,px, 80\,m stride, every fourth photo (192), 2,000 particles, four seeds. \cc{C8}--\cc{C10} were run at both scales; \cc{C12}--\cc{C14} and the negative results at reduced scale only.
+\paragraph{Scales.} \emph{Full scale} is the Kaggle run on two NVIDIA T4 GPUs: ViT-B/14 at 280\,px, 40\,m grid stride (37,410 map crops on flight~03), 4,000 particles, four seeds, every photo. \emph{Reduced scale} is a CPU prototype on flight~03: ViT-S/14 at 224\,px, 80\,m stride, every fourth photo (192), 2,000 particles, four seeds. \cc{C8}--\cc{C10} were run at both scales; \cc{C12}--\cc{C14} and the negative results at reduced scale only. \emph{The \cc{C15} configuration} is also a CPU run, but on every photo of flight~03 (768). Retrieval uses ViT-S/14 at 224\,px on the 80\,m grid, with 2,000 particles. Photos are read at half resolution ($1988\times1326$) for registration, and SuperPoint+LightGlue takes about 2\,s per registration on four CPU cores. In the \cc{C15} filter every particle also carries the VIO's heading drift and scale error as random walks (0.5$^\circ$ and 0.3\% per step), as a VIO/GNSS fusion filter would. Without them the simulated gyro drift, about $10^\circ$ after 400 photos, biases the prediction by more than the registration error.
 
-\paragraph{Metrics.} Position error is measured against the photo centre, after the first 10\% of frames (a cold start needs a few frames to lock on). We report the median, the 90th percentile, the share within 50\,m and the share more than 500\,m off, pooled over seeds. For the gate, we report false acceptance on \emph{target-absent windows}: square windows of a given side with every place within one crop of the truth removed, so their best peak is always false. Peaks within 100\,m of the truth count as right.
+\paragraph{Metrics.} Position error is measured against the photo centre, after the first 10\% of frames (a cold start needs a few frames to lock on). We report the median, the 90th percentile, the share within 50\,m and the share more than 500\,m off, pooled over seeds. For the gate, we report false acceptance on \emph{target-absent windows}: square windows of a given side with every place within one crop of the truth removed, so their best peak is always false. Peaks within 100\,m of the truth count as right. For \cc{C15} we use the metrics of ContinuLoc~\citep{zhou2026continuloc}: recall within 100\,m (and within 50, 25 and 10\,m), the median error, and the median over successful photos (Median@Success). Errors are measured against the \emph{raw logged GPS position} on \emph{every} photo, including the cold start. ContinuLoc instead measures against positions re-registered to the map with GIM (its Appendix~A.3), which removes GPS, timing and attitude noise from its ground truth. ContinuLoc tests on 20\% of the photos, either sampled along the trajectory (same-area) or the last 20\% (cross-area). Our stand-ins are every 5th photo (154) and the last 20\% (154 photos).
 
 \section{Results}
 
@@ -351,10 +355,65 @@ true positions at the fix frames & 47 & 0\% & 75 & 58\% \\
 
 On the Swiss data at full scale, change between the 2021 archive and the current map at the true place correlates with single-frame retrieval error (Spearman $\rho = +0.28$, $p = 1.5\times10^{-5}$; the true change between the 2018 query epoch and the map, which the drone cannot know, gives $+0.41$). The drone can therefore know before take-off where its map is likely to mislead it. Using that knowledge in the likelihood does nothing: with the change weight, the filter median moves from 21 to 20\,m on the current map, and not at all on the fused maps. Keeping the archive epoch and fusing descriptors does help: single-frame retrieval improves from 46\,m (55\% within 50\,m) on the current map to 41\,m (62\%) with the best of both epochs per place and 37\,m (69\%) with the mean descriptor, and the filter median from 21 to 18 and 17\,m. The change map is more useful for planning (avoiding unreliable areas) than for weighting.
 
+\subsection{Verified registration (\cc{C15})}
+\label{sec:res-c15}
+
+\paragraph{Attitude, null and precision.} On the 24 calibration photos, orthorectifying with the logged attitude (pitch from \texttt{Kappa}, roll from $-$\texttt{Omega}) cut the median registration residual, after removing the mean lever, from \vAttNone\,m to \vAttBest\,m, and the 90th percentile from \vAttNonePn\,m to \vAttBestPn\,m. Each of the other seven assignments was worse than ignoring attitude, so the assignment has to be calibrated. We registered the calibration photos in \vNullN\ windows centred 600--1500\,m from the truth, once for each search radius. With the $\pm$150\,m search of the filter and the $\pm$280\,m search for single photos, none produced a valid similarity transform with even 8 inliers, so $\theta$ is the floor, 40. With $\pm$200\,m, \vNullMidAcc\ of \vNullMidN\ did, with \vNullMidMax\ inliers, so $\theta = \vNullMidThr$ for every search wider than $\pm$150\,m. On \vHoN\ held-out photos, with the window centred up to 100\,m from the truth, \vHoOk\ registered with at least 40 inliers (median \vHoInl). Their errors against the logged GPS position have a median of \vHoMed\,m, a 90th percentile of \vHoPn\,m and a maximum of \vHoMax\,m. Wrong places give no inliers and right places give hundreds, which is why verification can be trusted where a retrieval score cannot.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\cc{C15} in the filter on UAV-VisLoc flight~03: cold start over the whole map, every photo, error against the raw logged GPS position. ``Every 5th'' and ``last 20\%'' are the photos of our stand-ins for ContinuLoc's same-area and cross-area test sets. Recall in \%, errors in metres.}
+\label{tab:c15seq}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+motion model & photos & $<$100\,m & $<$25\,m & $<$10\,m & median & p90 & max \\
+\midrule
+\input{data/v2_tab_seq.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/v2_traces.pdf}
+\caption{\cc{C15} in the filter: error of every photo along flight~03 after a cold start, one line per seed. Aqua: without drift tracking, the simulated gyro drift biases the prediction where fixes are sparse (photos 320--390). Orange: with drift tracking, AMCL on every photo without a fix; seed~0 follows a wrong retrieval peak for photos 277--280. Blue: the final system, with AMCL only when lost and re-anchoring.}
+\label{fig:v2traces}
+\end{figure}
+
+\paragraph{In the filter.} Table~\ref{tab:c15seq} and Figure~\ref{fig:v2traces} show the full system. At the cold start the particles cover the whole 64\,km$^2$ map. Verified recovery registers the five best retrieval peaks of the first photo, finds the right one, and the filter is locked on from photo~\vSeqFnFirstFix\ in every seed. From then on local registration gives a fix on \vSeqFnFixes\% of the photos (median fix error \vSeqFnFixMed\,m), and the filter never loses lock. All photos of all \vSeqFnSeeds\ seeds are within 100\,m of the logged GPS position, \vSeqFnAllRt\% within 25\,m and \vSeqFnAllRx\% within 10\,m. The median error is \vSeqFnAllMed\,m (\vSeqFnMedLo--\vSeqFnMedHi\,m across seeds) and the largest is \vSeqFnAllMax\,m. The system spends about \vSeqFnSec\,s per photo on four CPU cores, nearly all of it in registration.
+
+\paragraph{Ablation: drift tracking and the two safeguards.} Table~\ref{tab:c15seq} also shows the two earlier versions of the filter. Without drift tracking (seed~0) every photo stayed within 100\,m, with a median of \vSeqNbAllMed\,m. But the error grew to \vSeqNbAllMax\,m in a stretch where fixes were sparse, because the motion model assumed zero-mean heading noise while the simulated gyro had drifted by several degrees. Replaying the fixes of that run through the filter alone, without registration and with the VIO noise of four seeds, isolates the motion model. Tracking heading drift and scale per particle cut the median error from \vRepNbEightMed\ to \vRepTbEightMed\,m and the 90th percentile from \vRepNbEightPn\ to \vRepTbEightPn\,m. In the live filter (\vSeqTbSeeds\ seeds), drift tracking brought the median to \vSeqTbAllMed\,m and the share within 10\,m from \vSeqNbAllRx\% to \vSeqTbAllRx\%. Its tighter particle cloud, however, exposed two weaknesses. In seed~0, on two consecutive photos without a fix, \cc{C8}-gated AMCL injected particles at a significant but wrong retrieval peak 435\,m away, and the estimate followed them for four photos until the next fix pulled it back (\vSeqTbOver\ photos beyond 100\,m over \vSeqTbSeeds\ seeds, the worst \vSeqTbAllMax\,m). Earlier in the same run a correct fix landed 50\,m from the cloud, and the cloud took several photos to reach it. The final version runs AMCL only when the filter is lost and re-anchors at far fixes (Section~\ref{sec:c15}); it re-anchored \vSeqFnReanchor\ times in \vSeqFnSeeds\ seeds.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\cc{C15} on single photos (no sequence, no VIO) of flight~03. The adapter is trained on the fixes that the seed-0 filter run accepted on the training photos (\vSingSameLabels\ labels for the same-area split), with no ground truth. ``Median@S'' is the median over photos within 100\,m, ContinuLoc's Median@Success. V0: the filter's query descriptors; V2: calibrated camera, logged attitude, three crop sides. The V0 rows accepted at 40 inliers with the $\pm$200\,m search; the null study for that radius, run afterwards, sets \vNullMidThr, which the V2 rows use.}
+\label{tab:c15single}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccccc}
+\toprule
+test photos & queries & localization & $<$100\,m & $<$25\,m & $<$10\,m & median & Median@S \\
+\midrule
+\input{data/v2_tab_single.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{Single photos.} Table~\ref{tab:c15single} localizes each test photo on its own, as ContinuLoc does. The adapter is trained only on the training photos' fixes from the seed-0 filter run, whose errors have a median of 5.3\,m and a maximum of 20.9\,m. No ground truth from the flight is used. (The filter that produced these labels also saw the test photos in sequence, but the labels are positions of training photos only.) With the query descriptors of the filter (V0), self-adapted retrieval puts \vSingSameNTopRh\% of the same-area photos within 100\,m, and its median error, \vSingSameNTopMed\,m, is set by the 80\,m grid. Verifying the five best peaks with a $\pm$200\,m search brings \vSingSameNRh\% within 100\,m, with a median of \vSingSameNMed\,m. The remaining misses were photos whose nearest right peak was 170--250\,m from the truth. The 400\,m peak suppression keeps one peak per neighbourhood, and the best crop of a neighbourhood need not be the one centred on the photo. A $\pm$280\,m search reaches these photos (its null study found no wrong-place registration). But on the same $832\times832$ canvas it works at 1.25 instead of 1.06\,m per pixel, and it verifies fewer photos overall (\vSingSameWVer\% against \vSingSameNVer\%). The cascade therefore uses the sharper search first and the wider one only for photos that the sharper one cannot verify.
+
+\paragraph{Better queries, chosen without ground truth.} On the cross-area split, retrieval itself limits recall: with V0, three test photos have no top-5 peak within 500\,m. The V0 queries were warped with the first guess of the camera (heading offset and field of view before calibration) and without attitude. V2 warps them with the calibrated camera and the logged attitude, as registration does, and averages the descriptors of crops of side 250, 280 and 320\,m, which absorbs altitude and field-of-view error. We noticed the retrieval problem on the test photos, so to keep the choice independent of them we made it again by five-fold cross-validation on the training photos, choosing among three variants (V0; V1, the calibrated camera and attitude at one crop side; V2), with the filter's fixes as both labels and truth. Top-1 retrieval within 100\,m rose from \vQsSameZero\% (V0) to \vQsSameTwo\% (V2) on the same-area training photos and from \vQsCrossZero\% to \vQsCrossTwo\% on the cross-area ones, and V2 also covered the most photos with its top five peaks. On the test photos, V2 with the cascade and refinement puts \vSingSameCRh\% of the same-area photos and \vSingCrossCRh\% of the cross-area photos within 100\,m (\vSingSameCMiss\ and \vSingCrossCMiss\ misses out of 154), with medians of \vSingSameCMed\ and \vSingCrossCMed\,m. Figure~\ref{fig:v2cdf} shows the full error distributions with ContinuLoc's reported points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/v2_cdf.pdf}
+\caption{Error distributions of \cc{C15} on flight~03, on our stand-ins for ContinuLoc's same-area (left) and cross-area (right) test sets. Black diamonds: the recall within 100\,m that ContinuLoc reports for itself, with GIM refinement, and for the best retrieval baseline~\citep{zhou2026continuloc}.}
+\label{fig:v2cdf}
+\end{figure}
+
 \subsection{What did not work}
 \label{sec:neg}
 
-\paragraph{Random field theory.} The textbook correction for peaks in smooth images is the expected Euler characteristic of the excursion set~\citep{adler1981geometry,worsley1996unified}, $\mathbb{E}\chi(\{z > u\}) = \Phi^c(u) + L_1 e^{-u^2/2}/2\pi + L_2\, u\, e^{-u^2/2}/(2\pi)^{3/2}$, with $L_1, L_2$ set by the window's perimeter and area and the field's roughness. Applied to robust z-scores of the similarity map it is badly liberal, because the background tail is far heavier than Gaussian: $P(z > 4) = 5.3\times10^{-3}$ against $3.2\times10^{-5}$ for a Gaussian. After mapping scores through the empirical-plus-exponential tail to Gaussian quantiles, it becomes extremely conservative: false acceptance 0--0.3\% at $\alpha = 0.05$, but only 1\% of right peaks pass. Estimating $L_1, L_2$ empirically from low excursion sets~\citep{vitells2011multidim} does not help: the observed Euler characteristic falls much faster with threshold than Gaussian theory predicts (2.5 against 6.7 at $u = 3$), so extrapolation overcounts false peaks, and only 3\% of right peaks pass. Similarity maps of a learned descriptor are not Gaussian fields, even after a marginal transform.
+\paragraph{Random field theory (\cc{C11}).} The textbook correction for peaks in smooth images is the expected Euler characteristic of the excursion set~\citep{adler1981geometry,worsley1996unified}, $\mathbb{E}\chi(\{z > u\}) = \Phi^c(u) + L_1 e^{-u^2/2}/2\pi + L_2\, u\, e^{-u^2/2}/(2\pi)^{3/2}$, with $L_1, L_2$ set by the window's perimeter and area and the field's roughness. Applied to robust z-scores of the similarity map it is badly liberal, because the background tail is far heavier than Gaussian: $P(z > 4) = 5.3\times10^{-3}$ against $3.2\times10^{-5}$ for a Gaussian. After mapping scores through the empirical-plus-exponential tail to Gaussian quantiles, it becomes extremely conservative: false acceptance 0--0.3\% at $\alpha = 0.05$, but only 1\% of right peaks pass. Estimating $L_1, L_2$ empirically from low excursion sets~\citep{vitells2011multidim} does not help: the observed Euler characteristic falls much faster with threshold than Gaussian theory predicts (2.5 against 6.7 at $u = 3$), so extrapolation overcounts false peaks, and only 3\% of right peaks pass. Similarity maps of a learned descriptor are not Gaussian fields, even after a marginal transform.
 
 \paragraph{Local background subtraction.} Astronomical source detection subtracts a smooth background and divides by a local noise map before thresholding~\citep{bertin1996sextractor}. Applied with a 1.7\,km median filter, it cut the share of right peaks from 46\% to 15\%: the regional resemblance it removes (``this query looks like this kind of farmland'') is much of what retrieval knows.
 
@@ -363,37 +422,50 @@ On the Swiss data at full scale, change between the 2021 archive and the current
 \section{Comparison with the state of the art}
 \label{sec:sota}
 
-ContinuLoc~\citep{zhou2026continuloc} evaluates on UAV-VisLoc flight~03 (``Taizhou03''), the flight used here. The protocols differ (Table~\ref{tab:sota}). ContinuLoc trains its encoder on 80\% of the flight's own photos with ground truth, localizes about 150 test photos one at a time, estimates heading and scale, and reports the median error over successful photos only. We use no ground truth from the flight beyond the 24-photo camera calibration, take heading from the logged yaw, use simulated VIO, and evaluate all 768 photos as a sequence.
+ContinuLoc~\citep{zhou2026continuloc} evaluates on UAV-VisLoc flight~03 (``Taizhou03''), the flight used here, and reports the best results on it that we found. It compares against 2-DoF retrieval (DenseUAV, QDFL), discrete 4-DoF retrieval (NetVLAD, SALAD, SeLaVPR) and absolute pose regression, all trained on the same 80\% of the flight. We found no other published localization results on this flight. Table~\ref{tab:sota} puts our two protocols next to these numbers.
 
 \begin{table}[t]
 \centering
 \small
-\caption{UAV-VisLoc flight 03. ContinuLoc numbers are from its paper (same-area / cross-area splits); its medians are over successful photos only.}
+\caption{UAV-VisLoc flight~03, recall within 100\,m (\%) and Median@Success (m), the median over photos within 100\,m. Rows above the line are from ContinuLoc's paper (its Tables~3, 4, 10 and~11). Our rows are measured against the raw logged GPS position, theirs against GIM-recalibrated positions. Our test sets are stand-ins of the same size for theirs (every 5th photo, and the last 20\%), not the same photos.}
 \label{tab:sota}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
 \toprule
-Method & labels from the flight & sequence & within 100\,m & median error \\
+& labels & & \multicolumn{2}{c}{same-area} & \multicolumn{2}{c}{cross-area} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+method & from the flight & sequence & $<$100\,m & Median@S & $<$100\,m & Median@S \\
 \midrule
-retrieval baselines in~\citep{zhou2026continuloc} & 80\% of photos & no & 29--32\% & 72--75\,m$^\dagger$ \\
-ContinuLoc~\citep{zhou2026continuloc} & 80\% of photos & no & 91.3\% / 87.3\% & 31 / 36\,m$^\dagger$ \\
-ContinuLoc + GIM refinement & 80\% of photos & no & 99.3\% & -- \\
+retrieval baselines & 80\% of photos, GT & no & 28.9--32.2 & 72.0--75.3 & 22.7--30.2 & 60.8--69.6 \\
+ContinuLoc & 80\% of photos, GT & no & 91.28 & 30.98 & 87.33 & 36.30 \\
+ContinuLoc + GIM on top-5 & 80\% of photos, GT & no & 99.33 & -- & 98.00 & -- \\
 \midrule
-ours: zero-shot retrieval & none & no & 57\% & 76\,m \\
-ours: retrieval + \cc{C9} adapter & none (self-labelled) & no & 74\% & 50\,m \\
-ours: filter + \cc{C8} + \cc{C9} & none (self-labelled) & yes (simulated VIO) & $>$90\%$^\ddagger$ & 34\,m \\
+\cc{C15}, single photo, top-5 & self-labelled & no & \vSingSameCRh & \vSingSameCMas & \vSingCrossCRh & \vSingCrossCMas \\
+\cc{C15} in the filter & none & yes (sim.\ VIO) & \vSeqFnEvRh & \vSeqFnEvMas & \vSeqFnLaRh & \vSeqFnLaMas \\
 \bottomrule
-\multicolumn{5}{l}{\footnotesize $^\dagger$ over successful photos only. $^\ddagger$ the 90th-percentile error is 75\,m.}
 \end{tabular}
 \end{table}
 
-For staying within 100\,m over a whole flight from a cold start, the filter matches ContinuLoc's single-frame recall without any labels from the flight. It owes this to information ContinuLoc does not use: a sequence, odometry and a known heading. For single photos, our self-adapted retrieval (74\%) lies between ContinuLoc's discrete retrieval baselines (29--32\%, which must also search heading) and ContinuLoc itself (87--91\%, trained on the flight). For fine accuracy we are clearly behind: ContinuLoc with GIM refinement reaches 99.3\% within 100\,m, OrthoTrack reports 1.5\,m trajectory error on real UAVScenes flights using an orthophoto plus a surface model~\citep{dhaouadi2026orthotrack}, and our dense fixes are a median 12.6\,m off. Our contributions are complementary to these systems: ContinuLoc's compatibility landscape is exactly the kind of map our gate tests, and its encoder could carry the in-flight adapter.
+\paragraph{Single photos.} With the same top-5 verification budget as ContinuLoc's GIM refinement, \cc{C15} \tbd{sota single} Its Median@Success is \vSingSameCMas\,m against ContinuLoc's 30.98\,m (GIM-refined medians are not reported). It needs no ground-truth labels from the flight: the retrieval adapter is trained on the filter's own fixes.
+
+\paragraph{Sequence.} In the filter, every photo of the flight is within 100\,m in every seed, from a cold start, with a median error of \vSeqFnAllMed\,m over all 768 photos. On the stand-in test sets this is \vSeqFnEvRh\% and \vSeqFnLaRh\% within 100\,m, against 99.33\% and 98.00\% for ContinuLoc with GIM, and a median of \vSeqFnEvMas\ and \vSeqFnLaMas\,m against 30.98 and 36.30\,m. The filter uses no labels from the flight at all.
+
+\paragraph{What the comparison does and does not show.} The protocols differ in ways that favour each side.
+\begin{itemize}
+\item \emph{In our favour:} we take heading from the logged yaw (with a calibrated offset) and orthorectify with the logged pitch, roll and height, while ContinuLoc searches heading and scale. ContinuLoc's distance-only recall (D) is what we compare, but its search space is four-dimensional. The filter row also uses a sequence and VIO, which ContinuLoc does not; our VIO is simulated. The camera calibration uses 24 photos with known positions.
+\item \emph{Against us:} ContinuLoc trains on 80\% of the flight with ground truth; our single-photo adapter uses self-labels and the filter uses none. We measure error against the raw logged GPS position, which carries GPS, timing and attitude noise that ContinuLoc removes from its ground truth by re-registering every photo with GIM. Our held-out registrations (median \vHoMed\,m) are bounded below by that noise, so our fine errors are pessimistic.
+\item \emph{Neither:} our test sets are not the same photos as ContinuLoc's, and we ran on a CPU (about 2\,s per registration) while ContinuLoc reports GPU timings. Each of our seeds was run once.
+\end{itemize}
+Outside flight~03, numbers are not comparable: AirLock+~\citep{deng2026airlock} uses UAV-VisLoc only to train an orientation network, and OrthoTrack reports 1.5\,m trajectory error on UAVScenes with an orthophoto and a surface model~\citep{dhaouadi2026orthotrack}.
 
 \section{Limitations}
 \label{sec:limits}
 
 \begin{itemize}
 \item \textbf{Simulated odometry.} VIO is simulated from the true track. Real VIO over low-texture farmland can fail outright; our results assume it does not.
+\item \textbf{\cc{C15} relies on logged attitude and was run on a CPU at reduced retrieval scale.} Orthorectification uses the logged heading, pitch, roll and height. Heading comes from the logged yaw, not from the image, and a drone whose attitude log is poor would need heading search, as ContinuLoc does. Every \cc{C15} number comes from the CPU configuration (ViT-S retrieval on an 80\,m grid). The Kaggle notebook that runs it at full scale on two T4 GPUs has only been smoke-tested on a CPU.
+\item \textbf{Ground truth.} We measure against the raw logged GPS position. Errors below about 5\,m cannot be resolved this way, and the GPS log may itself be off by more than that on some photos.
+\item \textbf{Licences.} The SuperPoint weights~\citep{detone2018superpoint} are released for non-commercial use only, although LightGlue itself is Apache-licensed. A deployable system would need a permissively licensed matcher. The one we tried, EfficientLoFTR, found five times fewer inliers (Section~\ref{sec:c15}).
 \item \textbf{Camera calibration uses 24 positioned photos per flight.} This is realistic for a drone flown before (or before GNSS loss) but it is ground truth from the flight. Flights~10 and~06 could not be calibrated at all. Calibrating the camera in flight from the filter's own fixes, as the adapter does for descriptors, is the obvious next step.
 \item \textbf{Scale of evidence.} The full-scale results come from one run with four seeds on two real flights, one of them weakly calibrated, and one simulated flight. \cc{C12}--\cc{C14} were tested at reduced scale on one flight. The conformal and adaptation runs use labels from a separate first pass rather than from the same online run.
 \item \textbf{Exchangeability.} The conformal guarantee assumes that the best-wrong-place score of a new frame is exchangeable with those of earlier fixed frames. Fixes are accepted on easier frames and terrain changes along a flight, so the guarantee is approximate; the measured rates (Table~\ref{tab:c12}) are close to nominal on this flight.
@@ -402,9 +474,9 @@ For staying within 100\,m over a whole flight from a cold start, the filter matc
 
 \section{Conclusion}
 
-A map-based particle filter produces, as a side effect, exactly the supervision its weakest parts need. Accepted fixes and the filter's own track are labels for adapting retrieval to the flight, and they are null samples for calibrating the decision to re-localize. Treating recovery as a multiple-testing problem removes most catastrophic failures on a real flight, conformal calibration makes the test honest at every search size, and the filter-taught adapter matches ground-truth supervision. The parts that did not work are informative too: similarity maps are not Gaussian fields, the regional cue is signal rather than background, and the history of the map is better used by fusing its epochs than by distrusting places that changed.
+A map-based particle filter produces, as a side effect, exactly the supervision its weakest parts need. Accepted fixes and the filter's own track are labels for adapting retrieval to the flight, and they are null samples for calibrating the decision to re-localize. Treating recovery as a multiple-testing problem removes most catastrophic failures on a real flight, conformal calibration makes the test honest at every search size, and the filter-taught adapter matches ground-truth supervision. Geometric verification carries the same idea further: a threshold set from registrations at known-wrong places separates right from wrong so cleanly that the filter can re-localize only at verified places, and from a cold start it then never loses a real 74-km flight. The parts that did not work are informative too: similarity maps are not Gaussian fields, the regional cue is signal rather than background, and the history of the map is better used by fusing its epochs than by distrusting places that changed.
 
-\paragraph{Reproducibility.} Two Jupyter notebooks run every full-scale experiment on a free Kaggle instance with two T4 GPUs in under two hours, fetching only public data (UAV-VisLoc and SWISSIMAGE). The CPU prototypes for \cc{C11}--\cc{C14} are in the same repository.
+\paragraph{Reproducibility.} Two Jupyter notebooks run every full-scale experiment of \cc{C8}--\cc{C10} on a free Kaggle instance with two T4 GPUs in under two hours, fetching only public data (UAV-VisLoc and SWISSIMAGE). A third notebook runs \cc{C15} at full scale on the same instance. The CPU prototypes for \cc{C11}--\cc{C15}, and the scripts that produce every \cc{C15} table and figure from their outputs, are in the same repository.
 
 \paragraph{Use of AI tools.} The connections tested here were found with the help of an AI assistant searching the Lacuna literature graph, which also produced the hypothesis behind \cc{C8}~\citep{lacuna2026lee}. The assistant also wrote code and drafted text; all results were produced by running that code, and the authors are responsible for the content.
 
@@ -424,19 +496,21 @@ A map-based particle filter produces, as a side effect, exactly the supervision 
 
 \begin{table}[h]
 \centering
-\small
-\begin{tabular}{lcc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.3cm}p{4.0cm}p{3.5cm}p{4.6cm}}
 \toprule
-& full scale & reduced scale \\
+& full scale (\cc{C8}--\cc{C10}) & reduced scale (\cc{C8}--\cc{C14}) & \cc{C15} (CPU) \\
 \midrule
-backbone, input & DINOv2 ViT-B/14 + registers, 280\,px & ViT-S/14 + registers, 224\,px \\
-crop side, grid stride & 280\,m, 40\,m & 280\,m, 80\,m \\
-particles, $\beta$, seeds & 4000, 40, 4 & 2000, 40, 4 \\
-dense refinement & every 2nd photo, $\pm$150\,m & every 3rd photo, $\pm$150\,m \\
-\cc{C8} & $\alpha \in \{0.05, 0.01\}$, tail above 90th percentile & same \\
-\cc{C12} & -- & $\alpha \in \{0.05, 0.10\}$, $\ge$10 fixes, cold start \cc{C8} at 0.01 \\
-adapter & InfoNCE, $\tau = 0.05$, $\lambda = 1$, 150 steps, refit 20 & 100 steps, refit 12 \\
-\cc{C10} weight & floor 0.3, top half of change ranks & -- \\
+retrieval backbone & DINOv2 ViT-B/14 + registers, 280\,px & ViT-S/14 + registers, 224\,px & ViT-S/14 + registers, 224\,px \\
+crop side, stride & 280\,m, 40\,m & 280\,m, 80\,m & 280\,m, 80\,m \\
+photos, particles, $\beta$, seeds & 768, 4000, 40, 4 & 192, 2000, 40, 4 & 768, 2000, 40, 4 \\
+motion noise & 4\% scale, $3^\circ$, 6\,m & same & 2\% scale, $1^\circ$, 3\,m, plus per-particle heading drift and scale (random walks $0.5^\circ$, 0.3\% per step) \\
+fixes & DINOv2 patch matching every 2nd photo, $\pm$150\,m, $\ge$12 inliers, sd 12\,m & every 3rd photo, otherwise same & SuperPoint + LightGlue on $832\times832$, every photo with spread $<$250\,m, radius $\max(150, 2\sigma)\le 250$\,m, $\ge$40 inliers, sd 8\,m \\
+recovery & \cc{C8}, $\alpha \in \{0.05, 0.01\}$, tail above 90th percentile & \cc{C8}; \cc{C12}, $\alpha \in \{0.05, 0.10\}$, $\ge$10 fixes & verified top-5 peaks (400\,m suppression), re-seed 50\% (sd 10\,m); \cc{C8}-gated AMCL on frames without a fix \\
+adapter & InfoNCE, $\tau = 0.05$, $\lambda = 1$, 150 steps, refit every 20 & 100 steps, refit every 12 & single photo: 150 steps on the training photos' fixes \\
+other & \cc{C10} weight floor 0.3, top half of change ranks & -- & RANSAC similarity, 4\,px, scale $[0.85, 1.18]$, rotation $\le 15^\circ$; photos at half resolution \\
 \bottomrule
 \end{tabular}
 \end{table}

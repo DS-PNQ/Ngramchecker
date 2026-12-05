@@ -1182,7 +1182,7 @@ particles, every photo, errors against the raw logged GPS).**
 
 | | Photos | Within 100 m | Within 25 m | Within 10 m | Median | Largest |
 |---|---|---|---|---|---|---|
-| C15 in the filter, cold start, 2 seeds | all 768 per seed | **100%** | 99.8% | 80.3% | **5.9 m** | 32.8 m |
+| C15 in the filter, cold start, 4 seeds | all 768 per seed | **100%** | 99.9% | 80.6% | **5.9 m** | 32.8 m |
 | ablation: drift tracking, AMCL on every photo without a fix (seed 0) | all 768 | 99.5% | 98.6% | 79.0% | 6.1 m | 448.9 m |
 | ablation: no drift tracking (seed 0) | all 768 | 100% | 95.1% | 62.6% | 7.8 m | 65.9 m |
 | C15 single photo, same-area, map stage only (V2, cascade) | 154 | 96.8% | 90.3% | 74.7% | 6.1 m | |
@@ -1193,8 +1193,8 @@ In the filter, verified recovery found the right place on the first photo in
 every seed. After that the filter never lost lock, with a fix on about
 93% of the photos. Drift tracking alone (seed 0) once followed
 an AMCL injection at a wrong peak 435 m away for four photos; the two
-safeguards removed that (2 re-anchorings in
-2 seeds). Replaying one run's fixes through the filter
+safeguards removed that (4 re-anchorings in
+4 seeds). Replaying one run's fixes through the filter
 alone showed what drift tracking does: median 12.6 →
 5.9 m and p90 139.4 → 12.9 m.
 
@@ -1207,7 +1207,7 @@ alone showed what drift tracking does: median 12.6 →
 | ContinuLoc + GIM on its top 5 | 80%, ground truth | no | 99.33% | – | 98.00% | – |
 | C15, single photo, top 5 verified (map only) | self-labelled | no | 96.8% | 5.7 m | 100% | 4.5 m |
 | **C15, single photo, + photo-to-photo fallback** | self-labelled | no | **100%** | **5.7 m** | **100%** | **4.5 m** |
-| **C15 in the filter** | none | yes (simulated VIO) | **100%** | **5.7 m** | **100%** | **5.4 m** |
+| **C15 in the filter** | none | yes (simulated VIO) | **100%** | **5.7 m** | **100%** | **5.2 m** |
 
 **Verdict.**
 - **Recall.** On our stand-ins for both of ContinuLoc's test sets, C15 puts
@@ -1218,7 +1218,7 @@ alone showed what drift tracking does: median 12.6 →
 - **Accuracy is the clear gain.**
   - Single photos: Median@Success of 5.7 m and
     4.5 m.
-  - Filter: 5.7 m and 5.4 m.
+  - Filter: 5.7 m and 5.2 m.
   - ContinuLoc without GIM: 30.98 m and 36.30 m. It reports no median after
     GIM.
 - **No ground truth, modest hardware.** C15 uses no ground truth from the
@@ -1259,8 +1259,19 @@ How far to trust this:
   - A permissively licensed matcher. SuperPoint's weights are for
     non-commercial use.
 
-**Flight 01** (weakly calibrated: 12 of 24 calibration photos registered) was
-not finished in time for this section; see the paper's limitations.
+**Flight 01** (weakly calibrated). Camera calibration registered 12 of 24
+photos. On held-out photos, 30 of 66 registered, with a
+median error of 13.7 m.
+- **Result (one seed).** 96.5% of the 817 photos are within 100 m,
+  with a median of 17.7 m and a p90 of 64.7 m.
+- **Fixes and failures.** Local registration fixes only 41% of the photos,
+  the first at photo 9. The 29 photos beyond 100 m fall in five short
+  stretches, and six are more than 500 m off.
+- **Against earlier versions.** The best earlier filter had a 67 m median,
+  with 16% of photos more than 500 m off.
+- **No published comparison.** ContinuLoc does not report this flight.
+- **Weaker than flight 03.** The accuracy is three times worse, and only one
+  seed was run.
 
 ### 12b. Files
 

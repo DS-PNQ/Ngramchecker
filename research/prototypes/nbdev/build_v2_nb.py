@@ -316,7 +316,7 @@ if "03" in DATA:
         if k.startswith("03"):
             rows[f"ours, sequential, {k[4:]}"] = v
     for k, v in SINGLE.items():
-        if k.startswith("03") and "verified" in k:
+        if k.startswith("03") and ("verified" in k or "fallback" in k):
             rows[f"ours, single photo, {k[3:]}"] = v
 pd.DataFrame(rows).T[["n", "within_100m", "within_50m", "within_25m", "median_m", "median_at_success_m", "p90_m", "max_m"]].round(3)
 """)

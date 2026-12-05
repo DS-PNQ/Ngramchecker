@@ -27,10 +27,11 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | query variants, chosen without ground truth | `python q_variants.py`, `python q_select.py` | `cache/q03_v*.npy`, `q_select.json` |
 | filter, cold start (final C15) | `THREADS=2 LOST_N=10 REANCHOR=1 python p_v2.py SEED cold _tb2` | `p_v2_cold_sSEED_tb2.json`, `cache/*.npz` |
 | single photo, V2 queries | `QFILE=cache/q03_v2.npy QTAG=_qv2 python p_v2_single.py SPLIT self - 200+280 refine` | `p_v2_single_SPLIT_self_r200c280f_qv2.json` |
+| photo-to-photo fallback with label propagation | `HOPS=2 QFILE=cache/q03_v2.npy python p_d2d.py SPLIT cache/p_v2_single_SPLIT_self_r200c280f_qv2.npy` | `p_d2d_*_hop2.json` |
 | flight 01 | `FL=01 python p_v2_prep_fl.py`, `FL=01 python p_null.py 200`, `FL=01 python p_v2_fl.py 0 cold _tb2` | `*_01*.json` |
 | collect for the paper | `python collect_v2.py` | `../../paper/data/v2_results.json`, `v2_errors.npz` |
 
-`qA2.sh`, `qB2.sh` and `qC2.sh` are the queue scripts used for the final runs. Then, from `research/paper`, run
+`qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01). Then, from `research/paper`, run
 `python figures/make_v2_tables.py` and `python figures/make_v2_figures.py`.
 
 The older scripts (`p_c8*.py` to `p_c13*.py`, `topk*.py`, `t_*.py`) are the C8–C14 prototypes and small checks

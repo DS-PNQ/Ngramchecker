@@ -398,7 +398,7 @@ def photo_fallback(F, cal, matcher, Qn, rows, labels, train_idx, k_cand=5, n_nul
         for i in cands(int(lk[i0]), 4, far=nadir[i0]):
             r = register_pair(matcher, F, cal, int(lk[i0]), int(lk[i]))
             null.append(0 if r is None else r[2])
-    thr = int(max(40, 2 * max(null)))
+    thr = int(max(40, 2 * max(null, default=0)))     # no known-wrong pair (tiny test flights): the floor
 
     def best_of(k, pool):
         best = None
@@ -427,5 +427,5 @@ def photo_fallback(F, cal, matcher, Qn, rows, labels, train_idx, k_cand=5, n_nul
         if best is not None:
             pos = best[0] - lever(F, cal, k)
             row[2] = float(np.hypot(*(pos - F.gt[k]))); row[3] = 1; n_fb += 1
-    return rows, dict(null_max=int(max(null)), thr=thr, recovered=n_fb,
+    return rows, dict(null_max=int(max(null, default=0)), null_n=len(null), thr=thr, recovered=n_fb,
                       propagated=int(sum(v is not None for v in prop.values())))

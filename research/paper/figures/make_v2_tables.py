@@ -36,6 +36,11 @@ def single(split, suf):
     return R.get(f"p_v2_single_{split}_self{suf}") or None
 
 
+def d2d(split, suf):
+    """single-photo run plus the photo-to-photo fallback (p_d2d.py)"""
+    return R.get(f"p_d2d_p_v2_single_{split}_self{suf}") or None
+
+
 # ---- sequential (C15 in the filter)
 rows = []
 KEYS = {"notb": "Nb", "tb": "Tb", "tb2": "Fn"}
@@ -82,7 +87,9 @@ for split, sname in (("same", "same-area"), ("cross", "cross-area")):
                 ("V0", "top-5 verified, $\\pm$280\\,m, refined", single(split, "_r280f"), "verified_top5"),
                 ("V0", "top-5 verified, cascade, refined", single(split, "_r200c280f"), "verified_top5"),
                 ("V2", "retrieval top-1", single(split, "_r200c280f_qv2"), "retrieval_top1"),
-                ("V2", "top-5 verified, cascade, refined", single(split, "_r200c280f_qv2"), "verified_top5")]
+                ("V2", "top-5 verified, cascade, refined", single(split, "_r200c280f_qv2"), "verified_top5"),
+                ("V0", "$\\pm$280\\,m + photo-to-photo fallback", d2d(split, "_r280f"), "final"),
+                ("V2", "cascade + photo-to-photo fallback", d2d(split, "_r200c280f_qv2"), "final")]
     for q, vname, d, key in variants:
         if d is None:
             continue
@@ -104,6 +111,16 @@ for split, sname in (("same", "same-area"), ("cross", "cross-area")):
             t = d["retrieval_top1"]
             mac(f"Sing{Sp}{sk}TopRh", pct(t["r100"])); mac(f"Sing{Sp}{sk}TopMed", m(t["median"]))
             mac(f"Sing{Sp}Labels", str(d.get("labels", NA)))
+    for suf, sk in (("_r280f", "Dw"), ("_r200c280f_qv2", "D")):
+        d = d2d(split, suf)
+        if d:
+            x = d["final"]
+            mac(f"Sing{Sp}{sk}Rh", pct(x["r100"])); mac(f"Sing{Sp}{sk}Rt", pct(x["r25"])); mac(f"Sing{Sp}{sk}Rx", pct(x["r10"]))
+            mac(f"Sing{Sp}{sk}Med", m(x["median"])); mac(f"Sing{Sp}{sk}Mas", m(x["median_at_success"]))
+            mac(f"Sing{Sp}{sk}Ver", pct(d["verified_share"])); mac(f"Sing{Sp}{sk}Miss", str(len(d["misses"])))
+            mac(f"Sing{Sp}{sk}Unv", str(d["n_unverified"])); mac(f"Sing{Sp}{sk}Fb", str(d["n_d2d"]))
+            mac(f"Sing{Sp}{sk}FbMax", m(max(d["err_d2d"]) if d["err_d2d"] else None))
+            mac(f"Sing{Sp}{sk}NullMax", str(d["null_max"])); mac(f"Sing{Sp}{sk}Thr", str(d["thr"]))
 if rows and rows[-1] == "\\midrule":
     rows.pop()
 none = R.get("p_v2_single_same_none")
@@ -161,6 +178,7 @@ expected = [f"Seq{t}{sk}{f}" for t in ("Tb", "Nb", "Fn") for sk in ("All", "Ev",
 expected += [f"Seq{t}{f}" for t in ("Tb", "Nb", "Fn") for f in ("Seeds", "MedLo", "MedHi", "RhLo", "Fixes", "FirstFix", "FixMed", "FixMax", "Sec", "Over", "Reanchor")]
 expected += [f"Sing{sp}{sk}{f}" for sp in ("Same", "Cross") for sk in ("N", "W", "Z", "C") for f in ("Rh", "Rt", "Rx", "Med", "Mas", "Ver", "Sec", "Miss", "TopRh", "TopMed")]
 expected += [f"Sing{sp}Labels" for sp in ("Same", "Cross")]
+expected += [f"Sing{sp}{sk}{f}" for sp in ("Same", "Cross") for sk in ("D", "Dw") for f in ("Rh", "Rt", "Rx", "Med", "Mas", "Ver", "Miss", "Unv", "Fb", "FbMax", "NullMax", "Thr")]
 expected += ["NullMidN", "NullMidMax", "NullMidAcc", "NullMidThr", "SingSameNoneTopRh", "SingSameNoneRh", "FlOneRh", "FlOneMed", "FlOnePn", "FlOneCalReg", "FlOneHoN", "FlOneHoOk", "FlOneHoMed"]
 missing = [k for k in expected if k not in macros]
 for k in missing:

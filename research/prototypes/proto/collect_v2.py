@@ -44,6 +44,16 @@ for f in sorted(glob.glob("p_v2_single_*.json")):
     R[f[:-5]] = json.load(open(f))
 for f in sorted(glob.glob("cache/p_v2_single_*.npy")):
     arrays[os.path.basename(f)[:-4]] = np.load(f)
+# photo-to-photo fallback (p_d2d.py) on top of a single-photo run: final per-photo errors and metrics
+for f in sorted(glob.glob("p_d2d_*.json")):
+    d = json.load(open(f)); tag = f[len("p_d2d_"):-5]
+    run = np.load(d["run"]); fb = np.load(f"cache/p_d2d_{tag}.npy")
+    final = run[:, 2].copy(); ver = run[:, 3].copy()
+    for row in fb:
+        i = np.where(run[:, 0] == row[0])[0][0]; final[i] = row[2]; ver[i] = max(ver[i], row[3])
+    d.update(final=metr(final), verified_share=float(ver.mean()), n_test=int(len(run)),
+             misses=[int(k) for k in run[final >= 100, 0]])
+    R[f[:-5]] = d; arrays[f[:-5]] = final
 for f in sorted(glob.glob("p_v2_01_*.json")) + sorted(glob.glob("p_v2_prep_01.json")):
     R[f[:-5]] = json.load(open(f))
     if isinstance(R[f[:-5]].get("null_inliers"), dict):

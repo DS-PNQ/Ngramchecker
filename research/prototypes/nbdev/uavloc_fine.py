@@ -346,3 +346,67 @@ def single_photo(F, cal, matcher, grid, S_test, test_idx, thr, k_verify=5, searc
             print(f"  {i:4d}/{len(test_idx)}  within 100 m {np.mean(a[:, 2] < 100):.3f}  median {np.median(a[:, 2]):.1f} m  "
                   f"{time.time()-t0:.0f}s", flush=True)
     return np.array(rows, float)
+
+
+def register_pair(matcher, F, cal, k, j, foot_m=480.0, search_m=200.0):
+    """Register photo k to photo j (both orthorectified north-up with their logged attitude). Returns the offset
+    (east, north) of k's nadir from j's nadir and the RANSAC inliers, or None."""
+    px = matcher.px
+    side = foot_m + 2 * search_m
+    gsd = side / px
+    pk, rk = F.attitude(k, cal["axes"]); pj, rj = F.attitude(j, cal["axes"])
+    q = warp_ground(F.photo(k), F.alt[k], heading(F, cal, k), cal["hfov"], foot_m, gsd, pk, rk)
+    canvas = np.zeros((px, px, 3), np.uint8); o = (px - q.shape[0]) // 2
+    canvas[o:o + q.shape[0], o:o + q.shape[1]] = q
+    r = warp_ground(F.photo(j), F.alt[j], heading(F, cal, j), cal["hfov"], side, gsd, pj, rj)[:px, :px]
+    pa, pb, _ = matcher(canvas, r)
+    if len(pa) < 8:
+        return None
+    A, inl = cv2.estimateAffinePartial2D(pa, pb, method=cv2.RANSAC, ransacReprojThreshold=4.0, maxIters=10000,
+                                         confidence=0.9999)
+    if A is None:
+        return None
+    s = math.hypot(A[0, 0], A[1, 0]); rot = math.degrees(math.atan2(A[1, 0], A[0, 0]))
+    if not (0.85 < s < 1.18) or abs(rot) > 15:
+        return None
+    c = (px - 1) / 2.0
+    u, v = A @ np.array([o + (q.shape[1] - 1) / 2.0, o + (q.shape[0] - 1) / 2.0, 1.0])
+    return (u - c) * gsd, -(v - c) * gsd, int(inl.sum())
+
+
+def photo_fallback(F, cal, matcher, Qn, rows, labels, k_cand=5, n_null=24, seed=0):
+    """Photo-to-photo fallback for single photos the map stage could not verify. `labels` = {training photo: (e, n)}
+    self-labels (logged-GPS fixes the filter accepted; no ground truth); `Qn` = L2-normalised query descriptors.
+    Each unverified photo is registered to the k_cand labelled photos with the most similar descriptors; the accepted
+    candidate with the most inliers gives the position. Threshold: max(40, 2 x the most inliers over known-wrong pairs
+    of labelled photos (labels >= 1 km apart)). Returns (updated rows, info)."""
+    lk = np.array(sorted(labels))
+    nadir = np.array([np.array(labels[k][:2]) + lever(F, cal, k) for k in lk])
+
+    def cands(k, n, far=None):
+        order = np.argsort(Qn[lk] @ Qn[k])[::-1]
+        if far is not None:
+            order = [i for i in order if np.hypot(*(nadir[i] - far)) > 1000.0]
+        return list(order[:n])
+
+    rng = np.random.default_rng(seed)
+    null = []
+    for i0 in rng.choice(len(lk), min(n_null, len(lk)), replace=False):
+        for i in cands(int(lk[i0]), 4, far=nadir[i0]):
+            r = register_pair(matcher, F, cal, int(lk[i0]), int(lk[i]))
+            null.append(0 if r is None else r[2])
+    thr = int(max(40, 2 * max(null)))
+    rows = rows.copy()
+    n_fb = 0
+    for row in rows:
+        if row[3]:
+            continue
+        k = int(row[0]); best = None
+        for i in cands(k, k_cand):
+            r = register_pair(matcher, F, cal, k, int(lk[i]))
+            if r is not None and r[2] >= thr and (best is None or r[2] > best[1]):
+                best = (nadir[i] + np.array(r[:2]), r[2])
+        if best is not None:
+            pos = best[0] - lever(F, cal, k)
+            row[2] = float(np.hypot(*(pos - F.gt[k]))); row[3] = 1; n_fb += 1
+    return rows, dict(null_max=int(max(null)), thr=thr, recovered=n_fb)

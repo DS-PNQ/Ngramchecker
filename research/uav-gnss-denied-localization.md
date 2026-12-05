@@ -390,6 +390,7 @@ call lists are in `research/queries/round{1..4}.json` and can be re-run.
 | 4 | 26 | Second-pass prior-work checks (thermal, events, depth, terrain), 3 full texts, 10 contexts, 3 benchmark searches, DenseUAV / VIGOR / TartanAir leaderboards |
 | 5 (Dec 2026 update) | 22 | Native MCP tools: 6 date-filtered paper searches (from 2026-06), 1 NeurIPS 2026 schedule search, 12 paper summaries, 2 prior-work checks for C6/C7, DenseUAV leaderboard |
 | 6 (C8–C10, section 11) | 16 | Native MCP tools: 13 paper and hypothesis searches (recovery significance, conformal and extreme-value scores, test-time adaptation, change-aware maps, multi-epoch references), 2 hypothesis contexts, 1 paper context |
+| 7 (C11–C15, section 12) | 43 | Native MCP tools: 18 searches (significance of peaks and look-elsewhere corrections, conformal rejection, pseudo-label safeguards and verified self-training, camera self-calibration from map registration, dense-matcher confidence, test-time adaptation during flight, UAV-VisLoc results), 19 paper summaries and full texts (ContinuLoc, AirLock+, SkyReg, SeqLoc and others), 1 hypothesis context, 1 benchmark search, 4 paper-benchmark lookups |
 
 Web sources used for the novelty and dataset checks:
 - [SCC-Loc (arXiv 2604.03120)](https://arxiv.org/abs/2604.03120)

@@ -56,6 +56,21 @@ caveats are at the end.
     predicts failures (ρ = +0.28 at full scale, +0.42 in the prototype). The
     weighting itself does nothing. Averaging each place's descriptor over the
     archive and current map does the good: retrieval 46 → 37 m.
+- **Five more connections, C11–C15** (section 12, and a paper in
+  [`paper/main.pdf`](paper/main.pdf)):
+  - **C11 (random field theory): negative.**
+  - **C12 (conformal calibration of the gate), C13 (the filter's track as
+    labels) and C14 (the adapter also helps the gate): supported.**
+  - **C15, verified registration.** Candidates are verified with SuperPoint +
+    LightGlue on attitude-corrected photos. The threshold is set at
+    known-wrong places, and the filter re-localizes only at verified places.
+    With a photo-to-photo fallback for single photos, every photo of flight 03
+    is within 100 m on our stand-ins for ContinuLoc's two test sets. That
+    holds as single photos and in the filter.
+  - **Against ContinuLoc.** ContinuLoc with GIM reports 99.33% and 98.00%,
+    which is within noise of 100%. Our median error is about 5 m, against its
+    31–36 m without GIM. We use no ground truth from the flight, and the
+    protocols differ (see 12a).
 
 ---
 
@@ -1057,7 +1072,7 @@ What this says:
   zero-shot and 74% self-adapted, against 87–91% for an encoder trained on the
   same flight. We beat ContinuLoc's discrete baselines (29–32%), but they
   must also search heading, so part of the gap is that we are given it.
-- **Fine accuracy is the gap.** ContinuLoc with GIM reaches 99% within 100 m.
+- **Fine accuracy is the gap** (closed by C15 in section 12). ContinuLoc with GIM reaches 99% within 100 m.
   [OrthoTrack (2026)](https://lacuna.tiptreesystems.com/work/orthotrack-continuous-6-dof-uav-trajectory-estimation)
   reports 1.51 m trajectory error on real UAVScenes flights and 0.67 m on
   MovingDrone, and [SkyReg (2026)](https://lacuna.tiptreesystems.com/work/pixel-wise-geo-registration-of-drone-and-satellite)
@@ -1081,3 +1096,184 @@ Caveats: one run, one flight with good calibration, simulated VIO, and test
 photos that differ from ContinuLoc's 20% split. A like-for-like test would run
 our filter on ContinuLoc's test split with a real or replayed VIO.
 
+## 12. Five more connections (C11–C15), and every photo of flight 03 within 100 m
+
+Section 11b left two gaps against the state of the art. The recovery gate's
+p-values were too optimistic, and fine accuracy was far behind: our dense fixes
+were 12.6 m off, and ContinuLoc with GIM refinement put 99.3% of single photos
+within 100 m. A seventh round of Lacuna searches (43 calls, search log below)
+looked for ideas that address both, or that use what the drone already has
+during a flight. Five were tested on CPU. The paper in
+[`paper/main.pdf`](paper/main.pdf) has the full method and results.
+
+| | Connection | Source of the idea | Result |
+|---|---|---|---|
+| C11 | Random-field-theory peak significance (Euler characteristic of excursion sets) | Neuroimaging (Worsley 1996); multi-dimensional look-elsewhere (Vitells and Gross 2011) | **Negative.** Similarity maps are not Gaussian fields. Badly liberal on raw z-scores; after a marginal transform only 1–3% of right peaks pass |
+| C12 | Conformal self-calibration of the recovery gate, from the filter's own fixes | Split-conformal inference (Vovk; Angelopoulos and Bates) | **Supported.** False acceptance near nominal at every window size (1.3–8.1% at α = 0.05, against C8's 20% → 2%). In the filter at α = 0.10: median 60 → 54 m, p90 155 → 130 m, photos more than 500 m off 3% → 1% |
+| C13 | The filter's own track as labels for the in-flight adapter, with no dense matcher | Robust-back-end-tuned place recognition (Lajoie and Beltrame 2022) | **Supported.** 187 labels (14% wrong) beat 47 fix labels and 47 true labels: retrieval median 66 m against 76 m and 75 m |
+| C14 | The adapter's contrastive loss also smooths the landscape the gate tests | ContinuLoc's observation that the loss shapes the compatibility landscape | **Supported.** Right peaks 46% → 52%, AUROC of the gate 0.790 → 0.812, right peaks passing 44% → 51%, gate calibration unchanged |
+| C15 | Verified registration and verified recovery, with an acceptance threshold set at known-wrong places, and a photo-to-photo fallback for photos the map cannot verify | The C12 idea (calibrate on known-wrong places) applied to geometric verification; GIM top-5 refinement in ContinuLoc | **Supported.** Every photo within 100 m on both of our stand-ins for ContinuLoc's test sets, single photo and in the filter (below) |
+
+### C15. Verified registration and verified recovery. Novelty: **low–medium**
+
+Verifying retrieval candidates by local feature matching is standard:
+ContinuLoc refines its top five with GIM, and AirLock+ (WACV 2026) registers
+with RoMa. What is new here is how acceptance is decided, and that the filter
+re-localizes only at verified places.
+
+- **Attitude-aware orthorectification.** Each photo is projected onto flat
+  ground with its logged heading, pitch, roll and height, north-up, centred on
+  the camera's nadir, at the map's resolution. UAV-VisLoc logs two attitude
+  angles (`Omega`, `Kappa`) without saying which is pitch. Camera calibration
+  picks the assignment: pitch = `Kappa`, roll = −`Omega` cut the calibration
+  residual from 10.5 m to 7.6 m. Each of the other seven
+  assignments was worse than ignoring attitude.
+- **Registration.** SuperPoint + LightGlue (via `transformers`) on an
+  832 × 832 canvas at about 1 m per pixel, then a RANSAC similarity transform.
+  EfficientLoFTR found five times fewer inliers and took three times longer on
+  CPU.
+- **A null-calibrated threshold, per search radius.** 96
+  registrations at places 600–1500 m from the truth never gave a valid
+  transform with even 8 inliers at ±150 m or ±280 m, so the threshold there is
+  the floor of 40 inliers. At ±200 m, 1 of 96 did, with
+  22 inliers, so every search wider than ±150 m uses
+  44. Right places give a median of 244. On
+  61 held-out photos, 59 registered, with errors against the
+  logged GPS of 5.1 m median, 12.0 m at the 90th percentile and
+  15.4 m at most.
+- **In the filter.**
+  - Every photo whose particle spread is below 250 m is registered around the
+    estimate. An accepted fix is fused with 8 m standard deviation.
+  - When the filter is lost, the top five retrieval peaks are registered in
+    turn. A verified one re-seeds half the particles. The cold start is just
+    the first lost frame.
+  - Each particle also carries the VIO's heading drift and scale error.
+    Without that, the simulated gyro drift (about 10° after 400 photos) biased
+    the prediction by more than the registration error.
+  - Two safeguards came from a failure of the first drift-tracking run. C8-gated
+    AMCL runs only when the filter is lost (no fix for 10 photos, or spread
+    of 250 m or more). A verified fix far from the estimate (more than
+    max(25 m, 3σ)) re-seeds half the particles around it (re-anchoring).
+- **Single photos.**
+  - The top five retrieval peaks are verified, first with a ±200 m search,
+    then with ±280 m for photos the first pass cannot verify. A verified
+    result is refined with a ±100 m search.
+  - The retrieval adapter is trained on the filter's fixes on training photos,
+    so the protocol uses no ground truth.
+  - Query descriptors use the calibrated camera and logged attitude, averaged
+    over three crop sides (V2). V2 was chosen by five-fold cross-validation on
+    those self-labels.
+  - We first saw the retrieval problem on the test photos. The choice was
+    therefore made again without them, and the same variant won on both
+    splits: top-1 within 100 m 72.6% → 77.6% and
+    76.1% → 80.5%.
+  - **Photo-to-photo fallback.** Photos that no map candidate verifies show
+    harvested fields, new buildings or water. They are registered instead to
+    the five most similar training photos, taken the same day, and placed
+    through the training photo's self-label. Wrong pairs of labelled photos
+    (labels at least 1 km apart) reach at most 8 inliers,
+    so the threshold is 40. Unlabelled training photos are first labelled the
+    same way (label propagation). We added label propagation after seeing the
+    last two same-area misses, and say so. A dense DINOv2 patch matcher did
+    not work as a fallback: 0 of 20 such photos verified.
+
+**Results on flight 03 (CPU: ViT-S retrieval on an 80 m grid, 2,000
+particles, every photo, errors against the raw logged GPS).**
+
+| | Photos | Within 100 m | Within 25 m | Within 10 m | Median | Largest |
+|---|---|---|---|---|---|---|
+| C15 in the filter, cold start, 2 seeds | all 768 per seed | **100%** | 99.8% | 80.3% | **5.9 m** | 32.8 m |
+| ablation: drift tracking, AMCL on every photo without a fix (seed 0) | all 768 | 99.5% | 98.6% | 79.0% | 6.1 m | 448.9 m |
+| ablation: no drift tracking (seed 0) | all 768 | 100% | 95.1% | 62.6% | 7.8 m | 65.9 m |
+| C15 single photo, same-area, map stage only (V2, cascade) | 154 | 96.8% | 90.3% | 74.7% | 6.1 m | |
+| C15 single photo, same-area, + photo-to-photo fallback | 154 | **100%** | 99.4% | 79.2% | **5.7 m** | |
+| C15 single photo, cross-area (fallback changes nothing) | 154 | **100%** | 98.1% | 85.7% | **4.5 m** | |
+
+In the filter, verified recovery found the right place on the first photo in
+every seed. After that the filter never lost lock, with a fix on about
+93% of the photos. Drift tracking alone (seed 0) once followed
+an AMCL injection at a wrong peak 435 m away for four photos; the two
+safeguards removed that (2 re-anchorings in
+2 seeds). Replaying one run's fixes through the filter
+alone showed what drift tracking does: median 12.6 →
+5.9 m and p90 139.4 → 12.9 m.
+
+### 12a. Against the state of the art on flight 03
+
+| Flight 03 ("Taizhou03") | Labels from the flight | Sequence | Same-area within 100 m | Median@Success | Cross-area within 100 m | Median@Success |
+|---|---|---|---|---|---|---|
+| Retrieval baselines (DenseUAV, QDFL, NetVLAD, SALAD, SeLaVPR), from ContinuLoc's paper | 80%, ground truth | no | 28.9–32.2% | 72.0–75.3 m | 22.7–30.2% | 60.8–69.6 m |
+| ContinuLoc (NeurIPS 2026) | 80%, ground truth | no | 91.28% | 30.98 m | 87.33% | 36.30 m |
+| ContinuLoc + GIM on its top 5 | 80%, ground truth | no | 99.33% | – | 98.00% | – |
+| C15, single photo, top 5 verified (map only) | self-labelled | no | 96.8% | 5.7 m | 100% | 4.5 m |
+| **C15, single photo, + photo-to-photo fallback** | self-labelled | no | **100%** | **5.7 m** | **100%** | **4.5 m** |
+| **C15 in the filter** | none | yes (simulated VIO) | **100%** | **5.7 m** | **100%** | **5.4 m** |
+
+**Verdict.**
+- **Recall.** On our stand-ins for both of ContinuLoc's test sets, C15 puts
+  every photo within 100 m: as single photos (with the photo-to-photo
+  fallback) and in the filter. ContinuLoc with GIM reaches 99.33% (same-area)
+  and 98.00% (cross-area).
+- **That gap is noise.** On about 150 photos, one photo is 0.7 points.
+- **Accuracy is the clear gain.**
+  - Single photos: Median@Success of 5.7 m and
+    4.5 m.
+  - Filter: 5.7 m and 5.4 m.
+  - ContinuLoc without GIM: 30.98 m and 36.30 m. It reports no median after
+    GIM.
+- **No ground truth, modest hardware.** C15 uses no ground truth from the
+  flight beyond the 24 calibration photos, and runs on four CPU cores.
+- **What this does not show.** It does not show that C15 beats ContinuLoc in
+  general:
+  - the test photos are not the same;
+  - we are given heading and attitude, which ContinuLoc must search;
+  - the same-area split rewards any method that sees the training photos.
+
+How far to trust this:
+- **In our favour:**
+  - Heading comes from the logged yaw (with a calibrated offset), and
+    orthorectification uses the logged pitch, roll and height. ContinuLoc
+    searches heading and scale. Its distance-only recall is what we compare.
+  - The filter row also uses a sequence and VIO, and our VIO is simulated.
+  - Camera calibration uses 24 photos with known positions.
+- **Against us:**
+  - ContinuLoc trains on 80% of the flight with ground truth. Our
+    single-photo adapter uses self-labels, and the filter uses no labels.
+  - We measure against the raw logged GPS. ContinuLoc re-registers its ground
+    truth with GIM, which removes GPS, timing and attitude noise. Our held-out
+    registrations sit at 5.1 m median against that noisy truth.
+- **Neither:**
+  - Our test sets are stand-ins of the same size (every 5th photo; the last
+    20%), not ContinuLoc's photos.
+  - Everything ran on four CPU cores, about 2 s per registration.
+  - One run per seed.
+- **The same-area split is easy for anything that sees the training
+  photos.** Consecutive photos are 95 m apart and each covers about 480 m, so
+  every same-area test photo overlaps several training photos. The fallback
+  relies on exactly this. The cross-area split and the filter say more about a
+  new flight.
+- **Not run:**
+  - The full-scale GPU configuration of C15. The notebook below is only
+    smoke-tested on CPU.
+  - A real VIO.
+  - A permissively licensed matcher. SuperPoint's weights are for
+    non-commercial use.
+
+**Flight 01** (weakly calibrated: 12 of 24 calibration photos registered) was
+not finished in time for this section; see the paper's limitations.
+
+### 12b. Files
+
+- [`paper/main.pdf`](paper/main.pdf) and its sources. The C15 tables and
+  figures are generated from [`paper/data/v2_results.json`](paper/data/v2_results.json)
+  by `paper/figures/make_v2_tables.py` and `paper/figures/make_v2_figures.py`.
+- [`notebooks/uav_v2_verified_kaggle_t4x2.ipynb`](notebooks/uav_v2_verified_kaggle_t4x2.ipynb):
+  C15 at full scale on Kaggle (2×T4, ViT-B on a 40 m grid, 4,000 particles,
+  four seeds, flights 03 and 01), with the null study, the held-out precision,
+  the sequential runs, the single-photo protocol and the ContinuLoc table.
+  It includes the photo-to-photo fallback with label propagation. It has only
+  been smoke-tested on CPU, not run at full scale.
+- [`prototypes/`](prototypes/): the CPU scripts behind every C11–C15 number
+  (`proto/p_v2.py` for the filter, `proto/p_v2_single.py` and `proto/p_d2d.py`
+  for single photos, `proto/p_null.py` for the null studies), with a README
+  giving the order of the runs.

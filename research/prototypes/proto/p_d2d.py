@@ -92,14 +92,45 @@ null = np.array(null)
 thr = int(max(40, 2 * null.max()))
 print(f"null: n {len(null)} max {null.max()} p95 {np.percentile(null, 95):.0f} median {np.median(null):.0f} -> threshold {thr}  {time.time()-t0:.0f}s", flush=True)
 
+HOPS = int(os.environ.get("HOPS", "1"))
+# HOPS=2: candidates are the 5 most similar TRAINING photos, labelled or not. An unlabelled candidate first gets a label
+# the same way a test photo would (registered to its 5 most similar labelled photos, same threshold): label propagation
+# within the training set, no ground truth and no test photo involved.
+train_set = np.array(sorted(train))
+_prop = {}
+
+
+def propagated(j):
+    if j not in _prop:
+        best = None
+        for i in cands(j):
+            rr = register_pair(j, int(lab_k[i]))
+            if rr is not None and rr[2] >= thr and (best is None or rr[2] > best[1]):
+                best = (lab_nadir[i] + np.array(rr[:2]), rr[2])
+        _prop[j] = None if best is None else best[0]
+    return _prop[j]
+
+
+lab_pos = {int(k): p for k, p in zip(lab_k, lab_nadir)}
 unv = rows_run[rows_run[:, 3] == 0]
 out = []
 for r in unv:
     k = int(r[0]); best = None
-    for i in cands(k):
-        j = int(lab_k[i]); rr = register_pair(k, j)
+    if HOPS == 1:
+        pool = [(int(lab_k[i]), lab_nadir[i]) for i in cands(k)]
+    else:
+        sim = Q[train_set] @ Q[k]
+        pool = []
+        for j in train_set[np.argsort(sim)[::-1][:5]]:
+            j = int(j); nj = lab_pos.get(j)
+            if nj is None:
+                nj = propagated(j)
+            if nj is not None:
+                pool.append((j, nj))
+    for j, nj in pool:
+        rr = register_pair(k, j)
         if rr is not None and rr[2] >= thr and (best is None or rr[2] > best[2]):
-            best = (j, lab_nadir[i] + np.array(rr[:2]), rr[2])
+            best = (j, nj + np.array(rr[:2]), rr[2])
     if best is not None:
         pos = best[1] - lever[k]
         e = float(np.hypot(*(pos - gt[k])))
@@ -117,6 +148,7 @@ for row in out:
 res.update(after_r100=float(np.mean(final < 100)), after_median=float(np.median(final)),
            after_mas=float(np.median(final[final < 100])), after_r25=float(np.mean(final < 25)), after_r10=float(np.mean(final < 10)))
 print(json.dumps(res))
-tag = os.path.basename(run_npy).replace(".npy", "")
+tag = os.path.basename(run_npy).replace(".npy", "") + ("" if HOPS == 1 else f"_hop{HOPS}")
+res.update(hops=HOPS, n_propagated=int(sum(v is not None for v in _prop.values())), n_prop_tried=len(_prop))
 json.dump(res, open(f"p_d2d_{tag}.json", "w"), indent=1)
 np.save(f"cache/p_d2d_{tag}.npy", out)

@@ -49,8 +49,14 @@ for ax, (title, split, es, refs) in zip(axes, panels):
     a, suf = single(split)
     if es is not None:
         cdf(ax, es.ravel(), BLUE, f"C15 in the filter ({es.shape[0]} seed{'s' if es.shape[0] > 1 else ''} pooled)")
+    fin = None
+    for k in (f"p_d2d_p_v2_single_{split}_self_r200c280f_qv2_hop2", f"p_d2d_p_v2_single_{split}_self{suf}"):
+        if k in Z.files:
+            fin = Z[k]
+            break
     if a is not None:
-        cdf(ax, a[:, 2], ORANGE, "C15 single photo, top-5 verified")
+        cdf(ax, fin if fin is not None else a[:, 2], ORANGE,
+            "C15 single photo (top-5 verified, photo-to-photo fallback)" if fin is not None else "C15 single photo, top-5 verified")
         cdf(ax, a[:, 1], AQUA, "retrieval top-1 (self-adapted)")
     for i, (name, r) in enumerate(refs):
         ax.plot([100], [r], marker="D", ms=4.5, color=INK, mec="white", mew=0.6, zorder=5, ls="none")

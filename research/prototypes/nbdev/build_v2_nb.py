@@ -258,8 +258,9 @@ if none verifies, all five are tried again with a 280 m radius (one crop side, s
 can be verified, but at a coarser resolution, hence second; its threshold comes from its own null study). The first
 verified peak gives the position after a refining registration with a 100 m radius around it (else the top-1 peak does). ContinuLoc refines its top-5 with GIM; we use SuperPoint + LightGlue.
 Photos that no map candidate verifies (harvested fields, new buildings, water) are then registered to the five
-most similar **self-labelled training photos** (same day, same season), with a threshold from wrong pairs of labelled
-photos at least 1 km apart (photo-to-photo fallback).
+most similar **training photos** (same day, same season), with a threshold from wrong pairs of labelled photos at
+least 1 km apart (photo-to-photo fallback). Training photos without a self-label are first labelled the same way from
+the labelled ones (label propagation).
 The query descriptors are computed from photos warped with the calibrated camera and the logged attitude, averaged over
 three crop sides (V2 in the paper; chosen by cross-validation on self-labels in the CPU prototype). The retrieval
 adapter (C9, InfoNCE, linear) is trained on the **fixes the sequential system (seed 0) accepted on
@@ -288,7 +289,7 @@ for fl, d in DATA.items():
             if adapter == "self-labelled":
                 # photo-to-photo fallback: unverified photos registered to self-labelled training photos
                 Qn = Q / np.linalg.norm(Q, axis=1, keepdims=True)
-                a2, info = FN.photo_fallback(F, d["cal"], matcher, Qn, a, {k: fx[k] for k in keys})
+                a2, info = FN.photo_fallback(F, d["cal"], matcher, Qn, a, {k: fx[k] for k in keys}, train)
                 print(fl, split, "photo-to-photo fallback:", info)
                 SINGLE[f"{fl} {split}, adapter {adapter}: + photo-to-photo fallback"] = FN.metrics(a2[:, 2])
 pd.DataFrame(SINGLE).T.round(3)

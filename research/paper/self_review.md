@@ -1,0 +1,154 @@
+# Self-review of `main.tex` (research-paper-writing skill)
+
+This review follows the workflow in `.claude/skills/research-paper-writing`
+(`references/paper-review.md`). Each item is marked **pass**,
+**needs revision** (fixed in this round unless noted) or **needs new
+experiment**.
+
+## Story (backward reasoning)
+
+- **Problem.** A GNSS-denied localizer must decide which match to trust, when
+  to re-localize and how to adapt retrieval, without ground truth.
+- **Why it is unsolved.** Fixed thresholds ignore the look-elsewhere effect.
+  Adaptation needs labels that the drone lacks.
+- **Insight.** A running localizer already holds two references: places it
+  knows to be wrong (null distributions) and positions it trusts (labels).
+- **Contributions.**
+  - C8/C12: a corrected and calibrated recovery gate.
+  - C9/C13: the filter as teacher.
+  - C15: verified registration.
+  - Negative results.
+
+## Reverse outline of the revised Introduction
+
+| Paragraph | Topic sentence | Maps to thesis |
+|---|---|---|
+| 1 | Real flights are harder than the retrieval benchmarks | task and gap |
+| 2 | Sequential filtering helps, but AMCL recovery causes the catastrophic errors | failure of prior method |
+| 3 | The root issue is statistical (look-elsewhere), and adaptation lacks labels | technical challenge |
+| 4 | **New:** a running localizer can calibrate itself from wrong places and trusted positions | insight |
+| 5 | Five contributions, each with its evidence | contributions |
+| 6 | Against ContinuLoc: matches or beats, with an honest split by test set | experiments |
+
+Before this round, paragraph 4 was missing. The contributions list never
+named the idea that unifies them, and the paper's title ("Verify, Then Trust")
+was not explained in the introduction.
+
+## Five-dimension checklist
+
+### 1. Contribution
+
+- **New knowledge: pass.** Null distributions and labels from the filter
+  itself calibrate three decisions. Negative results are also reported.
+- **Non-trivial failure case: pass.** AMCL drives 21% of frames more than
+  500 m off on flight 03.
+- **Non-obvious idea: needs revision (done).** The unifying insight is now
+  stated explicitly in the abstract, the introduction and the conclusion.
+  Novelty of C15 alone is low to medium: it is null-calibrated geometric
+  verification. The paper says so in the report and does not oversell it.
+
+### 2. Writing clarity
+
+- **Reproducibility: pass.**
+  - The appendix lists the hyperparameters.
+  - The prototypes and their README give the exact run order.
+- **Motivation per module: pass.** Each method subsection opens with the
+  failure it addresses.
+- **Consistent terms: pass.** "Fix", "verified", "null study",
+  "Median@Success", "same-area" and "cross-area" are used the same way
+  throughout.
+- **One message per paragraph: needs revision (done).**
+  - The abstract was rewritten in the challenge → insight → contribution
+    form.
+  - The old last paragraph of the introduction mixed flight 03, flight 04
+    and protocol caveats. It is now one comparison paragraph.
+  - The conclusion is split into four paragraphs: answer, evidence,
+    negative results, and boundaries with next steps.
+
+### 3. Experimental strength
+
+- **Meaningful gains over strong baselines: partly.** On flight 03, recall
+  against ContinuLoc with GIM is within noise (one photo is 0.7 points).
+  The real gains are:
+  - accuracy: a median 5–8× smaller than ContinuLoc reports before GIM;
+  - flight 04 same-area: 100% against 88.03%.
+- **Consistent across settings: partly.** On flight 04 cross-area, single
+  photos only tie (82.4% against 81.12%). The paper states this in the
+  abstract, the introduction, Section 7 and the limitations.
+- **Failure cases reported: pass.**
+  - Flight 01.
+  - The flight 04 cross-area misses.
+  - Three negative results.
+  - The DINOv2 fallback.
+
+### 4. Evaluation completeness
+
+- **Ablations: pass.**
+  - Drift tracking, AMCL only when lost, and re-anchoring (Table 6).
+  - Attitude assignments.
+  - Search radius and cascade.
+  - V0, V1 and V2 queries, chosen by cross-validation without ground truth.
+  - The fallback with and without label propagation.
+- **Fair baselines: needs new experiment (not possible here).**
+  - ContinuLoc's code and test splits are unreleased, so we use stand-ins
+    of the same size.
+  - Its Zurich and Zuchwil areas use Wingtra imagery we could not obtain.
+  - Running GIM itself on our stand-ins would make the recall comparison
+    exact on our photos. This is the most valuable missing experiment.
+- **Standard metrics: pass.** ContinuLoc's own metrics: recall within
+  100 m and Median@Success.
+- **Hard enough data: pass.** Three real flights, one weakly calibrated, and
+  a cold start over a map of 52–64 km².
+
+### 5. Method design soundness
+
+- **Realistic setting: needs revision (stated).**
+  - Simulated VIO.
+  - Logged heading and attitude.
+  - 24 positioned calibration photos.
+
+  All are in the limitations and in the conclusion's last paragraph.
+- **Robust without retuning: pass.** Flight 04 was run with every setting
+  fixed on flight 03. Only the camera calibration and the null studies, which
+  are automatic, were redone.
+- **Net benefit: pass.** Verification costs about 2 s per registration on a
+  CPU. That cost buys the removal of all catastrophic errors.
+
+## Claim-evidence map (abstract and introduction)
+
+| Claim | Evidence | Status |
+|---|---|---|
+| Fixed thresholds accept more false peaks the larger the window (30–100%) | Fig. 2 and Section 6.1: 30–41% at 0.5 km, 99–100% at 4–8 km | supported |
+| The conformal gate keeps false acceptance close to nominal from 0.5 to 7 km | Table 3: 1.3–8.1% at α = 0.05 (reduced scale) | supported after weakening from "matches the nominal rate at every size" |
+| A self-trained adapter matches a ground-truth one | Table 4: 50 m and 74% against 51 m and 73% (flight 03) | supported |
+| The registration null reached at most 22 inliers, against a median of 244 at right places | Section 6.5 null study and held-out photos | supported |
+| Every photo within 100 m in all four seeds, median 5.9 m (flight 03) | Table 6, four seeds | supported |
+| Single photos: 100% on both stand-ins, against 99.33% and 98.00% | Table 8; the gap is within noise, as the paper states | supported, framed as a match |
+| Median 5–8× smaller than ContinuLoc before GIM | 4.5–5.7 m against 30.98–36.30 m | supported; no GIM medians exist, as the paper states |
+| Flight 04: 100% and 82.4% against 88.03% and 81.12% | Table 9, one seed | supported, framed as a gain and a tie |
+| Filter on flight 04: all but the first photo within 100 m | Section 6.5, one seed | supported |
+| C8 cuts frames more than 500 m off from 21% to 3% | Section 6.1, full scale | supported |
+| No labels from the flight beyond 24 calibration photos | Method: the adapter and fallback use self-labels | supported |
+
+## Changes made in this round
+
+1. **Abstract** rewritten in the challenge → insight → contributions form,
+   with one claim per sentence. The overclaim about the conformal gate was
+   removed, and the negative results are named.
+2. **Introduction:**
+   - The insight paragraph ("verify, then trust") was added.
+   - The statistical paragraph now covers registration thresholds and labels,
+     not only recovery.
+   - The C12 claim was weakened to match Table 3.
+   - The C15 bullet was trimmed.
+   - The comparison paragraph was rewritten.
+3. **Section 7** opens with a topic sentence that states the result and its
+   qualification.
+4. **Conclusion** follows the template: problem and idea, evidence, insight
+   from the negative results, then boundaries and next steps.
+
+## Open items (not fixable by writing)
+
+- Run GIM on our stand-in test sets, or obtain ContinuLoc's splits.
+- Test on real VIO, and with heading search instead of the logged yaw.
+- Run the full-scale GPU notebook. So far it is only smoke-tested on a CPU.

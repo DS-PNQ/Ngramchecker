@@ -76,6 +76,9 @@ caveats are at the end.
     against 88.03% and 81.12% for ContinuLoc with GIM. That is a clear win on
     same-area and a tie on cross-area. The filter keeps 737 of 738 photos
     within 100 m (median 8.9 m), missing only the first photo (12a-2).
+  - **Flight 03 is a development set.** C15 was refined after inspecting its
+    test results. Rerun as first frozen, it reaches 94.8% and 97.4% on single
+    photos and 92.3% in the filter, so flight 04 is the fair measure (12a-3).
 
 ---
 
@@ -1232,6 +1235,11 @@ alone showed what drift tracking does: median 12.6 →
   settings, C15 beats ContinuLoc with GIM clearly on the same-area split
   (100% against 88.03%), ties it on cross-area single photos (82.4% against
   81.12%), and in the filter keeps every photo of both test sets within 100 m.
+- **Flight 03 is a development set (12a-3).** Several parts of C15 were
+  added after inspecting its test results. As first frozen, the design
+  reaches 94.8% and 97.4% on single photos, below or
+  level with ContinuLoc with GIM, and 92.3% in the filter. The
+  flight 04 results, run once with the design frozen, are the fair measure.
 - **What this does not show.** It does not show that C15 beats ContinuLoc in
   general:
   - the test photos are not the same;
@@ -1280,6 +1288,37 @@ photos, 57 of 61 registered, with a median error of
   GIM. ContinuLoc reports no median after GIM.
 - **Not testable.** ContinuLoc's other two areas, Zurich and Zuchwil, use
   Wingtra survey imagery that we could not obtain.
+
+### 12a-3. Flight 03 is a development set: the design as first frozen
+
+Four parts of C15 were added after inspecting flight 03 test results:
+- the ±280 m second pass and the ±100 m refinement for single photos;
+- the V2 query descriptor (its choice was then repeated by cross-validation
+  on training photos only);
+- the photo-to-photo fallback and its label propagation;
+- drift tracking, AMCL only when lost, and re-anchoring in the filter.
+
+The flight 03 numbers above are therefore optimistic. Rerunning the design as
+first frozen, before these changes, shows how much they bought:
+
+| Flight 03 | Frozen design | Final design | ContinuLoc + GIM |
+|---|---|---|---|
+| Single photo, same-area, within 100 m | 94.8% (8 misses) | 100% | 99.33% |
+| Single photo, cross-area, within 100 m | 97.4% (4 misses) | 100% | 98.00% |
+| Filter, all photos, 4 seeds | 92.3%, median 12.4 m | 100%, median 5.9 m | – |
+| Filter, last 20% | 72.4% | 100% | – |
+
+- **The frozen design would not have beaten ContinuLoc with GIM** on flight
+  03. It is about seven photos below on same-area and level on cross-area.
+  It is still well above ContinuLoc without GIM (91.28% and 87.33%).
+- **The filter failures were real.**
+  - Seeds 0 and 1 miss only photos 277–279, a wrong retrieval peak.
+  - Seeds 2 and 3 stay 100–420 m off for long stretches. Accurate fixes
+    existed there (all within 22 m), but the particle cloud had collapsed at
+    the wrong place and ignored them. Re-anchoring removes exactly this.
+- **The fair test is flight 04.** It was run once, with the final design
+  frozen. There the filter keeps 737 of 738 photos within 100 m, and single
+  photos reach 100% and 82.4%.
 
 How far to trust this:
 - **In our favour:**

@@ -122,7 +122,7 @@ was not explained in the introduction.
 | The conformal gate keeps false acceptance close to nominal from 0.5 to 7 km | Table 3: 1.3–8.1% at α = 0.05 (reduced scale) | supported after weakening from "matches the nominal rate at every size" |
 | A self-trained adapter matches a ground-truth one | Table 4: 50 m and 74% against 51 m and 73% (flight 03) | supported |
 | The registration null reached at most 22 inliers, against a median of 244 at right places | Section 6.5 null study and held-out photos | supported |
-| Every photo within 100 m in all four seeds, median 5.9 m (flight 03) | Table 6, four seeds | supported |
+| Every photo within 100 m in all four seeds, median 5.9 m (flight 03) | Table 6, four seeds | supported, now labelled as the development flight; the frozen design reaches 92.3% |
 | Single photos: 100% on both stand-ins, against 99.33% and 98.00% | Table 8; the gap is within noise, as the paper states | supported, framed as a match |
 | Median 5–8× smaller than ContinuLoc before GIM | 4.5–5.7 m against 30.98–36.30 m | supported; no GIM medians exist, as the paper states |
 | Flight 04: 100% and 82.4% against 88.03% and 81.12% | Table 9, one seed | supported, framed as a gain and a tie |
@@ -147,8 +147,35 @@ was not explained in the introduction.
 4. **Conclusion** follows the template: problem and idea, evidence, insight
    from the negative results, then boundaries and next steps.
 
+## Round 2: development set and held-out flight
+
+A check for test-set tuning found no ground truth in any runtime decision.
+It did find that four parts of C15 were added after inspecting flight 03 test
+results, so flight 03 is a development set.
+
+- **Fixed in the paper.**
+  - The abstract, introduction, Section 7, limitations and conclusion now
+    present flight 03 as development and flight 04 as held out.
+  - Section 7 lists the four test-informed changes.
+- **New experiment.** The design as first frozen was rerun on flight 03, on
+  both single-photo splits and four filter seeds:
+  - single photos: 94.8% and 97.4% within 100 m, against 100% and 100% for
+    the final design;
+  - filter: 92.3% within 100 m, against 100%;
+  - last 20%: 72.4%, against 100%.
+
+  The frozen design would not have beaten ContinuLoc with GIM on flight 03.
+- **Claim corrected after checking the data.** The first draft said seeds 2
+  and 3 failed because fixes were sparse. The data shows accurate fixes on
+  most failing photos and a collapsed particle cloud, so the text now says
+  that.
+- **Experimental strength, revised.** The fair evidence against the state of
+  the art is flight 04: a clear gain on same-area, a tie on cross-area, one
+  run.
+
 ## Open items (not fixable by writing)
 
 - Run GIM on our stand-in test sets, or obtain ContinuLoc's splits.
 - Test on real VIO, and with heading search instead of the logged yaw.
 - Run the full-scale GPU notebook. So far it is only smoke-tested on a CPU.
+- Run more seeds on flight 04, and a third held-out flight.

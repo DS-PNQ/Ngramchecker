@@ -32,6 +32,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | flight 01 | `FL=01 python p_v2_prep_fl.py`, `FL=01 python p_null.py 200`, `FL=01 python p_v2_fl.py 0 cold _tb2` | `*_01*.json` |
 | flight 04 (ContinuLoc's Taizhou04), protocol unchanged | `bash qI.sh` (calibration, null studies, V2 queries, filter, single photo, fallback) | `*_04*.json` |
 | collect for the paper | `python collect_v2.py` | `../../paper/data/v2_results.json`, `v2_errors.npz` |
+| flight 03, design as first frozen (before any test-informed change) | `bash qJ.sh` | `*_frz*.json` |
+| collect the frozen-design rerun | `python collect_frz.py` | `../../paper/data/v2_frz.tex`, `v2_frz.json` |
 | collect flight 04 for the paper | `python collect_fl04.py` | `../../paper/data/v2_fl04.tex`, `v2_fl04.json` |
 
 `qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04. Then, from `research/paper`, run

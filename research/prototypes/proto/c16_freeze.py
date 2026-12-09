@@ -31,8 +31,8 @@ gates, pooled_map, pooled_d2d = {}, [], []
 for fl in flights:
     R = dev[fl]["records"]
     pos = [x for x in R if x["kind"] == "pos" and x["inl"] is not None and x["err"] < POS_ERR]
-    low = [x for x in pos if x["inl"] < 100]
-    use = low if len(low) >= 30 else pos
+    low = [x for x in pos if c16.FLOOR <= x["inl"] < 100]              # amendment 3: only counts a threshold could accept
+    use = low if len(low) >= 30 else [x for x in pos if x["inl"] >= c16.FLOOR]
     rlo, rhi = interval([x["rot"] for x in use]); slo, shi = interval([math.log(x["scale"]) for x in use])
     rot_max = min(c16.OLD_GATE["rot"], max(abs(rlo), abs(rhi)))
     gate = dict(rot=float(rot_max), lnscale=(max(c16.OLD_GATE["lnscale"][0], slo), min(c16.OLD_GATE["lnscale"][1], shi)))

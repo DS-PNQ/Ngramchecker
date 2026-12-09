@@ -92,6 +92,15 @@ against 89 for the exponential tail. With a lower-bounded Pareto index below 1, 
 would accept nothing, so it is not a usable fallback. Rule 4 is therefore changed: if the held-out check fails for a
 flight, that flight's thresholds use C15's rule on the C16 null (as in amendment 1), instead of a Pareto tail.
 
+### Amendment 3
+
+Added on 2026-12-09, before any development record was collected. This is the last change to the rules.
+
+Rule 2 calibrated the gate on positives with fewer than 100 inliers. That set includes registrations with 1–29
+inliers, which no threshold here can accept (the floor is 30), and whose rotation and scale are close to random. The
+gate is now calibrated on positives with 30–99 inliers, if there are at least 30 of them, and otherwise on all
+positives with at least 30 inliers.
+
 ## Development data
 
 These are ground-truth-free and use no test photos.

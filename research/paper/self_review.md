@@ -169,6 +169,12 @@ results, so flight 03 is a development set.
   and 3 failed because fixes were sparse. The data shows accurate fixes on
   most failing photos and a collapsed particle cloud, so the text now says
   that.
+- **Leakage test, new.** Every logged position of flight 04 was replaced by
+  a wrong one (1.5–4 km away) and the single-photo stage was re-run. Every
+  decision on all 296 test photos was identical, including the fallback's
+  choices for the 48 photos that used it. The reported errors changed. The
+  Kaggle notebook `research/notebooks/uav_c15_verify_kaggle.ipynb` repeats
+  this test.
 - **Experimental strength, revised.** The fair evidence against the state of
   the art is flight 04: a clear gain on same-area, a tie on cross-area, one
   run.

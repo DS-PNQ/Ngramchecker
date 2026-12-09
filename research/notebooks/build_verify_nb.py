@@ -236,6 +236,12 @@ if not os.path.exists(LP):
     df[lon_c] = df[lon_c] + d_m * np.sin(ang) / (111320.0 * np.cos(np.radians(df[lat_c])))
     df.to_csv(os.path.join(dst, "04.csv"), index=False)
     print("corrupted CSV written; every photo moved 1.5-4 km")
+mark = os.path.join(LP, "leak_limit.txt")                    # outputs from a run with another LEAK_LIMIT are stale
+if not os.path.exists(mark) or open(mark).read() != str(LEAK_LIMIT):
+    for f in glob.glob(os.path.join(LP, "cache", "p_v2_single_*")) + glob.glob(os.path.join(LP, "cache", "p_d2d_*")) + \
+             glob.glob(os.path.join(LP, "p_v2_single_*")) + glob.glob(os.path.join(LP, "p_d2d_*")):
+        os.remove(f)
+    open(mark, "w").write(str(LEAK_LIMIT))
 LQ = dict(Q4, LIMIT=LEAK_LIMIT)
 run_parallel([(f"leak_single_{sp}", ["p_v2_single.py", sp, "self", "-", "200+280", "refine"], LQ,
                [f"cache/p_v2_single_04_{sp}_self_r200c280f_qv2.npy"]) for sp in ("same", "cross")], cwd=LP)

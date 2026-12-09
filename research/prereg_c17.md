@@ -154,3 +154,12 @@ the threshold and stage 2 do. So, decided now and applied mechanically at freezi
    hypothesis order at the label's cell is recorded for rule 3.
 
 Nothing else changes: thresholds (rule 6), the sign rule, the evaluation and the verdict rule are as above.
+
+## Run log (not an amendment)
+
+- 2026-12-09 19:28 UTC: frozen parameters committed (`c17/c17_params.json`), evaluation started with `qN.sh`.
+- About 20:10 UTC: the container was restarted, which killed the run. Completed by then: flight 04 same-area map
+  stage. Interrupted: flight 04 same-area fallback and flight 04 cross-area map stage. No result had been compared
+  with C16 and nothing was changed. `qN_resume.sh` reran every interrupted step from its start, with the same
+  scripts and the same frozen parameters, skipping only steps whose final output already existed. The steps are
+  deterministic, so this is the same single evaluation.

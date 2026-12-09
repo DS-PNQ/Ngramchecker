@@ -1,0 +1,192 @@
+{
+ "attribution": {
+  "01_same": {
+   "rank>=5": 0,
+   "rank>=5 and below C15 threshold": 0,
+   "below C15 threshold": 0,
+   "fallback": 1,
+   "other": 0
+  },
+  "01_cross": {
+   "rank>=5": 6,
+   "rank>=5 and below C15 threshold": 0,
+   "below C15 threshold": 0,
+   "fallback": 0,
+   "other": 0
+  },
+  "04_same": {
+   "rank>=5": 0,
+   "rank>=5 and below C15 threshold": 0,
+   "below C15 threshold": 0,
+   "fallback": 0,
+   "other": 0
+  },
+  "04_cross": {
+   "rank>=5": 8,
+   "rank>=5 and below C15 threshold": 0,
+   "below C15 threshold": 2,
+   "fallback": 1,
+   "other": 0
+  }
+ },
+ "gate": {
+  "01_same": {
+   "blocked": 0,
+   "blocked_wrong": 0,
+   "blocked_right": 0
+  },
+  "01_cross": {
+   "blocked": 0,
+   "blocked_wrong": 0,
+   "blocked_right": 0
+  },
+  "04_same": {
+   "blocked": 0,
+   "blocked_wrong": 0,
+   "blocked_right": 0
+  },
+  "04_cross": {
+   "blocked": 1,
+   "blocked_wrong": 0,
+   "blocked_right": 1
+  }
+ },
+ "separation": {
+  "registrations": 5392,
+  "not_within_100m": 4788,
+  "with_8plus": 1,
+  "with_8plus_in_c15_gate": 0,
+  "max_inliers": 8
+ },
+ "failures": {
+  "01_same": {
+   "unverified": 110,
+   "right_but_weak": 48,
+   "weak_9plus": 22,
+   "weak_inliers": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    12,
+    12,
+    12,
+    13,
+    14,
+    16,
+    16,
+    16,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    28,
+    31,
+    34
+   ],
+   "nothing_right": 62
+  },
+  "01_cross": {
+   "unverified": 94,
+   "right_but_weak": 37,
+   "weak_9plus": 13,
+   "weak_inliers": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    11,
+    11,
+    11,
+    15,
+    16,
+    17,
+    17,
+    18,
+    26,
+    33,
+    34,
+    39
+   ],
+   "nothing_right": 57
+  },
+  "04_same": {
+   "unverified": 10,
+   "right_but_weak": 3,
+   "weak_9plus": 3,
+   "weak_inliers": [
+    20,
+    20,
+    35
+   ],
+   "nothing_right": 7
+  },
+  "04_cross": {
+   "unverified": 23,
+   "right_but_weak": 9,
+   "weak_9plus": 8,
+   "weak_inliers": [
+    4,
+    11,
+    13,
+    19,
+    20,
+    21,
+    23,
+    25,
+    35
+   ],
+   "nothing_right": 14
+  }
+ }
+}

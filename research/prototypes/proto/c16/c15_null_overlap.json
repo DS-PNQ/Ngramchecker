@@ -1,0 +1,89 @@
+{
+ "01_200": {
+  "windows": 96,
+  "overlapping": 24,
+  "passes": 0,
+  "passes_overlapping": 0,
+  "passes_detail": [],
+  "max_inliers_nonoverlapping": 0
+ },
+ "01_280": {
+  "windows": 96,
+  "overlapping": 29,
+  "passes": 0,
+  "passes_overlapping": 0,
+  "passes_detail": [],
+  "max_inliers_nonoverlapping": 0
+ },
+ "03_200": {
+  "windows": 96,
+  "overlapping": 13,
+  "passes": 1,
+  "passes_overlapping": 1,
+  "passes_detail": [
+   {
+    "k": 700,
+    "dist": 630.6410240499979,
+    "overlap": 0.23234651465876216,
+    "inliers": 22
+   }
+  ],
+  "max_inliers_nonoverlapping": 0
+ },
+ "03_280": {
+  "windows": 96,
+  "overlapping": 17,
+  "passes": 0,
+  "passes_overlapping": 0,
+  "passes_detail": [],
+  "max_inliers_nonoverlapping": 0
+ },
+ "04_200": {
+  "windows": 96,
+  "overlapping": 14,
+  "passes": 2,
+  "passes_overlapping": 2,
+  "passes_detail": [
+   {
+    "k": 160,
+    "dist": 622.0416097440269,
+    "overlap": 0.23245632634600752,
+    "inliers": 35
+   },
+   {
+    "k": 256,
+    "dist": 605.2421355971828,
+    "overlap": 0.2699941102082032,
+    "inliers": 24
+   }
+  ],
+  "max_inliers_nonoverlapping": 0
+ },
+ "04_280": {
+  "windows": 96,
+  "overlapping": 17,
+  "passes": 3,
+  "passes_overlapping": 3,
+  "passes_detail": [
+   {
+    "k": 160,
+    "dist": 702.0416097440269,
+    "overlap": 0.27800133729249105,
+    "inliers": 37
+   },
+   {
+    "k": 192,
+    "dist": 736.4461303136915,
+    "overlap": 0.20403898196275558,
+    "inliers": 33
+   },
+   {
+    "k": 224,
+    "dist": 685.2421355971828,
+    "overlap": 0.32166425601930093,
+    "inliers": 80
+   }
+  ],
+  "max_inliers_nonoverlapping": 0
+ }
+}

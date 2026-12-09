@@ -80,6 +80,16 @@ caveats are at the end.
   - **Flight 03 is a development set.** C15 was refined after inspecting its
     test results. Rerun as first frozen, it reaches 94.8% and 97.4% on single
     photos and 92.3% in the filter, so flight 04 is the fair measure (12a-3).
+  - **C16, a pre-registered improvement (13).** C16 was fixed and committed
+    before any run. It verifies 10 candidates instead of 5 and takes its
+    threshold from look-alike wrong places, because C15's wrong windows partly
+    overlapped the true place. Results, one run:
+    - flight 04 cross-area: 89.9% against 82.4% (+11 photos, none lost,
+      p = 0.001). That is 8.7 points above ContinuLoc with GIM, just beyond
+      two standard errors, but flight 04 was not blind for it.
+    - flight 01, blind, cross-area: 60.4% against 56.7% (p = 0.031).
+    - same-area: unchanged.
+    - no false accepts anywhere.
 
 ---
 
@@ -1402,3 +1412,114 @@ median error of 13.7 m.
   (`proto/p_v2.py` for the filter, `proto/p_v2_single.py` and `proto/p_d2d.py`
   for single photos, `proto/p_null.py` for the null studies), with a README
   giving the order of the runs.
+
+---
+
+## 13. C16: a pre-registered improvement to single-photo verification
+
+The request was a better method that does not fit the test set. So C16 was
+**pre-registered**: [`prereg_c16.md`](prereg_c16.md) fixed the method, the
+rules that set every parameter, the flights, the metrics and the decision rule,
+and was committed before any C16 run. Three amendments followed, each with its
+reason, all before any development data existed. The evaluation then ran
+once, and everything below is reported as it came out.
+
+### 13a. What changed
+
+C15 accepts a registration with at least `max(40, 2 × the largest inlier
+count at 96 wrong places)` inliers. C16 keeps everything else and changes
+three things:
+
+- **Gate.** The rotation and scale gate is calibrated on registrations of
+  training photos near their self-labels (no ground truth). On flight 04 it is
+  ±9.4° and 0.974–1.025, against ±15° and
+  0.85–1.18 in C15.
+- **Threshold.** It comes from a tail model of a null made of **look-alike**
+  wrong places: the best retrieval peaks at least r + 600 m from the
+  self-label. The budget is 1% per photo.
+- **Candidates.** 10 per pass instead of 5.
+
+### 13b. Development (no ground truth, no test photos)
+
+- **Map null.** None of 480 look-alike wrong-place registrations on
+  flight 04, and none of 480 on flight 01, passed the gate.
+- **Thresholds.** With no tail to fit, the pre-registered fallback set the map
+  thresholds at **40**.
+- **Fallback (photo-to-photo).** The thresholds are 30 (flight
+  04) and 39 (flight 01).
+
+### 13c. A flaw in C15's null, found after freezing
+
+C15's wrong windows start only 400 m beyond the search radius, but a photo
+covers 480 m. So 13–29 of each 96 windows still
+contained part of the true place.
+
+- **Every pass came from such a window.** All 6 registrations
+  that passed C15's null studies (flights 01, 03 and 04) lay in windows
+  holding 20–32% of the true footprint.
+- **No clear window ever passed.** No window clear of the true place produced
+  a single gated inlier.
+- **Consequence.** C15's thresholds of 70 and 160 on flight 04 were set by
+  partial true matches. These are the numbers that moved in the GPU re-run.
+  They made C15 stricter, not less safe.
+
+### 13d. Results (single photos, final, one run)
+
+| flight, split | C15 <100 m | C16 <100 m | C16-only / C15-only | McNemar p | verdict |
+|---|---|---|---|---|---|
+| 01 same-area (blind) | 74.2% | 74.8% | 1 / 0 | 1 | no detectable difference |
+| 01 cross-area (blind) | 56.7% | 60.4% | 6 / 0 | 0.031 | C16 better |
+| 04 same-area | 100.0% | 100.0% | 0 / 0 | 1 | no detectable difference |
+| 04 cross-area | 82.4% | 89.9% | 11 / 0 | 0.001 | C16 better |
+
+- **Adopted.** Neither system made a false accept. C16 is better on both
+  cross-area splits and no different on the same-area splits, so it is
+  adopted under the pre-registered rule.
+- **Against ContinuLoc with GIM (flight 04, cross-area).** C16 is
+  +8.7 points above 81.12%, against a two-standard-error
+  margin of 8.2. That is a clear gain by our rule, but by
+  less than one photo beyond the margin. Flight 04 was not blind for C16, and
+  there has been no independent re-run.
+- **Same-area.** Still 100.0%, against 88.03%.
+- **Qualifications.**
+  - Four comparisons were made without a multiplicity correction. Under a
+    Bonferroni correction, the blind flight 01 gain (p = 0.031)
+    would not count.
+  - C16 makes 1.2–1.9 times as many map registrations.
+  - Flight 01 stays hard for both systems: weak camera calibration, and only
+    a third to two fifths of its photos verify.
+
+### 13e. What did the work (exploratory, uses ground truth on test photos)
+
+- **The longer candidate list did most of it.** Of the 18 photos only
+  C16 placed within 100 m:
+  - 14 were accepted at candidate ranks 6–10;
+  - 2 were accepted with 40 inliers, below C15's inflated 70;
+  - 2 came through the fallback.
+- **The gate and the tail model did not matter.** The tighter gate blocked
+  one registration in the whole evaluation, a correct one. The tail model was
+  never fitted.
+- **Separation is very large.** Of 5,392 map registrations,
+  4,788 did not end within 100 m of the truth. None of these had more
+  than 8 inliers; every accepted registration has at least 40.
+- **Next step (needs its own pre-registration on a new flight).** Photos C16
+  still misses often register at the right place with 9–39 inliers:
+  22, 13, 3 and
+  8 photos (01 same and cross, 04 same and cross). A
+  lower threshold could recover them. We saw this on test photos, so choosing
+  it now would be fitting the test set.
+
+### 13f. Files
+
+- **Pre-registration.** [`prereg_c16.md`](prereg_c16.md).
+- **Scripts** (in [`prototypes/proto/`](prototypes/proto/)):
+  - `c16.py` (acceptance rule);
+  - `p_c16_dev.py` (development data);
+  - `c16_freeze.py` (rules to parameters);
+  - `p_c16_single.py` and `p_c16_d2d.py` (evaluation);
+  - `qK.sh` (the run);
+  - `c16_compare.py` (pre-registered comparison);
+  - `c16_explore.py` and `c15_null_overlap.py` (post-hoc analyses).
+- **Outputs.** [`prototypes/proto/c16/`](prototypes/proto/c16/), including
+  per-photo results and every registration's log.
+- **Paper.** Sections 4.6 and 6.6, Table 8.

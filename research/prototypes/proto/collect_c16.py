@@ -50,6 +50,10 @@ m("vOvWinMin", min(v["overlapping"] for v in O.values())); m("vOvWinMax", max(v[
 fr = [d["overlap"] for v in O.values() for d in v["passes_detail"]]
 m("vOvFracMin", f"{100 * min(fr):.0f}"); m("vOvFracMax", f"{100 * max(fr):.0f}")
 m("vOvMaxClear", max(v["max_inliers_nonoverlapping"] for v in O.values()))
+for fl in ("01", "04"):
+    for sp in ("same", "cross"):
+        v = json.load(open(f"p_c16_single_{'' if fl == '03' else '_' + fl}_{sp}.json".replace("single__", "single_")))["verified"]
+        m(f"vNew{FLN[fl]}{SPN[sp]}MapRh", pct(v["r100"])); m(f"vNew{FLN[fl]}{SPN[sp]}MapMas", f"{v['median_at_success']:.1f}")
 E = json.load(open("c16_explore.json"))
 A = E["attribution"]
 m("vAtRank", sum(v["rank>=5"] for v in A.values())); m("vAtThr", sum(v["below C15 threshold"] for v in A.values()))
@@ -61,7 +65,7 @@ m("vSpRegs", f"{Sp['registrations']:,}".replace(",", "{,}")); m("vSpWrong", f"{S
 m("vSpMax", Sp["max_inliers"]); m("vSpEightGate", Sp["with_8plus_in_c15_gate"])
 for key, f in E["failures"].items():
     fl, sp = key.split("_"); tag = FLN[fl] + SPN[sp]
-    m(f"vFl{tag}Unv", f["unverified"]); m(f"vFl{tag}Weak", f["weak_9plus"]); m(f"vFl{tag}None", f["nothing_right"])
+    m(f"vMiss{tag}Unv", f["unverified"]); m(f"vMiss{tag}Weak", f["weak_9plus"]); m(f"vMiss{tag}None", f["nothing_right"])
 import os
 OUT = os.environ.get("OUT", "/home/user/Ngramchecker/research/paper/data")
 open(f"{OUT}/v2_c16.tex", "w").write("\n".join(lines) + "\n")

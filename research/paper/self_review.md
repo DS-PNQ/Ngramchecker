@@ -188,9 +188,57 @@ results, so flight 03 is a development set.
   the art is flight 04: a clear gain on same-area, a tie on cross-area, one
   run.
 
+## Round 3: pre-registered improvement (C16)
+
+- **Why.** The user asked for a better method without tuning to the test set.
+  C16 was pre-registered in `research/prereg_c16.md` and committed before any
+  development or evaluation run. That file defines the method, the rules that
+  set every parameter from data without ground truth, the flights, the
+  metrics and the decision rule. Three amendments were added, each with its
+  reason, all before any development record existed. The evaluation ran once.
+- **Development finding.** No look-alike wrong place passed the gate (0 of 480
+  per flight). There was no tail to fit, so the pre-registered fallback set
+  the map thresholds at 40.
+- **Post-hoc finding, after freezing.** C15's null windows partly overlapped
+  the true place. All 6 null passes on flights 01, 03 and 04 came from such
+  windows, so C15's thresholds of 70, 160 (flight 04) and 44 (flight 03) were
+  set by partial true matches.
+- **Results (Table 8), paired against C15 with exact McNemar:**
+  - flight 01 same-area: 74.8 vs 74.2, no detectable difference;
+  - flight 01 cross-area: 60.4 vs 56.7, better, 6/0, p = 0.031;
+  - flight 04 same-area: 100 vs 100;
+  - flight 04 cross-area: 89.9 vs 82.4, better, 11/0, p = 0.001;
+  - no false accepts in any run.
+
+  C16 is adopted under the pre-registered rule.
+- **Claim-evidence check of the new claims.**
+  - "Just beyond two standard errors above ContinuLoc with GIM" (abstract):
+    +8.7 points against a 2-SE margin of 8.2 points, so less than one photo
+    beyond the margin. The text says so, and says that flight 04 was not
+    blind for C16. **pass**
+  - "Improves the cross-area split on a flight never used before" (abstract):
+    p = 0.031, and it would not survive a Bonferroni correction over the four
+    comparisons. This is stated in Section 6.6 and in the limitations.
+    **pass, with the qualification in the text**
+  - "Most of the gain comes from the longer candidate list" (contribution 5):
+    exploratory, and labelled as such. 14 of the 18 gains were accepted at
+    ranks 6–10. **pass**
+  - "Error-controlled" in the name: the tail model was never fitted. The
+    limitations say the error control is not established and give the
+    1.2% upper bound. **pass (name kept because it is what was
+    pre-registered)**
+- **Not done, and why.**
+  - Flight 03 (the optional non-regression check) was not run; it is the
+    development flight and saturated at 100%.
+  - No GPU re-run of C16.
+
 ## Open items (not fixable by writing)
 
 - Run GIM on our stand-in test sets, or obtain ContinuLoc's splits.
 - Test on real VIO, and with heading search instead of the logged yaw.
 - Run the full-scale GPU notebook. So far it is only smoke-tested on a CPU.
 - Run more seeds on flight 04, and a third held-out flight.
+- Pre-register and test a lower map threshold (the photos C16 misses often
+  register correctly with 9–39 inliers; no wrong place exceeded 8) on a new
+  flight.
+- Re-run C16 on GPUs to see whether it is steadier than C15 across hardware.

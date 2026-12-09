@@ -35,6 +35,11 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | flight 03, design as first frozen (before any test-informed change) | `bash qJ.sh` | `*_frz*.json` |
 | collect the frozen-design rerun | `python collect_frz.py` | `../../paper/data/v2_frz.tex`, `v2_frz.json` |
 | collect flight 04 for the paper | `python collect_fl04.py` | `../../paper/data/v2_fl04.tex`, `v2_fl04.json` |
+| **C16** (pre-registered, [`../prereg_c16.md`](../prereg_c16.md)): development data, no ground truth | `FL=01 python p_c16_dev.py`, `FL=04 python p_c16_dev.py` | `c16_dev_FL.json` |
+| C16: freeze parameters by the pre-registered rules | `python c16_freeze.py 01 04` | `c16_params.json` |
+| C16: evaluation, run once (C16 on flights 01 and 04, C15 on flight 01), then the comparison | `bash qK.sh` | `p_c16_single_*.json`, `p_d2d_c16_*.json`, `c16_results.json` |
+| C16: post-hoc analyses (C15's null windows; what did the work) | `python c15_null_overlap.py`, `python c16_explore.py` | `c15_null_overlap.json`, `c16_explore.json` |
+| collect C16 for the paper | `python collect_c16.py` | `../../paper/data/v2_c16.tex`, `v2_c16.json` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`
@@ -42,7 +47,7 @@ mode, flight 03 as well in `full` mode), compares every headline number with the
 corrupts every GPS position and checks that no single-photo decision changes. `UAV_DEVICE=cuda` (with `UAV_FP32=1`) moves
 LightGlue and DINOv2 to the GPU; without it everything runs on CPU exactly as before.
 
-`qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04. Then, from `research/paper`, run
+`qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04; `qK.sh` runs the C16 evaluation. The C16 inputs and outputs as run (development records, frozen parameters, per-photo results and every registration's log) are in [`proto/c16/`](proto/c16/). Then, from `research/paper`, run
 `python figures/make_v2_tables.py` and `python figures/make_v2_figures.py`.
 
 The older scripts (`p_c8*.py` to `p_c13*.py`, `topk*.py`, `t_*.py`) are the C8–C14 prototypes and small checks

@@ -71,7 +71,8 @@ def tail_threshold(null_vals, alpha_reg, pooled_excess=None, model="exp", floor=
     tail = pas if m >= 5 else np.asarray(pooled_excess if pooled_excess is not None else [], float)
     pooled = m < 5
     k = len(tail)
-    assert k >= 5, "too few null passes to fit a tail, even pooled"
+    if k < 5:                                   # amendment 1: no tail to fit, even pooled -> C15's rule on this null
+        return int(max(40, 2 * (x.max() if n else 0))), dict(n=n, m=m, p_u=p_u, model="c15_rule", shape=None, pooled=True)
     if model == "exp":
         s = float(np.sum(tail - MIN_MATCH))
         mu_u = 2 * s / stats.chi2.ppf(0.05, 2 * k)

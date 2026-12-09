@@ -73,6 +73,16 @@ The method is fixed by `c16.py`, `p_c16_dev.py`, `c16_freeze.py`, `p_c16_single.
    - The level is α / 5 = 2·10⁻³ (5 candidate photos).
    - This replaces 2 × the largest of 96 pairs.
 
+### Amendment 1
+
+Added on 2026-12-09, before any development record was collected. The only records seen at that point were a
+two-photo smoke test, in which most look-alike nulls returned fewer than 8 matches.
+
+The rules above did not cover a null whose passes are too few to fit a tail even after pooling (fewer than 5). In
+that case, that threshold falls back to C15's rule, `max(40, 2 × the largest gated null count)`, applied to the C16
+null. This is the conservative choice: it can only make that threshold stricter than the floor of 30. The
+fallback-null threshold is handled the same way.
+
 ## Development data
 
 These are ground-truth-free and use no test photos.

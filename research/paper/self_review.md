@@ -175,6 +175,15 @@ results, so flight 03 is a development set.
   choices for the 48 photos that used it. The reported errors changed. The
   Kaggle notebook `research/notebooks/uav_c15_verify_kaggle.ipynb` repeats
   this test.
+- **Independent re-run, new.** The Kaggle notebook re-ran flight 04 on GPUs.
+  - Filter: reproduced.
+  - Leakage test: passed.
+  - Single photos: 99.3% and 79.7%, against 100% and 82.4% here.
+
+  Small numerical differences moved the null-study maxima, and therefore the
+  inlier thresholds, by about 5%. The cross-area claim is now stated as "no
+  winner, either way across runs". A new limitation covers how sensitive the
+  thresholds are.
 - **Experimental strength, revised.** The fair evidence against the state of
   the art is flight 04: a clear gain on same-area, a tie on cross-area, one
   run.

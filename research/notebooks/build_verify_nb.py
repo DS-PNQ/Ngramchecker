@@ -434,10 +434,14 @@ code(r"""
 # ---- the comparison with ContinuLoc, recomputed from the re-run ----
 CL = {"04": {"same": (83.10, 88.03), "cross": (58.04, 81.12)}, "03": {"same": (91.28, 99.33), "cross": (87.33, 98.00)}}
 print("ContinuLoc numbers are from its paper (Tables 3, 4, 10, 11): recall within 100 m without / with GIM refinement.\n")
+N_CL = {"same": 142, "cross": 143}     # ContinuLoc's test-set sizes on Taizhou04 implied by its percentages (20% of 738 photos)
 for sp in ("same", "cross"):
-    ours = 100 * R4[sp]["final"]["r100"]; cl, gim = CL["04"][sp]; n = 148; noise = 100 * 2 / n
-    verdict = "beats" if ours - gim > noise else ("ties (within ~2 photos)" if abs(ours - gim) <= noise else "is below")
-    print(f"flight 04 {sp:5s}-area, single photo: re-run {ours:.1f}%  vs ContinuLoc {cl:.2f}% / +GIM {gim:.2f}%  -> {verdict} ContinuLoc+GIM")
+    ours = R4[sp]["final"]["r100"]; cl, gim = CL["04"][sp]; n = R4[sp]["final"]["n"]; g = gim / 100
+    se = np.sqrt(ours * (1 - ours) / n + g * (1 - g) / N_CL[sp])       # standard error of the difference of two shares
+    d = ours - g
+    verdict = "clearly above" if d > 2 * se else ("clearly below" if d < -2 * se else "no clear winner (within 2 standard errors)")
+    print(f"flight 04 {sp:5s}-area, single photo: re-run {100 * ours:.1f}%  vs ContinuLoc {cl:.2f}% / +GIM {gim:.2f}%  "
+          f"difference {100 * d:+.1f} pts (2 SE = {200 * se:.1f} pts) -> {verdict} ContinuLoc+GIM")
 print(f"flight 04 filter (sequence, simulated odometry): {100 * R4['seq_all']['r100']:.1f}% of 738 photos within 100 m")
 if MODE == "full":
     for sp in ("same", "cross"):

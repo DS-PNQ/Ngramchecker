@@ -74,7 +74,8 @@ caveats are at the end.
   - **Second flight, Taizhou04 (flight 04), settings unchanged.** Single
     photos reach 100% (same-area) and 82.4% (cross-area) within 100 m,
     against 88.03% and 81.12% for ContinuLoc with GIM. That is a clear win on
-    same-area and a tie on cross-area. The filter keeps 737 of 738 photos
+    same-area and a tie on cross-area. An independent GPU re-run gives 99.3% and
+    79.7%, so the cross-area tie can fall either way. The filter keeps 737 of 738 photos
     within 100 m (median 8.9 m), missing only the first photo (12a-2).
   - **Flight 03 is a development set.** C15 was refined after inspecting its
     test results. Rerun as first frozen, it reaches 94.8% and 97.4% on single
@@ -1233,8 +1234,9 @@ alone showed what drift tracking does: median 12.6 →
   flight beyond the 24 calibration photos, and runs on four CPU cores.
 - **A second flight (12a-2).** On Taizhou04, run with the flight-03
   settings, C15 beats ContinuLoc with GIM clearly on the same-area split
-  (100% against 88.03%), ties it on cross-area single photos (82.4% against
-  81.12%), and in the filter keeps every photo of both test sets within 100 m.
+  (100% against 88.03%; 99.3% in an independent GPU re-run). It ties it on
+  cross-area single photos (82.4%, and 79.7% in the re-run, against 81.12%).
+  In the filter it keeps every photo of both test sets within 100 m.
 - **Flight 03 is a development set (12a-3).** Several parts of C15 were
   added after inspecting its test results. As first frozen, the design
   reaches 94.8% and 97.4% on single photos, below or
@@ -1286,6 +1288,19 @@ photos, 57 of 61 registered, with a median error of
 - **Accuracy.** Median@Success is 10.4 m and
   10.2 m, against 48.53 m and 41.65 m for ContinuLoc without
   GIM. ContinuLoc reports no median after GIM.
+- **Independent re-run (Kaggle, 2×T4).** The verification notebook re-ran
+  flight 04 from a clean checkout:
+  - The filter reproduced: 99.9% within 100 m, median 9.3 m.
+  - The leakage test passed again.
+  - Single photos moved to 99.3% (same-area) and 79.7% (cross-area).
+
+  GPU arithmetic shifted the automatic steps: 22 calibration photos instead of
+  23, and wrong-place maxima of 37 and 76 inliers instead of 35 and 80. The
+  thresholds moved from 70 and 160 to 74 and 152, and a few borderline photos
+  flipped. The same-area gain is clear in both runs (+11 points, against a
+  2-standard-error band of about 6). On cross-area there is no winner: our
+  recall falls on both sides of ContinuLoc's 81.12%. The run is in
+  `notebooks/runs/`.
 - **Not testable.** ContinuLoc's other two areas, Zurich and Zuchwil, use
   Wingtra survey imagery that we could not obtain.
 

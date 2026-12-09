@@ -52,6 +52,15 @@ mode, flight 03 as well in `full` mode), compares every headline number with the
 corrupts every GPS position and checks that no single-photo decision changes. `UAV_DEVICE=cuda` (with `UAV_FP32=1`) moves
 LightGlue and DINOv2 to the GPU; without it everything runs on CPU exactly as before.
 
+To check C16 and C17 yourself, run [`../notebooks/uav_c17_verify_kaggle.ipynb`](../notebooks/uav_c17_verify_kaggle.ipynb)
+on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_verify_c17_nb.py`). It re-runs C16 and C17 on flight 04
+(and flight 01 with `MODE = "full"`) with the frozen parameters committed here, compares every headline number and
+every photo's outcome with the committed outputs, and runs a leakage test: every photo's GPS position and every test
+photo's yaw are scrambled in a copy of the CSV, the query descriptors are recomputed, and C17's decisions must not
+change. `full` mode also re-derives the C16 and C17 parameters from fresh development data and compares them with the
+committed ones. By default it uses the paper's camera calibration and self-labels ([`proto/inputs/`](proto/inputs/)),
+so that it tests the C16/C17 stage itself; `INPUTS = "rerun"` recomputes them too.
+
 `qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04; `qK.sh` runs the C16 evaluation and `qN.sh` the C17 evaluation. The C16 and C17 inputs and outputs as run (development records, frozen parameters, per-photo results and every registration's log) are in [`proto/c16/`](proto/c16/) and [`proto/c17/`](proto/c17/). Then, from `research/paper`, run
 `python figures/make_v2_tables.py` and `python figures/make_v2_figures.py`.
 

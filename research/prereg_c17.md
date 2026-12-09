@@ -126,3 +126,31 @@ drawn with seed 16; labels are self-labels). The logged yaw of these training ph
 - One seed, CPU only. The 5-point margin is a judgement made now, not derived from a power analysis; with about 150
   photos per split, one photo is 0.7 points.
 - Flight 04 is not blind for the pipeline as a whole; C17 itself has not been run on it.
+
+### Amendment 1
+
+Added on 2026-12-09, after a two-photo smoke test of `p_c17_dev.py` on flight 04 (training photos only) and before
+any development record was collected. That smoke test is the only C17 output seen; it is discarded.
+
+What it showed, on one photo: the matcher registered the photo at the label with 260–310 inliers at every heading
+offset from −30° to +60° (δ = −60°, −45° and 90° returned no model; 180° gave 3 inliers), and the measured
+rotation followed rot ≈ −δ (the sign derived from the warp). The positive check of the second photo failed only
+because its best hypothesis was 35° off and the stage-1 gate (C16's rotation bound + 15° = 24.4°) rejected a
+rotation of about 35°. Rule 4's stage-1 gate assumed the matcher tolerates little more than half the hypothesis
+spacing; it tolerates much more, and the retrieval's best hypothesis is often a neighbour of the nearest one. A gate
+narrower than the matcher's tolerance discards correct registrations without protecting against wrong ones, which
+the threshold and stage 2 do. So, decided now and applied mechanically at freezing:
+
+1. **Tolerance τ (from D1, pooled over both flights and both signs):** the largest δ in {15, 30, 45, 60, 90} at
+   which the D1 success share is at least 90% of the share at δ = 0 (15 if none).
+2. **Stage-1 rotation bound:** C16's flight rotation bound + τ for the map (C15's 15° + τ for the fallback),
+   replacing "+ 15°".
+3. **Hypotheses per place:** the smallest m in {1, 2, 3} such that, for at least 95% of the 160 development photos,
+   one of the m best hypotheses at the label's cell (raw descriptors) is within τ of the logged heading; 3 if none.
+   The candidates of a pass are then the first 10 (place, heading) pairs from the 10 best places with m hypotheses
+   each (with m = 1 this is C16's candidate list, one heading per place).
+4. **Development collection:** stage 2 runs whenever stage 1 has at least 8 inliers within the scale gate, whatever
+   its rotation, so that the null statistic can be computed for the frozen stage-1 gate afterwards. The full
+   hypothesis order at the label's cell is recorded for rule 3.
+
+Nothing else changes: thresholds (rule 6), the sign rule, the evaluation and the verdict rule are as above.

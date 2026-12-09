@@ -3,7 +3,7 @@
 Retrieval scores every map cell with the test photo's descriptors at 12 heading hypotheses (adapter unchanged,
 trained on self-labelled training photos as in C16) and ranks (place, heading) pairs; 10 pairs per pass, passes at
 +-200 m then +-280 m; a pair is accepted when both stages of c17.two_stage_map reach the frozen threshold
-(c17_params.json). Position and heading come from stage 2. The test photo's yaw is read only to score the heading.
+(c17_params.json; stage-1 gate and hypotheses per place set by amendment 1). Position and heading come from stage 2. The test photo's yaw is read only to score the heading.
 
 usage: FL=04 p_c17_single.py SPLIT(same|cross)"""
 import sys, os, json, time, math
@@ -19,6 +19,8 @@ P = json.load(open(os.environ.get("C17_PARAMS", "c17_params.json")))
 PF = P["flights"][FL]; SIGN = float(P["sign"])
 K = int(P["k_cand"]); PASSES = [float(x) for x in P["passes"]]
 GATE = dict(rot=PF["gate"]["rot"], lnscale=tuple(PF["gate"]["lnscale"]))
+GATE1 = dict(rot=PF["gate_stage1"]["rot"], lnscale=tuple(PF["gate_stage1"]["lnscale"]))     # amendment 1: + tau
+M_HYP = int(P["m_hyp"])                                                                      # amendment 1
 THR = {r: int(PF["thr"][str(int(r))]) for r in PASSES}
 LIMIT = int(os.environ.get("LIMIT", "0"))
 
@@ -56,7 +58,7 @@ use = np.isin(fk, train)
 labels = {int(k): int(np.argmin(np.sum((grid.centers - (p + lever[k])) ** 2, 1))) for k, p in zip(fk[use], fp[use])}
 keys = np.array(sorted(labels))
 f = C.fit_adapter(Q[keys], G[[labels[k] for k in keys]], "nce", G_all=G, steps=150, tau=0.05, lr=2e-3, lam=1.0)
-print(split, FL, "labels", len(keys), "K", K, "gate", GATE, "thr", THR, "sign", SIGN, flush=True)
+print(split, FL, "labels", len(keys), "K", K, "gate", GATE, "gate1", GATE1, "m", M_HYP, "thr", THR, "sign", SIGN, flush=True)
 
 M = F.Matcher("lightglue")
 rows, log = [], []
@@ -64,7 +66,7 @@ t0 = time.time()
 for i, k in enumerate(test):
     k = int(k)
     S = np.stack([f(QR[k:k + 1, j]) @ G.T for j in range(12)])[:, 0]  # (12, cells)
-    cands, _ = c17.pairs(S, grid.centers, K)
+    cands, _ = c17.pairs(S, grid.centers, K, top_rot=M_HYP)
     c0, j0 = cands[0]
     h_top1 = float(c17.HYP[j0])
     top1 = grid.centers[c0] - lever_h(h_top1)
@@ -73,7 +75,7 @@ for i, k in enumerate(test):
     for sr in PASSES:
         for ci, (c, j) in enumerate(cands):
             ce, cn = grid.centers[c]
-            res = c17.two_stage_map(M, ph, alt[k], c17.HYP[j], cal["hfov"], gm, ce, cn, sr, pitch[k], roll[k], GATE, SIGN, thr=THR[sr])
+            res = c17.two_stage_map(M, ph, alt[k], c17.HYP[j], cal["hfov"], gm, ce, cn, sr, pitch[k], roll[k], GATE, SIGN, thr=THR[sr], gate1=GATE1)
             n_reg += 1 + (res["h1"] is not None)
             ok = res["g1"] >= THR[sr] and res["g2"] >= THR[sr]
             r1, r2 = res["r1"], res["r2"]
@@ -106,7 +108,7 @@ def metr(e):
 
 v = a[:, 3] == 1
 res = dict(split=split, flight=FL, n_test=int(len(test)), labels=int(len(keys)), k_cand=K, gate=PF["gate"], thr={str(int(k)): v_ for k, v_ in THR.items()},
-           sign=SIGN, retrieval_top1=metr(a[:, 1]), verified=metr(a[:, 2]), verified_share=float(v.mean()),
+           sign=SIGN, gate1=PF["gate_stage1"], m_hyp=M_HYP, retrieval_top1=metr(a[:, 1]), verified=metr(a[:, 2]), verified_share=float(v.mean()),
            false_accepts=int(np.sum(v & (a[:, 2] >= 100))), registrations=int(a[:, 4].sum()),
            heading_verified_abs_med=float(np.median(np.abs(a[v, 8]))) if v.any() else None,
            heading_verified_abs_p95=float(np.percentile(np.abs(a[v, 8]), 95)) if v.any() else None,

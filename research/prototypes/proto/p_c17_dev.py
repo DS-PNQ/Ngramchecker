@@ -5,6 +5,8 @@ TRAINING photos is the heading reference here; no test photo is touched.
   tol      D1: 40 photos (every second one), one window at label + uniform offset within 0.6 x 200 m, searched at
            +-200 m with the photo warped at logged heading + delta, delta in DELTAS. Gives the matcher's heading
            tolerance and the sign of the measured rotation (rot ~ sign x delta).
+  (amendment 1) stage 2 runs whenever stage 1 has >= 8 inliers within the scale gate, any rotation; the stage-1
+           gate is applied at freezing. hrank records the full hypothesis order at the label's cell.
   pos      the same 40 photos, both radii: two-stage check at label + offset, hypothesis = best of the 12 rotations
            at the label's cell (raw descriptors, no adapter).
   null     all 80 photos, both radii: the 3 best look-alike places (best-of-12 raw score, >= 400 m apart, >= r + 600 m
@@ -27,6 +29,7 @@ FL = os.environ.get("FL", "03"); RT = F.ROOTS[FL]; SUF = "" if FL == "03" else f
 cal = json.load(open(f"p_v2_prep{SUF}.json"))["calibration"]
 P16 = json.load(open("c16_params.json"))["flights"][FL]
 GATE = dict(rot=P16["gate"]["rot"], lnscale=tuple(P16["gate"]["lnscale"]))
+G1, G1D = c17.collect_gate(GATE), c17.collect_gate(c16.OLD_GATE)          # amendment 1
 gm, b = U.load_visloc_map(RT, FL, gsd=0.8, cache_dir="cache")
 df = pd.read_csv(f"{RT}/{FL}/{FL}.csv"); df.columns = [c.strip() for c in df.columns]
 T = len(df)
@@ -106,20 +109,21 @@ for i, k in enumerate(sel):
     order = np.argsort(Sraw[:, lc])[::-1]
     j_ref = int(np.argmin(np.abs(c17.wrap(c17.HYP - head[k]))))
     rec.append(dict(k=k, kind="hrank", rank=int(np.where(order == j_ref)[0][0]), top=int(order[0]), ref=j_ref,
-                    herr_top=float(c17.wrap(c17.HYP[order[0]] - head[k]))))
+                    herr_top=float(c17.wrap(c17.HYP[order[0]] - head[k])), order=[int(x) for x in order],
+                    herr_order=[float(c17.wrap(c17.HYP[x] - head[k])) for x in order]))
     pk = c17.peaks(Sraw.max(0), grid.centers, 40)
     for r in (200.0, 280.0):
         if k in tol_set:
             a = rng.uniform(0, 2 * np.pi); d = 0.6 * r * math.sqrt(rng.uniform())
             ce, cn = lab[0] + d * math.sin(a), lab[1] + d * math.cos(a)
             j = int(order[0])
-            res = c17.two_stage_map(M, ph, alt[k], c17.HYP[j], cal["hfov"], gm, ce, cn, r, pitch[k], roll[k], GATE, SIGN)
+            res = c17.two_stage_map(M, ph, alt[k], c17.HYP[j], cal["hfov"], gm, ce, cn, r, pitch[k], roll[k], GATE, SIGN, gate1=G1)
             rec.append(dict(k=k, kind="pos", r=r, hyp=j, off=float(d), herr_hyp=float(c17.wrap(c17.HYP[j] - head[k])), **pack(res, lab, head[k])))
         far = [c for c in pk if np.hypot(*(grid.centers[c] - lab)) >= r + 600.0][:3]
         for rank, c in enumerate(far):
             for j in np.argsort(Sraw[:, c])[::-1][:2]:
                 res = c17.two_stage_map(M, ph, alt[k], c17.HYP[j], cal["hfov"], gm, grid.centers[c][0], grid.centers[c][1], r,
-                                        pitch[k], roll[k], GATE, SIGN)
+                                        pitch[k], roll[k], GATE, SIGN, gate1=G1)
                 rec.append(dict(k=k, kind="null", r=r, rank=rank, hyp=int(j), dist=float(np.hypot(*(grid.centers[c] - lab))), **pack(res)))
     pool_k = np.array(sorted(nadir)); pool_xy = np.array([nadir[q] for q in pool_k])
     sim = QRn[k] @ Qn[pool_k].T                                # (12, pool)
@@ -128,7 +132,7 @@ for i, k in enumerate(sel):
     for q in partners:
         j = int(np.argmax(sim[:, q])); kj = int(pool_k[q])
         res = c17.two_stage_pair(M, (ph, alt[k], pitch[k], roll[k]), (photo(kj), alt[kj], head[kj], pitch[kj], roll[kj]),
-                                 c17.HYP[j], cal["hfov"], SIGN)
+                                 c17.HYP[j], cal["hfov"], SIGN, gate1=G1D)
         rec.append(dict(k=k, kind="d2d_null", j=kj, hyp=j, **pack(res)))
     _ph.clear()
     if i % 10 == 0:

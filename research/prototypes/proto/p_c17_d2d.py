@@ -18,6 +18,7 @@ split, run_npy = sys.argv[1], sys.argv[2]
 FL = os.environ.get("FL", "03"); RT = F.ROOTS[FL]; SUF = "" if FL == "03" else f"_{FL}"
 P = json.load(open(os.environ.get("C17_PARAMS", "c17_params.json"))); SIGN = float(P["sign"])
 thr = int(P["flights"][FL]["thr"]["d2d"])
+G1D = dict(rot=P["flights"][FL]["gate_stage1_d2d"]["rot"], lnscale=tuple(P["flights"][FL]["gate_stage1_d2d"]["lnscale"]))  # amendment 1
 prep = json.load(open(f"p_v2_prep{SUF}.json")); cal = prep["calibration"]
 gm, b = U.load_visloc_map(RT, FL, gsd=0.8, cache_dir="cache")
 df = pd.read_csv(f"{RT}/{FL}/{FL}.csv"); df.columns = [c.strip() for c in df.columns]
@@ -72,7 +73,7 @@ def cands(k, n=5):
 
 rows_run = np.load(run_npy)
 t0 = time.time()
-print(f"C17 fallback threshold {thr}, sign {SIGN}", flush=True)
+print(f"C17 fallback threshold {thr}, sign {SIGN}, stage-1 gate {G1D}", flush=True)
 train_set = np.array(sorted(train))
 _prop = {}
 
@@ -105,7 +106,7 @@ for r in unv:
             pool.append((j, nj, int(np.argmax(sim[:, q]))))
     for j, nj, hj in pool:
         res = c17.two_stage_pair(M, (photo(k), alt[k], pitch[k], roll[k]), (photo(j), alt[j], head[j], pitch[j], roll[j]),
-                                 c17.HYP[hj], cal["hfov"], SIGN, thr=thr)
+                                 c17.HYP[hj], cal["hfov"], SIGN, thr=thr, gate1=G1D)
         n_reg += 1 + (res["h1"] is not None)
         if res["g1"] >= thr and res["g2"] >= thr and (best is None or res["g2"] > best[2]):
             best = (j, nj + np.array(res["r2"][:2]), res["g2"], res["h2"])

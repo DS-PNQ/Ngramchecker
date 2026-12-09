@@ -6,7 +6,7 @@ yaw of a test photo. Pitch, roll and height still come from the log (IMU and bar
   retrieval   query descriptors at 12 heading hypotheses (0, 30, ..., 330 deg); a map cell scores the best of
               the 12; candidates are (place, heading) pairs ranked by score, 10 per pass as in C16.
   stage 1     register the photo warped with the hypothesis heading; geometric gate widened in rotation by
-              half the hypothesis spacing (15 deg); inliers >= the threshold.
+              the matcher's heading tolerance tau (amendment 1, from development data); inliers >= the threshold.
   stage 2     re-warp the photo with the heading corrected by the stage-1 rotation and register again at +-100 m
               around the stage-1 position, with C16's gate unchanged; inliers >= the same threshold.
   accepted    both stages pass. The position and the heading come from stage 2.
@@ -19,7 +19,7 @@ import fine as F, uavloc_utils as U, c16
 
 HYP = np.arange(12) * 30.0          # heading hypotheses (deg)
 HALF_SPACING = 15.0                  # the nearest hypothesis is at most this far from the true heading
-TOP_ROT = 3                          # rotations considered per place when ranking (place, heading) pairs
+TOP_ROT = 3                          # rotations per place (as pre-registered; amendment 1 sets m from D2 at freezing)
 N_PEAKS = 10                         # places considered (peaks of the best-of-12 score, >= 400 m apart)
 CONFIRM_R = 100.0                    # stage-2 search radius (C16's refinement radius)
 
@@ -60,8 +60,13 @@ def pairs(S, centers, n_pairs, n_peaks=N_PEAKS, top_rot=TOP_ROT):
     return [(c, j) for _, c, j in cand[:n_pairs]], pk
 
 
-def two_stage_map(M, ph, alt, h_hyp, hfov, gm, ce, cn, search, pitch, roll, gate, sign, thr=None):
-    """Stage 1 at (ce, cn) +- search with heading h_hyp; stage 2 (if stage 1 passes the wide gate, and reaches thr
+def collect_gate(gate):
+    """Development collection (amendment 1): stage 2 runs for any rotation, within the scale gate."""
+    return dict(rot=180.0, lnscale=tuple(gate["lnscale"]))
+
+
+def two_stage_map(M, ph, alt, h_hyp, hfov, gm, ce, cn, search, pitch, roll, gate, sign, thr=None, gate1=None):
+    """Stage 1 at (ce, cn) +- search with heading h_hyp; stage 2 (if stage 1 passes gate1, and reaches thr
     when thr is given) at the stage-1 position +- CONFIRM_R with the corrected heading and C16's gate.
     Returns dict(r1, g1, h1, r2, g2, h2); r* are register_raw results (or None), g* gated inlier counts."""
     out = dict(r1=None, g1=0, h1=None, r2=None, g2=0, h2=None)
@@ -69,7 +74,7 @@ def two_stage_map(M, ph, alt, h_hyp, hfov, gm, ce, cn, search, pitch, roll, gate
     out["r1"] = r1
     if r1 is None:
         return out
-    g1 = c16.gated(r1[2], r1[3], r1[4], wide_gate(gate))
+    g1 = c16.gated(r1[2], r1[3], r1[4], gate1 if gate1 is not None else wide_gate(gate))
     out["g1"] = g1
     if g1 == 0 or (thr is not None and g1 < thr):
         return out
@@ -104,17 +109,17 @@ def pair_raw(M, photo_k, alt_k, head_k, photo_j, alt_j, head_j, hfov, pitch_k, r
     return (u - c) * gsd, -(v - c) * gsd, int(inl.sum()), rot, s
 
 
-def two_stage_pair(M, k_args, j_args, h_hyp, hfov, sign, thr=None):
+def two_stage_pair(M, k_args, j_args, h_hyp, hfov, sign, thr=None, gate1=None):
     """Photo-to-photo two-stage check. k_args = (photo, alt, pitch, roll) of the photo without heading;
     j_args = (photo, alt, head, pitch, roll) of the training photo. Stage 1 gate: C15's fallback gate widened by
-    15 deg (rot 30, scale 0.85-1.18); stage 2: C15's fallback gate (rot 15) at the corrected heading."""
+    tau (amendment 1; gate1); stage 2: C15's fallback gate (rot 15) at the corrected heading."""
     pk_, ak, tk, rk = k_args; pj, aj, hj, tj, rj = j_args
     out = dict(r1=None, g1=0, h1=None, r2=None, g2=0, h2=None)
     r1 = pair_raw(M, pk_, ak, h_hyp, pj, aj, hj, hfov, tk, rk, tj, rj)
     out["r1"] = r1
     if r1 is None:
         return out
-    g1 = c16.gated(r1[2], r1[3], r1[4], wide_gate(c16.OLD_GATE))
+    g1 = c16.gated(r1[2], r1[3], r1[4], gate1 if gate1 is not None else wide_gate(c16.OLD_GATE))
     out["g1"] = g1
     if g1 == 0 or (thr is not None and g1 < thr):
         return out
@@ -131,6 +136,14 @@ def two_stage_pair(M, k_args, j_args, h_hyp, hfov, sign, thr=None):
 def stat(res):
     """Null statistic of one two-stage check: the smaller of the two gated counts (0 if stage 2 never ran)."""
     return int(min(res["g1"], res["g2"])) if res["r2"] is not None else 0
+
+
+def stat_raw(r1, r2, gate1, gate2):
+    """The same statistic recomputed from raw development records for a given stage-1 gate (amendment 1)."""
+    if r1 is None or r2 is None:
+        return 0
+    g1 = c16.gated(r1[2], r1[3], r1[4], gate1)
+    return 0 if g1 == 0 else int(min(g1, c16.gated(r2[2], r2[3], r2[4], gate2)))
 
 
 def load_rot(FL, mu, W):

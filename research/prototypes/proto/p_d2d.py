@@ -139,7 +139,7 @@ for r in unv:
     else:
         out.append((k, r[2], r[2], 0, 0, -1))
     print(k, "map-stage err %.0f" % r[2], "-> d2d" if best else "-> no d2d", ("err %.1f inl %d via %d" % (out[-1][2], best[2], best[0])) if best else "", flush=True)
-out = np.array(out, float)
+out = np.array(out, float).reshape(-1, 6)                     # (no unverified photos: empty, still 2-D)
 res = dict(split=split, run=run_npy, null_n=int(len(null)), null_max=int(null.max()), thr=thr, n_unverified=int(len(unv)),
            n_d2d=int(out[:, 3].sum()), err_d2d=[float(x) for x in out[out[:, 3] == 1, 2]],
            before_r100=float(np.mean(rows_run[:, 2] < 100)), seconds=time.time() - t0)

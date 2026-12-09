@@ -64,7 +64,24 @@ for fl, f in P["flights"].items():
     for j, w in (("1", "One"), ("2", "Two"), ("3", "Three")):
         m(f"vHRank{t}{w}", pct(f["hrank"][f"top{j}_within_tau"]))
 
+X = json.load(open("c17_explore.json")) if os.path.exists("c17_explore.json") else {}
+CLS = {"not_in_peaks": "NotPk", "heading_crowded": "Crowd", "wrong_heading": "WrongH", "stage1_failed": "StOne", "stage2_failed": "StTwo", "other": "Other"}
+for key, v in X.items():
+    fl, sp = key.split("_"); tag = FLN[fl] + SPN[sp]
+    m(f"vHX{tag}Lost", v["lost"])
+    for c, w in CLS.items():
+        m(f"vHX{tag}{w}", v["classes"].get(c, 0))
+    m(f"vHX{tag}RightSixteen", pct(v["right_place_in_c16_list"])); m(f"vHX{tag}RightPeaks", pct(v["right_place_in_c17_peaks"]))
+    m(f"vHX{tag}RightTried", pct(v["right_place_in_c17_tried"])); m(f"vHX{tag}Places", f"{v['distinct_places_per_pass_c17']:.1f}")
+    opp = [h for p in v["photos"] if p["cls"] == "wrong_heading" for h in p["hyp_err_tried"] if h >= 135]
+    m(f"vHX{tag}Opp", len({p["k"] for p in v["photos"] if p["cls"] == "wrong_heading" and max(p["hyp_err_tried"]) >= 135}))
+    big = [p for p in v["photos"] if p["best_raw_inliers_right"] >= 100]
+    m(f"vHX{tag}Big", len(big))
+    if big:
+        m(f"vHX{tag}BigInlLo", min(p["best_raw_inliers_right"] for p in big)); m(f"vHX{tag}BigInlHi", max(p["best_raw_inliers_right"] for p in big))
+        m(f"vHX{tag}BigRotLo", f"{min(abs(p['best_rot_right']) for p in big):.0f}"); m(f"vHX{tag}BigRotHi", f"{max(abs(p['best_rot_right']) for p in big):.0f}")
+
 OUT = os.environ.get("OUT", "/home/user/Ngramchecker/research/paper/data")
 open(f"{OUT}/v2_c17.tex", "w").write("\n".join(lines) + "\n")
-json.dump(dict(results=R, params=P), open(f"{OUT}/v2_c17.json", "w"), indent=1)
+json.dump(dict(results=R, params=P, explore=X), open(f"{OUT}/v2_c17.json", "w"), indent=1)
 print("\n".join(lines))

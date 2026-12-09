@@ -95,7 +95,8 @@ else:
     P = gt[0] + rng.normal(0, 30.0, (NP, 2))
 TRACK_BIAS = os.environ.get("TRACK_BIAS", "1") == "1"
 LOST_N = int(os.environ.get("LOST_N", "0"))        # C8-gated AMCL only after LOST_N photos in a row without a fix (0: always)
-REANCHOR = os.environ.get("REANCHOR", "0") == "1"  # re-seed around a verified local fix that lands far from the particle cloud
+REANCHOR = os.environ.get("REANCHOR", "0") == "1"
+SKIP_SAME = os.environ.get("SKIP_SAME", "0") == "1"   # skip the same-area test photos (k % 5 == 2): labels free of them  # re-seed around a verified local fix that lands far from the particle cloud
 TH = rng.normal(0, np.radians(1.0), NP); SC = 1 + rng.normal(0, 0.04, NP)
 logw = np.zeros(NP)
 H_max = math.log(grid.Nn * grid.Ne)
@@ -135,6 +136,9 @@ for k in range(T):
         c_, s_ = np.cos(r), np.sin(r)
         P[:, 0] += s * (c_ * d[0] - s_ * d[1]); P[:, 1] += s * (s_ * d[0] + c_ * d[1])
         P += rng.normal(0, xy, P.shape); P = np.clip(P, lo, hi)
+    if SKIP_SAME and k % 5 == 2:                       # same-area test photo: never looked at (motion prediction only)
+        w = np.exp(logw); w /= w.sum(); est[k], spread[k] = estimate(P, w)
+        continue
     S = sim[k]
     Hs, post = U.softmax_entropy(S, BETA)
     conf[k] = 1 - Hs / H_max

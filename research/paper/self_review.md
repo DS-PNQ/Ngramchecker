@@ -242,3 +242,17 @@ results, so flight 03 is a development set.
   register correctly with 9–39 inliers; no wrong place exceeded 8) on a new
   flight.
 - Re-run C16 on GPUs to see whether it is steadier than C15 across hardware.
+
+## Round 4: external critique (methodology and experiments)
+
+| Point | Verdict | Action |
+|---|---|---|
+| Logged yaw/attitude makes the problem 2-DoF, unlike ContinuLoc's 4-DoF; magnetometers are disturbed under jamming | valid | limitation strengthened |
+| 24 known-position calibration photos; flights 06 and 10 dropped (selection bias) | valid (5 of UAV-VisLoc's 11 flights were downloaded) | limitation strengthened |
+| VIO simulated from the true track, never fails | valid (2–4% scale bias, 2% noise, 0.5°/photo heading walk, no dropouts) | limitation made explicit |
+| Self-labels come from a filter that passed through test photos | checked by experiment. The filter is causal, so cross-area labels cannot depend on test photos. Same-area: the flight 04 filter was re-run without looking at any test photo (`qL.sh`); single photos 93.9% (map) and 100% (fallback), against 93.2% and 100% | added to Section 7 |
+| Same-area 100% relies on overlapping training photos | valid, already disclosed | unchanged |
+| Stand-in test sets; flight 04 not blind for C16 | valid, already disclosed | unchanged |
+| Conformal exchangeability violated (fixes on easy terrain, recovery on hard; sequential calibration) | valid | limitation sharpened |
+| C16's tail model never fitted; gain from top-10; Bonferroni p_adj = 0.124 | valid, already reported | p_adj stated |
+| C12 and C13 not in the final system; paper reads as a development log | valid | new limitation |

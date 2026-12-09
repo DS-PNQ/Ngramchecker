@@ -28,7 +28,7 @@ lever = U.lever_offset(head, cal["fwd"], cal["right"])
 test = np.arange(2, T, 5) if split == "same" else np.arange(int(0.8 * T), T)
 train = np.setdiff1d(np.arange(T), test)
 
-z = np.load("cache/p_v2_cold_s0.npz" if FL == "03" else f"cache/p_v2_{FL}_cold_s0_tb2.npz")
+z = np.load(os.environ.get("RUN_NPZ") or ("cache/p_v2_cold_s0.npz" if FL == "03" else f"cache/p_v2_{FL}_cold_s0_tb2.npz"))
 fk, fp = z["fix_k"], z["fix_pos"]
 use = np.isin(fk, train)
 lab_k = fk[use]; lab_nadir = fp[use] + lever[lab_k]           # labelled training photos: nadir position from the fix

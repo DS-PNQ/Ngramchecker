@@ -7,6 +7,7 @@ clockwise from north.  Images are RGB uint8 HxWx3.
 import io
 import math
 import os
+import random
 import threading
 import time
 import concurrent.futures as cf
@@ -720,7 +721,13 @@ class HttpRangeFile(io.RawIOBase):
             r = self.s.get(url, headers={"Range": "bytes=0-0"}, timeout=60, stream=True)
             r.raise_for_status()
             if r.status_code != 206 or "Content-Range" not in r.headers:
-                raise IOError("server does not support HTTP range requests")
+                body = r.raw.read(4000).decode("utf8", "ignore") if "html" in r.headers.get("Content-Type", "") else ""
+                if "Quota exceeded" in body or "quota" in body.lower():
+                    raise IOError("Google Drive: 'Quota exceeded' for this file. Google limits how often a shared file can be "
+                                  "downloaded; the limit resets within about a day. Retry later, use your own copy of the "
+                                  "file (its own quota), or attach the data as a Kaggle dataset.")
+                raise IOError(f"server does not support HTTP range requests (HTTP {r.status_code}, "
+                              f"{r.headers.get('Content-Type')})")
             size = int(r.headers["Content-Range"].split("/")[-1])
             r.close()
         self.size = size
@@ -739,16 +746,22 @@ class HttpRangeFile(io.RawIOBase):
         self.pos = {0: off, 1: self.pos + off, 2: self.size + off}[whence]
         return self.pos
 
-    def get_range(self, start, end, stream=False):
-        for attempt in range(5):
+    def get_range(self, start, end, stream=False, attempts=8):
+        """One HTTP range request, retried with backoff. Non-streamed bodies are checked for length, so a
+        connection cut mid-body is retried rather than returned short."""
+        last = None
+        for attempt in range(attempts):
             try:
-                r = self.s.get(self.url, headers={"Range": f"bytes={start}-{end}"}, timeout=120, stream=stream)
-                if r.status_code == 206:
+                r = self.s.get(self.url, headers={"Range": f"bytes={start}-{end}"}, timeout=(30, 300), stream=stream)
+                if r.status_code == 206 and (stream or len(r.content) == end - start + 1):
                     return r
-            except requests.RequestException:
-                pass
-            threading.Event().wait(2.0 * (attempt + 1))
-        raise IOError(f"range request {start}-{end} failed")
+                last = f"HTTP {r.status_code}" + ("" if r.status_code != 206 else f", {len(r.content)} of {end - start + 1} bytes")
+                r.close()
+            except requests.RequestException as e:
+                last = f"{type(e).__name__}: {e}"
+            threading.Event().wait(min(60.0, 2.0 ** attempt) + random.random())
+        raise IOError(f"range request {start}-{end} failed after {attempts} attempts (last: {last}). If this is HTTP 403/429, "
+                      "Google Drive is refusing downloads of this file for now (quota): retry later, or attach the data as a dataset.")
 
     def read(self, n=-1):
         if n is None or n < 0:
@@ -793,11 +806,13 @@ def _extract_member_remote(rf, info, dest_dir, session):
         buf = rf.get_range(info.header_offset, info.header_offset + slack + info.compress_size - 1).content
         n, m = struct.unpack("<HH", buf[26:30])
         chunks = [buf[30 + n + m:30 + n + m + info.compress_size]]
-    else:                                                   # large member: header, then one streamed request
+    else:                                                   # large member: header, then 64 MB pieces, each retried
         h = rf.get_range(info.header_offset, info.header_offset + 29).content
         n, m = struct.unpack("<HH", h[26:30])
         start = info.header_offset + 30 + n + m
-        chunks = rf.get_range(start, start + info.compress_size - 1, stream=True).iter_content(4 << 20)
+        end = start + info.compress_size - 1
+        piece = 64 << 20
+        chunks = (rf.get_range(p, min(end, p + piece - 1)).content for p in range(start, end + 1, piece))
     dec = zlib.decompressobj(-15) if info.compress_type == 8 else None
     crc, size = 0, 0
     with open(out + ".part", "wb") as f:
@@ -814,7 +829,7 @@ def _extract_member_remote(rf, info, dest_dir, session):
     return size
 
 
-def visloc_fetch(dest_dir, flight="03", source="example", workers=8):
+def visloc_fetch(dest_dir, flight="03", source="example", workers=4):
     """Download ONE UAV-VisLoc flight (its satellite map, CSV and drone images) plus the coordinate
     table from the authors' Google Drive zip.  Only that flight's bytes are transferred: the zip
     index is read with HTTP range requests and each member is streamed and CRC-checked."""

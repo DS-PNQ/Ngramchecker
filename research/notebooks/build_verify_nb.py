@@ -34,9 +34,19 @@ the C15 numbers in `research/paper/main.pdf`. It then compares every headline nu
 Rough run times on 2×T4: `quick` about 1.5–3 h, `full` about 5–8 h (timings are printed per step). Every
 step skips itself if its outputs exist, so after a session restart you can re-run all cells and it resumes.
 
-**Data.** If a Kaggle dataset with UAV-VisLoc flight folders (`03/03.csv`, `04/04.csv`, …) is attached, it is used.
-Otherwise each flight is fetched from the authors' Google Drive archive by HTTP range requests (only that flight's
-bytes, about 2 GB each). If Google Drive refuses (quota), attach the data as a Kaggle dataset instead.
+**Data.** UAV-VisLoc is distributed through the authors' Google Drive
+([github.com/IntelliSensing/UAV-VisLoc](https://github.com/IntelliSensing/UAV-VisLoc)). The notebook takes the first
+of these that works:
+
+1. **An attached Kaggle dataset** containing the flight folders (`04/04.csv`, `04/drone/`, `04/satellite04.tif`; and
+   `03/…` for `full` mode), anywhere under `/kaggle/input`. This is the most reliable route. To make one, download the
+   archive in a browser, upload just the `03` and `04` folders as a private Kaggle dataset (about 5 GB), then "Add Input".
+2. **Your own copy on Google Drive.** Google limits how often a shared file can be downloaded ("Quota exceeded"), and a
+   copy has its own quota. Open the archive's link from the UAV-VisLoc GitHub page, "Make a copy" in your Drive (the
+   full archive is 16.4 GB; flight 03 alone is in the 2 GB example archive), share the copy as "anyone with the link",
+   and paste its file ID into `MY_GDRIVE_IDS` below.
+3. **The authors' files**, fetched by HTTP range requests (only the needed flight, about 2–3 GB). This fails while
+   Google's quota for the file is exhausted; it resets within about a day.
 
 **What "match" means.** The paper's runs were on CPU; here LightGlue and DINOv2 run on GPU in fp32. Tiny float
 differences can flip a registration that sits right at the inlier threshold, so results are compared with a tolerance
@@ -60,6 +70,10 @@ INSTALL = os.environ.get("VERIFY_INSTALL", "1") == "1"  # pip install the versio
 CLONE = os.environ.get("VERIFY_CLONE", "1") == "1"
 LEAK_LIMIT = int(os.environ.get("VERIFY_LEAK_LIMIT", "0"))   # >0: leakage test on the first N test photos per split only
 DATA_SEARCH = ["/kaggle/input"] + [p for p in os.environ.get("VERIFY_DATA", "").split(":") if p]
+# Google Drive file IDs of YOUR OWN copies of the UAV-VisLoc archives (each copy has its own download quota).
+# Leave empty to use the authors' files. "full" = UAV_VisLoc_dataset.zip (flights 01-11, needed for flight 04),
+# "example" = UAV_VisLoc_example.zip (flight 03 only). Share your copy as "anyone with the link".
+MY_GDRIVE_IDS = {"full": "", "example": ""}
 print(MODE, WORK)
 """)
 
@@ -97,7 +111,7 @@ print("commit", COMMIT)
 
 code(r"""
 # ---- data: attached Kaggle dataset if present, else the authors' Google Drive archive ----
-import glob
+import glob, time
 sys.path.insert(0, os.path.join(WORK, "nbdev"))
 import uavloc_utils as U
 LAYOUT = {"03": ("visloc", "example"), "04": ("visloc_full", "full")}    # proto/fine.py ROOTS: 03 -> ../visloc, 04 -> ../visloc_full
@@ -110,7 +124,9 @@ def get_flight(fl):
         return dst
     os.makedirs(root, exist_ok=True)
     for base in DATA_SEARCH:
-        hits = glob.glob(os.path.join(base, "**", fl, f"{fl}.csv"), recursive=True)
+        hits = glob.glob(os.path.join(base, "**", fl, f"{fl}.csv"), recursive=True) or \
+               [h for h in glob.glob(os.path.join(base, "**", f"{fl}.csv"), recursive=True)
+                if os.path.isdir(os.path.join(os.path.dirname(h), "drone"))]   # dataset uploaded without the flight folder
         if hits:
             src = os.path.dirname(hits[0])
             os.symlink(src, dst)
@@ -119,8 +135,22 @@ def get_flight(fl):
                     os.symlink(f, os.path.join(root, os.path.basename(f)))
             print(f"flight {fl}: attached data {src}")
             return dst
-    U.visloc_fetch(root, flight=fl, source=LAYOUT[fl][1])
-    return dst
+    src_name = LAYOUT[fl][1]
+    if MY_GDRIVE_IDS.get(src_name):
+        U.VISLOC_GDRIVE[src_name] = MY_GDRIVE_IDS[src_name]
+    for attempt in range(3):           # files already complete are skipped, so a retry resumes
+        try:
+            U.visloc_fetch(root, flight=fl, source=src_name)
+            return dst
+        except IOError as e:
+            print(f"fetch attempt {attempt + 1} failed: {e}")
+            if "Quota exceeded" in str(e):
+                break
+            time.sleep(60)
+    raise RuntimeError(f"Could not download flight {fl}. Options: (1) re-run this cell later (Google's per-file quota "
+                       "resets within about a day; files already downloaded are kept while the session lasts); "
+                       "(2) in Google Drive, 'Make a copy' of the archive (see the first markdown cell), share it, and put its "
+                       "file ID in MY_GDRIVE_IDS; (3) attach a Kaggle dataset with the flight folders (see the first markdown cell).")
 
 
 FLIGHTS = ["04"] + (["03"] if MODE == "full" else [])

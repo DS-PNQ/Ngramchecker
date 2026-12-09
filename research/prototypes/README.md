@@ -36,6 +36,12 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | collect the frozen-design rerun | `python collect_frz.py` | `../../paper/data/v2_frz.tex`, `v2_frz.json` |
 | collect flight 04 for the paper | `python collect_fl04.py` | `../../paper/data/v2_fl04.tex`, `v2_fl04.json` |
 
+To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
+on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`
+mode, flight 03 as well in `full` mode), compares every headline number with the paper, and runs a leakage test that
+corrupts every GPS position and checks that no single-photo decision changes. `UAV_DEVICE=cuda` (with `UAV_FP32=1`) moves
+LightGlue and DINOv2 to the GPU; without it everything runs on CPU exactly as before.
+
 `qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04. Then, from `research/paper`, run
 `python figures/make_v2_tables.py` and `python figures/make_v2_figures.py`.
 

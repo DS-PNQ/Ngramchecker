@@ -315,13 +315,13 @@ class DinoDescriptor:
         import timm
         import torch
         self.torch = torch
-        self.device = torch.device(device)
+        self.device = torch.device(os.environ.get("UAV_DEVICE", device))   # UAV_DEVICE=cuda: verification notebook
         self.img_px = img_px
         self.pool = pool
         if model is None:
             model = timm.create_model(model_name, pretrained=True, num_classes=0, dynamic_img_size=True)
         self.model = model.eval().to(self.device)
-        self.half = self.device.type == "cuda"
+        self.half = self.device.type == "cuda" and os.environ.get("UAV_FP32", "0") != "1"
         if self.half:
             self.model.half()
         self.n_prefix = getattr(self.model, "num_prefix_tokens", 1)

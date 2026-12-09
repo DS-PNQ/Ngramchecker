@@ -54,6 +54,9 @@ if split == "same":
 else:
     test = np.arange(int(0.8 * T), T)
 train = np.setdiff1d(np.arange(T), test)
+LIMIT = int(os.environ.get("LIMIT", "0"))                    # >0: only the first LIMIT test photos (smoke tests)
+if LIMIT:
+    test = test[:LIMIT]
 
 info = {}
 if adapt == "self":

@@ -1369,6 +1369,14 @@ median error of 13.7 m.
 - [`paper/main.pdf`](paper/main.pdf) and its sources. The C15 tables and
   figures are generated from [`paper/data/v2_results.json`](paper/data/v2_results.json)
   by `paper/figures/make_v2_tables.py` and `paper/figures/make_v2_figures.py`.
+- [`notebooks/uav_c15_verify_kaggle.ipynb`](notebooks/uav_c15_verify_kaggle.ipynb):
+  independent verification on Kaggle (2×T4). It re-runs the exact prototype
+  scripts from a clean checkout and compares every headline number with the
+  paper, with tolerances.
+  - `quick` mode (about 1.5–3 h): held-out flight 04 and the leakage test.
+  - `full` mode (about 5–8 h): also flight 03, final and frozen designs.
+  - The leakage test replaces every photo's GPS position with a wrong one and
+    checks that no single-photo decision changes.
 - [`notebooks/uav_v2_verified_kaggle_t4x2.ipynb`](notebooks/uav_v2_verified_kaggle_t4x2.ipynb):
   C15 at full scale on Kaggle (2×T4, ViT-B on a 40 m grid, 4,000 particles,
   four seeds, flights 03 and 01), with the null study, the held-out precision,

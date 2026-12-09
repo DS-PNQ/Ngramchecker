@@ -36,7 +36,8 @@ class Matcher:
         from transformers import AutoImageProcessor, AutoModelForKeypointMatching
         mid = {"lightglue": "ETH-CVG/lightglue_superpoint", "eloftr": "zju-community/efficientloftr"}[name]
         self.proc = AutoImageProcessor.from_pretrained(mid)
-        self.model = AutoModelForKeypointMatching.from_pretrained(mid).eval()
+        self.device = torch.device(os.environ.get("UAV_DEVICE", "cpu"))   # UAV_DEVICE=cuda: verification notebook
+        self.model = AutoModelForKeypointMatching.from_pretrained(mid).eval().to(self.device)
         self.px = px
         self.name = name
 
@@ -46,11 +47,11 @@ class Matcher:
         from PIL import Image
         ia, ib = Image.fromarray(a), Image.fromarray(b)
         inp = self.proc([[ia, ib]], return_tensors="pt", size={"height": self.px, "width": self.px})
-        out = self.model(**inp)
+        out = self.model(**{k: v.to(self.device) for k, v in inp.items()})
         res = self.proc.post_process_keypoint_matching(out, [[(a.shape[0], a.shape[1]), (b.shape[0], b.shape[1])]],
                                                        threshold=thr)[0]
-        return res["keypoints0"].numpy().astype(np.float32), res["keypoints1"].numpy().astype(np.float32), \
-            res["matching_scores"].numpy()
+        return res["keypoints0"].cpu().numpy().astype(np.float32), res["keypoints1"].cpu().numpy().astype(np.float32), \
+            res["matching_scores"].cpu().numpy()
 
 
 def register(matcher, photo, alt, heading, hfov, gmap, e_hat, n_hat, search_m=150.0, foot_m=480.0,

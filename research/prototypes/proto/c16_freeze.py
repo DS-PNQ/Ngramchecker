@@ -65,9 +65,9 @@ for fl in flights:
         checks[str(int(r))] = check(vp, 0.01, "exp")
     vd = [(idx[x["k"]], c16.gated(x["inl"], x["rot"], x["scale"], c16.OLD_GATE)) for x in R if x["kind"] == "d2d_null"]
     checks["d2d"] = check(vd, 0.01, "exp")
-    # pre-registered switch: a held-out exceedance above 0.03 at a 0.01 point threshold -> Pareto tail for this flight
+    # pre-registered switch (amendment 2): a held-out exceedance above 0.03 at a 0.01 point threshold -> C15's rule
     bad = any(c is not None and c["exceed"] > 0.03 for v in checks.values() for c in v)
-    model = "pareto" if bad else "exp"
+    model = "c15_rule" if bad else "exp"
     f.update(calibration_check=checks, tail_model=model, thr={}, tail={}, old_rule={}, pos_accept={})
     for r in PASSES:
         nul = [x for x in R if x["kind"] == "null" and x["r"] == r]

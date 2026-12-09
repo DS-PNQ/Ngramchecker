@@ -83,6 +83,15 @@ that case, that threshold falls back to C15's rule, `max(40, 2 × the largest ga
 null. This is the conservative choice: it can only make that threshold stricter than the floor of 30. The
 fallback-null threshold is handled the same way.
 
+### Amendment 2
+
+Added on 2026-12-09, also before any development record was collected.
+
+A synthetic test of the Pareto switch (rule 4: 10 passes in 240 with counts 9–40) gave a threshold of 2144 inliers,
+against 89 for the exponential tail. With a lower-bounded Pareto index below 1, extrapolated to 5·10⁻⁴, the switch
+would accept nothing, so it is not a usable fallback. Rule 4 is therefore changed: if the held-out check fails for a
+flight, that flight's thresholds use C15's rule on the C16 null (as in amendment 1), instead of a Pareto tail.
+
 ## Development data
 
 These are ground-truth-free and use no test photos.

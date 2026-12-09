@@ -66,6 +66,8 @@ def tail_threshold(null_vals, alpha_reg, pooled_excess=None, model="exp", floor=
     a Pareto tail with a 95% lower bound on its index. Fewer than 5 passes: the tail shape comes from pooled_excess."""
     x = np.asarray(null_vals, float); n = len(x); pas = x[x > 0]; m = len(pas)
     p_u = 1.0 if m == n else float(stats.beta.ppf(0.95, m + 1, n - m))
+    if model == "c15_rule":                     # amendment 2: tail model failed its held-out check
+        return int(max(40, 2 * (x.max() if n else 0))), dict(n=n, m=m, p_u=p_u, model=model, shape=None, pooled=False)
     if p_u <= alpha_reg:
         return floor, dict(n=n, m=m, p_u=p_u, model=model, shape=None, pooled=False)
     tail = pas if m >= 5 else np.asarray(pooled_excess if pooled_excess is not None else [], float)

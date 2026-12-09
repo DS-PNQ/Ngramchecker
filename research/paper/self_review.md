@@ -121,7 +121,7 @@ was not explained in the introduction.
 | Fixed thresholds accept more false peaks the larger the window (30–100%) | Fig. 2 and Section 6.1: 30–41% at 0.5 km, 99–100% at 4–8 km | supported |
 | The conformal gate keeps false acceptance close to nominal from 0.5 to 7 km | Table 3: 1.3–8.1% at α = 0.05 (reduced scale) | supported after weakening from "matches the nominal rate at every size" |
 | A self-trained adapter matches a ground-truth one | Table 4: 50 m and 74% against 51 m and 73% (flight 03) | supported |
-| The registration null reached at most 22 inliers, against a median of 244 at right places | Section 6.5 null study and held-out photos | supported |
+| ~~The registration null reached at most 22 inliers~~ (round 3: that window partly contained the true place). Now: no place clear of the true one passed the gate, against a median of 244 inliers at right places | Sections 6.5 and 6.6, `c15_null_overlap.json` | supported (corrected in round 3) |
 | Every photo within 100 m in all four seeds, median 5.9 m (flight 03) | Table 6, four seeds | supported, now labelled as the development flight; the frozen design reaches 92.3% |
 | Single photos: 100% on both stand-ins, against 99.33% and 98.00% | Table 8; the gap is within noise, as the paper states | supported, framed as a match |
 | Median 5–8× smaller than ContinuLoc before GIM | 4.5–5.7 m against 30.98–36.30 m | supported; no GIM medians exist, as the paper states |

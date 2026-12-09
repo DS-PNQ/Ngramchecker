@@ -1156,7 +1156,8 @@ re-localizes only at verified places.
   transform with even 8 inliers at ±150 m or ±280 m, so the threshold there is
   the floor of 40 inliers. At ±200 m, 1 of 96 did, with
   22 inliers, so every search wider than ±150 m uses
-  44. Right places give a median of 244. On
+  44. That window still held part of the true place, as section
+  13c shows. Right places give a median of 244. On
   61 held-out photos, 59 registered, with errors against the
   logged GPS of 5.1 m median, 12.0 m at the 90th percentile and
   15.4 m at most.

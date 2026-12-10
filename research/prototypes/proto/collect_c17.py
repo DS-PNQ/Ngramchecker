@@ -34,6 +34,7 @@ for key, res in R.items():
             v = s["vs_continuloc"]
             m(f"{t}ClDiff", f"{100 * v['diff']:+.1f}"); m(f"{t}ClTwoSe", f"{100 * v['two_se']:.1f}"); m(f"{t}ClVerdict", v["verdict"])
     t = f"vH{tag}"
+    m(f"{t}RegRatio", f"{res['c17']['registrations_map'] / res['c16']['registrations_map']:.1f}")
     m(f"{t}B", res["c17_only"]); m(f"{t}C", res["c16_only"]); m(f"{t}P", pval(res["mcnemar_p"]))
     m(f"{t}Diff", f"{100 * res['diff']:+.1f}")
     m(f"{t}Lo", f"{100 * res['diff_ci95'][0]:+.1f}"); m(f"{t}Hi", f"{100 * res['diff_ci95'][1]:+.1f}")
@@ -42,6 +43,7 @@ for key, res in R.items():
     m(f"{t}HdN", h["n"]); m(f"{t}HdMed", deg(h["median"])); m(f"{t}HdPns", deg(h["p95"])); m(f"{t}HdMax", deg(h["max"]))
     m(f"{t}HdFive", pct(h["within5"])); m(f"{t}HdTop", pct(res["heading_top1_within15"]))
 
+m("vHAccTotal", sum(round(r["c17"]["accepted"] * r["c17"]["n"]) for r in R.values())); m("vHNTotal", sum(r["c17"]["n"] for r in R.values()))
 m("vHSign", "$-1$" if P["sign"] < 0 else "$+1$"); m("vHSignN", P["sign_n"]); m("vHSignRatio", f"{P['sign_ratio_median']:.2f}")
 m("vHTau", f"{P['tau']:.0f}"); m("vHM", P["m_hyp"])
 for j, w in (("1", "One"), ("2", "Two"), ("3", "Three")):
@@ -80,8 +82,52 @@ for key, v in X.items():
     if big:
         m(f"vHX{tag}BigInlLo", min(p["best_raw_inliers_right"] for p in big)); m(f"vHX{tag}BigInlHi", max(p["best_raw_inliers_right"] for p in big))
         m(f"vHX{tag}BigRotLo", f"{min(abs(p['best_rot_right']) for p in big):.0f}"); m(f"vHX{tag}BigRotHi", f"{max(abs(p['best_rot_right']) for p in big):.0f}")
+        rl, rh = (f"{f(abs(p['best_rot_right']) for p in big):.0f}" for f in (min, max))
+        il, ih = (str(f(p["best_raw_inliers_right"] for p in big)) for f in (min, max))
+        m(f"vHX{tag}BigRot", rl if rl == rh else f"{rl}--{rh}"); m(f"vHX{tag}BigInl", il if il == ih else f"{il}--{ih}")
+
+# Per-photo details (run from proto/c17, next to per_photo/ and ../c16/per_photo/): heading error of correctly placed
+# photos, and every false accept with C16's result on the same photo.
+import numpy as np
+
+
+def final(single, d2d, ncol):
+    a = np.load(single); err = a[:, 2].copy(); acc = a[:, 3] == 1; via = np.where(acc, 1, 0)
+    herr = a[:, 8].copy() if a.shape[1] > 8 else None
+    for row in np.load(d2d).reshape(-1, ncol):
+        i = a[:, 0] == row[0]; err[i] = row[2]
+        if row[3] == 1:
+            acc[i] = True; via[i] = 2
+            if herr is not None:
+                herr[i] = row[7]
+    return a, err, acc, via, herr
+
+
+FA = {}
+if os.path.isdir("per_photo"):
+    for key in R:
+        fl, sp = key.split("_"); tag = FLN[fl] + SPN[sp]
+        a7, e7, c7, v7, h7 = final(f"per_photo/p_c17_single_{key}.npy", f"per_photo/p_d2d_c17_p_c17_single_{key}_hop2.npy", 8)
+        a6, e6, c6, v6, _ = final(f"../c16/per_photo/p_c16_single_{key}.npy", f"../c16/per_photo/p_d2d_c16_p_c16_single_{key}_hop2.npy", 6)
+        ok = c7 & (e7 < 100); hk = np.abs(h7[ok])
+        m(f"vH{tag}HdMedOk", deg(float(np.median(hk)) if ok.any() else None)); m(f"vH{tag}HdMaxOk", deg(float(hk.max()) if ok.any() else None))
+        for via, w in ((1, "Map"), (2, "Fb")):
+            s = ok & (v7 == via)
+            m(f"vH{tag}HdMed{w}", deg(float(np.median(np.abs(h7[s]))) if s.any() else None))
+        fa = []
+        for i in np.where(c7 & (e7 >= 100))[0]:
+            j = int(np.where(a6[:, 0] == a7[i, 0])[0][0])
+            fa.append(dict(k=int(a7[i, 0]), err=float(e7[i]), via="map" if v7[i] == 1 else "fallback", score=float(a7[i, 5]) if v7[i] == 1 else None,
+                           radius=float(a7[i, 6]), herr=float(h7[i]), c16_err=float(e6[j]), c16_acc=bool(c6[j]),
+                           c16_inliers=float(a6[j, 5]) if v6[j] == 1 else None))
+        FA[key] = fa
+        if len(fa) == 1:
+            f = fa[0]
+            m(f"vHFa{tag}K", f["k"]); m(f"vHFa{tag}Err", f"{f['err']:.0f}"); m(f"vHFa{tag}Hd", f"{abs(f['herr']):.0f}")
+            m(f"vHFa{tag}Score", "--" if f["score"] is None else f"{f['score']:.0f}"); m(f"vHFa{tag}Rad", f"{f['radius']:.0f}")
+            m(f"vHFa{tag}SixErr", f"{f['c16_err']:.0f}"); m(f"vHFa{tag}SixInl", "--" if f["c16_inliers"] is None else f"{f['c16_inliers']:.0f}")
 
 OUT = os.environ.get("OUT", "/home/user/Ngramchecker/research/paper/data")
 open(f"{OUT}/v2_c17.tex", "w").write("\n".join(lines) + "\n")
-json.dump(dict(results=R, params=P, explore=X), open(f"{OUT}/v2_c17.json", "w"), indent=1)
+json.dump(dict(results=R, params=P, explore=X, false_accepts=FA), open(f"{OUT}/v2_c17.json", "w"), indent=1)
 print("\n".join(lines))

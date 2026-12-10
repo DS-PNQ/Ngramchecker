@@ -29,7 +29,7 @@ for fl, d in D.items():
 
 for key, res in R.items():
     if key in ("H1", "H2"):
-        m(f"vP{key}", "holds" if res else "fails"); continue
+        m("vPH" + {"H1": "One", "H2": "Two"}[key], "holds" if res else "fails"); continue
     fl, sp = key.split("_"); tag = FLN[fl] + SPN[sp]
     s = res["c19"]; t = f"vP{tag}"
     m(f"{t}Rh", pct(s["r100"])); m(f"{t}Rq", pct(s["r25"])); m(f"{t}Mas", "--" if s["median_at_success"] is None else f"{s['median_at_success']:.1f}")
@@ -51,6 +51,6 @@ for key, res in R.items():
         m(f"{t}ClDiff", f"{100 * v['diff']:+.1f}"); m(f"{t}ClTwoSe", f"{100 * v['two_se']:.1f}"); m(f"{t}ClVerdict", v["verdict"])
 
 OUT = os.environ.get("OUT", "/home/user/Ngramchecker/research/paper/data")
-open(f"{OUT}/v2_c19.tex", "w").write("\\n".join(lines) + "\\n")
+open(f"{OUT}/v2_c19.tex", "w").write("\n".join(lines) + "\n")
 json.dump(dict(dev=D, results=R), open(f"{OUT}/v2_c19.json", "w"), indent=1)
-print("\\n".join(lines))
+print("\n".join(lines))

@@ -1795,3 +1795,55 @@ descriptor remain untested (see [`lacuna_next_directions.md`](lacuna_next_direct
   per-photo results.
 - **Paper.** Section on C18 in the method and the results, Table on C18, and
   the Lean appendix.
+
+## 16. C19: a coarse heading prior (pre-registered)
+
+Pre-registration: [`prereg_c19.md`](prereg_c19.md), committed before any C19
+record was collected.
+
+### 16a. What changed
+
+C17 searched all 12 headings. C19 simulates a disturbed compass: prior =
+logged yaw + mount offset + e, e uniform in [−30°, +30°] (seed 19, per photo).
+Only hypotheses within 45° of the prior are scored, at the map stage and in
+the fallback. Every C17 parameter, thresholds included, is kept. The window
+always keeps the hypothesis nearest the truth and never tries one 90° or more
+off (Lean: `prior_window_covers`, `prior_window_bound`, `prior_excludes_far`,
+`prior_window_span`).
+
+### 16b. Development check (retrieval only, no ground truth)
+
+| flight | ranking | right pair ranked first | right pair among 10 | right place among 10 |
+|---|---|---|---|---|
+| 04 | C17 | 18.8% | 40.0% | 68.8% |
+| 04 | C19 | 27.5% | 66.2% | 77.5% |
+| 01 | C17 | 12.5% | 40.0% | 65.0% |
+| 01 | C19 | 23.8% | 70.0% | 76.2% |
+
+### 16c. Results (single photos, final, one run)
+
+| flight | split | C16 | C17 | C19 | C19 vs C17: only C19 / only C17, p, diff [95% CI], verdict | C19 vs C16: only C19 / only C16, p, diff [95% CI], verdict | gap closed | FA |
+|---|---|---|---|---|---|---|---|---|
+| 04 | same | 100.0 | 95.3 | 98.6 | 5 / 0, 0.062, +3.4 [+0.7, +6.8], non-inferior | 0 / 2, 0.500, −1.4 [−3.4, 0.0], non-inferior | 71% | 0 |
+| 04 | cross | 89.9 | 64.9 | 72.3 | 11 / 0, 0.001, +7.4 [+3.4, +12.2], **better** | 3 / 29, <0.001, −17.6 [−24.3, −10.8], **worse** | 30% | 0 |
+| 01 | same | 74.8 | 69.3 | 72.4 | 6 / 1, 0.125, +3.1 [0.0, +6.1], non-inferior | 1 / 5, 0.219, −2.5 [−5.5, 0.0], inconclusive | 56% | 0 |
+| 01 | cross | 60.4 | 37.2 | 51.2 | 24 / 1, <0.001, +14.0 [+8.5, +19.5], **better** | 6 / 21, 0.006, −9.1 [−15.2, −3.0], **worse** | 61% | 0 |
+
+- **H1 holds**: better than C17 on both cross-area splits, not worse on
+  either same-area split.
+- **H2 fails**: worse than C16 (logged yaw) on both cross-area splits.
+- No false accept on any split. Photo 743 (C17's false accept, 172° off) is
+  gone, but the window excludes that heading by construction, so that is not
+  evidence.
+- No map registration used a hypothesis outside the window.
+- Median heading error of accepted photos: 2.5° / 2.2° (flight 04), 2.2° /
+  6.4° (flight 01; cross-area only 29% within 5°, cause not analysed).
+- Place-only retrieval at rank one, flight 04 cross-area: C19 39.9%, C16
+  47.3%. The cross-area loss to the logged yaw sits in retrieval.
+
+### 16d. What this means
+
+A heading within ±30° recovers most of the logged yaw's advantage on
+same-area photos and 30–61% on cross-area photos. The cross-area gap to the
+logged yaw stays significant. A tighter prior or a stronger retrieval
+descriptor are what remain.

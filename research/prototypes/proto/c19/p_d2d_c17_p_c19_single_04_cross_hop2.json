@@ -1,0 +1,22 @@
+{
+ "split": "cross",
+ "run": "cache/p_c19_single_04_cross.npy",
+ "thr": 30,
+ "sign": -1.0,
+ "n_unverified": 44,
+ "n_d2d": 0,
+ "err_d2d": [],
+ "herr_d2d": [],
+ "before_r100": 0.722972972972973,
+ "registrations": 204,
+ "seconds": 608.9810054302216,
+ "after_r100": 0.722972972972973,
+ "after_median": 13.375406156221755,
+ "after_mas": 10.001007355759832,
+ "after_r25": 0.6959459459459459,
+ "after_r10": 0.3581081081081081,
+ "prior": true,
+ "hops": 2,
+ "n_propagated": 5,
+ "n_prop_tried": 9
+}

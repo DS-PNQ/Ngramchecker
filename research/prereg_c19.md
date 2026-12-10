@@ -144,3 +144,5 @@ runs. Its output is deleted without reading the records; only the run time and t
 
   The hypothesis nearest the logged heading was in the window for all 160 photos, as `prior_window_covers` requires.
   `c19_dev_04.json` and `c19_dev_01.json` (in `prototypes/proto/c19/`) are committed before the evaluation starts.
+- 2026-12-10, ~18:20 UTC: `qQ.sh` finished (flight 04 then flight 01, no errors). `c19_compare.py 04 01`:
+  H1 holds, H2 fails. Outputs copied to `prototypes/proto/c19/` (per-photo arrays in `c19/per_photo/`).

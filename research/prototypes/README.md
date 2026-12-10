@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C19)
+# CPU prototypes (C8–C22)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -51,6 +51,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | collect C18 for the paper (run inside `c18/`, next to `per_photo/`) | `python ../collect_c18.py` | `../../paper/data/v2_c18.tex`, `v2_c18.json` |
 | **C19** coarse heading prior (pre-registered, [`../prereg_c19.md`](../prereg_c19.md)): retrieval-only development check, no ground truth | `FL=04 python p_c19_dev.py`, `FL=01 python p_c19_dev.py` | `c19_dev_FL.json` |
 | C19: evaluation, run once (C17's scripts with `C19_PRIOR=1` and `c17_params.json`), then the comparison with C17 and C16 | `bash qQ.sh` | `p_c19_single_*.json`, `p_d2d_c17_p_c19_single_*.json`, `c19_results.json` |
+| collect C19 for the paper (run inside `c19/`) | `python ../collect_c19.py` | `../../paper/data/v2_c19.tex`, `v2_c19.json` |
+| **C20** pitch/roll errors, **C21** real frame-to-frame VO, **C22** camera self-calibration (pre-registered, [`../prereg_c20.md`](../prereg_c20.md), [`../prereg_c21.md`](../prereg_c21.md), [`../prereg_c22.md`](../prereg_c22.md)) | `bash qR.sh` | `c20_results.json`, `c21_results.json`, `c22_results.json` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`

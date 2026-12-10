@@ -355,3 +355,19 @@ results, so flight 03 is a development set.
 | C16's tail model never fitted; α = 0.01 control not established | valid, already a limitation, but the method section said "controls" and the heading said "error-controlled" | method sentence now "designed to control … not established"; section renamed "Null-calibrated verification of ten candidates" |
 | No multiplicity correction; flight 01 gain does not survive Bonferroni | valid, already in the evaluation text and limitations, but not in the abstract, contributions, intro or Table 8 | all four now state it. Adjusted p corrected from 0.124 to 0.125 (0.03125 × 4) |
 | (from the writing-standards report) photos within a flight are correlated, so per-photo McNemar is optimistic | valid | new limitation "Paired tests treat photos as independent" |
+
+## Round 8: C19 results
+
+- Claims checked against `c19_results.json`:
+  - "H1 holds": verdicts vs C17 are better / better on both cross-area splits,
+    non-inferior / non-inferior on same-area. **pass**
+  - "H2 fails": verdicts vs C16 are worse on both cross-area splits. **pass**
+  - "Photo 743 no longer a false accept": stated together with "by
+    construction, not evidence". **pass**
+  - Heading error 6.4° on flight 01 cross-area: the cause is stated as not
+    analysed; the earlier draft's mechanism was removed as unsupported. **pass**
+  - "The cross-area loss sits in retrieval": supported by place-only rank-1
+    retrieval 39.9% vs 47.3% (flight 04); flight 01 shows the same direction
+    (27.4% vs 36.0%). **pass**
+- Generator bug: `collect_c19.py` wrote literal `\n` and a macro name with a
+  digit; fixed before the macros were used.

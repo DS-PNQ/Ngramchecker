@@ -128,3 +128,19 @@ runs. Its output is deleted without reading the records; only the run time and t
 - **Not blind.** Flights 04 and 01 are not blind for this question (above). A blind test needs a new flight.
 - **Unchanged from C17.** Training photos, self-labels and the filter still use the logged yaw; pitch and roll are
   logged values; 80 development photos per flight; one seed; CPU only.
+
+## Run log (not an amendment)
+
+- 2026-12-10, 14:01 UTC, after the commit of this file: smoke test with `C19_PRIOR=1 LIMIT=1` on flight 04, same-area
+  (1 record, 1 registration-log row, 33 s, exit 0). Its output and log were deleted unread.
+- Development check (`p_c19_dev.py`, retrieval only, no ground truth), D on the 80 development photos per flight:
+
+  | flight | ranking | top 1 right | right pair among the 10 | right place among the 10 |
+  |---|---|---|---|---|
+  | 04 | C17 (12 hypotheses) | 18.8% | 40.0% | 68.8% |
+  | 04 | C19 (window) | 27.5% | 66.2% | 77.5% |
+  | 01 | C17 (12 hypotheses) | 12.5% | 40.0% | 65.0% |
+  | 01 | C19 (window) | 23.8% | 70.0% | 76.2% |
+
+  The hypothesis nearest the logged heading was in the window for all 160 photos, as `prior_window_covers` requires.
+  `c19_dev_04.json` and `c19_dev_01.json` (in `prototypes/proto/c19/`) are committed before the evaluation starts.

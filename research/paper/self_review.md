@@ -260,7 +260,7 @@ results, so flight 03 is a development set.
 | Same-area 100% relies on overlapping training photos | valid, already disclosed | unchanged |
 | Stand-in test sets; flight 04 not blind for C16 | valid, already disclosed | unchanged |
 | Conformal exchangeability violated (fixes on easy terrain, recovery on hard; sequential calibration) | valid | limitation sharpened |
-| C16's tail model never fitted; gain from top-10; Bonferroni p_adj = 0.124 | valid, already reported | p_adj stated |
+| C16's tail model never fitted; gain from top-10; Bonferroni p_adj = 0.125 (0.03125 × 4; earlier written 0.124) | valid, already reported | p_adj stated |
 | C12 and C13 not in the final system; paper reads as a development log | valid | new limitation |
 
 ## Round 5: heading search instead of the logged yaw (C17)
@@ -341,3 +341,17 @@ results, so flight 03 is a development set.
 - **Not done, and why.** Headings 30–90° off and wrong places between the two
   nulls are not sampled. A coarse heading prior and a rotation-invariant
   descriptor need their own pre-registrations.
+
+## Round 7: external critique (sensors, structure, statistics)
+
+| point | verdict | action |
+|---|---|---|
+| Yaw dependence; C17 loses 25.0 / 23.2 points cross-area; C18 did not fix the reversed false accept | valid, already reported | C19 (coarse ±30° heading prior) pre-registered and running |
+| Pitch/roll dependence | partly valid: jamming corrupts yaw (magnetometer), while pitch/roll come from gyro + gravity and stay bounded; but our pitch/roll are logged GNSS-aided values and their tolerance is unmeasured | new limitation "Attitude without the magnetometer" |
+| VIO simulated, never fails | valid, already a limitation | needs real frame-to-frame VO (not done) |
+| Calibration needs 24 positioned photos; flights 06/10 dropped (selection) | valid, already a limitation | none beyond the statement |
+| Internal labels C8–C19 hard to read | valid | Table 1 "rounds at a glance": descriptive name, scale, in final system or not |
+| Final system does not integrate C10/C12/C13 | valid, already a limitation | Table 1 makes it visible up front |
+| C16's tail model never fitted; α = 0.01 control not established | valid, already a limitation, but the method section said "controls" and the heading said "error-controlled" | method sentence now "designed to control … not established"; section renamed "Null-calibrated verification of ten candidates" |
+| No multiplicity correction; flight 01 gain does not survive Bonferroni | valid, already in the evaluation text and limitations, but not in the abstract, contributions, intro or Table 8 | all four now state it. Adjusted p corrected from 0.124 to 0.125 (0.03125 × 4) |
+| (from the writing-standards report) photos within a flight are correlated, so per-photo McNemar is optimistic | valid | new limitation "Paired tests treat photos as independent" |

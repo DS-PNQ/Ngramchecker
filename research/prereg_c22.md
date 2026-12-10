@@ -64,3 +64,6 @@ After this commit, `p_c22_selfcal.py` with `LIMIT=1` on flight 04 checks that th
 - Flights 03, 01 and 04 are not blind: their GT calibrations are known.
 
 ## Run log (not an amendment)
+
+- 2026-12-10, ~14:45 UTC, after commit f1e5382: smoke test `p_c22_selfcal.py` LIMIT=1 (flight 04) ran; output deleted
+  unread. Runs queued in `qR.sh` (lane A, after C20) at 14:45 UTC.

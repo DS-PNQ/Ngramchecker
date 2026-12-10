@@ -62,3 +62,7 @@ that the code runs. Their outputs (tagged `_lim1`) are deleted without being rea
 - Flights 04 and 01 are not blind: their C16 results are known.
 
 ## Run log (not an amendment)
+
+- 2026-12-10, ~14:40 UTC, after commit f1e5382: smoke test `p_c20_dev.py` LIMIT=1 (flight 04) and, after building
+  `cache/q04_v2_c20.npy` (part of the run, no ground truth), `p_c16_single.py` with `C20_TILT=1 LIMIT=1`; both ran,
+  outputs deleted unread. Evaluation queued in `qR.sh` (lane A) at 14:45 UTC, to start after C19 finishes.

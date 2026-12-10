@@ -59,3 +59,6 @@ After this commit, `p_c21_vo.py` with `LIMIT=3` on flight 04 checks that the cod
 - The flights are not blind: the simulated-VIO results are known.
 
 ## Run log (not an amendment)
+
+- 2026-12-10, ~14:40 UTC, after commit f1e5382: smoke test `p_c21_vo.py` LIMIT=3 (flight 04) ran; outputs deleted
+  unread. Runs queued in `qR.sh` (lane B) at 14:45 UTC, to start after C19 finishes.

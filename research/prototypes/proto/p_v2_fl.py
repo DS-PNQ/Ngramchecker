@@ -94,6 +94,10 @@ if start == "cold":
 else:
     P = gt[0] + rng.normal(0, 30.0, (NP, 2))
 TRACK_BIAS = os.environ.get("TRACK_BIAS", "1") == "1"
+VO_REAL = os.environ.get("VO_REAL", "0") == "1"   # C21 (research/prereg_c21.md): real frame-to-frame VO, cache/vo_FL.npz
+VO_DROP_SD = 30.0                                 # m per step added on a VO dropout (pre-registered)
+if VO_REAL:
+    VO = np.load(f"cache/vo_{FL}.npz"); vo_last = np.zeros(2)
 LOST_N = int(os.environ.get("LOST_N", "0"))        # C8-gated AMCL only after LOST_N photos in a row without a fix (0: always)
 REANCHOR = os.environ.get("REANCHOR", "0") == "1"
 SKIP_SAME = os.environ.get("SKIP_SAME", "0") == "1"   # skip the same-area test photos (k % 5 == 2): labels free of them  # re-seed around a verified local fix that lands far from the particle cloud
@@ -127,7 +131,12 @@ def fuse(fx):
 
 for k in range(T):
     if k > 0:
-        d = np.array([sens["vo_de"][k - 1], sens["vo_dn"][k - 1]])
+        d = np.array([sens["vo_de"][k - 1], sens["vo_dn"][k - 1]]); xy_extra = 0.0
+        if VO_REAL:        # C21: measured photo-to-photo step; on a dropout, hold the last valid step with wide noise
+            if VO["valid"][k] > 0:
+                d = np.array([VO["de"][k], VO["dn"][k]]); vo_last = d
+            else:
+                d = vo_last; xy_extra = VO_DROP_SD
         if TRACK_BIAS:     # particles carry the VIO heading drift and scale error (random walks)
             TH += rng.normal(0, np.radians(0.5), NP); SC += rng.normal(0, 0.003, NP)
             s = SC * (1 + rng.normal(0, 0.02, NP)); r = TH + np.radians(rng.normal(0, 1.0, NP)); xy = 3.0
@@ -135,7 +144,7 @@ for k in range(T):
             s = 1 + rng.normal(0, 0.04, NP); r = np.radians(rng.normal(0, 3.0, NP)); xy = 6.0
         c_, s_ = np.cos(r), np.sin(r)
         P[:, 0] += s * (c_ * d[0] - s_ * d[1]); P[:, 1] += s * (s_ * d[0] + c_ * d[1])
-        P += rng.normal(0, xy, P.shape); P = np.clip(P, lo, hi)
+        P += rng.normal(0, np.hypot(xy, xy_extra), P.shape); P = np.clip(P, lo, hi)
     if SKIP_SAME and k % 5 == 2:                       # same-area test photo: never looked at (motion prediction only)
         w = np.exp(logw); w /= w.sum(); est[k], spread[k] = estimate(P, w)
         continue

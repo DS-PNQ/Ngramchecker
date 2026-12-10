@@ -27,6 +27,10 @@ T = len(df)
 gt = U.visloc_latlon_to_en(gm, b, df["lat"], df["lon"])
 alt = df["height"].to_numpy(float); yaw = df["Phi1"].to_numpy(float)
 pitch, roll = df["Kappa"].to_numpy(float), -df["Omega"].to_numpy(float)
+C20 = os.environ.get("C20_TILT", "") == "1"                           # C20 (prereg_c20.md): test photos' pitch/roll
+if C20:                                                               # perturbed; default off
+    import c20
+    pitch, roll = c20.perturb(pitch, roll, c20.test_union(T))
 head = (yaw + cal["offset"]) % 360
 lever = U.lever_offset(head, cal["fwd"], cal["right"])
 test = np.arange(2, T, 5) if split == "same" else np.arange(int(0.8 * T), T)
@@ -36,7 +40,7 @@ z = np.load("cache/p_v2_cold_s0.npz" if FL == "03" else f"cache/p_v2_{FL}_cold_s
 fk, fp = z["fix_k"], z["fix_pos"]
 use = np.isin(fk, train)
 lab_k = fk[use]; lab_nadir = fp[use] + lever[lab_k]           # labelled training photos: nadir position from the fix
-G_raw = np.load("cache/grid_280_80.npy" if FL == "03" else f"cache/grid{FL}_280_80.npy"); Q_raw = np.load(QFILE)
+G_raw = np.load("cache/grid_280_80.npy" if FL == "03" else f"cache/grid{FL}_280_80.npy"); Q_raw = np.load(f"cache/q{FL}_v2_c20.npy" if C20 else QFILE)
 mu, W = U.fit_whitening(G_raw, 0.5); Q = U.apply_whitening(Q_raw, mu, W)
 Q = Q / np.linalg.norm(Q, axis=1, keepdims=True)
 

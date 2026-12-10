@@ -24,10 +24,14 @@ T = len(df)
 gt = U.visloc_latlon_to_en(gm, b, df["lat"], df["lon"])               # scoring only
 alt = df["height"].to_numpy(float); yaw = df["Phi1"].to_numpy(float)
 pitch, roll = df["Kappa"].to_numpy(float), -df["Omega"].to_numpy(float)
+C20 = os.environ.get("C20_TILT", "") == "1"                           # C20 (prereg_c20.md): test photos' pitch/roll
+if C20:                                                               # perturbed; default off
+    import c20
+    pitch, roll = c20.perturb(pitch, roll, c20.test_union(T))
 head = (yaw + cal["offset"]) % 360
 lever = U.lever_offset(head, cal["fwd"], cal["right"])
 grid = U.RefGrid(gm, 280.0, 80.0)
-G_raw = np.load("cache/grid_280_80.npy" if FL == "03" else f"cache/grid{FL}_280_80.npy"); Q_raw = np.load(f"cache/q{FL}_v2.npy")
+G_raw = np.load("cache/grid_280_80.npy" if FL == "03" else f"cache/grid{FL}_280_80.npy"); Q_raw = np.load(f"cache/q{FL}_v2_c20.npy" if C20 else f"cache/q{FL}_v2.npy")
 mu, W = U.fit_whitening(G_raw, 0.5)
 G = U.apply_whitening(G_raw, mu, W); Q = U.apply_whitening(Q_raw, mu, W)
 
@@ -105,7 +109,7 @@ res = dict(split=split, flight=FL, n_test=int(len(test)), labels=int(len(keys)),
            retrieval_top1=metr(a[:, 1]), verified=metr(a[:, 2]), verified_share=float(a[:, 3].mean()),
            false_accepts=int(np.sum((a[:, 3] == 1) & (a[:, 2] >= 100))), registrations=int(a[:, 4].sum()), seconds=time.time() - t0, limit=LIMIT)
 print(json.dumps(res))
-tag = f"p_c16_single{SUF}_{split}" + (f"_lim{LIMIT}" if LIMIT else "")
+tag = f"{os.environ.get('TAG', 'p_c16_single')}{SUF}_{split}" + (f"_lim{LIMIT}" if LIMIT else "")
 json.dump(res, open(f"{tag}.json", "w"), indent=1)
 np.save(f"cache/{tag}.npy", a)
 np.save(f"cache/{tag}_log.npy", np.array(log, float))

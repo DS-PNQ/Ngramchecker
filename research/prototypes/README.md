@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C17)
+# CPU prototypes (C8–C18)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -46,6 +46,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | C17: evaluation, run once (flights 04 then 01, map stage then fallback), then the comparison with C16 | `bash qN.sh` | `p_c17_single_*.json`, `p_d2d_c17_*.json`, `c17_results.json` |
 | C17: post-hoc loss analysis (uses ground truth; not pre-registered) | `python c17_explore.py 04 01` | `c17_explore.json` |
 | collect C17 for the paper (run inside `c17/`, next to `per_photo/`) | `python ../collect_c17.py` | `../../paper/data/v2_c17.tex`, `v2_c17.json` |
+| **C18** null of wrong headings near the label (pre-registered, [`../prereg_c18.md`](../prereg_c18.md)): development data, no ground truth, then freezing | `bash qO.sh` (runs `p_c18_dev.py` on flights 04 and 01, then `c18_freeze.py 04 01`) | `c18_dev_FL.json`, `c18_params.json`, `c18_freeze.json` |
+| C18: evaluation, run once and only if a threshold changed (C17's scripts with `c18_params.json`), then the comparison with C17 and C16 | `bash qP.sh` | `p_c18_single_*.json`, `p_d2d_c17_p_c18_single_*.json`, `c18_results.json` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`

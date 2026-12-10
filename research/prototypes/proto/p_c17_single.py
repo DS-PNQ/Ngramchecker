@@ -116,7 +116,7 @@ res = dict(split=split, flight=FL, n_test=int(len(test)), labels=int(len(keys)),
            heading_top1_within15=float(np.mean(np.abs(a[:, 9]) <= 15.0)),
            seconds=time.time() - t0, limit=LIMIT)
 print(json.dumps(res))
-tag = f"p_c17_single{SUF}_{split}" + (f"_lim{LIMIT}" if LIMIT else "")
+tag = f"{os.environ.get('TAG', 'p_c17_single')}{SUF}_{split}" + (f"_lim{LIMIT}" if LIMIT else "")   # TAG: C18 (prereg_c18.md)
 json.dump(res, open(f"{tag}.json", "w"), indent=1)
 np.save(f"cache/{tag}.npy", a)
 np.save(f"cache/{tag}_log.npy", np.array(log, float))

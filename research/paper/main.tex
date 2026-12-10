@@ -108,22 +108,23 @@ Figure~\ref{fig:system} shows how the four components attach to the baseline. Al
 \node[new, right=of qdesc] (adapt) {in-flight\\adapter (\cc{C9}, \cc{C13})};
 \node[box, right=of adapt] (sim) {similarity\\map $S_k$};
 \node[box, right=10mm of sim] (pf) {particle filter\\(VIO motion)};
-\node[new, above=of sim] (gate) {recovery gate: look-elsewhere\\test (\cc{C8}), conformal (\cc{C12})};
+\node[new] (gate) at ($(sim.north)!0.5!(pf.north)+(0,20mm)$) {recovery gate: look-elsewhere\\test (\cc{C8}), conformal (\cc{C12})};
 \node[box, below=of pf] (refine) {dense refinement\\$\rightarrow$ fixes};
 \node[new, below=of adapt] (labels) {labels and\\null scores};
 \draw[arr] (map) -- (fuse);
 \draw[arr] (photo) -- (qdesc);
 \draw[arr] (qdesc) -- (adapt);
 \draw[arr] (adapt) -- (sim);
-\draw[arr] (fuse.east) -| (sim.north west);
+\draw[arr] (fuse.east) -| ($(sim.north west)+(3mm,0)$);
 \draw[arr] (sim) -- (pf);
-\draw[arr] (sim) -- (gate);
-\draw[arr] (gate.east) -| node[pos=0.75, right, font=\scriptsize] {inject} (pf.north);
+\coordinate (s1) at ($(sim.north east)+(-3mm,0)$);
+\draw[arr] (s1) -- (s1 |- gate.south);
+\draw[arr] (gate.south -| pf.north) -- node[right, font=\scriptsize] {inject} (pf.north);
 \draw[arr] (pf) -- (refine);
 \draw[arr] (refine.west) -- (labels.east);
 \draw[narr] (pf.south west) to[bend left=8] node[pos=0.5, above, font=\scriptsize]{track (\cc{C13})} (labels.north east);
 \draw[narr] (labels) -- (adapt);
-\draw[narr] (labels.west) -| node[pos=0.2, below, font=\scriptsize] {null scores (\cc{C12})} ($(photo.south)+(0,-2mm)$) -- ++(0,-1mm);
+\draw[narr] (labels.south) -- ++(0,-4mm) -| node[pos=0.25, below, font=\scriptsize] {null scores calibrate the gate (\cc{C12})} ($(gate.east)+(5mm,0)$) -- (gate.east);
 \end{tikzpicture}
 \caption{The localization loop. Black: baseline (retrieval, particle filter, AMCL recovery, dense refinement). Orange: our additions. The filter's outputs (accepted fixes, or its own track) become labels for an in-flight adapter and null samples that calibrate the recovery gate.}
 \label{fig:system}

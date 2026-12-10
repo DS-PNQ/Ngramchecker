@@ -33,6 +33,10 @@ md(r"""
      của C17 (ứng viên nào được xác minh, số inlier, hướng ước lượng, ảnh huấn luyện nào được dùng) vẫn giữ nguyên. Tức
      là C17 thật sự không đọc yaw và vị trí thật của ảnh kiểm tra.
    - File `verify_c17_outputs.zip` trong `/kaggle/working` chứa mọi log và kết quả để tải về.
+6. Kết quả trong bài báo (Bảng 9), để đối chiếu: C17 **kém hơn** C16 ở mọi phần chia của cả hai chuyến, nên giả thuyết
+   đăng ký trước **không đứng**. Chuyến 04: 95,3% và 64,9% (C16: 100% và 89,9%); chuyến 01: 69,3% và 37,2% (C16: 74,8%
+   và 60,4%). Có 1 chấp nhận sai ở chuyến 01, khác khu vực. Bản chạy lại trung thực phải tái hiện các con số này (trong
+   dung sai), kể cả phần thua. Trên GPU, vài ảnh có thể đổi kết quả vì số học dấu phẩy động khác CPU.
 
 ## What this notebook checks
 

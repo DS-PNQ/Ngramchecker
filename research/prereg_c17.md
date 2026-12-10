@@ -165,6 +165,6 @@ Nothing else changes: thresholds (rule 6), the sign rule, the evaluation and the
   deterministic, so this is the same single evaluation.
 - 2026-12-10 01:22 UTC: evaluation finished (flight 01 cross-area last); `c17_compare.py 04 01` wrote
   `c17_results.json`. Results are reported in the paper (Section 6.7, Table 9) and the report (section 14).
-- Correction of a description, found while writing up (no rule depends on it): "Known before this file" says C16's
+- Correction of a description, found while writing up (no rule depends on it): "What is known when this is written" says C16's
   flight 01 results are "near 60%" on both splits. That holds for the cross-area split (60.4%); the same-area split
   is 74.8%.

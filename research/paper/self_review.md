@@ -317,3 +317,27 @@ results, so flight 03 is a development set.
   - The follow-ups are listed in the open items. Each needs its own
     pre-registration; choosing them from these test results would be
     fitting the test set.
+
+## Round 6: wrong-heading null near the label (C18)
+
+- **What was run.** Pre-registered; the null was collected and the thresholds
+  frozen and committed before the evaluation. One threshold changed (flight
+  04, ±200 m, 40 → 48). The evaluation ran once on both flights.
+- **Claim-evidence check of the new claims.**
+  - "H fails": photo 743 is still a false accept on flight 01 cross-area. The
+    paper states that this was known at freezing, not discovered at
+    evaluation. **pass**
+  - "Non-inferior to C17 on every split": the paired 95% interval's lower end
+    is −2.0 points on flight 04 same-area, above the −5 margin; the other
+    splits are identical. **pass**
+  - "The pipeline is deterministic": flight 01 changed 0 decisions with
+    identical parameters. **pass**
+  - "The raised threshold removed an accepted registration that may have been
+    a wrong match": stated as "may", because the logged position cannot tell
+    a wrong heading at the right place from a right one at 46 inliers. **pass**
+  - The Lean exclusion argument assumes the logged heading of training photos
+    is within 56° (flight 04) / 47° (flight 01) of the truth; stated in the
+    method. **pass**
+- **Not done, and why.** Headings 30–90° off and wrong places between the two
+  nulls are not sampled. A coarse heading prior and a rotation-invariant
+  descriptor need their own pre-registrations.

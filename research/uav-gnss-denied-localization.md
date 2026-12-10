@@ -1720,3 +1720,78 @@ runs on Kaggle (GPU T4 ×2, internet on).
 - **Outputs.** [`prototypes/proto/c17/`](prototypes/proto/c17/), including
   per-photo results and every registration's log.
 - **Paper.** Sections 4.7 and 6.7, Table 9.
+
+## 15. C18: a null of wrong headings near the label (pre-registered)
+
+Pre-registration: [`prereg_c18.md`](prereg_c18.md), committed before any C18
+record was collected.
+
+### 15a. What changed
+
+C17's thresholds come from look-alike places at least r + 600 m from the
+label. Its heading search also makes a trial that this null never samples: the
+right place at a wrong heading. C18 samples it without ground truth. For each
+development photo and each radius, the window is centred at the label plus a
+uniform offset in a 200 m disc. Every C17 heading hypothesis at least 90° from
+the photo's logged heading (six per photo) runs through the frozen two-stage
+check. A pass there cannot be the true alignment (checked in Lean:
+`c18_exclusion`, `c18_numbers`). Each threshold becomes
+max(C17's threshold, C16's rule on this null), so thresholds can only rise.
+
+### 15b. Development and freezing
+
+| flight | trials | passes | max inliers | thresholds ±200 / ±280 m |
+|---|---|---|---|---|
+| 04 | 960 | 4 (3 at ±200, 1 at ±280) | 24 | 40 → **48** / 40 |
+| 01 | 960 | 0 | — | 40 / 40 (unchanged) |
+
+Every pass was at least 135° off. With fewer than 5 passes pooled, C15's
+fallback rule max(40, 2 × max) applies. Flight 01's parameters are identical
+to C17's, so its evaluation was a determinism check. The pre-registered
+hypothesis (no false accept on any split, non-inferior to C17 on each) was
+already known to fail once the thresholds were frozen: photo 743 on flight
+01 is accepted at 40 inliers, as in C17.
+
+### 15c. Results (single photos, final, one run)
+
+| flight | split | C17 <100 m | C18 <100 m | changed | only C18 / only C17 | McNemar p | diff [95% CI] | verdict | FA |
+|---|---|---|---|---|---|---|---|---|---|
+| 04 | same | 95.3 | 94.6 | 2 | 0 / 1 | 1.0 | −0.7 [−2.0, 0.0] | non-inferior | 0 |
+| 04 | cross | 64.9 | 64.9 | 0 | 0 / 0 | 1.0 | 0.0 | non-inferior | 0 |
+| 01 | same | 69.3 | 69.3 | 0 | 0 / 0 | 1.0 | 0.0 | non-inferior | 0 |
+| 01 | cross | 37.2 | 37.2 | 0 | 0 / 0 | 1.0 | 0.0 | non-inferior | 1 (photo 743) |
+
+- Flight 04 same-area, the two changed photos:
+  - Photo 387: C17 accepted at ±200 m with 46 inliers. C18 rejected that and
+    accepted at ±280 m with 42 inliers, 13.9 m off. Still correct.
+  - Photo 517: C17 accepted with 43 inliers at 31.8 m. C18 accepted nothing,
+    fell back to the retrieval's top place and lost the fix (162 m).
+- Flight 01 reproduced C17 decision for decision on both splits, so the
+  pipeline is deterministic.
+- Median heading error of accepted photos: 2.4° and 2.1° (flight 04), 2.2° and
+  6.4° (flight 01).
+- Against C16 (logged yaw), C18 is still worse on every split: −5.4 and −25.0
+  points on flight 04, −5.5 and −23.2 on flight 01 (all McNemar p < 0.03).
+
+### 15d. What this means
+
+H fails, as was known at freezing. The null near the label never reached
+photo 743's 40 inliers on flight 01, so it could not remove that accept. On
+flight 04 it found 4 wrong matches at the true place in 1,920 trials, and the
+raised threshold cost one photo. Headings within 90° of the label and wrong
+places between 200 m + r and r + 600 m are still not sampled; photo 743's
+accept may be of either kind. C17's loss against C16 is in retrieval, which no
+threshold can recover. A coarse heading prior and a rotation-invariant
+descriptor remain untested (see [`lacuna_next_directions.md`](lacuna_next_directions.md)).
+
+### 15e. Files
+
+- **Pre-registration.** [`prereg_c18.md`](prereg_c18.md), with a run log.
+- **Scripts** (in [`prototypes/proto/`](prototypes/proto/)): `p_c18_dev.py`
+  and `qO.sh` (development null), `c18_freeze.py` (rules to thresholds),
+  `qP.sh` (evaluation with C17's scripts), `c18_compare.py` (pre-registered
+  comparison), `collect_c18.py` (paper macros).
+- **Outputs.** [`prototypes/proto/c18/`](prototypes/proto/c18/), including
+  per-photo results.
+- **Paper.** Section on C18 in the method and the results, Table on C18, and
+  the Lean appendix.

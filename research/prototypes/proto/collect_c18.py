@@ -50,6 +50,8 @@ for key, res in R.items():
         m(f"{t}{w}Diff", f"{100 * v['diff']:+.1f}"); m(f"{t}{w}Lo", f"{100 * v['diff_ci95'][0]:+.1f}"); m(f"{t}{w}Hi", f"{100 * v['diff_ci95'][1]:+.1f}")
         m(f"{t}{w}Verdict", v["verdict"])
     m(f"{t}Changed", res["decisions_changed"])
+    h = res.get("heading_accepted") or {}
+    m(f"{t}HdMed", "--" if not h.get("n") else f"{h['median']:.1f}")
     m(f"{t}FaPhotos", ", ".join(str(x) for x in res["false_accept_photos_c18"]) or "none")
     if "vs_continuloc" in s:
         v = s["vs_continuloc"]

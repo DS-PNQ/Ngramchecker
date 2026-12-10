@@ -131,3 +131,7 @@ heading reference.
   fewer than 5 passes were pooled). Flight 01's parameters are identical to C17's, so the evaluation of flight 01
   must reproduce C17's results exactly; it is run anyway, as pre-registered, and serves as a determinism check.
   `c18_params.json` and `c18_freeze.json` are committed before the evaluation starts.
+- 07:40 UTC to 12:09 UTC: `qP.sh` ran the evaluation once (flight 04, then flight 01; map stage, then the fallback),
+  then `c18_compare.py`. A background waiter of the session timed out during the run; the run itself was not
+  interrupted. Flight 01 reproduced C17 decision for decision on both splits (0 decisions changed), as required.
+  Outputs are in `prototypes/proto/c18/`.

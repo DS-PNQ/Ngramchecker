@@ -134,7 +134,7 @@ Figure~\ref{fig:system} shows how the four components attach to the baseline. Al
 
 Let $W$ be the set of places searched (the whole map for a lost filter) and $c^\star = \arg\max_{c\in W} S_k(c)$ its peak with score $s^\star$. We test the null hypothesis that $c^\star$ is just the best of $W$'s background places.
 
-\paragraph{Background tail.} The background is every map place farther than one crop from $c^\star$, $B = \{c : \|x_c - x_{c^\star}\| > 280\,\mathrm{m}\}$, i.e.\ the null is estimated online from the same map. The local p-value is empirical up to the 90th percentile $u$ of $B$ and exponential above it,
+\paragraph{Background tail.} The background is every map place farther than one crop from $c^\star$, $B = \{c : \|x_c - x_{c^\star}\| > 280\,\mathrm{m}\}$, i.e., the null is estimated online from the same map. The local p-value is empirical up to the 90th percentile $u$ of $B$ and exponential above it,
 \begin{equation}
 p_{\mathrm{loc}} = 0.1\, \exp\!\big(-(s^\star - u)/\sigma\big), \qquad \sigma = \mathrm{mean}\{S_k(c) - u : c\in B,\ S_k(c) > u\}.
 \end{equation}
@@ -380,7 +380,7 @@ In the filter, the conformal gate at $\alpha = 0.10$ improves every metric over 
 \subsection{The filter as teacher (\cc{C9}, \cc{C13})}
 \label{sec:res-c9}
 
-\paragraph{Full scale (\cc{C9}).} Pass~1 accepted 287 fixes on flight~03 (median error 12.6\,m, none over 100\,m) and 87 on flight~01 (19.3\,m, none over 100\,m). Table~\ref{tab:c9} shows retrieval with the online adapter. On flight~03 the median single-frame error drops from 76 to 50\,m and the share within 100\,m rises from 57\% to 74\%. Training the same adapter on the true positions of the same frames gives 51\,m and 73\%: label noise is not the limit. On flight~01 the median halves (314 $\to$ 168\,m; true labels 163\,m). The adapter also helps far from any label: on the 217 photos of flight~01 more than 400\,m from every labelled photo, the median drops from 592 to 480\,m (true labels 541\,m). Flight~03 has only 24 such photos, too few to judge. In the filter, the adapted similarities bring flight~03 from a 43\,m to a 34\,m median, the 90th percentile from 153 to 75\,m and frames more than 500\,m off from 3\% to 0\%; flight~01 improves from 89 to 67\,m (16\% more than 500\,m off).
+\paragraph{Full scale (\cc{C9}).} Pass~1 accepted 287 fixes on flight~03 (median error 12.6\,m, none over 100\,m) and 87 on flight~01 (19.3\,m, none over 100\,m). Table~\ref{tab:c9} shows retrieval with the online adapter, and Figure~\ref{fig:adapt} shows it photo by photo. On flight~03 the median single-frame error drops from 76 to 50\,m and the share within 100\,m rises from 57\% to 74\%. Training the same adapter on the true positions of the same frames gives 51\,m and 73\%: label noise is not the limit. On flight~01 the median halves (314 $\to$ 168\,m; true labels 163\,m). The adapter also helps far from any label: on the 217 photos of flight~01 more than 400\,m from every labelled photo, the median drops from 592 to 480\,m (true labels 541\,m). Flight~03 has only 24 such photos, too few to judge. In the filter, the adapted similarities bring flight~03 from a 43\,m to a 34\,m median, the 90th percentile from 153 to 75\,m and frames more than 500\,m off from 3\% to 0\%; flight~01 improves from 89 to 67\,m (16\% more than 500\,m off).
 
 \begin{table}[t]
 \centering
@@ -667,7 +667,7 @@ ContinuLoc + GIM on top-5 & 80\% of photos, GT & no & 99.33 & -- & 98.00 & -- \\
 \small
 \caption{UAV-VisLoc flight~04 (``Taizhou04''), as Table~\ref{tab:sota}. ContinuLoc's rows are from its Tables~4, 10 and~11; for its baselines we list only the range of their recall. Our rows use one filter seed and the settings fixed on flight~03; our test sets are every 5th photo and the last 20\% (148 photos each). \cc{C16} was pre-registered after \cc{C15}'s results here were known (Section~\ref{sec:res-c16}). \cc{C17} is \cc{C16} without the test photo's logged yaw, searching 12 headings (Section~\ref{sec:res-c17}); ContinuLoc also searches heading.}
 \label{tab:sota04}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{lcccccc}
 \toprule
 & labels & & \multicolumn{2}{c}{same-area} & \multicolumn{2}{c}{cross-area} \\

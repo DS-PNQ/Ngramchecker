@@ -235,12 +235,18 @@ results, so flight 03 is a development set.
 ## Open items (not fixable by writing)
 
 - Run GIM on our stand-in test sets, or obtain ContinuLoc's splits.
-- Test on real VIO, and with heading search instead of the logged yaw.
+- Test on real VIO.
+- Heading without the logged yaw: C17 measured the cost (Round 5). Still open:
+  a null for the best-of-12 score, a null of reversed headings near the
+  photo's own label, a rotation-invariant retrieval descriptor, a coarse
+  heading prior, and a run without the yaw for training photos and the
+  filter as well.
 - Run the full-scale GPU notebook. So far it is only smoke-tested on a CPU.
 - Run more seeds on flight 04, and a third held-out flight.
 - Pre-register and test a lower map threshold (the photos C16 misses often
   register correctly with 9–39 inliers; no wrong place exceeded 8) on a new
-  flight.
+  flight. This applies only while the heading is known: without it, C17
+  accepted a wrong place at exactly 40.
 - Re-run C16 on GPUs to see whether it is steadier than C15 across hardware.
 
 ## Round 4: external critique (methodology and experiments)
@@ -256,3 +262,58 @@ results, so flight 03 is a development set.
 | Conformal exchangeability violated (fixes on easy terrain, recovery on hard; sequential calibration) | valid | limitation sharpened |
 | C16's tail model never fitted; gain from top-10; Bonferroni p_adj = 0.124 | valid, already reported | p_adj stated |
 | C12 and C13 not in the final system; paper reads as a development log | valid | new limitation |
+
+## Round 5: heading search instead of the logged yaw (C17)
+
+- **Why.** The user asked for heading search instead of the logged yaw. It
+  answers the strongest point of Round 4: our search is over position only,
+  while ContinuLoc's also covers heading. C17 was pre-registered in
+  `research/prereg_c17.md` and committed before any C17 record. One amendment
+  followed a two-photo smoke test, before any record. The evaluation ran
+  once. A container restart interrupted it, and the interrupted steps were
+  re-run from their start (deterministic; logged in the pre-registration).
+- **Result (Table 9).** The hypothesis (flight 04 within 5 points of C16 on
+  both splits, with no false accepts) does not hold. C17 is worse on every
+  split of both flights by exact McNemar:
+  - flight 04 same-area: 95.3 vs 100, 0/7, p = 0.016;
+  - flight 04 cross-area: 64.9 vs 89.9, 2/39, p < 0.001;
+  - flight 01 same-area: 69.3 vs 74.8, 2/11, p = 0.022;
+  - flight 01 cross-area: 37.2 vs 60.4, 4/42, p < 0.001.
+
+  Flight 01's cross-area split has one false accept. It is a nearly reversed
+  match 205 m from the truth, at exactly the threshold; C16 placed the photo
+  within 4 m. Heading is recovered to a median of 2.1–6.4°, and Median@Success
+  is unchanged.
+- **Claims changed because of this round.**
+  - "Makes no false accepts" was drafted for C17 from the flight 04 results
+    before flight 01 finished. It was removed from the abstract, the
+    contribution list, Section 6.7 and the conclusion. Each now states the
+    false accept.
+  - "Recovers heading to a median of about two degrees" (abstract) became
+    "2 to 6 degrees": flight 01's cross-area split has a median of 6.4°.
+  - "The matcher is not the limit" is now restricted to flight 04. On
+    flight 01, 4 and 7 lost photos failed stage 1 at a near heading.
+  - The SOTA section, Table 11, the limitations and the conclusion now say
+    that every result before C17 uses the test photo's logged yaw. Without it,
+    the cross-area split of flight 04 falls clearly below ContinuLoc with GIM
+    (−16.3 points, 2 SE 10.2), though it stays above ContinuLoc without GIM.
+- **Claim-evidence check of the new claims.**
+  - "The single-photo results depend on the heading log": every split is
+    "C17 worse" under the pre-registered rule. **pass**
+  - "The loss is in retrieval": exploratory and labelled so, with ground
+    truth on test photos. On flight 04, 30 of 39 cross-area losses are
+    place-retrieval losses. On flight 01, 19 of 42 are heading-retrieval
+    losses, and 7 failed stage 1. The text gives both mixes. **pass**
+  - "Neither the null nor the development data could have priced it" (the
+    false accept). The null starts at r + 600 m by design. In development,
+    photos warped by 180° at their own label reached at most 6 gated
+    inliers. This was checked after the fact and is stated as such. **pass**
+  - "One false accept among 391 accepted photos does not measure a rate":
+    stated, with no rate claimed. **pass**
+- **Not done, and why.**
+  - No GPU re-run of C17.
+  - Training photos, self-labels and the filter still use the logged yaw, so
+    a drone with a poor heading log for the whole flight is untested.
+  - The follow-ups are listed in the open items. Each needs its own
+    pre-registration; choosing them from these test results would be
+    fitting the test set.

@@ -90,6 +90,14 @@ caveats are at the end.
     - flight 01, blind, cross-area: 60.4% against 56.7% (p = 0.031).
     - same-area: unchanged.
     - no false accepts anywhere.
+  - **C17, without the logged yaw (14).** Pre-registered like C16, C17
+    searches 12 headings instead of reading the test photo's yaw. It is worse
+    on every split of both flights. Flight 04 drops to 95.3% (same-area) and
+    64.9% (cross-area), and flight 01 to 69.3% and 37.2%. It makes one false
+    accept, on flight 01. It recovers heading to a median of 2–6° and keeps
+    its accuracy on the photos it places. So the single-photo results above
+    depend on the heading log. The loss is a look-elsewhere effect over
+    heading, in retrieval.
 
 ---
 
@@ -1524,3 +1532,191 @@ contained part of the true place.
 - **Outputs.** [`prototypes/proto/c16/`](prototypes/proto/c16/), including
   per-photo results and every registration's log.
 - **Paper.** Sections 4.6 and 6.6, Table 8.
+
+## 14. C17: heading search instead of the logged yaw (pre-registered)
+
+Every system up to C16 warps the test photo with its **logged yaw**. That is a
+strong help: the search is over position only, while ContinuLoc searches
+heading too. Yaw is also the angle most likely to be wrong when GNSS is
+jammed, because magnetometers are easily disturbed. C17 asks what the
+single-photo results are worth without it. Like C16 it was **pre-registered**:
+[`prereg_c17.md`](prereg_c17.md) fixed the design, the rules for every
+parameter and the decision rule. It was committed before any C17 record
+existed. One amendment followed a two-photo smoke test, before any record.
+The evaluation ran once, and everything below is reported as it came out.
+
+### 14a. What changed
+
+The test photo may use its image, logged pitch, roll and height, but not its
+yaw. Training photos, their self-labels, the adapter and the filter keep
+theirs, in the role of ContinuLoc's posed training images. Everything else is
+C16.
+
+- **12 heading hypotheses**, 30° apart, so the nearest is at most 15° off.
+- **Retrieval.** Each place scores the best of its 12 hypotheses. The 10 best
+  places each contribute their *m* best headings, and the first 10
+  (place, heading) pairs are a pass's candidates. The registration budget
+  stays C16's.
+- **Two-stage verification.**
+  - Stage 1 registers at the hypothesis heading, with C16's gate widened by
+    τ.
+  - The measured rotation corrects the heading.
+  - Stage 2 re-registers at the corrected heading within ±100 m, with C16's
+    gate unchanged.
+  - Both stages must reach the threshold.
+- **Thresholds.** C16's tail-model procedure applied to the two-stage null,
+  and never looser than C16.
+
+### 14b. Development (no ground truth, no test photos)
+
+- **Tolerance.** Warping 40 photos per flight at their logged heading plus δ,
+  the matcher still registers correctly for 87.5% (δ = 0), 82.5% (±15°),
+  57.5% (±30°), 30.6% (±45°) and 8.8% (±60°), and never at 90° or more.
+  - So τ = 15°.
+  - The stage-1 rotation bound is 24.4° on flight 04 and 28.6° on flight 01.
+- **Sign of the correction.** It was −1, as the geometry predicts: the median
+  ratio of rotation to heading error was −0.97 over 280 registrations.
+- **Heading retrieval is weak.** At the photo's own place, the hypothesis
+  nearest the true heading ranks first for 43.1% of photos, and is in the top
+  3 for 70.0%. That is short of the 95% the rule asks for, so m = 3 by its
+  fallback.
+- **Map null.** No look-alike wrong place passed stage 1 (0 of 960 per
+  flight), so the map thresholds stay at **40**.
+- **Fallback thresholds.** 30 on flight 04, and 42 on flight 01, up from 39,
+  because wrong photo pairs reached 23 inliers there.
+
+### 14c. Results (single photos, final, one run)
+
+| flight, split | C16 (yaw) <100 m | C17 (no yaw) <100 m | C17-only / C16-only | McNemar p | difference [95% CI] | verdict | false accepts C16 / C17 |
+|---|---|---|---|---|---|---|---|
+| 04 same-area | 100.0% | 95.3% | 0 / 7 | 0.016 | −4.7 [−8.1, −1.4] | C17 worse | 0 / 0 |
+| 04 cross-area | 89.9% | 64.9% | 2 / 39 | <0.001 | −25.0 [−32.4, −17.6] | C17 worse | 0 / 0 |
+| 01 same-area | 74.8% | 69.3% | 2 / 11 | 0.022 | −5.5 [−9.8, −1.2] | C17 worse | 0 / 0 |
+| 01 cross-area | 60.4% | 37.2% | 4 / 42 | <0.001 | −23.2 [−30.5, −15.9] | C17 worse | 0 / **1** |
+
+- **The hypothesis does not hold.** It needed flight 04 non-inferior (within
+  5 points) on both splits with no false accepts. C17 is worse on every split
+  of both flights.
+- **Accuracy of the photos it places is unchanged.** Median@Success is
+  10.9 and 10.1 m on flight 04 (C16: 10.4 and 10.3), and 17.0 and 17.3 m on
+  flight 01 (C16: 18.0 and 15.6).
+- **Heading is recovered from the image.** For correctly placed photos, the
+  median error against the logged yaw is 2.4° and 2.1° on flight 04
+  (largest 6.7° and 6.8°), and 2.2° and 6.4° on flight 01 (largest 16.4°).
+- **Against ContinuLoc with GIM (flight 04).**
+  - Same-area: +7.2 points (two standard errors 6.5), still clearly above.
+  - Cross-area: −16.3 points (two standard errors 10.2), clearly below, but
+    above ContinuLoc without GIM (58.04%).
+- **Cost.** The search makes 1.6–1.8 times as many map registrations on
+  flight 04, and 1.0–1.2 times on flight 01, where C16 already uses both
+  passes for most photos.
+
+### 14d. The false accept
+
+- **What happened.** Photo 743 of flight 01's cross-area split was accepted
+  205 m from the truth, at a heading 172° off. It had exactly the threshold,
+  40 inliers, in both stages. C16 placed the same photo within 4 m, with 89
+  inliers.
+- **How it got there.** C17 had ranked the right place with three headings,
+  about 155°, 35° and 5° from the truth. It tried the 155° one first, which
+  matched the photo's own surroundings turned almost half a circle, accepted
+  it, and never reached the 5° one.
+- **Why the calibration missed it.**
+  - The null samples look-alike places at least r + 600 m from the label.
+    That distance keeps the true place out of the null (the lesson of 13c),
+    but it also means a reversed match next to the true place is never
+    sampled.
+  - A system that knows the yaw never tries such a match.
+  - In development, photos warped by 180° near their own label never passed
+    the stage-1 gate with more than 6 inliers (25 raw).
+- **What it means.** One false accept among 391 accepted photos does not
+  measure a rate. But it shows that heading search opens a failure mode the
+  calibration does not sample. It also argues against lowering the threshold
+  (the next step proposed in 13e) for a system without a heading.
+
+### 14e. Where the photos were lost (exploratory, uses ground truth on test photos)
+
+C17's candidate lists were rebuilt for every test photo and checked against
+its registration log (0 mismatches). A candidate is the right place if its
+cell centre lies within 200 m of the true nadir.
+
+| flight, split | lost | right place not among the 10 best places | crowded out by other places' headings | tried only at a wrong heading (of which ≥135° off) | failed stage 1 at a near heading | other |
+|---|---|---|---|---|---|---|
+| 04 same | 7 | 4 | 0 | 3 (2) | 0 | 0 |
+| 04 cross | 39 | 24 | 6 | 7 (3) | 2 | 0 |
+| 01 same | 11 | 3 | 1 | 3 (0) | 4 | 0 |
+| 01 cross | 42 | 9 | 6 | 19 (7) | 7 | 1 (the false accept) |
+
+- **Flight 04 loses in place retrieval.**
+  - On the cross-area split, the right place is among C16's 10 candidates for
+    86.5% of photos, but among C17's 10 best places for only 68.2%.
+  - With up to 3 headings per place, a pass covers 6.4 to 6.8 distinct places
+    instead of 10.
+  - The matcher is not the limit there. Two lost cross-area photos had 149
+    and 190 raw inliers at the right place, rejected only because their
+    rotation (45°) exceeded the stage-1 bound.
+- **Flight 01 loses mostly in heading retrieval.** The top pair's heading is
+  within 15° of the logged one for only 18.3% of cross-area photos, against
+  29.7% on flight 04. The matcher matters more here: 4 and 7 photos failed
+  stage 1 at a near heading.
+- **Both are the look-elsewhere effect of C8, in a new dimension.** The best
+  of 12 headings gives every wrong place 12 chances to look right. It also
+  lets wrong headings of the right place outrank the true one.
+
+### 14f. What this means
+
+- **The single-photo results depend on the logged yaw.**
+- **Without the yaw, the system:**
+  - keeps its accuracy on the photos it places;
+  - recovers heading to a few degrees;
+  - places 5–6 points fewer photos on the same-area splits and 23–25 points
+    fewer on the cross-area splits;
+  - made one false accept.
+- **Next steps (each needs its own pre-registration):**
+  - a null for the best-of-12 score, calibrated on known-wrong places;
+  - a null of reversed headings near the photo's own label, which needs no
+    ground truth;
+  - a rotation-invariant retrieval descriptor;
+  - a coarse heading prior (a disturbed magnetometer or the sequence), which
+    would shrink the search and probably most of the loss. Untested.
+
+### 14g. Check it yourself (Kaggle notebook)
+
+[`notebooks/uav_c17_verify_kaggle.ipynb`](notebooks/uav_c17_verify_kaggle.ipynb)
+runs on Kaggle (GPU T4 ×2, internet on).
+
+- **What it does.**
+  - Clones this branch and fetches UAV-VisLoc.
+  - Re-runs C16 and C17 with the committed frozen parameters: flight 04 in
+    `quick` mode, and flight 01 as well in `full` mode.
+  - Compares every number in Table 9 and every photo's outcome with the
+    committed outputs.
+- **Leakage test.** It scrambles every photo's GPS and every test photo's yaw
+  in a copy of the CSV, recomputes the query descriptors and re-runs C17.
+  Every C17 decision must stay the same.
+- **`full` mode** also re-derives the C16 and C17 parameters from fresh
+  development data.
+- **CPU smoke test.**
+  - C16: 24 of 24 table rows match the paper within tolerance, and 148 of
+    148 per-photo decisions are identical.
+  - Leakage test: passes. The heading descriptors of all 738 photos are
+    unchanged with the yaw scrambled.
+
+### 14h. Files
+
+- **Pre-registration.** [`prereg_c17.md`](prereg_c17.md), with its amendment
+  and a run log (a container restart interrupted the evaluation, and the
+  interrupted steps were re-run from their start; the run is deterministic).
+- **Scripts** (in [`prototypes/proto/`](prototypes/proto/)):
+  - `c17.py` (hypotheses, peaks, pairs, two-stage check);
+  - `q_rot_fl.py` (heading descriptors);
+  - `p_c17_dev.py` and `qM.sh` (development data);
+  - `c17_freeze.py` (rules to parameters);
+  - `p_c17_single.py` and `p_c17_d2d.py` (evaluation);
+  - `qN.sh` and `qN_resume.sh` (the run);
+  - `c17_compare.py` (pre-registered comparison);
+  - `c17_explore.py` (post-hoc loss analysis);
+  - `collect_c17.py` (paper macros).
+- **Outputs.** [`prototypes/proto/c17/`](prototypes/proto/c17/), including
+  per-photo results and every registration's log.
+- **Paper.** Sections 4.7 and 6.7, Table 9.

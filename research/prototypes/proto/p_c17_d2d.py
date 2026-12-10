@@ -28,6 +28,10 @@ alt = df["height"].to_numpy(float); yaw = df["Phi1"].to_numpy(float)
 pitch, roll = df["Kappa"].to_numpy(float), -df["Omega"].to_numpy(float)
 head = (yaw + cal["offset"]) % 360               # training photos; test photos: scoring only
 lever = U.lever_offset(head, cal["fwd"], cal["right"])
+PRIOR = os.environ.get("C19_PRIOR", "") == "1"                       # C19 (prereg_c19.md): coarse heading prior; default off
+if PRIOR:
+    import c19
+    prior, prior_e = c19.prior_headings(head)
 
 
 def lever_h(h):
@@ -96,6 +100,8 @@ n_reg = 0
 for r in unv:
     k = int(r[0]); best = None
     sim = QR[k] @ Q[train_set].T                                   # (12, train)
+    if PRIOR:
+        sim = c19.mask_rows(sim, prior[k])                             # only hypotheses within the prior's window
     sbest = sim.max(0)
     pool = []
     for q in np.argsort(sbest)[::-1][:5]:
@@ -129,7 +135,7 @@ for row in out:
     final[rows_run[:, 0] == row[0]] = row[2]
 res.update(after_r100=float(np.mean(final < 100)), after_median=float(np.median(final)),
            after_mas=float(np.median(final[final < 100])), after_r25=float(np.mean(final < 25)), after_r10=float(np.mean(final < 10)),
-           hops=2, n_propagated=int(sum(v is not None for v in _prop.values())), n_prop_tried=len(_prop))
+           prior=PRIOR, hops=2, n_propagated=int(sum(v is not None for v in _prop.values())), n_prop_tried=len(_prop))
 print(json.dumps(res))
 tag = "c17_" + os.path.basename(run_npy).replace(".npy", "") + "_hop2"
 json.dump(res, open(f"p_d2d_{tag}.json", "w"), indent=1)

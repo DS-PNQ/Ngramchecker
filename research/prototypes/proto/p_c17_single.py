@@ -23,6 +23,7 @@ GATE1 = dict(rot=PF["gate_stage1"]["rot"], lnscale=tuple(PF["gate_stage1"]["lnsc
 M_HYP = int(P["m_hyp"])                                                                      # amendment 1
 THR = {r: int(PF["thr"][str(int(r))]) for r in PASSES}
 LIMIT = int(os.environ.get("LIMIT", "0"))
+PRIOR = os.environ.get("C19_PRIOR", "") == "1"                       # C19 (prereg_c19.md): coarse heading prior; default off
 
 prep = json.load(open(f"p_v2_prep{SUF}.json")); cal = prep["calibration"]
 gm, b = U.load_visloc_map(RT, FL, gsd=0.8, cache_dir="cache")
@@ -40,6 +41,9 @@ def lever_h(h):
 
 
 lever = U.lever_offset(head, cal["fwd"], cal["right"])                 # training photos only
+if PRIOR:
+    import c19
+    prior, prior_e = c19.prior_headings(head)                          # simulated coarse heading of every photo
 grid = U.RefGrid(gm, 280.0, 80.0)
 G_raw = np.load("cache/grid_280_80.npy" if FL == "03" else f"cache/grid{FL}_280_80.npy"); Q_raw = np.load(f"cache/q{FL}_v2.npy")
 mu, W = U.fit_whitening(G_raw, 0.5)
@@ -66,6 +70,8 @@ t0 = time.time()
 for i, k in enumerate(test):
     k = int(k)
     S = np.stack([f(QR[k:k + 1, j]) @ G.T for j in range(12)])[:, 0]  # (12, cells)
+    if PRIOR:
+        S = c19.mask_rows(S, prior[k])                                 # only hypotheses within the prior's window
     cands, _ = c17.pairs(S, grid.centers, K, top_rot=M_HYP)
     c0, j0 = cands[0]
     h_top1 = float(c17.HYP[j0])
@@ -115,6 +121,10 @@ res = dict(split=split, flight=FL, n_test=int(len(test)), labels=int(len(keys)),
            heading_verified_abs_max=float(np.max(np.abs(a[v, 8]))) if v.any() else None,
            heading_top1_within15=float(np.mean(np.abs(a[:, 9]) <= 15.0)),
            seconds=time.time() - t0, limit=LIMIT)
+if PRIOR:
+    res.update(prior=dict(e_max=c19.E_PRIOR, window=c19.WINDOW, seed=c19.SEED,
+                          abs_e_test_max=float(np.max(np.abs(prior_e[test]))),
+                          n_allowed=[int(c19.allowed(prior[int(k)]).sum()) for k in test]))
 print(json.dumps(res))
 tag = f"{os.environ.get('TAG', 'p_c17_single')}{SUF}_{split}" + (f"_lim{LIMIT}" if LIMIT else "")   # TAG: C18 (prereg_c18.md)
 json.dump(res, open(f"{tag}.json", "w"), indent=1)

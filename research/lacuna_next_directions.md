@@ -62,7 +62,7 @@ Chưa có một hệ thống nào chạy tất cả cùng lúc trên một chuy�
 2. Mỗi chuyến bay chỉ có vài trăm ảnh.
 3. GeoAnchor cho thấy cái quyết định độ chính xác là khả năng từ chối của matcher, không phải độ nhạy.
 
-Kiến trúc hợp nhất đề xuất ("C19"):
+Kiến trúc hợp nhất đề xuất ("C20"; tên C19 nay dùng cho thử nghiệm tiên nghiệm hướng thô, [`prereg_c19.md`](prereg_c19.md)):
 - **Trạng thái:** (x, y, b_h, s), trong đó b_h là độ lệch hướng (bias) thay đổi chậm, s là sai số tỉ lệ của odometry.
 - **Lan truyền:** dùng odometry thật (mục 3a).
 - **Chế độ TRACK:** đăng ký cục bộ quanh ước lượng hiện tại, với ngưỡng C16 của bán kính tương ứng. Góc quay của phép đăng ký cập nhật b_h, theo cách tự hiệu chuẩn của GeoAnchor.
@@ -165,8 +165,8 @@ Tài liệu liên quan:
 |---|---|---|---|
 | 1 | Trích dẫn GeoAnchor, TACO, ObliqueLoc, PiLoT, Steerers trong paper; sửa câu về VIO | thấp | không |
 | 2 | Odometry thật từ ảnh liên tiếp trên UAV-VisLoc (3a), chạy lại bộ lọc C15 | trung bình (CPU vài giờ mỗi chuyến) | không |
-| 3 | C17 + tiên nghiệm hướng thô (2.1), đăng ký trước | trung bình | không |
-| 4 | Kiến trúc hợp nhất C19 (mục 1) với bias hướng trong trạng thái | cao | 2 và 3 xong trước |
+| 3 | C17 + tiên nghiệm hướng thô (2.1), đăng ký trước: C19, [`prereg_c19.md`](prereg_c19.md) | trung bình | không |
+| 4 | Kiến trúc hợp nhất C20 (mục 1) với bias hướng trong trạng thái | cao | 2 và 3 xong trước |
 | 5 | Trực giao hóa theo DEM và thử flight 06 (3c) | trung bình | duyệt host tải DEM |
 | 6 | Steerers cho stage 1 (2.3) | cao | chạy lại null |
 | 7 | Bộ dữ liệu IMU thật (UAVScenes hoặc ObliqueUAV) | cao | tải dữ liệu, kiểm tra giấy phép |

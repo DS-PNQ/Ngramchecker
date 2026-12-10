@@ -122,4 +122,64 @@ theorem raise_threshold_subset (stat : ℕ → ℝ) (t t' : ℝ) (h : t ≤ t') 
     {i | t' ≤ stat i} ⊆ {i | t ≤ stat i} := by
   intro i hi; exact le_trans h hi
 
+/-! ### C19: a coarse heading prior
+
+The prior p is within E of the true heading t (circularly). C19 tries only the grid
+hypotheses within E + 15° of p. -/
+
+/-- The hypothesis nearest the truth (within 15°) is within E + 15° of the prior, so the
+window always keeps it. -/
+theorem prior_window_covers {t p E : ℝ} (hp : ∃ n : ℤ, |t - p - 360 * n| ≤ E) :
+    ∃ j : Fin 12, (∃ m : ℤ, |t - 30 * j - 360 * m| ≤ 15) ∧
+      (∃ m : ℤ, |p - 30 * j - 360 * m| ≤ E + 15) := by
+  obtain ⟨n, hn⟩ := hp
+  obtain ⟨j, m, hjm⟩ := exists_hyp_within_15 t
+  refine ⟨j, ⟨m, hjm⟩, m - n, ?_⟩
+  have hid : p - 30 * (j : ℝ) - 360 * ((m - n : ℤ) : ℝ)
+      = (t - 30 * (j : ℝ) - 360 * m) - (t - p - 360 * n) := by push_cast; ring
+  rw [hid]
+  calc _ ≤ |t - 30 * (j : ℝ) - 360 * m| + |t - p - 360 * n| := abs_sub _ _
+    _ ≤ 15 + E := add_le_add hjm hn
+    _ = E + 15 := by ring
+
+/-- Every hypothesis in the window is within 2E + 15° of the truth. -/
+theorem prior_window_bound {t p h E : ℝ} (hp : ∃ n : ℤ, |t - p - 360 * n| ≤ E)
+    (hh : ∃ m : ℤ, |p - h - 360 * m| ≤ E + 15) :
+    ∃ m : ℤ, |t - h - 360 * m| ≤ 2 * E + 15 := by
+  obtain ⟨n, hn⟩ := hp
+  obtain ⟨m, hm⟩ := hh
+  refine ⟨n + m, ?_⟩
+  have hid : t - h - 360 * ((n + m : ℤ) : ℝ) = (t - p - 360 * n) + (p - h - 360 * m) := by
+    push_cast; ring
+  rw [hid]
+  calc _ ≤ |t - p - 360 * (n : ℝ)| + |p - h - 360 * (m : ℝ)| := abs_add_le _ _
+    _ ≤ E + (E + 15) := add_le_add hn hm
+    _ = 2 * E + 15 := by ring
+
+/-- With the pre-registered E = 30°, the window is 45° and every hypothesis tried is within
+75° of the truth, so none is a reversed or a C18-type (≥ 90°) hypothesis. -/
+theorem prior_excludes_far {t p h : ℝ} (hp : ∃ n : ℤ, |t - p - 360 * n| ≤ 30)
+    (hh : ∃ m : ℤ, |p - h - 360 * m| ≤ 45) :
+    ¬ ∀ m : ℤ, 90 ≤ |t - h - 360 * m| := by
+  intro hfar
+  obtain ⟨m, hm⟩ := prior_window_bound (E := 30) hp (by norm_num; exact hh)
+  have := hfar m
+  linarith
+
+/-- Two grid headings 30k, 30k' (k, k' integers, any representatives) both within 45° of the
+prior are at most 3 steps apart, so a 45° window holds at most four grid headings. -/
+theorem prior_window_span {p : ℝ} {k k' : ℤ} (hk : |p - 30 * k| ≤ 45) (hk' : |p - 30 * k'| ≤ 45) :
+    |k - k'| ≤ 3 := by
+  have h1 : |(30 : ℝ) * k - 30 * k'| ≤ 90 := by
+    have hid : (30 : ℝ) * k - 30 * k' = (p - 30 * k') - (p - 30 * k) := by ring
+    rw [hid]
+    calc _ ≤ |p - 30 * (k' : ℝ)| + |p - 30 * (k : ℝ)| := abs_sub _ _
+      _ ≤ 45 + 45 := add_le_add hk' hk
+      _ = 90 := by norm_num
+  have hid2 : (30 : ℝ) * k - 30 * k' = 30 * ((k - k' : ℤ) : ℝ) := by push_cast; ring
+  rw [hid2, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 30)] at h1
+  have h2 : |((k - k' : ℤ) : ℝ)| ≤ 3 := by linarith
+  have h3 : ((|k - k'| : ℤ) : ℝ) ≤ 3 := by rw [Int.cast_abs]; exact h2
+  exact_mod_cast h3
+
 end PaperMath

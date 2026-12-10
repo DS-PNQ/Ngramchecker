@@ -121,3 +121,13 @@ heading reference.
   - Wrong places between these two ranges: not sampled at any heading.
 - **The fallback** (photo to photo) is unchanged. Its null pairs photos at least 1 km apart.
 - **Size and setup.** 80 photos per flight, one seed, CPU only.
+
+## Run log (not an amendment)
+
+- 2026-12-10, after the commit of this file: smoke test with `LIMIT=1` on flight 04 (12 records, 28 s, exit 0); its
+  output was deleted unread.
+- 06:46–07:39 UTC: `qO.sh` collected the null (960 checks per flight; 6 hypotheses per photo throughout) and froze.
+  Thresholds changed on flight 04 at ±200 m only (40 → 48, from C16's fallback rule, max(40, 2 × 24), because
+  fewer than 5 passes were pooled). Flight 01's parameters are identical to C17's, so the evaluation of flight 01
+  must reproduce C17's results exactly; it is run anyway, as pre-registered, and serves as a determinism check.
+  `c18_params.json` and `c18_freeze.json` are committed before the evaluation starts.

@@ -67,3 +67,5 @@ After this commit, `p_c22_selfcal.py` with `LIMIT=1` on flight 04 checks that th
 
 - 2026-12-10, ~14:45 UTC, after commit f1e5382: smoke test `p_c22_selfcal.py` LIMIT=1 (flight 04) ran; output deleted
   unread. Runs queued in `qR.sh` (lane A, after C20) at 14:45 UTC.
+
+- 2026-12-10 ~20:15 UTC: the session's worker restarted and killed the queue. Finished steps were kept (each writes its output only on completion). Two runs that were cut off mid-way (C20 single 01 same; C21 filter 04) had written no output and were restarted from scratch at 01:47 UTC on 2026-12-11 with the same seeds and settings; their partial logs were kept as `*.interrupted.log` and not used.

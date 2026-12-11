@@ -66,3 +66,5 @@ that the code runs. Their outputs (tagged `_lim1`) are deleted without being rea
 - 2026-12-10, ~14:40 UTC, after commit f1e5382: smoke test `p_c20_dev.py` LIMIT=1 (flight 04) and, after building
   `cache/q04_v2_c20.npy` (part of the run, no ground truth), `p_c16_single.py` with `C20_TILT=1 LIMIT=1`; both ran,
   outputs deleted unread. Evaluation queued in `qR.sh` (lane A) at 14:45 UTC, to start after C19 finishes.
+
+- 2026-12-10 ~20:15 UTC: the session's worker restarted and killed the queue. Finished steps were kept (each writes its output only on completion). Two runs that were cut off mid-way (C20 single 01 same; C21 filter 04) had written no output and were restarted from scratch at 01:47 UTC on 2026-12-11 with the same seeds and settings; their partial logs were kept as `*.interrupted.log` and not used.

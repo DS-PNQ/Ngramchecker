@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 8794.60it/s]
+C16 threshold 30
+623 map-stage err 684 -> no d2d 
+624 map-stage err 1620 -> no d2d 
+625 map-stage err 6388 -> no d2d 
+626 map-stage err 2885 -> d2d err 65.4 inl 125 via 469
+627 map-stage err 1551 -> no d2d 
+641 map-stage err 3690 -> no d2d 
+644 map-stage err 4833 -> no d2d 
+654 map-stage err 4661 -> no d2d 
+658 map-stage err 2099 -> no d2d 
+659 map-stage err 3488 -> no d2d 
+662 map-stage err 2482 -> no d2d 
+677 map-stage err 123 -> no d2d 
+678 map-stage err 141 -> no d2d 
+679 map-stage err 73 -> no d2d 
+680 map-stage err 4287 -> no d2d 
+705 map-stage err 169 -> d2d err 11.8 inl 101 via 581
+706 map-stage err 165 -> d2d err 34.6 inl 64 via 581
+712 map-stage err 997 -> d2d err 42.7 inl 35 via 571
+723 map-stage err 4697 -> no d2d 
+724 map-stage err 500 -> d2d err 38.4 inl 39 via 559
+733 map-stage err 29 -> d2d err 108.1 inl 76 via 552
+734 map-stage err 418 -> no d2d 
+735 map-stage err 252 -> d2d err 27.7 inl 135 via 550
+736 map-stage err 3865 -> no d2d 
+737 map-stage err 7295 -> no d2d 
+{"split": "cross", "run": "cache/p_c20_single_04_cross.npy", "thr": 30, "n_unverified": 25, "n_d2d": 7, "err_d2d": [65.42922601412111, 11.826647591257391, 34.59765563551804, 42.70544169678476, 38.41544146408767, 108.05135042747726, 27.651657493277707], "before_r100": 0.8445945945945946, "seconds": 431.3450756072998, "after_r100": 0.8783783783783784, "after_median": 28.952970840461862, "after_mas": 25.97083620887775, "after_r25": 0.42567567567567566, "after_r10": 0.11486486486486487}

@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 19612.64it/s]
+0/40 22s
+10/40 235s
+20/40 449s
+30/40 676s
+01 {"0.0": {"correct": 0.775, "gated_median": 74.0}, "1.0": {"correct": 0.7, "gated_median": 77.5}, "2.0": {"correct": 0.7, "gated_median": 72.5}, "3.0": {"correct": 0.75, "gated_median": 76.0}, "5.0": {"correct": 0.75, "gated_median": 81.5}, "8.0": {"correct": 0.0, "gated_median": 60.5}}

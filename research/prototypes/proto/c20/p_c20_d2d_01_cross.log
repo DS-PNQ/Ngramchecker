@@ -1,0 +1,102 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 4446.40it/s]
+C16 threshold 39
+653 map-stage err 54 -> d2d err 44.8 inl 237 via 652
+654 map-stage err 1557 -> d2d err 62.7 inl 99 via 646
+655 map-stage err 1533 -> d2d err 29.5 inl 71 via 645
+657 map-stage err 211 -> no d2d 
+658 map-stage err 94 -> no d2d 
+664 map-stage err 87 -> d2d err 40.5 inl 156 via 634
+665 map-stage err 83 -> d2d err 8.3 inl 140 via 634
+666 map-stage err 80 -> d2d err 26.5 inl 140 via 633
+667 map-stage err 159 -> d2d err 31.9 inl 162 via 631
+668 map-stage err 158 -> no d2d 
+669 map-stage err 40 -> d2d err 6.0 inl 151 via 630
+670 map-stage err 39 -> d2d err 13.9 inl 108 via 630
+672 map-stage err 2862 -> no d2d 
+679 map-stage err 1531 -> d2d err 50.7 inl 80 via 619
+680 map-stage err 210 -> d2d err 16.5 inl 100 via 618
+681 map-stage err 1426 -> no d2d 
+682 map-stage err 213 -> no d2d 
+683 map-stage err 1008 -> no d2d 
+684 map-stage err 1817 -> no d2d 
+685 map-stage err 904 -> no d2d 
+686 map-stage err 680 -> no d2d 
+687 map-stage err 638 -> no d2d 
+688 map-stage err 784 -> no d2d 
+689 map-stage err 761 -> no d2d 
+690 map-stage err 743 -> no d2d 
+691 map-stage err 726 -> no d2d 
+692 map-stage err 223 -> no d2d 
+693 map-stage err 1997 -> no d2d 
+694 map-stage err 67 -> no d2d 
+695 map-stage err 15 -> no d2d 
+696 map-stage err 193 -> no d2d 
+697 map-stage err 1551 -> no d2d 
+699 map-stage err 118 -> no d2d 
+700 map-stage err 84 -> no d2d 
+701 map-stage err 2319 -> no d2d 
+705 map-stage err 83 -> no d2d 
+706 map-stage err 75 -> no d2d 
+707 map-stage err 573 -> no d2d 
+708 map-stage err 572 -> no d2d 
+709 map-stage err 75 -> no d2d 
+710 map-stage err 86 -> no d2d 
+711 map-stage err 84 -> no d2d 
+714 map-stage err 9 -> no d2d 
+715 map-stage err 1853 -> no d2d 
+716 map-stage err 74 -> no d2d 
+721 map-stage err 72 -> no d2d 
+722 map-stage err 1020 -> no d2d 
+723 map-stage err 1262 -> no d2d 
+724 map-stage err 585 -> no d2d 
+725 map-stage err 1125 -> no d2d 
+726 map-stage err 1435 -> no d2d 
+727 map-stage err 608 -> no d2d 
+728 map-stage err 1429 -> no d2d 
+729 map-stage err 1146 -> no d2d 
+730 map-stage err 1132 -> no d2d 
+732 map-stage err 858 -> no d2d 
+733 map-stage err 895 -> no d2d 
+734 map-stage err 859 -> no d2d 
+735 map-stage err 831 -> no d2d 
+736 map-stage err 808 -> no d2d 
+737 map-stage err 2391 -> no d2d 
+750 map-stage err 152 -> no d2d 
+751 map-stage err 144 -> no d2d 
+752 map-stage err 464 -> no d2d 
+753 map-stage err 197 -> no d2d 
+755 map-stage err 66 -> no d2d 
+756 map-stage err 296 -> no d2d 
+757 map-stage err 919 -> no d2d 
+760 map-stage err 1049 -> no d2d 
+765 map-stage err 1887 -> no d2d 
+766 map-stage err 1850 -> no d2d 
+767 map-stage err 954 -> no d2d 
+768 map-stage err 745 -> no d2d 
+769 map-stage err 272 -> no d2d 
+770 map-stage err 2067 -> no d2d 
+771 map-stage err 2070 -> no d2d 
+772 map-stage err 2203 -> no d2d 
+773 map-stage err 2454 -> no d2d 
+774 map-stage err 1025 -> no d2d 
+775 map-stage err 880 -> no d2d 
+776 map-stage err 919 -> no d2d 
+777 map-stage err 963 -> no d2d 
+778 map-stage err 2051 -> no d2d 
+779 map-stage err 1065 -> no d2d 
+780 map-stage err 561 -> no d2d 
+781 map-stage err 1666 -> no d2d 
+782 map-stage err 1845 -> no d2d 
+792 map-stage err 68 -> no d2d 
+793 map-stage err 66 -> no d2d 
+794 map-stage err 232 -> no d2d 
+795 map-stage err 64 -> no d2d 
+796 map-stage err 4704 -> no d2d 
+801 map-stage err 3973 -> no d2d 
+802 map-stage err 907 -> no d2d 
+803 map-stage err 829 -> no d2d 
+804 map-stage err 628 -> no d2d 
+806 map-stage err 73 -> no d2d 
+807 map-stage err 80 -> no d2d 
+808 map-stage err 110 -> no d2d 
+{"split": "cross", "run": "cache/p_c20_single_01_cross.npy", "thr": 39, "n_unverified": 99, "n_d2d": 11, "err_d2d": [44.83613740954188, 62.70779720134339, 29.501341020633813, 40.491674431500776, 8.257662272460308, 26.463006421054356, 31.909334016655727, 6.003510636067634, 13.93144381815717, 50.66089217159435, 16.541383907374346], "before_r100": 0.5426829268292683, "seconds": 2045.1629118919373, "after_r100": 0.573170731707317, "after_median": 67.72172999061743, "after_mas": 25.465595425351463, "after_r25": 0.27439024390243905, "after_r10": 0.08536585365853659}

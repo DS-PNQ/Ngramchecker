@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 17264.61it/s]
+C16 threshold 30
+37 map-stage err 56 -> d2d err 39.7 inl 193 via 38
+357 map-stage err 334 -> d2d err 5.6 inl 215 via 356
+362 map-stage err 167 -> d2d err 23.9 inl 321 via 363
+387 map-stage err 92 -> d2d err 43.3 inl 83 via 386
+517 map-stage err 86 -> d2d err 48.0 inl 122 via 518
+532 map-stage err 1944 -> d2d err 39.2 inl 55 via 563
+537 map-stage err 2816 -> d2d err 35.3 inl 33 via 556
+547 map-stage err 10094 -> d2d err 16.2 inl 202 via 546
+562 map-stage err 137 -> d2d err 31.5 inl 199 via 563
+677 map-stage err 123 -> d2d err 39.9 inl 54 via 608
+712 map-stage err 16 -> d2d err 17.2 inl 249 via 713
+737 map-stage err 62 -> d2d err 52.3 inl 118 via 735
+{"split": "same", "run": "cache/p_c20_single_04_same.npy", "thr": 30, "n_unverified": 12, "n_d2d": 12, "err_d2d": [39.679557996237506, 5.603293556050974, 23.927456585182842, 43.3226023829235, 47.982204335665585, 39.16604144426971, 35.254468559494164, 16.220551290406316, 31.533396870168318, 39.92594240498793, 17.209305650566595, 52.32749165388187], "before_r100": 0.9527027027027027, "seconds": 380.87101912498474, "after_r100": 1.0, "after_median": 28.21792400461942, "after_mas": 28.21792400461942, "after_r25": 0.41216216216216217, "after_r10": 0.0945945945945946}

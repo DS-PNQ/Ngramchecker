@@ -27,6 +27,7 @@
 \IfFileExists{data/v2_c17.tex}{\input{data/v2_c17.tex}}{}
 \IfFileExists{data/v2_c18.tex}{\input{data/v2_c18.tex}}{}
 \IfFileExists{data/v2_c19.tex}{\input{data/v2_c19.tex}}{}
+\IfFileExists{data/v2_c20.tex}{\input{data/v2_c20.tex}}{}
 \IfFileExists{data/v2_c21.tex}{\input{data/v2_c21.tex}}{}
 \newcommand{\tbd}[1]{\textbf{[TBD: #1]}}
 
@@ -85,6 +86,7 @@ label & name & tested on & in the final system \\
 \cc{C17} & heading search without the logged yaw & pre-registered; flights 04, 01 & no (places fewer photos) \\
 \cc{C18} & null of wrong headings near the label & pre-registered; flights 04, 01 & no (hypothesis failed) \\
 \cc{C19} & coarse heading prior ($\pm30^\circ$) & pre-registered; flights 04, 01 & no (better than \cc{C17}, worse than \cc{C16} cross-area) \\
+\cc{C20} & pitch and roll errors of $2^\circ$ & pre-registered; flights 04, 01 & no (hypothesis failed; placement survives, precision does not) \\
 \cc{C21} & real frame-to-frame odometry in the filter & pre-registered; flights 04, 03, 01 & no (holds on 04 and 03, fails on 01) \\
 \bottomrule
 \end{tabular}
@@ -290,6 +292,11 @@ A drone without GNSS rarely has no heading at all: a magnetometer disturbed by m
 \paragraph{What the window guarantees.} If $|e| \le E$, the hypothesis nearest the true heading, at most $15^\circ$ from it, lies within $E + 15^\circ$ of the prior, so the window always keeps it (\lean{prior_window_covers}). Every hypothesis tried is within $2E + 15^\circ = 75^\circ$ of the truth (\lean{prior_window_bound}), so the reversed headings of \cc{C17}'s false accept and \cc{C18}'s null are never tried (\lean{prior_excludes_far}). The window holds at most four hypotheses (\lean{prior_window_span}), and three except when the prior lies exactly halfway between two of them. The thresholds need no new null: the number of map registrations per photo, and so the per-photo budget, is unchanged, and the trials left (a wrong place at some heading, or the right place $15^\circ$ to $75^\circ$ off) are of kinds \cc{C17} also made.
 
 \paragraph{Pre-registration.} The design and the decision rule were committed before any \cc{C19} record. A development check uses retrieval only, without ground truth or test photos. The primary hypothesis (H1) is that \cc{C19} is better than \cc{C17} on both cross-area splits and not worse on either same-area split, by \cc{C17}'s paired rule. The secondary one (H2) is that \cc{C19} is non-inferior to \cc{C16}, which reads the logged yaw, on all four splits. The flights are not blind: \cc{C19} was chosen after seeing where \cc{C17} lost photos.
+
+\subsection{Sensitivity to pitch and roll errors (\cc{C20}, pre-registered)}
+\label{sec:c20}
+
+Jamming corrupts the magnetometer and hence yaw, while pitch and roll come from the gyroscope and the gravity direction. Our pitch and roll are still the logged, GNSS-aided values. \cc{C20} asks whether \cc{C16} survives pitch and roll errors of a plausible size: every test photo of both splits gets pitch $+\,e_p$ and roll $+\,e_r$, with $e_p, e_r \sim N(0, 2^\circ)$ drawn once per photo (seed 20). The perturbed attitude is used wherever the test photo's attitude enters: its query descriptor, its registration to the map, and its photo-to-photo registrations in the fallback. Training photos keep the logged attitude, and every frozen parameter of \cc{C16} is kept. $\sigma = 2^\circ$ is a scenario, not a measured error. To first order a tilt error $\delta$ moves the ground point under the camera, and hence the estimated position, by $h\tan\delta$ at height $h$: with independent $2^\circ$ errors on both axes the shift has a Rayleigh distribution with median $1.18\,h\tan 2^\circ$, about 22\,m at flight~04's 540\,m. The pre-registered hypothesis (H) is that \cc{C20} is non-inferior to \cc{C16} on all four splits of flights~04 and~01, by \cc{C16}'s paired rule (5-point margin). A development curve, without ground truth or test photos, registers 40 development photos near their self-labels with tilt errors of $0$ to $8^\circ$.
 
 \subsection{Real frame-to-frame odometry (\cc{C21}, pre-registered)}
 \label{sec:c21}
@@ -670,6 +677,33 @@ flight & split & $<$100\,m & FA & heading & gap & vs \cc{C17} & vs \cc{C16} (log
 
 \paragraph{What this means.} A heading known to within $30^\circ$ is worth most of the logged yaw on the same-area splits and half or less on the cross-area splits, where new ground meets a retrieval stage that is weaker to begin with: \cc{C19}'s place-only retrieval within 100\,m at rank one (39.9\% on flight~04's cross-area split) stays below \cc{C16}'s (47.3\%). The cross-area loss to the logged yaw is real and is not removed by restricting the heading; a better prior (smaller $E$) or a stronger retrieval descriptor are what remain.
 
+\subsection{Sensitivity to pitch and roll errors (\cc{C20}, pre-registered)}
+\label{sec:res-c20}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Pre-registered evaluation of \cc{C20}: \cc{C16} with $N(0, 2^\circ)$ errors added to the test photos' pitch and roll (Section~\ref{sec:c20}), single photos, \cc{C16} / \cc{C20}. Median@S: median error of photos within 100\,m (m); FA: false accepts. Paired columns: photos within 100\,m only under \cc{C20} / only under \cc{C16}, exact McNemar $p$, paired difference in points with its 95\% bootstrap interval, verdict by the pre-registered rule.}
+\label{tab:c20}
+\begin{tabular}{llccccccll}
+\toprule
+flight & split & $<$100\,m & $<$25\,m & Median@S & FA & only & $p$ & diff.\ [95\% CI] & verdict \\
+\midrule
+04 & same & \vTFourSameOldRh{} / \vTFourSameNewRh & \vTFourSameOldRq{} / \vTFourSameNewRq & \vTFourSameOldMas{} / \vTFourSameNewMas & \vTFourSameOldFa{} / \vTFourSameNewFa & \vTFourSameOnly{} / \vTFourSameOldOnly & \vTFourSameP & \vTFourSameDiff{} [\vTFourSameLo, \vTFourSameHi] & \vTFourSameVerdict \\
+04 & cross & \vTFourCrossOldRh{} / \vTFourCrossNewRh & \vTFourCrossOldRq{} / \vTFourCrossNewRq & \vTFourCrossOldMas{} / \vTFourCrossNewMas & \vTFourCrossOldFa{} / \vTFourCrossNewFa & \vTFourCrossOnly{} / \vTFourCrossOldOnly & \vTFourCrossP & \vTFourCrossDiff{} [\vTFourCrossLo, \vTFourCrossHi] & \vTFourCrossVerdict \\
+01 & same & \vTOneSameOldRh{} / \vTOneSameNewRh & \vTOneSameOldRq{} / \vTOneSameNewRq & \vTOneSameOldMas{} / \vTOneSameNewMas & \vTOneSameOldFa{} / \vTOneSameNewFa & \vTOneSameOnly{} / \vTOneSameOldOnly & \vTOneSameP & \vTOneSameDiff{} [\vTOneSameLo, \vTOneSameHi] & \vTOneSameVerdict \\
+01 & cross & \vTOneCrossOldRh{} / \vTOneCrossNewRh & \vTOneCrossOldRq{} / \vTOneCrossNewRq & \vTOneCrossOldMas{} / \vTOneCrossNewMas & \vTOneCrossOldFa{} / \vTOneCrossNewFa & \vTOneCrossOnly{} / \vTOneCrossOldOnly & \vTOneCrossP & \vTOneCrossDiff{} [\vTOneCrossLo, \vTOneCrossHi] & \vTOneCrossVerdict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Development curve.} With retrieval out of the loop, the share of development photos registered within 50\,m of their self-label was \vTFourDevZero\%, \vTFourDevTwo\%, \vTFourDevThree\%, \vTFourDevFive\% and \vTFourDevEight\% on flight~04 for tilt errors of $0$, $2$, $3$, $5$ and $8^\circ$ (\vTOneDevZero\%, \vTOneDevTwo\%, \vTOneDevThree\%, \vTOneDevFive\% and \vTOneDevEight\% on flight~01), and the median inlier count of gated registrations fell from \vTFourDevInlZero\ to \vTFourDevInlEight\ on flight~04. Part of the collapse at $8^\circ$ is the 50\,m criterion itself: $540\tan 8^\circ \approx 76$\,m.
+
+\paragraph{Results.} Table~\ref{tab:c20} gives the evaluation, run once. H \vTH. \cc{C20} is non-inferior on both same-area splits and inconclusive on both cross-area splits (\vTFourCrossDiff\ points on flight~04, interval down to \vTFourCrossLo; \vTOneCrossDiff\ on flight~01, down to \vTOneCrossLo), and it makes one false accept on flight~04's cross-area split: photo~733, accepted through the photo-to-photo fallback at 108\,m, which \cc{C16} did not accept. Placement within 100\,m largely survives; precision does not. The share within 25\,m falls from \vTFourSameOldRq\% to \vTFourSameNewRq\% and from \vTFourCrossOldRq\% to \vTFourCrossNewRq\% on flight~04, and the median error of placed photos rises from 10--18\,m to 25--28\,m on the four splits, of the order of the $h\tan\delta$ shift computed in Section~\ref{sec:c20}.
+
+\paragraph{What this means.} A $2^\circ$ attitude error does not break placement within 100\,m on the same-area splits and costs 2--3 points on the cross-area splits, with intervals that reach 6--7 points, but every fix inherits the tilt's ground shift, about $h\tan\delta$. The precision we report (median errors near 10\,m) therefore assumes GNSS-aided pitch and roll; with an unaided attitude filter it is bounded by the attitude error times the height. Estimating the tilt from the registration itself, which a homography rather than a similarity can do, is the obvious remedy and is untested.
+
 \subsection{Real frame-to-frame odometry (\cc{C21}, pre-registered)}
 \label{sec:res-c21}
 
@@ -789,7 +823,7 @@ ContinuLoc's other two test areas, Zurich and Zuchwil, use Wingtra survey imager
 \item \textbf{Simulated odometry.} VIO is simulated from the true track, with a 2--4\% scale bias, 2\% scale noise and a heading random walk of $0.5^\circ$ per photo. It never drops out, jumps in scale or loses track. \cc{C21} replaces it with frame-to-frame odometry from the photos: the filter keeps its accuracy on flights~04 and~03, where under 1\% of steps drop out, but loses 12 points on flight~01, where 24\% do (Section~\ref{sec:res-c21}). The other filter results assume the simulated VIO, and on flight~01 they are optimistic.
 \item \textbf{The results rely on logged attitude and were run on a CPU at reduced retrieval scale.} Orthorectification uses the logged pitch, roll and height, and every system before \cc{C17} also uses the logged yaw of the test photo. This matters in exactly the setting we target: jamming that denies GNSS often disturbs the magnetometer too. \cc{C17} measured the cost of not reading the yaw: \vHYawFourCrossRh\% falls to \vHSrchFourCrossRh\% on flight~04's cross-area split and \vHYawOneCrossRh\% to \vHSrchOneCrossRh\% on flight~01's, which also gains a false accept (Section~\ref{sec:res-c17}). Even \cc{C17} keeps the yaw of training photos, their self-labels and the filter, so a drone whose heading log is poor for the whole flight is untested, and pitch and roll are always logged values. Every \cc{C15} number comes from the CPU configuration (ViT-S retrieval on an 80\,m grid). The Kaggle notebook that runs it at full scale on two T4 GPUs has only been smoke-tested on a CPU.
 \item \textbf{The same-area split is easy for anything that sees the training photos.} Consecutive photos of flight~03 are 95\,m apart and each covers about 480\,m, so every same-area test photo overlaps several training photos. The photo-to-photo fallback relies on exactly this, and so, in a different way, does any encoder trained on those photos. A same-area result therefore says little about a new flight; the cross-area split and the filter say more. On flight~04's cross-area split, \cc{C15}'s single photos reach only \vFlFourCrossFinRh\%, level with ContinuLoc with GIM rather than above it, and \cc{C16}'s \vNewFourCrossRh\% clears the two-standard-error margin by less than one photo.
-\item \textbf{Attitude without the magnetometer.} Jamming that disturbs the magnetometer corrupts yaw, not pitch and roll: an attitude filter takes those from the gyroscope and the gravity direction measured by the accelerometer, so they stay bounded without the compass. Our pitch and roll are still the logged, GNSS-aided values, and we have not measured how much error in them the orthorectification tolerates. Yaw is the attitude angle that jamming endangers; \cc{C17}--\cc{C19} test it, and a coarse heading prior (\cc{C19}, Section~\ref{sec:c19}) is the realistic middle case between the logged yaw and none.
+\item \textbf{Attitude without the magnetometer.} Jamming that disturbs the magnetometer corrupts yaw, not pitch and roll: an attitude filter takes those from the gyroscope and the gravity direction measured by the accelerometer, so they stay bounded without the compass. Our pitch and roll are still the logged, GNSS-aided values. With $2^\circ$ errors added (\cc{C20}, Section~\ref{sec:res-c20}) placement within 100\,m holds on the same-area splits and is inconclusive cross-area, but the median error of placed photos rises from 10--18\,m to 25--28\,m and one false accept appears: our precision assumes aided attitude. Yaw is the attitude angle that jamming endangers; \cc{C17}--\cc{C19} test it, and a coarse heading prior (\cc{C19}, Section~\ref{sec:c19}) is the realistic middle case between the logged yaw and none.
 \item \textbf{Paired tests treat photos as independent.} The McNemar tests and bootstrap intervals resample single photos. Neighbouring photos of a flight share terrain and are correlated, so the $p$-values and intervals are probably too narrow; a block bootstrap over flight segments, or more flights, would be needed for a firmer statement.
 \item \textbf{Ground truth.} We measure against the raw logged GPS position. Errors below about 5\,m cannot be resolved this way, and the GPS log may itself be off by more than that on some photos.
 \item \textbf{Licences.} The SuperPoint weights~\citep{detone2018superpoint} are released for non-commercial use only, although LightGlue itself is Apache-licensed. A deployable system would need a permissively licensed matcher. The one we tried, EfficientLoFTR, found five times fewer inliers (Section~\ref{sec:c15}).

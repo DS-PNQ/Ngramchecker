@@ -29,6 +29,7 @@
 \IfFileExists{data/v2_c19.tex}{\input{data/v2_c19.tex}}{}
 \IfFileExists{data/v2_c20.tex}{\input{data/v2_c20.tex}}{}
 \IfFileExists{data/v2_c21.tex}{\input{data/v2_c21.tex}}{}
+\IfFileExists{data/v2_c22.tex}{\input{data/v2_c22.tex}}{}
 \newcommand{\tbd}[1]{\textbf{[TBD: #1]}}
 
 \title{Verify, Then Trust: Self-Calibrated Recovery, Filter-Taught Retrieval\\and Verified Registration for UAV Localization on Satellite Maps}
@@ -88,6 +89,7 @@ label & name & tested on & in the final system \\
 \cc{C19} & coarse heading prior ($\pm30^\circ$) & pre-registered; flights 04, 01 & no (better than \cc{C17}, worse than \cc{C16} cross-area) \\
 \cc{C20} & pitch and roll errors of $2^\circ$ & pre-registered; flights 04, 01 & no (hypothesis failed; placement survives, precision does not) \\
 \cc{C21} & real frame-to-frame odometry in the filter & pre-registered; flights 04, 03, 01 & no (holds on 04 and 03, fails on 01) \\
+\cc{C22} & camera self-calibration from the system's own fixes & pre-registered; flights 03, 01, 04, 06, 10 & no (agrees with ground truth on 03 and 04 only) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -302,6 +304,11 @@ Jamming corrupts the magnetometer and hence yaw, while pitch and roll come from 
 \label{sec:c21}
 
 Every filter result above uses simulated VIO. \cc{C21} replaces it with odometry measured from the photos, as GeoAnchor~\citep{gunel2026knowing} does on the same data. Photo $k$ is registered to photo $k-1$ with the pipeline of the photo-to-photo fallback (SuperPoint and LightGlue on both photos orthorectified with the logged attitude and height, RANSAC similarity, search within $\pm200$\,m of photo $k-1$'s footprint). A step is valid when it passes the fallback's gate ($|\theta|\le15^\circ$, scale 0.85--1.18) with at least 20 inliers; the displacement of the footprint centres is converted into a displacement of the logged position with \cc{C15}'s lever. No ground truth is read. In the filter a valid step replaces the simulated one, and everything else is unchanged. On a dropout the filter repeats the last valid step and widens the per-particle noise from 3\,m to $\sqrt{3^2+30^2}$\,m per step (zero step before the first valid one). The pre-registered hypothesis (H) is that on each of flights 04, 03 and 01 the filter's share of photos within 100\,m is at most 5 points below the same filter with simulated VIO, one seed (0) each. Dropout rate, step error and open-loop drift are reported descriptively. The flights are not blind, since the simulated-VIO results were known.
+
+\subsection{Camera self-calibration from the system's own fixes (\cc{C22}, pre-registered)}
+\label{sec:c22}
+
+Every system above uses a camera calibration (mount offset of the yaw, field of view, photo-centre lever) estimated from 24 photos registered at their ground-truth positions, which a GNSS-denied drone does not have, and flights~06 and~10 were dropped because an earlier calibration failed on them. \cc{C22} calibrates without any position. A photo is self-fixed at a trial calibration (offset $o$, field of view $f$) by retrieval over the whole map, at heading yaw$\,+\,o$, followed by registration around the three best peaks at least 400\,m apart; it is confident at $\ge60$ inliers, $|\theta|\le30^\circ$ and scale 0.7--1.4. Stage~1 tries 12 photos at $o\in\{0,90,180,270\}^\circ$ and $f\in\{20,25,30,36,43,52,62,75\}^\circ$ and keeps the setting with the most confident photos. Stage~2 takes 24 photos and runs two update rounds, $o \mathrel{+}= $ median rotation and $\tan(f'/2) = s\tan(f/2)$ with $s$ the median scale (this multiplies the ground footprint by $s$ and leaves $f$ unchanged at $s=1$, Appendix~\ref{app:lean}), then a final pass. The lever is not estimated, since it needs a positioned reference. The primary hypothesis (H1) is that on each of flights~03, 01 and~04 the offset is within $3^\circ$ of the ground-truth calibration and the footprint ratio $\tan(f/2)/\tan(f_{\mathrm{GT}}/2)$ within 2.5\% of one. The secondary one (H2) is that on each of flights~06 and~10 at least 6 of the 24 photos are confidently self-fixed and at least 90\% of the self-fixes lie within 50\,m of the logged position.
 
 \section{Experimental setup}
 \label{sec:setup}
@@ -728,6 +735,32 @@ flight & dropout & step error (m) & drift & $<$100\,m sim / real & median (m) & 
 
 \paragraph{What this means.} A post hoc look at flight~01, not part of the pre-registration: the photos beyond 100\,m had on average 7.9 dropouts among their last ten odometry steps, against 1.4 for the others, and the longest runs of dropouts last 14 to 18 photos. Holding the last step for that long is wrong wherever the drone turns, and the extra noise lets the cloud spread; we have not separated the two effects. Where consecutive photos register, real odometry is a workable substitute for the simulated VIO; where they do not, as on flight~01, a filter needs a real inertial sensor or a better dropout model, and the simulated-VIO result on that flight is optimistic by 12 points.
 
+\subsection{Camera self-calibration from the system's own fixes (\cc{C22}, pre-registered)}
+\label{sec:res-c22}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Pre-registered evaluation of \cc{C22}: camera calibration without positioned photos (Section~\ref{sec:c22}). Offset and field of view in degrees; ratio: footprint ratio $\tan(f/2)/\tan(f_{\mathrm{GT}}/2)$; grid: stage-1 settings (of 32) with any confident photo; confident: confident photos in the three passes of stage~2 / the final pass (of 24); $\le$50\,m: confident self-fixes within 50\,m of the logged position. Verdicts: H1 for flights 03, 01, 04; H2 for 06, 10.}
+\label{tab:c22}
+\begin{tabular}{lccccccccc}
+\toprule
+flight & GT offset / FoV & self offset / FoV & $\Delta$offset & ratio & grid & confident & $\le$50\,m & verdict \\
+\midrule
+03 & \vKThreeGtOff{} / \vKThreeGtFov & \vKThreeOff{} / \vKThreeFov & \vKThreeDOff & \vKThreeRatio & \vKThreeGrid & \vKThreeRoundConf{} / \vKThreeConf & \vKThreeWithin & \vKThreeVerdict \\
+01 & \vKOneGtOff{} / \vKOneGtFov & \vKOneOff{} / \vKOneFov & \vKOneDOff & \vKOneRatio & \vKOneGrid & \vKOneRoundConf{} / \vKOneConf & \vKOneWithin & \vKOneVerdict \\
+04 & \vKFourGtOff{} / \vKFourGtFov & \vKFourOff{} / \vKFourFov & \vKFourDOff & \vKFourRatio & \vKFourGrid & \vKFourRoundConf{} / \vKFourConf & \vKFourWithin & \vKFourVerdict \\
+06 & -- & \vKSixOff{} / \vKSixFov & -- & -- & \vKSixGrid & \vKSixRoundConf{} / \vKSixConf & \vKSixWithin & \vKSixVerdict \\
+10 & -- & \vKTenOff{} / \vKTenFov & -- & -- & \vKTenGrid & \vKTenRoundConf{} / \vKTenConf & \vKTenWithin & \vKTenVerdict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:c22} gives the evaluation, run once. H1 \vKHOne\ and H2 \vKHTwo. On flights~03 and~04 the self-calibration agrees with the ground-truth one (offset within \vKThreeDOff\ and \vKFourDOff$^\circ$, footprint within 0.5\%), and all of its \vKThreeConf\ and \vKFourConf\ confident self-fixes lie within 50\,m of the logged position. On flight~01 only \vKOneRoundConf\ of 24 photos were confident in the three passes; the update from three photos moved the offset away from the ground truth ($\Delta$offset \vKOneDOff$^\circ$, ratio \vKOneRatio), and the final pass fixed none. On flight~10 no setting of the grid gave a single confident photo. C22FLIGHTSIX
+
+\paragraph{What this means.} Self-calibration works where the system works: on the two flights where single photos are placed reliably it recovers the ground-truth calibration from 13--15 of its own fixes, without a position. It does not work where retrieval over the whole map rarely finds the right place (flight~01) or never does (flight~10), and there the dropped flights stay dropped: the selection of flights in this paper is a selection of flights on which retrieval works. Only one cell of the stage-1 grid succeeded on any flight, the one nearest the true calibration (offset $0^\circ$, field of view $52^\circ$), so the grid's coarse steps are at the edge of what registration tolerates, and a finer grid is the cheap next step.
+
 \subsection{What did not work}
 \label{sec:neg}
 
@@ -885,6 +918,7 @@ AMCL share $\rho\in[0,0.25]$ & \lean{amcl_share_mem} (\texttt{Filter}) & --- \\
 \cc{C18}: a hypothesis $\ge 90^\circ$ off cannot pass either stage as the true alignment; frozen bounds satisfy the condition; robust to logged-heading error up to $56^\circ$/$47^\circ$ & \lean{c18_exclusion}, \lean{c18_exclusion_gen}, \lean{far_from_truth}, \lean{c18_numbers} & a true alignment's rotation equals the heading error up to a full turn \\
 \cc{C18}: raising a threshold only removes acceptances & \lean{raise_threshold_subset} & --- \\
 \cc{C19}: a prior within $E$ of the truth keeps the nearest hypothesis in its $E+15^\circ$ window; every hypothesis tried is within $2E+15^\circ$ ($75^\circ$) of the truth; the window holds at most four & \lean{prior_window_covers}, \lean{prior_window_bound}, \lean{prior_excludes_far}, \lean{prior_window_span} & the prior's error is within $E$ \\
+\cc{C22}: the field-of-view update $f'=2\arctan(s\tan(f/2))$ has $\tan(f'/2)=s\tan(f/2)$, scales the footprint half-width $h\tan(f/2)$ by $s$, leaves $f\in(-\pi,\pi)$ unchanged at $s=1$, and the footprint ratio to $f_{\mathrm{GT}}$ is $s$ & \lean{fov_update}, \lean{footprint_scales}, \lean{fov_fixed}, \lean{footprint_ratio} (\texttt{Calib}) & the registration's scale measures the footprint error; flat ground \\
 \bottomrule
 \end{longtable}
 }

@@ -1847,3 +1847,43 @@ A heading within ±30° recovers most of the logged yaw's advantage on
 same-area photos and 30–61% on cross-area photos. The cross-area gap to the
 logged yaw stays significant. A tighter prior or a stronger retrieval
 descriptor are what remain.
+
+## 17. C21: real frame-to-frame odometry in the filter (pre-registered)
+
+Pre-registration: `research/prereg_c21.md`, committed before any run. Outputs:
+`research/prototypes/proto/c21/`.
+
+### 17a. What changed
+
+The filter's motion model used simulated VIO (true step plus bias and noise).
+C21 measures the step from the photos instead: photo k is registered to photo
+k−1 (SuperPoint + LightGlue, both orthorectified with the logged attitude and
+height, RANSAC similarity). A step is valid when it passes the photo-to-photo
+gate with at least 20 inliers. On a dropout the filter repeats the last valid
+step with 30 m extra noise per step. No ground truth is read.
+
+**H:** on each of flights 04, 03 and 01, R@100 with real odometry is at most
+5 points below the same filter with simulated VIO (seed 0).
+
+### 17b. Results (one run per flight)
+
+| flight | VO dropout | valid-step error, median / p90 (median step) | open-loop drift | R@100 sim / real | median error sim / real | diff | H |
+|---|---|---|---|---|---|---|---|
+| 04 | 0.0% | 12.8 / 26.1 m (111 m) | 4.5% | 99.9 / 99.9 | 8.9 / 10.7 m | +0.0 | holds |
+| 03 | 0.3% | 5.7 / 10.1 m (95 m) | 3.8% | 100.0 / 99.7 | 6.0 / 6.4 m | −0.3 | holds |
+| 01 | 24.1% | 11.8 / 22.8 m (79 m) | 8.2% | 96.5 / 84.5 | 17.7 / 22.5 m | −12.0 | **fails** |
+
+- **H fails** because of flight 01.
+- On 04 and 03 real odometry is a working substitute; the median error rises
+  by 0.4–1.8 m.
+- Map fixes are about the same as with simulated VIO (01: 340 vs 332).
+- Post hoc (not pre-registered): on flight 01 the photos beyond 100 m had on
+  average 7.9 dropouts in their last ten steps, against 1.4 for the others;
+  the longest dropout runs last 14–18 photos.
+
+### 17c. What this means
+
+Where consecutive photos register, the simulated VIO was not hiding a
+problem. Where they do not (flight 01; why its photos register less often was not analysed), the filter needs
+a real inertial sensor or a better dropout model, and the simulated-VIO result
+on that flight is 12 points optimistic.

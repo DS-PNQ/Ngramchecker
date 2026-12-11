@@ -27,6 +27,7 @@
 \IfFileExists{data/v2_c17.tex}{\input{data/v2_c17.tex}}{}
 \IfFileExists{data/v2_c18.tex}{\input{data/v2_c18.tex}}{}
 \IfFileExists{data/v2_c19.tex}{\input{data/v2_c19.tex}}{}
+\IfFileExists{data/v2_c21.tex}{\input{data/v2_c21.tex}}{}
 \newcommand{\tbd}[1]{\textbf{[TBD: #1]}}
 
 \title{Verify, Then Trust: Self-Calibrated Recovery, Filter-Taught Retrieval\\and Verified Registration for UAV Localization on Satellite Maps}
@@ -84,6 +85,7 @@ label & name & tested on & in the final system \\
 \cc{C17} & heading search without the logged yaw & pre-registered; flights 04, 01 & no (places fewer photos) \\
 \cc{C18} & null of wrong headings near the label & pre-registered; flights 04, 01 & no (hypothesis failed) \\
 \cc{C19} & coarse heading prior ($\pm30^\circ$) & pre-registered; flights 04, 01 & no (better than \cc{C17}, worse than \cc{C16} cross-area) \\
+\cc{C21} & real frame-to-frame odometry in the filter & pre-registered; flights 04, 03, 01 & no (holds on 04 and 03, fails on 01) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -289,12 +291,17 @@ A drone without GNSS rarely has no heading at all: a magnetometer disturbed by m
 
 \paragraph{Pre-registration.} The design and the decision rule were committed before any \cc{C19} record. A development check uses retrieval only, without ground truth or test photos. The primary hypothesis (H1) is that \cc{C19} is better than \cc{C17} on both cross-area splits and not worse on either same-area split, by \cc{C17}'s paired rule. The secondary one (H2) is that \cc{C19} is non-inferior to \cc{C16}, which reads the logged yaw, on all four splits. The flights are not blind: \cc{C19} was chosen after seeing where \cc{C17} lost photos.
 
+\subsection{Real frame-to-frame odometry (\cc{C21}, pre-registered)}
+\label{sec:c21}
+
+Every filter result above uses simulated VIO. \cc{C21} replaces it with odometry measured from the photos, as GeoAnchor~\citep{gunel2026knowing} does on the same data. Photo $k$ is registered to photo $k-1$ with the pipeline of the photo-to-photo fallback (SuperPoint and LightGlue on both photos orthorectified with the logged attitude and height, RANSAC similarity, search within $\pm200$\,m of photo $k-1$'s footprint). A step is valid when it passes the fallback's gate ($|\theta|\le15^\circ$, scale 0.85--1.18) with at least 20 inliers; the displacement of the footprint centres is converted into a displacement of the logged position with \cc{C15}'s lever. No ground truth is read. In the filter a valid step replaces the simulated one, and everything else is unchanged. On a dropout the filter repeats the last valid step and widens the per-particle noise from 3\,m to $\sqrt{3^2+30^2}$\,m per step (zero step before the first valid one). The pre-registered hypothesis (H) is that on each of flights 04, 03 and 01 the filter's share of photos within 100\,m is at most 5 points below the same filter with simulated VIO, one seed (0) each. Dropout rate, step error and open-loop drift are reported descriptively. The flights are not blind, since the simulated-VIO results were known.
+
 \section{Experimental setup}
 \label{sec:setup}
 
 \paragraph{Data.} \emph{UAV-VisLoc}~\citep{xu2024visloc} provides real drone photos with logged position, altitude and yaw, and an orthorectified satellite map per flight. We use flight~03 (Taizhou, 768 photos over 74\,km, map $8.9\times7.2$\,km) flight~01 (Changjiang, 817 photos over 66\,km, map $2.5\times8.0$\,km) and, for a second comparison with ContinuLoc, flight~04 (Taizhou, 738 photos over 83\,km at about 540\,m, map $4.6\times11.4$\,km, ContinuLoc's ``Taizhou04''). The baseline's camera calibration (dense matching) aligned 18 of 24 photos on flight~03 (field of view $52.8^\circ$) but only 8 of 24 on flight~01 ($49.3^\circ$), so flight~01 is the hard case (the \cc{C15} calibration, with SuperPoint and LightGlue, registers \vCalReg\ and \vFlOneCalReg\ of 24). Flight~04 was added last and run with every setting fixed on flight~03: only the \cc{C15} camera calibration ($52.4^\circ$, \vFlFourCalReg\ of 24 photos registered) and the null studies were redone on it. Two other flights (10 and 06) could not be calibrated and are not used. \emph{Swiss}: three SWISSIMAGE epochs~\citep{swisstopo} of a $4\times4$\,km area near Burgdorf. The current orthophoto is the map, the 2018 orthophoto provides simulated nadir drone views along a 240-frame random flight (altitude 300--380\,m, $70^\circ$ field of view), and the 2021 orthophoto is the archive epoch. Thus the Swiss map is several years stale.
 
-\paragraph{Odometry.} UAV-VisLoc has no IMU stream and no video. Consecutive photos overlap, and GeoAnchor~\citep{gunel2026knowing} runs frame-to-frame visual odometry on them (3.8\% drift on flight~03), but we have not implemented that. On all datasets VIO is therefore simulated from the true track: a 2--4\% scale bias, 2\% per-step scale noise, and a gyro random walk of $0.5^\circ$ per step. Each seed $s$ draws its own VIO noise.
+\paragraph{Odometry.} UAV-VisLoc has no IMU stream and no video. Consecutive photos overlap, and GeoAnchor~\citep{gunel2026knowing} runs frame-to-frame visual odometry on them (3.8\% drift on flight~03). Except in \cc{C21} (Section~\ref{sec:c21}), which measures odometry from the photos, VIO is simulated from the true track: a 2--4\% scale bias, 2\% per-step scale noise, and a gyro random walk of $0.5^\circ$ per step. Each seed $s$ draws its own VIO noise.
 
 \paragraph{Scales.} \emph{Full scale} is the Kaggle run on two NVIDIA T4 GPUs: ViT-B/14 at 280\,px, 40\,m grid stride (37,410 map crops on flight~03), 4,000 particles, four seeds, every photo. \emph{Reduced scale} is a CPU prototype on flight~03: ViT-S/14 at 224\,px, 80\,m stride, every fourth photo (192), 2,000 particles, four seeds. \cc{C8}--\cc{C10} were run at both scales; \cc{C12}--\cc{C14} and the negative results at reduced scale only. \emph{The \cc{C15} configuration} is also a CPU run, but on every photo of flight~03 (768). Retrieval uses ViT-S/14 at 224\,px on the 80\,m grid, with 2,000 particles. Photos are read at half resolution ($1988\times1326$) for registration, and SuperPoint+LightGlue takes about 2\,s per registration on four CPU cores. In the \cc{C15} filter every particle also carries the VIO's heading drift and scale error as random walks (0.5$^\circ$ and 0.3\% per step), as a VIO/GNSS fusion filter would. Without them the simulated gyro drift, about $10^\circ$ after 400 photos, biases the prediction by more than the registration error.
 
@@ -663,6 +670,30 @@ flight & split & $<$100\,m & FA & heading & gap & vs \cc{C17} & vs \cc{C16} (log
 
 \paragraph{What this means.} A heading known to within $30^\circ$ is worth most of the logged yaw on the same-area splits and half or less on the cross-area splits, where new ground meets a retrieval stage that is weaker to begin with: \cc{C19}'s place-only retrieval within 100\,m at rank one (39.9\% on flight~04's cross-area split) stays below \cc{C16}'s (47.3\%). The cross-area loss to the logged yaw is real and is not removed by restricting the heading; a better prior (smaller $E$) or a stronger retrieval descriptor are what remain.
 
+\subsection{Real frame-to-frame odometry (\cc{C21}, pre-registered)}
+\label{sec:res-c21}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pre-registered evaluation of \cc{C21}: the \cc{C15} filter (seed~0, cold start) with real frame-to-frame odometry instead of simulated VIO. Odometry: share of steps without a valid registration, median and 90th-percentile error of valid steps against the true step (median true step in brackets), and drift of the chained odometry alone (final error over path length). Filter: share of photos within 100\,m and median error, simulated VIO / real odometry, and the difference in points.}
+\label{tab:c21}
+\begin{tabular}{lccc|cccc}
+\toprule
+& \multicolumn{3}{c|}{odometry alone} & \multicolumn{4}{c}{filter} \\
+flight & dropout & step error (m) & drift & $<$100\,m sim / real & median (m) & diff. & H \\
+\midrule
+04 & \vVoFourDrop\% & \vVoFourErrMed{} / \vVoFourErrNine{} (\vVoFourStepLen) & \vVoFourDrift\% & \vVoFourSimRh{} / \vVoFourRealRh & \vVoFourSimMed{} / \vVoFourRealMed & \vVoFourDRh & \vVoFourVerdict \\
+03 & \vVoThreeDrop\% & \vVoThreeErrMed{} / \vVoThreeErrNine{} (\vVoThreeStepLen) & \vVoThreeDrift\% & \vVoThreeSimRh{} / \vVoThreeRealRh & \vVoThreeSimMed{} / \vVoThreeRealMed & \vVoThreeDRh & \vVoThreeVerdict \\
+01 & \vVoOneDrop\% & \vVoOneErrMed{} / \vVoOneErrNine{} (\vVoOneStepLen) & \vVoOneDrift\% & \vVoOneSimRh{} / \vVoOneRealRh & \vVoOneSimMed{} / \vVoOneRealMed & \vVoOneDRh & \vVoOneVerdict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:c21} gives the evaluation, run once. H \vVoH. On flights~04 and~03 the filter with real odometry keeps as many photos within 100\,m as with simulated VIO (\vVoFourDRh\ and \vVoThreeDRh\ points); the median error rises from \vVoFourSimMed\ to \vVoFourRealMed\,m on flight~04 and from \vVoThreeSimMed\ to \vVoThreeRealMed\,m on flight~03. On flight~01 it keeps \vVoOneRealRh\% against \vVoOneSimRh\% (\vVoOneDRh\ points), outside the pre-registered margin. The odometry itself fails on flight~01: \vVoOneDrop\% of its steps have no valid registration, against \vVoFourDrop\% and \vVoThreeDrop\% on the other two flights, and its open-loop drift is \vVoOneDrift\% of the path, against \vVoFourDrift\% and \vVoThreeDrift\% (GeoAnchor reports 3.8\% on flight~03). Valid steps are about as accurate on flight~01 as on flight~04 (median \vVoOneErrMed\ and \vVoFourErrMed\,m). The filter accepted about as many map fixes as with simulated VIO on every flight (\vVoOneFix\ against \vVoOneSimFix\ on flight~01) and re-anchored \vVoOneReanchor\ times on flight~01 (\vVoOneSimReanchor\ with simulated VIO).
+
+\paragraph{What this means.} A post hoc look at flight~01, not part of the pre-registration: the photos beyond 100\,m had on average 7.9 dropouts among their last ten odometry steps, against 1.4 for the others, and the longest runs of dropouts last 14 to 18 photos. Holding the last step for that long is wrong wherever the drone turns, and the extra noise lets the cloud spread; we have not separated the two effects. Where consecutive photos register, real odometry is a workable substitute for the simulated VIO; where they do not, as on flight~01, a filter needs a real inertial sensor or a better dropout model, and the simulated-VIO result on that flight is optimistic by 12 points.
+
 \subsection{What did not work}
 \label{sec:neg}
 
@@ -755,7 +786,7 @@ ContinuLoc's other two test areas, Zurich and Zuchwil, use Wingtra survey imager
 \label{sec:limits}
 
 \begin{itemize}
-\item \textbf{Simulated odometry.} VIO is simulated from the true track, with a 2--4\% scale bias, 2\% scale noise and a heading random walk of $0.5^\circ$ per photo. It never drops out, jumps in scale or loses track, which real VIO over low-texture farmland can do; every filter result assumes it does not.
+\item \textbf{Simulated odometry.} VIO is simulated from the true track, with a 2--4\% scale bias, 2\% scale noise and a heading random walk of $0.5^\circ$ per photo. It never drops out, jumps in scale or loses track. \cc{C21} replaces it with frame-to-frame odometry from the photos: the filter keeps its accuracy on flights~04 and~03, where under 1\% of steps drop out, but loses 12 points on flight~01, where 24\% do (Section~\ref{sec:res-c21}). The other filter results assume the simulated VIO, and on flight~01 they are optimistic.
 \item \textbf{The results rely on logged attitude and were run on a CPU at reduced retrieval scale.} Orthorectification uses the logged pitch, roll and height, and every system before \cc{C17} also uses the logged yaw of the test photo. This matters in exactly the setting we target: jamming that denies GNSS often disturbs the magnetometer too. \cc{C17} measured the cost of not reading the yaw: \vHYawFourCrossRh\% falls to \vHSrchFourCrossRh\% on flight~04's cross-area split and \vHYawOneCrossRh\% to \vHSrchOneCrossRh\% on flight~01's, which also gains a false accept (Section~\ref{sec:res-c17}). Even \cc{C17} keeps the yaw of training photos, their self-labels and the filter, so a drone whose heading log is poor for the whole flight is untested, and pitch and roll are always logged values. Every \cc{C15} number comes from the CPU configuration (ViT-S retrieval on an 80\,m grid). The Kaggle notebook that runs it at full scale on two T4 GPUs has only been smoke-tested on a CPU.
 \item \textbf{The same-area split is easy for anything that sees the training photos.} Consecutive photos of flight~03 are 95\,m apart and each covers about 480\,m, so every same-area test photo overlaps several training photos. The photo-to-photo fallback relies on exactly this, and so, in a different way, does any encoder trained on those photos. A same-area result therefore says little about a new flight; the cross-area split and the filter say more. On flight~04's cross-area split, \cc{C15}'s single photos reach only \vFlFourCrossFinRh\%, level with ContinuLoc with GIM rather than above it, and \cc{C16}'s \vNewFourCrossRh\% clears the two-standard-error margin by less than one photo.
 \item \textbf{Attitude without the magnetometer.} Jamming that disturbs the magnetometer corrupts yaw, not pitch and roll: an attitude filter takes those from the gyroscope and the gravity direction measured by the accelerometer, so they stay bounded without the compass. Our pitch and roll are still the logged, GNSS-aided values, and we have not measured how much error in them the orthorectification tolerates. Yaw is the attitude angle that jamming endangers; \cc{C17}--\cc{C19} test it, and a coarse heading prior (\cc{C19}, Section~\ref{sec:c19}) is the realistic middle case between the logged yaw and none.

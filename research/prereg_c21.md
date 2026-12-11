@@ -64,3 +64,4 @@ After this commit, `p_c21_vo.py` with `LIMIT=3` on flight 04 checks that the cod
   unread. Runs queued in `qR.sh` (lane B) at 14:45 UTC, to start after C19 finishes.
 
 - 2026-12-10 ~20:15 UTC: the session's worker restarted and killed the queue. Finished steps were kept (each writes its output only on completion). Two runs that were cut off mid-way (C20 single 01 same; C21 filter 04) had written no output and were restarted from scratch at 01:47 UTC on 2026-12-11 with the same seeds and settings; their partial logs were kept as `*.interrupted.log` and not used.
+- 2026-12-11 ~05:10 UTC: all three filter runs and `c21_compare.py` finished (`qR_B.done`). H fails: non-inferior on 04 (+0.0) and 03 (−0.3), not on 01 (−12.0; 24.1% VO dropout). Outputs archived in `prototypes/proto/c21/`. A post hoc look (not pre-registered) relates flight 01's failures to runs of VO dropouts; it is labelled as such in the paper.

@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 15396.49it/s]
+50/767 valid 50 124s
+100/767 valid 100 243s
+150/767 valid 150 364s
+200/767 valid 200 487s
+250/767 valid 250 609s
+300/767 valid 299 730s
+350/767 valid 349 850s
+400/767 valid 399 974s
+450/767 valid 449 1097s
+500/767 valid 499 1221s
+550/767 valid 548 1350s
+600/767 valid 598 1477s
+650/767 valid 648 1600s
+700/767 valid 698 1722s
+750/767 valid 748 1844s
+wrote vo_03 765 valid of 767

@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 13988.95it/s]
+k    0  err    96.4  med so far   96.4  fixes 0  regs 1  3s
+k   50  err     9.4  med so far   20.6  fixes 13  regs 209  544s
+k  100  err    15.1  med so far   15.4  fixes 36  regs 335  968s
+k  150  err    21.7  med so far   20.7  fixes 53  regs 512  1442s
+k  200  err   470.8  med so far   22.9  fixes 77  regs 636  1788s
+k  250  err    13.2  med so far   24.0  fixes 96  regs 817  2295s
+k  300  err    28.2  med so far   25.0  fixes 111  regs 1009  2768s
+k  350  err    27.7  med so far   24.3  fixes 136  regs 1136  3209s
+k  400  err     1.3  med so far   25.1  fixes 145  regs 1356  3794s
+k  450  err   229.3  med so far   25.5  fixes 156  regs 1569  4373s
+k  500  err    17.5  med so far   24.3  fixes 183  regs 1686  4773s
+k  550  err     6.0  med so far   25.1  fixes 199  regs 1864  5280s
+k  600  err    14.5  med so far   24.8  fixes 223  regs 2008  5695s
+k  650  err    31.4  med so far   24.0  fixes 251  regs 2154  6101s
+k  700  err    23.6  med so far   24.6  fixes 274  regs 2302  6517s
+k  750  err    18.6  med so far   23.3  fixes 306  regs 2414  6839s
+k  800  err     4.2  med so far   23.1  fixes 330  regs 2555  7236s
+k  816  err    10.1  med so far   22.5  fixes 340  regs 2583  7328s
+{"seed": 0, "start": "cold", "thr": 40, "thr_by_radius": {"150.0": 40, "200.0": 40, "250.0": 40}, "n_fixes": 340, "n_verified": 5, "n_registrations": 2583, "fix_err_median": 13.155548575869114, "fix_err_max": 45.900888782180765, "fix_over_50m": 0, "first_fix": 7, "all": {"n": 817, "r100": 0.8445532435740514, "r50": 0.762545899632803, "r25": 0.5458996328029376, "r10": 0.15055079559363524, "median": 22.471629581897233, "mean": 63.656633288086745, "p90": 170.99670447625408, "max": 1397.9319434232107}, "every5": {"n": 164, "r100": 0.8475609756097561, "r50": 0.7560975609756098, "r25": 0.5548780487804879, "r10": 0.16463414634146342, "median": 22.100066497553357, "mean": 65.59666180364722, "p90": 176.95833355342543, "max": 797.1998739901505}, "last20": {"n": 164, "r100": 0.8902439024390244, "r50": 0.8048780487804879, "r25": 0.6524390243902439, "r10": 0.22560975609756098, "median": 18.62727762843221, "mean": 40.38762501606156, "p90": 134.57844734231347, "max": 410.39521366140605}, "after_first_fix": {"n": 810, "r100": 0.8444444444444444, "r50": 0.7679012345679013, "r25": 0.5506172839506173, "r10": 0.15185185185185185, "median": 22.267142999840623, "mean": 63.46997527455389, "p90": 171.15261220751322, "max": 1397.9319434232107}, "seconds": 7327.806168556213, "lost_n": 10, "reanchor": true, "n_reanchor": 13}

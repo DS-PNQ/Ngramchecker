@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 64/329 [00:00<00:00, 376.95it/s]Loading weights:  32%|███▏      | 104/329 [00:00<00:00, 292.95it/s]Loading weights:  41%|████      | 134/329 [00:00<00:00, 234.87it/s]Loading weights:  48%|████▊     | 158/329 [00:00<00:00, 179.54it/s]Loading weights:  54%|█████▍    | 177/329 [00:00<00:00, 167.05it/s]Loading weights:  59%|█████▉    | 194/329 [00:01<00:01, 133.35it/s]Loading weights:  66%|██████▌   | 216/329 [00:01<00:00, 147.16it/s]Loading weights:  71%|███████   | 232/329 [00:01<00:00, 146.45it/s]Loading weights:  75%|███████▌  | 248/329 [00:01<00:00, 105.25it/s]Loading weights:  79%|███████▉  | 261/329 [00:01<00:00, 103.14it/s]Loading weights: 100%|██████████| 329/329 [00:01<00:00, 190.60it/s]
+k    0  err  1796.2  med so far 1796.2  fixes 0  regs 5  17s
+k   50  err     0.9  med so far   12.6  fixes 50  regs 59  165s
+k  100  err     9.6  med so far   11.5  fixes 100  regs 109  307s
+k  150  err    26.2  med so far   10.9  fixes 150  regs 159  444s
+k  200  err     4.9  med so far   10.9  fixes 200  regs 209  585s
+k  250  err    10.3  med so far   10.3  fixes 250  regs 259  724s
+k  300  err    10.3  med so far   10.7  fixes 300  regs 309  880s
+k  350  err     2.4  med so far   10.7  fixes 350  regs 359  1021s
+k  400  err     3.2  med so far   10.5  fixes 389  regs 447  1282s
+k  450  err    16.8  med so far   10.3  fixes 439  regs 497  1423s
+k  500  err    14.1  med so far   10.4  fixes 489  regs 547  1566s
+k  550  err    14.2  med so far   10.7  fixes 520  regs 661  1880s
+k  600  err    13.3  med so far   10.5  fixes 561  regs 745  2121s
+k  650  err    13.1  med so far   10.5  fixes 611  regs 795  2257s
+k  700  err    15.0  med so far   10.7  fixes 658  regs 853  2417s
+k  737  err     8.2  med so far   10.7  fixes 687  regs 913  2590s
+{"seed": 0, "start": "cold", "thr": 40, "thr_by_radius": {"150.0": 40, "200.0": 70, "250.0": 160}, "n_fixes": 687, "n_verified": 1, "n_registrations": 913, "fix_err_median": 10.120612273174894, "fix_err_max": 52.9799161717096, "fix_over_50m": 1, "first_fix": 1, "all": {"n": 738, "r100": 0.9986449864498645, "r50": 0.994579945799458, "r25": 0.9146341463414634, "r10": 0.4634146341463415, "median": 10.664785605826161, "mean": 14.855374162866637, "p90": 23.2245716067572, "max": 1796.156149978957}, "every5": {"n": 148, "r100": 0.9932432432432432, "r50": 0.9932432432432432, "r25": 0.9391891891891891, "r10": 0.4594594594594595, "median": 10.340828388493499, "mean": 23.762438279848535, "p90": 21.256910330111342, "max": 1796.156149978957}, "last20": {"n": 148, "r100": 1.0, "r50": 1.0, "r25": 0.9594594594594594, "r10": 0.46621621621621623, "median": 10.744858002948739, "mean": 11.779939300053929, "p90": 20.838534242846233, "max": 36.817944345574965}, "after_first_fix": {"n": 737, "r100": 1.0, "r50": 0.9959294436906377, "r25": 0.9158751696065129, "r10": 0.46404341926729986, "median": 10.656559753190098, "mean": 12.438412458909934, "p90": 23.095254322951224, "max": 53.544466220171515}, "seconds": 2589.5371658802032, "lost_n": 10, "reanchor": true, "n_reanchor": 2}

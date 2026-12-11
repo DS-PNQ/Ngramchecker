@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 15690.43it/s]
+k    0  err     0.8  med so far    0.8  fixes 1  regs 5  15s
+k   50  err     8.9  med so far    5.7  fixes 49  regs 59  183s
+k  100  err    20.8  med so far    6.2  fixes 89  regs 128  378s
+k  150  err    12.4  med so far    8.0  fixes 129  regs 206  597s
+k  200  err     7.1  med so far    7.1  fixes 174  regs 268  784s
+k  250  err     5.6  med so far    6.7  fixes 221  regs 327  968s
+k  300  err    12.2  med so far    6.7  fixes 265  regs 397  1166s
+k  350  err     3.3  med so far    7.2  fixes 312  regs 457  1335s
+k  400  err     6.8  med so far    7.0  fixes 362  regs 507  1502s
+k  450  err     3.3  med so far    6.9  fixes 410  regs 561  1658s
+k  500  err    18.0  med so far    7.1  fixes 458  regs 611  1801s
+k  550  err     4.6  med so far    7.0  fixes 503  regs 669  1958s
+k  600  err     5.2  med so far    6.9  fixes 553  regs 719  2124s
+k  650  err     3.5  med so far    6.8  fixes 602  regs 769  2263s
+k  700  err     7.2  med so far    6.9  fixes 652  regs 819  2402s
+k  750  err     1.4  med so far    6.6  fixes 702  regs 869  2544s
+k  767  err     1.9  med so far    6.4  fixes 719  regs 886  2600s
+{"seed": 0, "start": "cold", "thr": 40, "thr_by_radius": {"150.0": 40, "200.0": 44, "250.0": 44}, "n_fixes": 719, "n_verified": 1, "n_registrations": 886, "fix_err_median": 5.436506252678832, "fix_err_max": 21.212835016247226, "fix_over_50m": 0, "first_fix": 0, "all": {"n": 768, "r100": 0.9973958333333334, "r50": 0.9973958333333334, "r25": 0.9947916666666666, "r10": 0.7526041666666666, "median": 6.392664044981121, "mean": 7.898334551446947, "p90": 13.500400247768516, "max": 238.73128800790747}, "every5": {"n": 154, "r100": 1.0, "r50": 1.0, "r25": 1.0, "r10": 0.7402597402597403, "median": 6.732161000785937, "mean": 7.602113559593294, "p90": 12.975199556200105, "max": 23.319618721134095}, "last20": {"n": 154, "r100": 1.0, "r50": 1.0, "r25": 1.0, "r10": 0.8506493506493507, "median": 5.26316132121219, "mean": 6.16492933960139, "p90": 11.950682883532359, "max": 19.371087070239607}, "after_first_fix": {"n": 768, "r100": 0.9973958333333334, "r50": 0.9973958333333334, "r25": 0.9947916666666666, "r10": 0.7526041666666666, "median": 6.392664044981121, "mean": 7.898334551446947, "p90": 13.500400247768516, "max": 238.73128800790747}, "seconds": 2600.0020039081573, "lost_n": 10, "reanchor": true, "n_reanchor": 2}

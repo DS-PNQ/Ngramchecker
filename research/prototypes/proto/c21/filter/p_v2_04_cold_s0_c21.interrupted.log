@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 4166.68it/s]
+k    0  err  1796.2  med so far 1796.2  fixes 0  regs 5  15s
+k   50  err     0.9  med so far   12.6  fixes 50  regs 59  172s
+k  100  err     9.6  med so far   11.5  fixes 100  regs 109  326s
+k  150  err    26.2  med so far   10.9  fixes 150  regs 159  470s
+k  200  err     4.9  med so far   10.9  fixes 200  regs 209  618s
+k  250  err    10.3  med so far   10.3  fixes 250  regs 259  760s
+k  300  err    10.3  med so far   10.7  fixes 300  regs 309  921s
+k  350  err     2.4  med so far   10.7  fixes 350  regs 359  1068s
+k  400  err     3.2  med so far   10.5  fixes 389  regs 447  1348s
+k  450  err    16.8  med so far   10.3  fixes 439  regs 497  1507s
+k  500  err    14.1  med so far   10.4  fixes 489  regs 547  1664s

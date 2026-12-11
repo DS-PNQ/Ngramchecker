@@ -1931,6 +1931,6 @@ At 8° the shift alone (540·tan 8° ≈ 76 m) exceeds the 50 m criterion.
 ### 18d. What this means
 
 Our ~10 m precision assumes GNSS-aided pitch and roll. With an unaided
-attitude filter the error is bounded below by about h·tan(attitude error).
+attitude filter the error is of the order of h·tan(attitude error).
 Estimating the tilt from the registration itself (a homography instead of a
 similarity) is the untested remedy.

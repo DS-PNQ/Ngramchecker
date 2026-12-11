@@ -162,7 +162,9 @@ Figure~\ref{fig:system} shows how the four components attach to the baseline. Al
 \coordinate (t3) at ($(labels.north)+(5mm,0)$);
 \draw[narr] (t0) -- (t0 |- tm) -- node[pos=0.4, above, font=\scriptsize]{track (\cc{C13})} (t3 |- tm) -- (t3);
 \draw[narr] ($(labels.north)+(-3mm,0)$) -- ($(adapt.south)+(-3mm,0)$);
-\draw[narr] (labels.south) -- ++(0,-4mm) -| node[pos=0.25, below, font=\scriptsize] {null scores calibrate the gate (\cc{C12})} ($(gate.east)+(5mm,0)$) -- (gate.east);
+\coordinate (xr) at ($(refine.east)+(6mm,0)$);
+\coordinate (yb) at ($(labels.south)+(0,-4mm)$);
+\draw[narr] (labels.south) -- (yb) -- node[pos=0.5, below, font=\scriptsize] {null scores calibrate the gate (\cc{C12})} (xr |- yb) -- (xr |- gate.east) -- (gate.east);
 \end{tikzpicture}
 \caption{The localization loop. Black: baseline (retrieval, particle filter, AMCL recovery, dense refinement). Orange: our additions. The filter's outputs (accepted fixes, or its own track) become labels for an in-flight adapter and null samples that calibrate the recovery gate.}
 \label{fig:system}

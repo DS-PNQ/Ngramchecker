@@ -143,8 +143,9 @@ Figure~\ref{fig:system} shows how the four components attach to the baseline. Al
 \node[box, right=of adapt] (sim) {similarity\\map $S_k$};
 \node[box, right=10mm of sim] (pf) {particle filter\\(VIO motion)};
 \node[new] (gate) at ($(sim.north)!0.5!(pf.north)+(0,20mm)$) {recovery gate: look-elsewhere\\test (\cc{C8}), conformal (\cc{C12})};
-\node[box, below=of pf] (refine) {dense refinement\\$\rightarrow$ fixes};
-\node[new, below=of adapt] (labels) {labels and\\null scores};
+
+\node[new, below=11mm of adapt] (labels) {labels and\\null scores};
+\node[box] (refine) at (pf |- labels) {dense refinement\\$\rightarrow$ fixes};
 \draw[arr] (map) -- (fuse);
 \draw[arr] (photo) -- (qdesc);
 \draw[arr] (qdesc) -- (adapt);
@@ -156,8 +157,11 @@ Figure~\ref{fig:system} shows how the four components attach to the baseline. Al
 \draw[arr] (gate.south -| pf.north) -- node[right, font=\scriptsize] {inject} (pf.north);
 \draw[arr] (pf) -- (refine);
 \draw[arr] (refine.west) -- (labels.east);
-\draw[narr] (pf.south west) to[bend left=8] node[pos=0.5, above, font=\scriptsize]{track (\cc{C13})} (labels.north east);
-\draw[narr] (labels) -- (adapt);
+\coordinate (tm) at ($(sim.south)!0.5!(sim.south |- labels.north)$);
+\coordinate (t0) at ($(pf.south)+(-6mm,0)$);
+\coordinate (t3) at ($(labels.north)+(5mm,0)$);
+\draw[narr] (t0) -- (t0 |- tm) -- node[pos=0.4, above, font=\scriptsize]{track (\cc{C13})} (t3 |- tm) -- (t3);
+\draw[narr] ($(labels.north)+(-3mm,0)$) -- ($(adapt.south)+(-3mm,0)$);
 \draw[narr] (labels.south) -- ++(0,-4mm) -| node[pos=0.25, below, font=\scriptsize] {null scores calibrate the gate (\cc{C12})} ($(gate.east)+(5mm,0)$) -- (gate.east);
 \end{tikzpicture}
 \caption{The localization loop. Black: baseline (retrieval, particle filter, AMCL recovery, dense refinement). Orange: our additions. The filter's outputs (accepted fixes, or its own track) become labels for an in-flight adapter and null samples that calibrate the recovery gate.}

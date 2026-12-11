@@ -1887,3 +1887,50 @@ Where consecutive photos register, the simulated VIO was not hiding a
 problem. Where they do not (flight 01; why its photos register less often was not analysed), the filter needs
 a real inertial sensor or a better dropout model, and the simulated-VIO result
 on that flight is 12 points optimistic.
+
+## 18. C20: sensitivity to pitch and roll errors (pre-registered)
+
+Pre-registration: `research/prereg_c20.md`. Outputs: `research/prototypes/proto/c20/`.
+
+### 18a. What changed
+
+Every test photo of both splits gets pitch and roll errors drawn from
+N(0, 2°) per axis (seed 20), used in its query descriptor, its map
+registration and its photo-to-photo fallback. Training photos and every C16
+parameter are unchanged. 2° is a scenario, not a measured error.
+
+**H:** C20 is non-inferior to C16 on all four splits (flights 04, 01; 5-point
+margin). To first order a tilt error δ moves the estimated position by
+h·tan δ, a median of about 22 m at flight 04's 540 m.
+
+### 18b. Development curve (no ground truth)
+
+Share of 40 development photos registered within 50 m of their self-label:
+
+| tilt error | 0° | 1° | 2° | 3° | 5° | 8° |
+|---|---|---|---|---|---|---|
+| flight 04 | 100% | 100% | 100% | 100% | 75% | 0% |
+| flight 01 | 77.5% | 70% | 70% | 75% | 75% | 0% |
+
+At 8° the shift alone (540·tan 8° ≈ 76 m) exceeds the 50 m criterion.
+
+### 18c. Results (single photos, one run), C16 / C20
+
+| flight | split | <100 m | <25 m | Median@S (m) | FA | only C20 / only C16, p, diff [95% CI] | verdict |
+|---|---|---|---|---|---|---|---|
+| 04 | same | 100.0 / 100.0 | 88.5 / 41.2 | 10.4 / 28.2 | 0 / 0 | 0 / 0, 1, +0.0 [+0.0, +0.0] | non-inferior |
+| 04 | cross | 89.9 / 87.8 | 83.1 / 42.6 | 10.3 / 26.0 | 0 / 1 | 3 / 6, 0.508, −2.0 [−6.1, +2.0] | inconclusive |
+| 01 | same | 74.8 / 74.2 | 54.6 / 33.7 | 18.0 / 26.3 | 0 / 0 | 2 / 3, 1, −0.6 [−3.7, +1.8] | non-inferior |
+| 01 | cross | 60.4 / 57.3 | 48.8 / 27.4 | 15.6 / 25.5 | 0 / 0 | 4 / 9, 0.267, −3.0 [−7.3, +1.2] | inconclusive |
+
+- **H fails**: inconclusive on both cross-area splits, and one false accept
+  (flight 04 cross-area, photo 733, 108 m, via the fallback).
+- Placement within 100 m mostly survives; precision does not: within 25 m
+  roughly halves and the median error of placed photos becomes 25–28 m.
+
+### 18d. What this means
+
+Our ~10 m precision assumes GNSS-aided pitch and roll. With an unaided
+attitude filter the error is bounded below by about h·tan(attitude error).
+Estimating the tilt from the registration itself (a homography instead of a
+similarity) is the untested remedy.

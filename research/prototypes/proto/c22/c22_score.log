@@ -1,0 +1,6 @@
+03 {'offset': 353.5077426389775, 'hfov': 52.086967790910805, 'confident': 13, 'gt_offset': 354.97597432143255, 'gt_hfov': 52.05644418244527, 'd_offset': -1.4682316824550412, 'footprint_ratio': 1.0006756218376656, 'agree': True, 'fix_within50': 13, 'fix_precision': 1.0}
+01 {'offset': 347.9965712881037, 'hfov': 49.567375952263966, 'confident': 0, 'gt_offset': 351.7924299374932, 'gt_hfov': 50.50591143196343, 'd_offset': -3.7958586493894586, 'footprint_ratio': 0.9788543922485144, 'agree': False, 'fix_within50': 0, 'fix_precision': None}
+04 {'offset': 358.659219872529, 'hfov': 52.18726769621294, 'confident': 15, 'gt_offset': 359.2219493112467, 'gt_hfov': 52.38068434185248, 'd_offset': -0.5627294387177244, 'footprint_ratio': 0.9957416628566932, 'agree': True, 'fix_within50': 15, 'fix_precision': 1.0}
+06 {'offset': 0.1150636768850854, 'hfov': 20.973712763399558, 'confident': 11, 'fix_within50': 7, 'fix_precision': 0.6363636363636364, 'secondary_pass': False}
+10 {'offset': 0.0, 'hfov': 20.0, 'confident': 0, 'fix_within50': 0, 'fix_precision': None, 'secondary_pass': False}
+H primary False H secondary False

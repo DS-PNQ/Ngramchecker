@@ -1,0 +1,38 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/329 [00:00<?, ?it/s]Loading weights: 100%|██████████| 329/329 [00:00<00:00, 3938.10it/s]
+{'offset': 0.0, 'hfov': 20.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 100s
+{'offset': 0.0, 'hfov': 25.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 205s
+{'offset': 0.0, 'hfov': 30.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 310s
+{'offset': 0.0, 'hfov': 36.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 414s
+{'offset': 0.0, 'hfov': 43.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 518s
+{'offset': 0.0, 'hfov': 52.0, 'confident': 9, 'inl_med': 185.0, 'raw_med': 158.5} 622s
+{'offset': 0.0, 'hfov': 62.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 730s
+{'offset': 0.0, 'hfov': 75.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 835s
+{'offset': 90.0, 'hfov': 20.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 933s
+{'offset': 90.0, 'hfov': 25.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1034s
+{'offset': 90.0, 'hfov': 30.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1137s
+{'offset': 90.0, 'hfov': 36.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1244s
+{'offset': 90.0, 'hfov': 43.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1346s
+{'offset': 90.0, 'hfov': 52.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1451s
+{'offset': 90.0, 'hfov': 62.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1556s
+{'offset': 90.0, 'hfov': 75.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1661s
+{'offset': 180.0, 'hfov': 20.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1760s
+{'offset': 180.0, 'hfov': 25.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1865s
+{'offset': 180.0, 'hfov': 30.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 1971s
+{'offset': 180.0, 'hfov': 36.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2076s
+{'offset': 180.0, 'hfov': 43.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2180s
+{'offset': 180.0, 'hfov': 52.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2286s
+{'offset': 180.0, 'hfov': 62.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2390s
+{'offset': 180.0, 'hfov': 75.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2496s
+{'offset': 270.0, 'hfov': 20.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2595s
+{'offset': 270.0, 'hfov': 25.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2698s
+{'offset': 270.0, 'hfov': 30.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2801s
+{'offset': 270.0, 'hfov': 36.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 2906s
+{'offset': 270.0, 'hfov': 43.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 3014s
+{'offset': 270.0, 'hfov': 52.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 3122s
+{'offset': 270.0, 'hfov': 62.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 3229s
+{'offset': 270.0, 'hfov': 75.0, 'confident': 0, 'inl_med': 0.0, 'raw_med': 0.0} 3336s
+{'round': 0, 'offset': 0.0, 'hfov': 52.0, 'confident': 12, 'rot_med': -4.995365319530113, 'scale_med': 1.00067779374929} 3544s
+{'round': 1, 'offset': 355.0046346804699, 'hfov': 52.03059819175427, 'confident': 14, 'rot_med': -1.4968920414924076, 'scale_med': 1.0012482839366106} 3753s
+{'round': 2, 'offset': 353.5077426389775, 'hfov': 52.086967790910805, 'confident': 13, 'rot_med': -0.043598819383523314, 'scale_med': 0.9999990412406323} 3958s
+calibration {'offset': 353.5077426389775, 'hfov': 52.086967790910805, 'fwd': 0.0, 'right': 0.0, 'confident_final': 13}

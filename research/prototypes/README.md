@@ -53,6 +53,7 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | C19: evaluation, run once (C17's scripts with `C19_PRIOR=1` and `c17_params.json`), then the comparison with C17 and C16 | `bash qQ.sh` | `p_c19_single_*.json`, `p_d2d_c17_p_c19_single_*.json`, `c19_results.json` |
 | collect C19 for the paper (run inside `c19/`) | `python ../collect_c19.py` | `../../paper/data/v2_c19.tex`, `v2_c19.json` |
 | **C20** pitch/roll errors, **C21** real frame-to-frame VO, **C22** camera self-calibration (pre-registered, [`../prereg_c20.md`](../prereg_c20.md), [`../prereg_c21.md`](../prereg_c21.md), [`../prereg_c22.md`](../prereg_c22.md)) | `bash qR.sh` | `c20_results.json`, `c21_results.json`, `c22_results.json` |
+| collect C20 / C21 / C22 for the paper (run inside `c20/`, `c21/`, `c22/`) | `python ../collect_c20.py` (likewise c21, c22) | `../../paper/data/v2_c20.tex`, `v2_c21.tex`, `v2_c22.tex` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`

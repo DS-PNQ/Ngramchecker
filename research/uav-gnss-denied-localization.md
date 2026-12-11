@@ -1934,3 +1934,42 @@ Our ~10 m precision assumes GNSS-aided pitch and roll. With an unaided
 attitude filter the error is of the order of h·tan(attitude error).
 Estimating the tilt from the registration itself (a homography instead of a
 similarity) is the untested remedy.
+
+## 19. C22: camera self-calibration from the system's own fixes (pre-registered)
+
+Pre-registration: `research/prereg_c22.md`. Outputs: `research/prototypes/proto/c22/`.
+
+### 19a. What changed
+
+The camera calibration (yaw mount offset, field of view) is estimated
+without any position: each photo is placed by retrieval over the whole map
+and registration (confident at ≥ 60 inliers). A coarse grid (4 offsets × 8
+fields of view, 12 photos) picks a start, then two update rounds on 24 photos
+refine it (offset += median rotation; tan(f′/2) = s·tan(f/2), checked in Lean).
+
+- **H1:** on flights 03, 01, 04 the offset is within 3° of the ground-truth
+  calibration and the footprint ratio within 2.5%.
+- **H2:** on flights 06 and 10 (dropped earlier), ≥ 6 of 24 photos confidently
+  self-fixed and ≥ 90% of them within 50 m.
+
+### 19b. Results (one run)
+
+| flight | GT offset / FoV | self offset / FoV | Δoffset | ratio | confident (3 passes, of 24) | ≤ 50 m | verdict |
+|---|---|---|---|---|---|---|---|
+| 03 | 355.0 / 52.1 | 353.5 / 52.1 | −1.5° | 1.001 | 12 / 14 / 13 | 13 of 13 | agrees |
+| 01 | 351.8 / 50.5 | 348.0 / 49.6 | −3.8° | 0.979 | 2 / 3 / 0 | – | fails |
+| 04 | 359.2 / 52.4 | 358.7 / 52.2 | −0.6° | 0.996 | 16 / 14 / 15 | 15 of 15 | agrees |
+| 06 | – | 0.1 / 21.0 | – | – | 9 / 11 / 11 | 7 of 11 | fails |
+| 10 | – | 0.0 / 20.0 | – | – | 0 / 0 / 0 | – | fails |
+
+- **H1 fails** (flight 01), **H2 fails** (both).
+- Flight 06: the four far self-fixes are 340–372 m off with 63–134 inliers, in
+  one stretch of the flight and at both survey headings; cause not analysed.
+- The 60-inlier self-fix test was not calibrated on known-wrong places, unlike
+  every other threshold; flight 06 shows it is not safe.
+
+### 19c. What this means
+
+Self-calibration works where the system works (03, 04). Where retrieval over
+the whole map is weak (01, 06, 10) it fails, so the flight selection stands:
+the reported flights are those on which retrieval works.

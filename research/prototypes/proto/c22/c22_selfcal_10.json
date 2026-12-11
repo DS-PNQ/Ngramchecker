@@ -1,0 +1,265 @@
+{
+ "flight": "10",
+ "grid": [
+  {
+   "offset": 0.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 43.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 43.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 43.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 43.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  }
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "offset": 0.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "rot_med": null,
+   "scale_med": null
+  },
+  {
+   "round": 1,
+   "offset": 0.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "rot_med": null,
+   "scale_med": null
+  },
+  {
+   "round": 2,
+   "offset": 0.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "rot_med": null,
+   "scale_med": null
+  }
+ ],
+ "calibration": {
+  "offset": 0.0,
+  "hfov": 20.0,
+  "fwd": 0.0,
+  "right": 0.0,
+  "confident_final": 0
+ },
+ "selffixes": {},
+ "seconds": 3410.1075434684753,
+ "limit": 0
+}

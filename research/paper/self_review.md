@@ -371,3 +371,30 @@ results, so flight 03 is a development set.
     (27.4% vs 36.0%). **pass**
 - Generator bug: `collect_c19.py` wrote literal `\n` and a macro name with a
   digit; fixed before the macros were used.
+
+## Round 9: C20–C22 results
+
+- Claims checked against `c20_results.json`, `c21_results.json`, `c22_results.json`:
+  - C20 "H fails": verdicts non-inferior / inconclusive / non-inferior /
+    inconclusive, one false accept (photo 733, 108 m, via the fallback). **pass**
+  - C20 "median error rises from 10–18 m to 25–28 m": Median@S 10.4/10.3/18.0/15.6
+    → 28.2/26.0/26.3/25.5. A first draft said "about 10 to 26–28 m", which was
+    wrong for flight 01; corrected. **pass**
+  - C20 "h·tan δ": a first-order geometric estimate (median 22 m at 540 m);
+    stated "of the order of", not as a bound (a draft of the report said
+    "bounded below"; corrected). **pass**
+  - C21 "H fails": +0.0 / −0.3 / −12.0 points; dropout 0.0 / 0.3 / 24.1%. **pass**
+  - C21 post hoc dropout analysis labelled as not pre-registered. A draft said
+    the cloud "spreads over kilometres"; unsupported, removed. A draft of the
+    report gave "low-texture farmland" as the cause for flight 01; unsupported,
+    removed. **pass**
+  - C22 "H1 fails, H2 fails": 03 and 04 agree (−1.5°, −0.6°; ratio 1.001,
+    0.996), 01 fails (−3.8°, 0.979), 06 fails (7 of 11 within 50 m), 10 fails
+    (no confident photo). **pass**
+  - C22 flight 06: the four far self-fixes (340–372 m) are not explained by
+    heading (both survey headings affected); cause stated as not analysed. **pass**
+- Process: the session restarted mid-queue; two runs that had written nothing
+  were re-run from scratch. Flights 10 and 06 of C22 ran in a parallel lane; the
+  queue's duplicate 06 run was stopped and it scored once without 06 (that
+  partial output was seen); scoring was re-run with all five flights. All logged
+  in the pre-registrations.

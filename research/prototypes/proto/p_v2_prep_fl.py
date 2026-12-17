@@ -10,7 +10,10 @@ import os
 import fine as F, uavloc_utils as U
 
 FL = os.environ.get("FL", "03"); RT = F.ROOTS[FL]
-INIT = {"03": (356.0, 52.8), "01": (353.9, 49.3), "04": (356.0, 52.8)}[FL]   # 04: same camera as 03, no separate guess
+INIT = {"03": (356.0, 52.8), "01": (353.9, 49.3), "04": (356.0, 52.8)}.get(FL)   # 04: same camera as 03, no separate guess
+if os.environ.get("INIT_OFFSET"):     # C23 (research/prereg_c23.md): other flights pass their initial guess
+    INIT = (float(os.environ["INIT_OFFSET"]), float(os.environ["INIT_HFOV"]))
+assert INIT is not None, f"flight {FL}: set INIT_OFFSET and INIT_HFOV"
 gm, b = U.load_visloc_map(RT, FL, gsd=0.8, cache_dir="cache")
 df = pd.read_csv(f"{RT}/{FL}/{FL}.csv"); df.columns = [c.strip() for c in df.columns]
 T = len(df)
@@ -39,6 +42,10 @@ for it in range(3):
         r = reg(k, gt[k, 0], gt[k, 1])
         if r is not None and r[2] >= 40:
             rows.append((k, r[3], r[4]) + to_fr(k, r[0], r[1]))
+    if len(rows) < 6:                  # C23 (research/prereg_c23.md): calibration failed; nothing else is computed
+        json.dump(dict(failed=True, round=it, registered=len(rows), init=INIT), open(f"p_v2_prep_{FL}_failed.json", "w"), indent=1)
+        print(f"CALIBRATION FAILED: round {it}, {len(rows)}/24 photos registered with >= 40 inliers", flush=True)
+        sys.exit(3)
     rows = np.array(rows)
     print(f"cal round {it}: {len(rows)}/24 registered, rot med {np.median(rows[:,1]):+.2f} deg, scale med {np.median(rows[:,2]):.4f}, "
           f"lever fwd {np.median(rows[:,3]):.1f} right {np.median(rows[:,4]):.1f}", flush=True)

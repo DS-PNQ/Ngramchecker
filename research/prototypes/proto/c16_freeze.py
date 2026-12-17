@@ -86,5 +86,6 @@ for fl in flights:
     print(fl, json.dumps({k: v for k, v in f.items() if k != "calibration_check"}), flush=True)
     print("   calibration check", json.dumps(checks))
 
-json.dump(out, open("c16_params.json", "w"), indent=1)
-print("wrote c16_params.json")
+OUT = __import__("os").environ.get("OUT", "c16_params.json")      # C23: OUT=c23_params.json
+json.dump(out, open(OUT, "w"), indent=1)
+print("wrote", OUT)

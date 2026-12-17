@@ -54,6 +54,7 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | collect C19 for the paper (run inside `c19/`) | `python ../collect_c19.py` | `../../paper/data/v2_c19.tex`, `v2_c19.json` |
 | **C20** pitch/roll errors, **C21** real frame-to-frame VO, **C22** camera self-calibration (pre-registered, [`../prereg_c20.md`](../prereg_c20.md), [`../prereg_c21.md`](../prereg_c21.md), [`../prereg_c22.md`](../prereg_c22.md)) | `bash qR.sh` | `c20_results.json`, `c21_results.json`, `c22_results.json` |
 | collect C20 / C21 / C22 for the paper (run inside `c20/`, `c21/`, `c22/`) | `python ../collect_c20.py` (likewise c21, c22) | `../../paper/data/v2_c20.tex`, `v2_c21.tex`, `v2_c22.tex` |
+| **C23** C16 on every flight (pre-registered, [`../prereg_c23.md`](../prereg_c23.md)): initial guess, GT calibration (failure recorded), labels and development data per flight, one joint freeze, evaluation, scoring | notebook stages `c23prep`, `c23eval` (`c23_init.py`, `p_v2_prep_fl.py` with `INIT_OFFSET`/`INIT_HFOV`, `c16_freeze.py` with `OUT=c23_params.json`, `c23_score.py`) | `c23_params.json`, `c23_results.json` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`
@@ -70,11 +71,11 @@ change. `full` mode also re-derives the C16 and C17 parameters from fresh develo
 committed ones. By default it uses the paper's camera calibration and self-labels ([`proto/inputs/`](proto/inputs/)),
 so that it tests the C16/C17 stage itself; `INPUTS = "rerun"` recomputes them too.
 
-To re-run the whole pipeline (C15 to C22) yourself, run [`../notebooks/uav_full_c15_c22_kaggle.ipynb`](../notebooks/uav_full_c15_c22_kaggle.ipynb)
+To re-run the whole pipeline (C15 to C22) yourself, and to run C23 (C16 on all 11 flights), run [`../notebooks/uav_full_c15_c22_kaggle.ipynb`](../notebooks/uav_full_c15_c22_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_full_nb.py`). It uses the committed frozen parameters,
 runs C15/C16 to C20 on flights 04 and 01, C21 on 04, 03 and 01, C22 on 03, 01, 04, 06 and 10, and compares every number
 in each committed `cXX_results.json` (and every photo's outcome) with the re-run. `STAGES = "part1"` / `"part2"` splits it
-over two Kaggle sessions; the second resumes from the first one's `full_state.tar.gz`. `rederive` in `STAGES` also
+over two Kaggle sessions (`"part3"` / `"part4"` add C23); each later one resumes from the first one's `full_state.tar.gz`. `rederive` in `STAGES` also
 re-derives the C16/C17/C18 parameters from fresh development data. Smoke-tested on CPU with the outputs in place (every
 heavy step skipped, the comparison steps run); its run time on Kaggle is not measured yet.
 

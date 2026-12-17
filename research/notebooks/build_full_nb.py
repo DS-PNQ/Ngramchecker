@@ -16,20 +16,25 @@ def code(s):
 
 
 md(r"""
-# UAV-VisLoc, full pipeline C15 → C22: re-run everything and compare with the paper
+# UAV-VisLoc, full pipeline C15 → C22 re-run and compared with the paper, plus C23: C16 on all 11 flights
 
 ## Hướng dẫn nhanh
 
 1. Trên Kaggle: **Create → New Notebook → File → Import Notebook**, chọn file này.
 2. **Settings**: Accelerator = **GPU T4 ×2**, Internet = **On**.
-3. Nên **Add Input** một Kaggle dataset chứa các thư mục chuyến bay của UAV-VisLoc (`01/`, `03/`, `04/`, `06/`, `10/`,
-   mỗi thư mục có `NN.csv`, `drone/`, `satelliteNN.tif`). Notebook tìm chúng ở bất kỳ đâu dưới `/kaggle/input`.
-   Không có thì notebook tự tải từ Google Drive của tác giả (chỉ tải các chuyến cần), nhưng Google hay báo
-   "Quota exceeded".
+3. Nên **Add Input** một Kaggle dataset chứa các thư mục chuyến bay của UAV-VisLoc (`01/` … `11/`, mỗi thư mục có
+   `NN.csv`, `drone/`, `satelliteNN.tif`; C15–C22 chỉ cần 01, 03, 04, 06, 10). Notebook tìm chúng ở bất kỳ đâu dưới
+   `/kaggle/input`. Không có thì notebook tự tải từ Google Drive của tác giả (chỉ các chuyến cần, vào `/tmp`, khoảng
+   15 GB cho cả 11 chuyến, mỗi phiên tải lại), nhưng Google hay báo "Quota exceeded".
 4. Chọn `STAGES` ở ô cấu hình:
-   - `"all"` (mặc định): chạy hết C15 → C22. **Có thể vượt giới hạn 12 giờ của một phiên Kaggle.**
+   - `"all"` (mặc định): chạy hết C15 → C23. **Chắc chắn vượt giới hạn 12 giờ của một phiên Kaggle**: hãy chia
+     `part1` → `part2` → `part3` → `part4`.
    - `"part1"`: chuẩn bị + C15, C16, C17, C18, C19 (chuyến 04 và 01).
    - `"part2"`: C20, C21 (chuyến 04, 03, 01), C22 (chuyến 03, 01, 04, 06, 10).
+   - `"part3"`: **C23, chuẩn bị trên cả 11 chuyến**: tự hiệu chuẩn, hiệu chuẩn GT, null, descriptor, nhãn, dữ liệu
+     phát triển cho các chuyến 02, 05, 06, 07, 08, 09, 10, 11 (và 03). Nặng nhất; có thể cần 2–3 phiên, chạy lại
+     `"part3"` cho đến khi xong (bước nào xong rồi thì bỏ qua).
+   - `"part4"`: **C23, đóng băng + đánh giá + bảng 11 chuyến** (cần `part3` xong hết).
    - hoặc danh sách tự chọn, ví dụ `"c16,c21"`. Bước chuẩn bị (hiệu chuẩn, descriptor, nhãn) luôn chạy khi cần.
 5. **Run All**, hoặc **Save Version → Save & Run All** để chạy nền.
 6. Chạy qua nhiều phiên: cuối notebook ghi `/kaggle/working/full_state.tar.gz` (mọi kết quả, không kèm ảnh và bản đồ).
@@ -50,6 +55,7 @@ Kết quả trong bài báo, để đối chiếu. Một bản chạy lại trun
 | C20 | nhiễu pitch/roll 2° | **không đứng**: <100 m giữ được, nhưng Median@S tăng từ 10–18 m lên 25–28 m |
 | C21 | VO thật thay VIO mô phỏng | đứng trên 04 và 03, **không đứng** trên 01 (−12 điểm) |
 | C22 | tự hiệu chuẩn trong lúc bay | khớp trên 03 và 04, **không đứng** trên 01, 06 và 10 |
+| C23 | C16 trên cả 11 chuyến | **chưa chạy**: đăng ký trước ở `research/prereg_c23.md`; kết quả đầu tiên sẽ là của bạn |
 
 ## What runs where
 
@@ -63,6 +69,7 @@ Kết quả trong bài báo, để đối chiếu. Một bản chạy lại trun
 | F | **C20** pitch/roll errors of 2°: development curve, perturbed descriptors, evaluation, `c20_compare.py` | 04, 01 | `c20` |
 | G | **C21** real frame-to-frame visual odometry: VO, then the filter with simulated and with real odometry, `c21_compare.py` | 04, 03, 01 | `c21` |
 | H | **C22** camera self-calibration without positioned photos, `c22_score.py` | 03, 01, 04, 06, 10 | `c22` |
+| L | **C23**: C16 on every flight. Per new flight: C22 self-calibration → initial guess, GT calibration (a failure is recorded, not hidden), null studies, descriptors, self-labels, development data; then one joint freeze (`c23_params.json`), the evaluation, `c23_score.py`, and the 11-flight table | 02, 05, 06, 07, 08, 09, 10, 11, 03 | `c23prep`, `c23eval` |
 | J | Re-derive the frozen C16/C17/C18 parameters from fresh development data (no ground truth) | 04, 01 | `rederive` (only if listed) |
 | K | **Paper vs re-run** for every experiment that ran, plus per-photo agreement | | always |
 
@@ -100,7 +107,7 @@ photos with known positions (C22 is the attempt to remove that).
 code(r"""
 # ---- configuration ----
 import os
-STAGES = os.environ.get("FULL_STAGES", "all")          # "all" | "part1" | "part2" | comma list: c15,c16,c17,c18,c19,c20,c21,c22,rederive
+STAGES = os.environ.get("FULL_STAGES", "all")          # "all" | "part1".."part4" | comma list: c15,...,c22,c23prep,c23eval,rederive
 INPUTS = os.environ.get("FULL_INPUTS", "paper")        # "paper": the paper's calibration and self-labels (flights 04, 01)   "rerun": recompute
 REPO = "https://github.com/ds-pnq/ngramchecker.git"
 BRANCH = "claude/bold-noether-jcdy89"
@@ -112,11 +119,16 @@ STATE_SEARCH = ["/kaggle/input"]                       # where to look for full_
 # Google Drive file IDs of YOUR OWN copies of the archives. Leave empty to use the authors' files.
 MY_GDRIVE_IDS = {"example": "", "full": ""}            # example = UAV_VisLoc_example.zip (flight 03), full = UAV_VisLoc_dataset.zip
 SPLITS = ("same", "cross")
-PRESETS = {"all": "c15,c16,c17,c18,c19,c20,c21,c22", "part1": "c15,c16,c17,c18,c19", "part2": "c20,c21,c22"}
+PRESETS = {"all": "c15,c16,c17,c18,c19,c20,c21,c22,c23prep,c23eval", "part1": "c15,c16,c17,c18,c19", "part2": "c20,c21,c22",
+           "part3": "c23prep", "part4": "c23eval"}
 ST = set(PRESETS.get(STAGES, STAGES).replace(" ", "").split(","))
-assert ST <= {"c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "rederive"}, ST
+assert ST <= {"c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23prep", "c23eval", "rederive"}, ST
 assert INPUTS in ("paper", "rerun")
 CORE = ["04", "01"]                                    # the evaluation flights of C15-C20
+import time as _t
+T_START = _t.time()
+BUDGET_H = float(os.environ.get("FULL_BUDGET_H", "11"))  # C23 preparation starts no new step after this many hours,
+                                                       # so that a 12 h Kaggle run still reaches the cell that saves the state
 NEED = set()
 if ST & {"c15", "c16", "c17", "c18", "c19", "c20", "rederive"}:
     NEED |= set(CORE)
@@ -124,7 +136,11 @@ if "c21" in ST:
     NEED |= {"04", "03", "01"}
 if "c22" in ST:
     NEED |= {"03", "01", "04", "06", "10"}
-FLIGHTS = [f for f in ("04", "01", "03", "06", "10") if f in NEED]
+C23_NEW = ["02", "05", "06", "07", "08", "09", "10", "11"]        # research/prereg_c23.md; flight 03 is run too
+if ST & {"c23prep", "c23eval"}:
+    NEED |= set(C23_NEW) | {"03"}
+ALL11 = [f"{i:02d}" for i in range(1, 12)]
+FLIGHTS = [f for f in ["04", "01", "03"] + [x for x in ALL11 if x not in ("01", "03", "04")] if f in NEED]
 print("stages", sorted(ST), "| inputs", INPUTS, "| flights", FLIGHTS, "| work", WORK)
 """)
 
@@ -174,8 +190,14 @@ code(r"""
 sys.path.insert(0, os.path.join(WORK, "nbdev"))
 import uavloc_utils as U
 # proto/fine.py ROOTS: 03 -> ../visloc, the other flights -> ../visloc_full
-LAYOUT = {"03": ("visloc", "example"), "01": ("visloc_full", "full"), "04": ("visloc_full", "full"),
-          "06": ("visloc_full", "full"), "10": ("visloc_full", "full")}
+LAYOUT = {"03": ("visloc", "example"), **{f: ("visloc_full", "full") for f in ALL11 if f != "03"}}
+# downloads go to /tmp on Kaggle (the 20 GB of /kaggle/working is kept for results); attached data is only linked
+DL = os.environ.get("FULL_DL", "/tmp/uav_visloc" if os.path.exists("/kaggle") else WORK)
+for name in ("visloc", "visloc_full"):
+    if not os.path.lexists(os.path.join(WORK, name)):
+        os.makedirs(os.path.join(DL, name), exist_ok=True)
+        if os.path.abspath(DL) != os.path.abspath(WORK):
+            os.symlink(os.path.join(DL, name), os.path.join(WORK, name))
 
 
 def get_flight(fl):
@@ -218,6 +240,10 @@ def get_flight(fl):
 for fl in FLIGHTS:
     d = get_flight(fl)
     print(fl, len(os.listdir(os.path.join(d, "drone"))), "photos")
+    if "c23" not in "".join(ST) or fl in ("01", "04"):
+        continue
+    # C23 flights: also make sure the flight folder really has its map and CSV before hours of work start
+    assert glob.glob(os.path.join(d, "*.tif")) and os.path.exists(os.path.join(d, f"{fl}.csv")), f"flight {fl}: incomplete data in {d}"
 """)
 
 code(r"""
@@ -523,6 +549,175 @@ else:
 """)
 
 md(r"""
+## L. C23: C16 on every UAV-VisLoc flight (pre-registered, `research/prereg_c23.md`)
+
+**`c23prep`** (heavy; resumable). For each new flight 02, 05, 06, 07, 08, 09, 10, 11: C22's self-calibration (no
+position read) and the initial guess it gives (`c23_init.py`), the GT camera calibration (`p_v2_prep_fl.py`; if a round
+registers fewer than 6 of 24 photos the flight is recorded as **calibration failed** and stops there), the null
+studies, the query descriptors, the self-labels (filter with simulated odometry), and C16's development data. Flight 03
+is prepared the same way with its own scripts. Two flights run at a time. No new step starts after `BUDGET_H` hours;
+the notebook then goes on to save `full_state.tar.gz`, and the next session (with that file attached) continues.
+
+**`c23eval`** (needs every flight prepared). A flight with fewer than 10 development positives is recorded as
+**development failed**. The others are frozen together (`c16_freeze.py`, `OUT=c23_params.json`, rules of
+`prereg_c16.md`), evaluated once on both splits, and scored (`c23_score.py`: H1 precision, H2 coverage). Failed
+flights stay in H2's denominator. The 11-flight table at the end adds flights 01 and 04 from C16's evaluation.
+""")
+
+code(r"""
+from concurrent.futures import ThreadPoolExecutor
+
+
+class OutOfTime(Exception):
+    pass
+
+
+def budget_ok():
+    return (time.time() - T_START) / 3600 < BUDGET_H
+
+
+def step(name, argv, extra, outputs, cwd=None):
+    if not _done(outputs, cwd or PROTO) and not budget_ok():
+        raise OutOfTime(name)
+    run(name, argv, extra, outputs, cwd)
+
+
+def c23_prepare(fl):
+    E = dict(FL=fl); P = lambda f: os.path.join(PROTO, f)
+    if fl == "03":                       # its calibration, grid and null studies come from part A (prepare03)
+        step("c23_03_qv2", ["q_v2_fl.py"], E, ["cache/q03_v2.npy"])
+        step("c23_03_frozen_filter", ["p_v2.py", "0", "cold"], dict(TRACK_BIAS=0, LOST_N=0, REANCHOR=0), ["cache/p_v2_cold_s0.npz"])
+        step("c23_03_dev", ["p_c16_dev.py"], E, ["c16_dev_03.json"])
+        return "prepared"
+    step(f"c22_selfcal_{fl}", ["p_c22_selfcal.py"], E, [f"c22_selfcal_{fl}.json"])
+    step(f"c23_init_{fl}", ["c23_init.py"], E, [f"c23_init_{fl}.json"])
+    if os.path.exists(P(f"p_v2_prep_{fl}_failed.json")):
+        return "calibration failed"
+    ini = json.load(open(P(f"c23_init_{fl}.json"))); EI = dict(E, INIT_OFFSET=ini["offset"], INIT_HFOV=ini["hfov"])
+    try:
+        step(f"c23_prep_{fl}", ["p_v2_prep_fl.py"], EI, [f"p_v2_prep_{fl}.json", f"cache/q{fl}_s1.npy", f"cache/grid{fl}_280_80.npy"])
+    except RuntimeError:
+        if os.path.exists(P(f"p_v2_prep_{fl}_failed.json")):
+            return "calibration failed"
+        raise
+    for j in [(f"c23_qv2_{fl}", ["q_v2_fl.py"], E, [f"cache/q{fl}_v2.npy"])] + \
+             [(f"c23_null{r}_{fl}", ["p_null.py", str(r)], E, [f"p_null{r}_{fl}.json"]) for r in (200, 280)]:
+        step(*j)
+    step(f"c23_filter_{fl}", ["p_v2_fl.py", "0", "cold", "_tb2"], dict(EI, LOST_N=10, REANCHOR=1), [f"cache/p_v2_{fl}_cold_s0_tb2.npz"])
+    step(f"c23_dev_{fl}", ["p_c16_dev.py"], E, [f"c16_dev_{fl}.json"])
+    return "prepared"
+
+
+def c23_safe(fl):
+    try:
+        return fl, c23_prepare(fl)
+    except OutOfTime as e:
+        return fl, f"postponed (time budget reached before {e})"
+    except Exception as e:                       # one flight's crash does not stop the others; its log says why
+        return fl, f"ERROR: {str(e)[:300]}"
+
+
+C23_FLIGHTS = C23_NEW + ["03"]
+C23_PREP = {}
+if "c23prep" in ST:
+    with ThreadPoolExecutor(max_workers=max(2, len(GPUS))) as ex:
+        for fl, st in ex.map(c23_safe, C23_FLIGHTS):
+            C23_PREP[fl] = st
+            print(f"flight {fl}: {st}")
+    left = [fl for fl, st in C23_PREP.items() if st not in ("prepared", "calibration failed")]
+    print("\nC23 preparation", "COMPLETE: run part4 next" if not left else f"NOT complete for {left}: run part3 again (attach this run's output)")
+else:
+    print("c23prep not in STAGES: skipped")
+""")
+
+code(r"""
+def c23_status(fl):
+    P = lambda f: os.path.join(PROTO, f)
+    suf = "" if fl == "03" else f"_{fl}"
+    if os.path.exists(P(f"p_v2_prep{suf}_failed.json")):
+        return "calibration failed", None
+    if not os.path.exists(P(f"c16_dev_{fl}.json")):
+        return "not prepared", None
+    R = json.load(open(P(f"c16_dev_{fl}.json")))["records"]
+    n = sum(x["kind"] == "pos" and x["inl"] is not None and x["err"] < 50 for x in R)
+    return ("developed" if n >= 10 else "development failed"), n
+
+
+C23RES = None
+if "c23eval" in ST:
+    STAT = {fl: c23_status(fl) for fl in C23_FLIGHTS}
+    for fl, (st, n) in STAT.items():
+        print(f"flight {fl}: {st}" + ("" if n is None else f" ({n} development positives)"))
+    missing = [fl for fl, (st, _) in STAT.items() if st == "not prepared"]
+    if missing:
+        raise RuntimeError(f"C23 flights {missing} are not prepared: run STAGES='part3' first (with the earlier state attached)")
+    ELIG = [fl for fl, (st, _) in STAT.items() if st == "developed"]
+    pf = os.path.join(PROTO, "c23_params.json")
+    if os.path.exists(pf) and sorted(json.load(open(pf))["flights"]) != sorted(ELIG):
+        os.remove(pf)
+    run("c23_freeze", ["c16_freeze.py"] + ELIG, dict(OUT="c23_params.json"), ["c23_params.json"])
+    chains = []
+    for fl in ELIG:
+        suf = "" if fl == "03" else f"_{fl}"
+        for sp in SPLITS:
+            E = dict(FL=fl, TAG="p_c23_single", C16_PARAMS="c23_params.json")
+            sgl = f"cache/p_c23_single{suf}_{sp}.npy"
+            chains.append([(f"c23_single_{fl}_{sp}", ["p_c16_single.py", sp], E, [sgl]),
+                           (f"c23_fallback_{fl}_{sp}", ["p_c16_d2d.py", sp, sgl], dict(E, HOPS=2),
+                            [f"cache/p_d2d_c16_p_c23_single{suf}_{sp}_hop2.npy"])])
+    width = max(2, 2 * len(GPUS))
+    for i in range(0, len(chains), width):
+        lanes(chains[i:i + width])
+    rf = os.path.join(PROTO, "c23_results.json")
+    if os.path.exists(rf):
+        os.remove(rf)
+    run("c23_score", ["c23_score.py"] + C23_FLIGHTS, {}, ["c23_results.json"])
+    C23RES = json.load(open(rf))
+else:
+    print("c23eval not in STAGES: skipped")
+""")
+
+code(r"""
+# ---- the 11-flight table ----
+if C23RES is not None:
+    c16f = os.path.join(PROTO, "c16_results.json")
+    C16R = json.load(open(c16f if os.path.exists(c16f) else os.path.join(SRC_PROTO, "c16", "c16_results.json")))
+    src16 = "this run" if os.path.exists(c16f) else "committed"
+
+    def pc(d, k):
+        return "-" if not d or d.get(k) is None else f"{100 * d[k]:.1f}%"
+
+    rows = []
+    for fl in ALL11:
+        info = U.VISLOC_INFO.get(fl, {})
+        if fl in ("01", "04"):
+            a, b = C16R[f"{fl}_same"]["c16"], C16R[f"{fl}_cross"]["c16"]
+            rows.append((fl, info.get("region", ""), f"C16 evaluation ({src16})", "paper", pc(a, "r100"), pc(b, "r100"), pc(a, "r25"),
+                         "-" if a["median_at_success"] is None else f"{a['median_at_success']:.1f}", a["false_accepts"] + b["false_accepts"]))
+            continue
+        r = C23RES["flights"].get(fl, {}); a, b = r.get("same"), r.get("cross")
+        st = r.get("status", "-") + (" (development flight)" if fl == "03" else "")
+        rows.append((fl, info.get("region", ""), st, (r.get("init") or {}).get("source", "-" if fl != "03" else "built in"),
+                     pc(a, "r100"), pc(b, "r100"), pc(a, "r25"),
+                     "-" if not a or a["median_at_success"] is None else f"{a['median_at_success']:.1f}",
+                     "-" if not a else a["false_accepts"] + b["false_accepts"]))
+    T11 = pd.DataFrame(rows, columns=["flight", "region", "status", "initial guess", "same <100 m", "cross <100 m", "same <25 m",
+                                      "same Median@S (m)", "false accepts"])
+    print(T11.to_string(index=False))
+    h1, h2 = C23RES["H1"], C23RES["H2"]
+    print(f"\nH1 (precision, new flights, both splits): {h1['false_accepts']} false accepts of {h1['accepted']} accepted"
+          + ("" if h1["rate"] is None else f" = {100 * h1['rate']:.2f}%, one-sided 95% upper bound {100 * h1['upper95']:.2f}%")
+          + f" -> {'HOLDS' if h1['holds'] else 'DOES NOT HOLD'}")
+    ps = C23RES["pooled"]
+    print(f"H2 (coverage, all 8 new flights, same-area, failures count as not localized): {ps['same']['within100']}/{ps['same']['n']}"
+          f" = {100 * (ps['same']['r100'] or 0):.1f}% -> {'HOLDS' if h2['holds'] else 'DOES NOT HOLD'}"
+          f"   (cross-area, reported: {ps['cross']['within100']}/{ps['cross']['n']} = {100 * (ps['cross']['r100'] or 0):.1f}%)")
+    if not C23RES["complete"]:
+        print("NOTE: not every new flight has a final status, so H1 and H2 are not decided yet")
+    T11.to_csv(os.path.join(WORK, "c23_eleven_flights.csv"), index=False)
+""")
+
+md(r"""
 ## J. Re-derive the frozen parameters (only when `rederive` is in `STAGES`)
 
 C16's, C17's and C18's development data collected again (training photos and their self-labels only, no test photo,
@@ -732,7 +927,7 @@ code(r"""
 # ---- summary, a bundle of everything for download, and the state for a later session ----
 import zipfile
 summary = dict(commit=COMMIT, stages=sorted(ST), inputs=INPUTS, gpus=[torch.cuda.get_device_name(i) for i in GPUS],
-               calibration=CAL, self_labels=NLAB, per_photo=PER_PHOTO, rederived=REDERIVED,
+               calibration=CAL, self_labels=NLAB, per_photo=PER_PHOTO, rederived=REDERIVED, c23_prep=C23_PREP, c23=C23RES,
                outside_tolerance=CMP[CMP["verdict"].isin(["DIFFERS", "missing"])].to_dict("records"),
                results={e: json.load(open(os.path.join(PROTO, f"{e}_results.json"))) for e in EXPS
                         if os.path.exists(os.path.join(PROTO, f"{e}_results.json"))})
@@ -742,7 +937,8 @@ zp = os.path.join(out_dir, "full_outputs.zip")
 outs = glob.glob(os.path.join(PROTO, "*.json")) + glob.glob(os.path.join(LOGS, "*")) + \
        glob.glob(os.path.join(PROTO, "cache", "p_*single_*.npy")) + glob.glob(os.path.join(PROTO, "cache", "p_d2d_*.npy")) + \
        glob.glob(os.path.join(WORK, "c21", "proto", "*.json")) + glob.glob(os.path.join(WORK, "c21", "proto", "cache", "vo_*.npz")) + \
-       glob.glob(os.path.join(WORK, "rederive", "proto", "*.json")) + [os.path.join(WORK, "paper_vs_rerun.csv")]
+       glob.glob(os.path.join(WORK, "rederive", "proto", "*.json")) + [os.path.join(WORK, "paper_vs_rerun.csv"),
+       os.path.join(WORK, "c23_eleven_flights.csv")]
 with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(os.path.join(WORK, "full_summary.json"), "full_summary.json")
     for f in sorted(set(outs)):

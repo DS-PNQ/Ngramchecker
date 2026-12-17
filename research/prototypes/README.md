@@ -70,6 +70,14 @@ change. `full` mode also re-derives the C16 and C17 parameters from fresh develo
 committed ones. By default it uses the paper's camera calibration and self-labels ([`proto/inputs/`](proto/inputs/)),
 so that it tests the C16/C17 stage itself; `INPUTS = "rerun"` recomputes them too.
 
+To re-run the whole pipeline (C15 to C22) yourself, run [`../notebooks/uav_full_c15_c22_kaggle.ipynb`](../notebooks/uav_full_c15_c22_kaggle.ipynb)
+on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_full_nb.py`). It uses the committed frozen parameters,
+runs C15/C16 to C20 on flights 04 and 01, C21 on 04, 03 and 01, C22 on 03, 01, 04, 06 and 10, and compares every number
+in each committed `cXX_results.json` (and every photo's outcome) with the re-run. `STAGES = "part1"` / `"part2"` splits it
+over two Kaggle sessions; the second resumes from the first one's `full_state.tar.gz`. `rederive` in `STAGES` also
+re-derives the C16/C17/C18 parameters from fresh development data. Smoke-tested on CPU with the outputs in place (every
+heavy step skipped, the comparison steps run); its run time on Kaggle is not measured yet.
+
 `qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04; `qK.sh` runs the C16 evaluation and `qN.sh` the C17 evaluation (`qN_resume.sh` re-ran the steps a container restart interrupted, from their start; see the run log in the pre-registration). The C16 and C17 inputs and outputs as run (development records, frozen parameters, per-photo results and every registration's log) are in [`proto/c16/`](proto/c16/), [`proto/c17/`](proto/c17/) and [`proto/c18/`](proto/c18/); `qP.sh` runs the C18 evaluation. Then, from `research/paper`, run
 `python figures/make_v2_tables.py` and `python figures/make_v2_figures.py`.
 

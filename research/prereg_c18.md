@@ -135,3 +135,4 @@ heading reference.
   then `c18_compare.py`. A background waiter of the session timed out during the run; the run itself was not
   interrupted. Flight 01 reproduced C17 decision for decision on both splits (0 decisions changed), as required.
   Outputs are in `prototypes/proto/c18/`.
+- 2026-12-18 (after the fact): in a full re-run on 2× T4 (`notebooks/runs/full_rerun_2026-12-17.md`), photo 743 of flight 01 (accepted at exactly the 40-inlier threshold here) was not accepted, so the re-run has no false accept. The pre-registered result is unchanged.

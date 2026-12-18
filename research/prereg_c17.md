@@ -168,3 +168,4 @@ Nothing else changes: thresholds (rule 6), the sign rule, the evaluation and the
 - Correction of a description, found while writing up (no rule depends on it): "What is known when this is written" says C16's
   flight 01 results are "near 60%" on both splits. That holds for the cross-area split (60.4%); the same-area split
   is 74.8%.
+- 2026-12-18 (after the fact): in a full re-run on 2× T4 (`notebooks/runs/full_rerun_2026-12-17.md`), photo 743 of flight 01 (accepted at exactly the 40-inlier threshold here) was not accepted, so the re-run has no false accept. The pre-registered result is unchanged.

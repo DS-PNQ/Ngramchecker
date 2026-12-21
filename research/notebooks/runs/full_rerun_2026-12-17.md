@@ -6,11 +6,11 @@ The user ran `../uav_full_c15_c22_kaggle.ipynb` at commit 70be151 with `STAGES =
 
 - 1061 numbers were compared and 53 fell outside tolerance. A number reported by several experiments is counted once for each of them. One of the 53, the offset of flight 06, differs only by wrapping around 360°.
 - Single photos (C16–C20): 0–5 of the 148–164 photos per split change their outcome within 100 m. Recall within 100 m moves by at most 1.8 points. Recall within 10 m and 25 m moves by up to 3.4 points.
-- Every pre-registered verdict of C17–C21 reproduces.
+- Every paired verdict of C17–C21 reproduces (better, worse, non-inferior, inconclusive), and so do the hypotheses of C17, C19, C20 and C21. The hypotheses of C18 and C22 (H1) flip; see items 3 and 4.
 - Four threshold-edge decisions do not reproduce:
   1. C16 vs ContinuLoc+GIM on 04 cross: 89.9% → 89.2%. The verdict changes from "clearly above" to "no clear winner" (8.1 points against two SE of about 8.2).
   2. C16 vs C15 on 01 cross: the verdict changes from "C16 better" to "no detectable difference". The paper already said this does not survive Bonferroni.
-  3. C17's and C18's false accept on 01 cross, photo 743 at exactly 40 inliers, is not accepted in the re-run. C17 and C18 therefore have 0 false accepts there.
+  3. C17's and C18's false accept on 01 cross, photo 743 at exactly 40 inliers, is not accepted in the re-run. C17 and C18 therefore have 0 false accepts there, so C18's H (no false accept, non-inferior to C17 on every split) holds in the re-run, although it failed in the paper's run.
   4. C22, flight 01: 4 photos are confident, the offset is −1.0° from GT, and the calibration agrees, so H1 holds in the re-run. In the paper's run H1 failed.
 - The pre-registered runs remain the results. The paper (section "Full re-run on GPUs", the abstract and the limitations) now says these four decisions are on the edge.
 

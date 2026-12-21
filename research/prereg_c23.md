@@ -96,3 +96,9 @@ hours. The run log below is filled in from that run's outputs (`full_outputs.zip
   (3) `c16_freeze.py` with `OUT=c23_params.json` on flights 01 and 04 reproduced the committed `c16_params.json`
   exactly. (4) The C15–C22 part of the notebook, re-run with the outputs in place: 0 of 1061 numbers outside
   tolerance. No script ran on any data of flights 02, 05, 07, 08, 09 or 11.
+- 2026-12-21, before any C23 run: the notebook gains a `"part34"` preset (commit eafcc3d) that runs preparation and,
+  if it finishes before hour 6 of the session, the frozen evaluation in the same session; otherwise the evaluation
+  is skipped and the state saved. After resuming from a saved state the scripts are refreshed from the checkout.
+  Orchestration only: no step, rule, threshold or endpoint above changes. Smoke test as in (1), with placeholder
+  flights and flight 03's earlier outputs: preparation reported its heavy steps without starting them, the
+  evaluation was skipped because no flight had development data, and the state was written.

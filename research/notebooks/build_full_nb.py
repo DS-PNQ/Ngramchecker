@@ -35,6 +35,10 @@ md(r"""
      phát triển cho các chuyến 02, 05, 06, 07, 08, 09, 10, 11 (và 03). Nặng nhất; có thể cần 2–3 phiên, chạy lại
      `"part3"` cho đến khi xong (bước nào xong rồi thì bỏ qua).
    - `"part4"`: **C23, đóng băng + đánh giá + bảng 11 chuyến** (cần `part3` xong hết).
+   - `"part34"`: **C23 trọn gói, nên dùng**: chuẩn bị, rồi đánh giá ngay trong cùng phiên nếu chuẩn bị xong trước giờ
+     thứ 6 (`FULL_EVAL_START_H`). Nếu chưa xong, notebook bỏ qua đánh giá và vẫn lưu trạng thái; chạy lại `"part34"` với
+     output phiên trước được gắn vào. Không cần chạy part1/part2 trước: C23 chỉ dùng các chuyến mới và chuyến 03; bảng
+     11 chuyến lấy số của 01 và 04 từ C16 đã commit nếu phiên này không chạy C16.
    - hoặc danh sách tự chọn, ví dụ `"c16,c21"`. Bước chuẩn bị (hiệu chuẩn, descriptor, nhãn) luôn chạy khi cần.
 5. **Run All**, hoặc **Save Version → Save & Run All** để chạy nền.
 6. Chạy qua nhiều phiên: cuối notebook ghi `/kaggle/working/full_state.tar.gz` (mọi kết quả, không kèm ảnh và bản đồ).
@@ -107,7 +111,7 @@ photos with known positions (C22 is the attempt to remove that).
 code(r"""
 # ---- configuration ----
 import os
-STAGES = os.environ.get("FULL_STAGES", "all")          # "all" | "part1".."part4" | comma list: c15,...,c22,c23prep,c23eval,rederive
+STAGES = os.environ.get("FULL_STAGES", "all")          # "all" | "part1".."part4" | "part34" | comma list: c15,...,c22,c23prep,c23eval,rederive
 INPUTS = os.environ.get("FULL_INPUTS", "paper")        # "paper": the paper's calibration and self-labels (flights 04, 01)   "rerun": recompute
 REPO = "https://github.com/ds-pnq/ngramchecker.git"
 BRANCH = "claude/bold-noether-jcdy89"
@@ -120,13 +124,14 @@ STATE_SEARCH = ["/kaggle/input"]                       # where to look for full_
 MY_GDRIVE_IDS = {"example": "", "full": ""}            # example = UAV_VisLoc_example.zip (flight 03), full = UAV_VisLoc_dataset.zip
 SPLITS = ("same", "cross")
 PRESETS = {"all": "c15,c16,c17,c18,c19,c20,c21,c22,c23prep,c23eval", "part1": "c15,c16,c17,c18,c19", "part2": "c20,c21,c22",
-           "part3": "c23prep", "part4": "c23eval"}
+           "part3": "c23prep", "part4": "c23eval", "part34": "c23prep,c23eval"}
 ST = set(PRESETS.get(STAGES, STAGES).replace(" ", "").split(","))
 assert ST <= {"c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23prep", "c23eval", "rederive"}, ST
 assert INPUTS in ("paper", "rerun")
 CORE = ["04", "01"]                                    # the evaluation flights of C15-C20
 import time as _t
 T_START = _t.time()
+EVAL_START_H = float(os.environ.get("FULL_EVAL_START_H", "6"))  # with "part34", C23's evaluation starts only before this hour
 BUDGET_H = float(os.environ.get("FULL_BUDGET_H", "11"))  # C23 preparation starts no new step after this many hours,
                                                        # so that a 12 h Kaggle run still reaches the cell that saves the state
 NEED = set()
@@ -177,6 +182,10 @@ for d in ("proto", "nbdev"):
     dst = os.path.join(WORK, d)
     if not os.path.exists(dst):
         shutil.copytree(os.path.join(SRC, "research", "prototypes", d), dst)
+# a state from an earlier session may hold older scripts: the scripts always come from this checkout (outputs are kept)
+for d in ("proto", "nbdev"):
+    for f in glob.glob(os.path.join(SRC, "research", "prototypes", d, "*.py")):
+        shutil.copy(f, os.path.join(WORK, d, os.path.basename(f)))
 PROTO = os.path.join(WORK, "proto"); LOGS = os.path.join(WORK, "logs")
 os.makedirs(os.path.join(PROTO, "cache"), exist_ok=True); os.makedirs(LOGS, exist_ok=True)
 for f in ("c16/c16_params.json", "c17/c17_params.json", "c18/c18_params.json"):   # the frozen parameters, exactly as committed
@@ -625,7 +634,8 @@ if "c23prep" in ST:
             C23_PREP[fl] = st
             print(f"flight {fl}: {st}")
     left = [fl for fl, st in C23_PREP.items() if st not in ("prepared", "calibration failed")]
-    print("\nC23 preparation", "COMPLETE: run part4 next" if not left else f"NOT complete for {left}: run part3 again (attach this run's output)")
+    print("\nC23 preparation", ("COMPLETE: " + ("evaluation follows" if "c23eval" in ST else "run part4 next")) if not left
+          else f"NOT complete for {left}: run the same STAGES again (attach this run's output)")
 else:
     print("c23prep not in STAGES: skipped")
 """)
@@ -649,8 +659,17 @@ if "c23eval" in ST:
     for fl, (st, n) in STAT.items():
         print(f"flight {fl}: {st}" + ("" if n is None else f" ({n} development positives)"))
     missing = [fl for fl, (st, _) in STAT.items() if st == "not prepared"]
-    if missing:
+    if missing and "c23prep" in ST:
+        print(f"C23 flights {missing} are not prepared yet: evaluation skipped in this session. The state is saved below;"
+              " run again with the same STAGES and this run's output attached.")
+        ST.discard("c23eval")
+    elif missing:
         raise RuntimeError(f"C23 flights {missing} are not prepared: run STAGES='part3' first (with the earlier state attached)")
+    elif "c23prep" in ST and (_t.time() - T_START) / 3600 > EVAL_START_H:
+        print(f"Preparation took {(_t.time() - T_START) / 3600:.1f} h, more than {EVAL_START_H} h: evaluation skipped in this"
+              " session so that the state is saved. Run again with the same STAGES and this run's output attached.")
+        ST.discard("c23eval")
+if "c23eval" in ST:
     ELIG = [fl for fl, (st, _) in STAT.items() if st == "developed"]
     pf = os.path.join(PROTO, "c23_params.json")
     if os.path.exists(pf) and sorted(json.load(open(pf))["flights"]) != sorted(ELIG):

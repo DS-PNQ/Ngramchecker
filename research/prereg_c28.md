@@ -103,7 +103,7 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
 - 08:41 the driver started from a snapshot of commit 33233d7; 08:43 the token raster of the map done. It then waited for C26.
 - About 09:45 the machine was stopped, and at 12:44 started again. No photo had been processed. The 200 photos are cut into ten parts per
   flight instead of four, so that another stop would cost less; each photo is processed by itself, so the cut changes no result.
-- 13:41-15:12 first pass (200 photos), 15:09-15:32 second pass (26 photos), no run repeated.
+- The twenty parts of the first pass (200 photos) were done between 14:06 and 15:12, the second pass (26 photos) at 15:12 and 15:32. No run was repeated.
 - 15:32:36 **scored**, once (`c28.py c27_score.py visloc`, then `c28_score.py` -> `proto/c28/c27_visloc_results.json`, `c28_results.json`). **H1, H2 and H3 hold.**
   All 200 photos are within 100 m of the logged position (98.5% within 25 m). Mean distance 13 m, interval 11 to 16 (the bar was 632 m, and StructGeo's published mean is
   285 m). 193 photos accepted, none wrong (upper bound of the share 1.5%), threshold 8, no mirror image wins.

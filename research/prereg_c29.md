@@ -124,3 +124,7 @@ All times are UTC, 2026-12-22.
   the scale is ahead of the token search that is not (19 against 8% first, 39 against 17% among five). The other variants: 20.7% (`map`), 37.0% (`own` with CSLS), 32.9% (`map` with
   CSLS) first; 41.5%, 51.6% and 50.4% among five. Either search has the right place among its five for 81.7%.
 - 14:53 after the fact, the same script on the repaired table (-> `c29_visloc_results_repaired_labels.json`): 69.5% against 32.1% first, +37.4 (+30.2 to +44.3).
+- 15:37:33 the two XIAN-VisLoc searches done. 15:37:36 **XIAN-VisLoc scored**, once (-> `proto/c29/c29_xian_results.json`). **H3 holds.** At the same footprint width the token search has the
+  right place first for 95.5% of the 200 photos, the pooled descriptor for 31.5%: +64.0 points, interval +53.5 to +74.5. Token search alone right on 128 photos, pooled descriptor alone on none.
+- Without a hypothesis: among five 100% against 53.5%. With the scale unknown the token search still leads by 59.5 points (+48.5 to +70.0) for the first place. The other variants: 24.0% (`map`), 32.5% (`own` with
+  CSLS), 28.0% (`map` with CSLS) first. So this set is not easy in itself.

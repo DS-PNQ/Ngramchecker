@@ -19,3 +19,6 @@
 14:16:58 done visloc 08
 14:52:12 done visloc 09
 14:52:12 VISLOC SEARCHES COMPLETE
+15:17:36 done xian 01
+15:37:35 done xian 02
+15:37:35 ALL COMPLETE

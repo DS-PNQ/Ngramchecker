@@ -55,17 +55,31 @@
   "wrong_block_share_upper95": 0.12296750440536461,
   "mirror_block_share_upper95": 0.05208952720877942
  },
+ "Xian": {
+  "what": "XIAN-VisLoc, both passes (C28)",
+  "block": 10,
+  "photos": 200,
+  "accepted": 193,
+  "wrong": 0,
+  "mirror_wins": 0,
+  "blocks": 20,
+  "blocks_accepting": 20,
+  "blocks_with_wrong": 0,
+  "blocks_with_mirror_win": 0,
+  "wrong_block_share_upper95": 0.13910834066826516,
+  "mirror_block_share_upper95": 0.13910834066826516
+ },
  "all final answers from image and map alone": {
-  "photos": 502,
-  "accepted": 314,
+  "photos": 702,
+  "accepted": 507,
   "wrong": 7,
   "mirror_wins": 0,
-  "blocks": 106,
-  "blocks_accepting": 96,
+  "blocks": 126,
+  "blocks_accepting": 116,
   "blocks_with_wrong": 2,
   "blocks_with_mirror_win": 0,
-  "sets": 2,
-  "wrong_block_share_upper95": 0.06412916876633859,
-  "wrong_share_upper95": 0.04146366552890562
+  "sets": 3,
+  "wrong_block_share_upper95": 0.05327780685903724,
+  "wrong_share_upper95": 0.025776074714721767
  }
 }

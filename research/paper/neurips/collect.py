@@ -1,6 +1,6 @@
 """Numbers and figures of the NeurIPS version that are not in the macro files of the long paper. Reads committed outputs only.
-Run in research/paper/neurips: python collect.py   -> numbers.tex, figures/calibration.pdf, figures/counts.pdf"""
-import json, re
+Run in research/paper/neurips: python collect.py   -> numbers.tex, figures/calibration.pdf, figures/counts.pdf, figures/stress.pdf"""
+import json, os, re
 import numpy as np
 from scipy import stats
 import matplotlib
@@ -91,4 +91,27 @@ for ax, (title, P) in zip(axes, F):
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(7.6, 700); ax.set_ylim(0.8, 320); ax.set_xticks([10, 30, 100, 300], ["10", "30", "100", "300"]); ax.set_yticks([1, 10, 100], ["1", "10", "100"]); ax.minorticks_off(); ax.tick_params(length=2, pad=2); ax.set_title(f"{title} ({len(P)})", fontsize=7.5, loc="left", pad=3); ax.set_xlabel("inliers $t$", labelpad=1)
 axes[0].set_ylabel("photos with $\\geq t$ inliers", labelpad=2); h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.025), handlelength=1.5, frameon=False, columnspacing=1.6)
 fig.tight_layout(rect=(0, 0.11, 1, 1), pad=0.3, w_pad=0.9); fig.savefig("figures/counts.pdf")
-open("numbers.tex", "w").write("\n".join(L) + "\n"); print(len(L), "lines")
+# ---- C31: registrations that err. Counts of the three matchers off the map, and the estimate against the truth on the mixture of photos on and off their map
+F31 = os.environ.get("C31", f"{R}/c31/c31_stress_results_repaired_labels.json")
+if os.path.exists(F31):
+    A = [r for r in json.load(open(F31))["rows"] if r["where"] in ("aerialvl", "visloc", "xian", "off")]; get = lambda R_, c, k: np.array([r[c][k] for r in R_], float); off = [r for r in A if r["where"] == "off"]; STAT = (("lightglue", "LightGlue", COL["Avl"], "-"), ("mnn", "nearest neighbours", COL["Vis"], (0, (5, 1.2))), ("sift", "SIFT", COL["Xian"], (0, (1.6, 1))), ("margin", "search margin", "#6a4ce2", (0, (5, 1, 1.4, 1))))
+    fig, axes = plt.subplots(1, 4, figsize=(5.5, 1.72), width_ratios=(1, 1, 1, 1.25)); worst = {}
+    for ax, (k, name, _, _) in zip(axes[:3], STAT[:3]):
+        ok = [r["photo"][k] for r in A if r["photo"][k + "_error"] < 100]
+        for v, col, lab, lw, ls in ((ok, COL["Avl"], "photo, right place", 1.6, "-"), (get(off, "photo", k), COL["Vis"], "photo off its map, always wrong", 1.6, "-"), (get(off, "mirror", k), COL["Xian"], "mirror image of such a photo", 1.6, (0, (3, 1)))):
+            v = np.asarray(v, float); t = np.arange(2, 41); y = np.array([(v >= u).sum() for u in t], float); n = int((y > 0).sum()); ax.step(t[:n], y[:n], where="post", color=col, lw=lw, ls=ls, label=lab)
+        ax.set_yscale("log"); ax.set_ylim(0.8, 900); ax.set_xlim(2, 30); ax.set_xticks([5, 15, 25]); ax.set_yticks([1, 10, 100], ["1", "10", "100"] if ax is axes[0] else [""] * 3); ax.minorticks_off(); ax.tick_params(length=2, pad=2); ax.set_title(name, fontsize=7.5, loc="left", pad=3); ax.set_xlabel("inliers $t$", labelpad=1)
+    axes[0].set_ylabel("photos with $\\geq t$ inliers", labelpad=2); ax = axes[3]; ax.plot([0, 100], [0, 100], color=INK2, lw=0.8, zorder=2)
+    for k, name, col, ls in STAT:
+        lim = 160 if k == "margin" else 100; e = k + "_error" if k != "margin" else "search_error"; x, d = get(A, "photo", k), get(A, "mirror", k); w = ~(get(A, "photo", e) < lim); win = x > d; c = []
+        for t in np.unique(np.maximum(x, d))[::-1]:
+            a = win & (x >= t); n = int(a.sum())
+            if t > 0 and n >= 20:
+                c.append(((1 + int((~win & (d >= t)).sum())) / n, int((a & w).sum()) / n))
+        c = 100 * np.array(c); worst[k] = float((c[:, 1] - c[:, 0]).max()); ax.plot(c[:, 0], c[:, 1], color=col, lw=1.4, ls=ls, label=name, zorder=3)
+    ax.set_xlim(0, 60); ax.set_ylim(0, 60); ax.set_xticks([0, 20, 40, 60]); ax.set_yticks([0, 20, 40, 60]); ax.tick_params(length=2, pad=2); ax.set_xlabel("estimated wrong (%)", labelpad=1); ax.set_ylabel("truly wrong (%)", labelpad=1); ax.legend(fontsize=5.8, frameon=False, loc="upper left", handlelength=2.2, borderpad=0, labelspacing=0.2, bbox_to_anchor=(0.0, 1.05))
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower left", ncol=3, bbox_to_anchor=(0.03, -0.03), handlelength=1.8, frameon=False, columnspacing=1.2); fig.tight_layout(rect=(0, 0.1, 1, 1), pad=0.3, w_pad=0.7); fig.savefig(os.environ.get("STRESS_PDF", "figures/stress.pdf"))
+    for k, a in (("lightglue", "Lg"), ("mnn", "Nn"), ("sift", "Si"), ("margin", "Mar")):
+        m(f"StWorst{a}", f"{max(0, worst[k]):.1f}")
+if __name__ == "__main__" and "C31" not in os.environ:
+    open("numbers.tex", "w").write("\n".join(L) + "\n"); print(len(L), "lines")

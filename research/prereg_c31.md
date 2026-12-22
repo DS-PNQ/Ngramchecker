@@ -121,3 +121,6 @@ All times are UTC.
 - **Interruption.** The machine was restarted at about 21:30, with 33 of the 346 jobs finished. The jobs that were running started again from their
   beginning at 21:32; the finished outputs were kept. They are stored in `prototypes/proto/c31/` as they come, unread, so that another restart cannot
   lose them.
+- **Seen before scoring.** The progress lines of the running jobs print the inlier count of each photo and of its mirror image. While checking after
+  the restart that the jobs advance, we saw these lines for about ten photos (flight 05 off the map, and flights 1001 and 1003 on the map of 2015).
+  Nothing was changed because of them. The code for the figure and the tables of the paper was written and tested on made-up results.

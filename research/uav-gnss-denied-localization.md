@@ -1507,7 +1507,8 @@ contained part of the true place.
   - 2 came through the fallback.
 - **The gate and the tail model did not matter.** The tighter gate blocked
   one registration in the whole evaluation, a correct one. The tail model was
-  never fitted.
+  never fitted for registrations to the map (only for the photo-to-photo
+  fallback, which had 35 and 8 wrong matches to fit).
 - **Separation is very large.** Of 5,392 map registrations,
   4,788 did not end within 100 m of the truth. None of these had more
   than 8 inliers; every accepted registration has at least 40.

@@ -167,7 +167,7 @@ def xian_all():
         for r, g in zip(R, G):
             f = c27.final(r, r2.get(r["i"])); e1.append(err(r["photo"]["answer"]["e"], r["photo"]["answer"]["n"], g)); e2.append(err(f["photo"]["e"], f["photo"]["n"], g)); x.append(f["photo"]["count"]); d.append(f["mirror"]["count"])
         group += [k] * len(i); per[k] = dict(photos=len(i), width=q["width"], votes=q["voters"], again=len(r2))
-    e1, e2 = np.array(e1), np.array(e2); b = blocks(group, [47] * len(group)); one = np.ones(len(e1))      # 47 of all photos span what 10 of C28's do; t, acc = c25.compete(x, d, 0.01); m = boot(e2, one, b)
+    e1, e2 = np.array(e1), np.array(e2); b = blocks(group, [47] * len(group)); one = np.ones(len(e1)); t, acc = c25.compete(x, d, 0.01); m = boot(e2, one, b)      # 47 of all photos span what 10 of C28's do
     return dict(photos=len(e1), flights=per, one_pass=boot(e1 < NEAR, one, b), two_passes=boot(e2 < NEAR, one, b), mean_one_pass=boot(e1, one, b), mean_two_passes=m, median=float(np.median(e2)), H6=dict(holds=bool(m[2] < 285.0)), accepted=int(acc.sum()), accepted_wrong=int((acc & (e2 >= NEAR)).sum()), threshold=t, misses=[[g, float(a)] for g, a in zip(group, e2) if a >= NEAR], errors=[float(v) for v in e2], counts=list(map(int, x)), mirror=list(map(int, d)))
 
 

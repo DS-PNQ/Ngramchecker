@@ -44,6 +44,9 @@ md(r"""
 Ảnh lật trái–phải làm mồi nhử: nó chụp một nơi không tồn tại, nên mọi lần khớp của nó đều sai mà không cần nhãn. C24 lấy ngưỡng
 inlier từ các ảnh lật. Từ C25, mỗi ảnh thi với ảnh lật của chính nó.
 
+**Nhãn sai trong UAV-VisLoc:** ở flight 06, 86 ảnh (`06_0099` đến `06_0184`) mang vị trí lệch sáu hàng, khoảng 360 m. Kết quả đăng ký trước
+tính theo bảng gốc; notebook chấm thêm một lần trên bảng đã sửa, ghi là *repaired labels* trong bảng cuối.
+
 **Lưu ý.** Bài chạy trên CPU. Ở đây DINOv2 và LightGlue chạy trên GPU, nên một ảnh nằm sát ngưỡng có thể đổi kết quả. Phần
 UAV-VisLoc của C24 (flight 03, 04, 01) không nằm trong notebook này vì cần dữ liệu và hiệu chuẩn của các vòng trước. Thời gian chạy trên Kaggle
 chưa được đo.
@@ -209,6 +212,22 @@ if "c30" in PARTS:
 """)
 
 code(r"""
+# ---- after the fact: UAV-VisLoc scored once more with the table of flight 06 repaired. 86 of its photos carry positions that belong six rows further on (prereg_c26.md, run log) ----
+FX, FIXED = WORK + "/repaired", []; done = [n for n in ("c26", "c27_visloc", "c29_visloc", "c30_visloc") if os.path.exists(f"{PROTO}/{n}_results.json")]
+if done:
+    subprocess.run([sys.executable, PROTO + "/fix_labels_06.py", VIS, DATA + "/visloc_repaired"], check=True); os.makedirs(FX, exist_ok=True)
+    if not os.path.lexists(FX + "/cache"):
+        os.symlink(PROTO + "/cache", FX + "/cache")
+    for f in glob.glob(PROTO + "/c26_*.json") + glob.glob(PROTO + "/c27_visloc_*.json") + glob.glob(PROTO + "/c29_visloc_*.json"):
+        if not f.endswith("_results.json"):
+            shutil.copy(f, FX)
+    for n in done:
+        c, S = (n.split("_") + [""])[:2]
+        subprocess.run([sys.executable, f"{PROTO}/{c}_score.py"] + [S] * bool(S), cwd=FX, env=dict(ENV, VISLOC_ZERO=DATA + "/visloc_repaired", PYTHONPATH=f"{WORK}/nbdev:{PROTO}"), check=True, stdout=open(f"{LOGS}/{n}_score_repaired.log", "w")); FIXED.append(n)
+print("scored again on the repaired table:", FIXED)
+""")
+
+code(r"""
 # ---- paper vs re-run ----
 import pandas as pd
 
@@ -228,8 +247,8 @@ SHOW = {"c24": ["H1/holds", "H2/holds", "H3_airlock/holds", "airlock_test/r100",
         "c29": ["H/holds"] + [f"right_place/{a}/{n}/mean" for a in ("pooled, own", "token, scale given", "token, scale unknown") for n in (1, 5)] + ["token_minus_pooled/token, scale given/1/difference/mean"],
         "c30": ["holds", "counts_only/accepted", "with_margin/accepted", "with_margin/false", "right_and_accepted/before/mean", "right_and_accepted/after/mean", "right_and_accepted/difference/mean"]}
 PER = {"c25": ("per_sequence", ["r100"]), "c26": ("per_flight", ["r100"]), "c27": ("per_flight", ["width", "r100"]), "c28": ("per_flight", ["width", "accepted"])}; rows = []
-for c, name in [(c, n) for c in PARTS for n in {"c27": ["c27_aerialvl", "c27_visloc"], "c29": ["c29_aerialvl", "c29_visloc", "c29_xian"], "c30": ["c30_aerialvl", "c30_visloc", "c30_xian"]}.get(c, [c])]:
-    a, b = (json.load(open(p)) if os.path.exists(p) else {} for p in (f"{P0}/proto/{c}/{name}_results.json", f"{W28 if c == 'c28' or name.endswith('_xian') else PROTO}/{name}_results.json")); per, what = PER.get(c, ("", [])); keys = SHOW[c] + [f"{per}/{s}/{w}" for s in sorted(b.get(per, {})) for w in what]
+for c, name in [(c, n + x) for c in PARTS for n in {"c27": ["c27_aerialvl", "c27_visloc"], "c29": ["c29_aerialvl", "c29_visloc", "c29_xian"], "c30": ["c30_aerialvl", "c30_visloc", "c30_xian"]}.get(c, [c]) for x in ["", "@"][:1 + (n in FIXED)]]:
+    fixed = name.endswith("@"); name = name.rstrip("@"); a, b = (json.load(open(p)) if os.path.exists(p) else {} for p in (f"{P0}/proto/{c}/{name}_results{'_repaired_labels' * fixed}.json", f"{FX if fixed else W28 if c == 'c28' or name.endswith('_xian') else PROTO}/{name}_results.json")); per, what = PER.get(c, ("", [])); keys = SHOW[c] + [f"{per}/{s}/{w}" for s in sorted(b.get(per, {})) for w in what]
     for k in keys:
         x, y = get(a, k), get(b, k)
         if x is None or y is None:
@@ -238,7 +257,7 @@ for c, name in [(c, n) for c in PARTS for n in {"c27": ["c27_aerialvl", "c27_vis
             v = "ok" if x == y else "DIFFERS"
         else:
             v = "ok" if abs(x - y) <= (0.03 if 0 <= x <= 1 and isinstance(x, float) else max(2, 0.15 * abs(x))) else "DIFFERS"
-        rows.append(dict(round=name.upper(), quantity=k, paper=x, rerun=y, verdict=v))
+        rows.append(dict(round=name.upper() + ", repaired labels" * fixed, quantity=k, paper=x, rerun=y, verdict=v))
 T = pd.DataFrame(rows); pd.set_option("display.max_rows", 200); print("shares agree within 3 points, other numbers within 2 or 15 %"); display(T)
 T.to_csv(WORK + "/comparison.csv", index=False)
 """)
@@ -250,6 +269,8 @@ for f in glob.glob(PROTO + "/c2[45679]*.json") + glob.glob(PROTO + "/c30*.json")
     shutil.copy(f, out)
 if os.path.isdir(W28):                                    # C28's outputs carry the names of C26's and C27's, so they go in a folder of their own
     os.makedirs(out + "/c28", exist_ok=True); [shutil.copy(f, out + "/c28") for f in glob.glob(W28 + "/c[23]*.json")]
+for n in FIXED:
+    shutil.copy(f"{FX}/{n}_results.json", f"{out}/{n}_results_repaired_labels.json")
 print(shutil.make_archive(out, "zip", out))
 """)
 

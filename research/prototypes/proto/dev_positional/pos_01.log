@@ -1,0 +1,5 @@
+energy of the positional map in its first 1, 4, 16, 64, 128 directions: 0.326 0.791 0.982 0.999 1.000
+map tokens (935, 10, 10, 384) 99s
+01 n=69 k=  0 place and heading @1:0.696 @3:0.725 @5:0.754 @10:0.768 | place @1:0.710 @3:0.739 @5:0.768 @10:0.797 | 3.3 s per photo
+01 n=69 k= 64 place and heading @1:0.667 @3:0.725 @5:0.754 @10:0.768 | place @1:0.667 @3:0.739 @5:0.783 @10:0.826 | 3.2 s per photo
+01 n=69 k= 16 place and heading @1:0.652 @3:0.710 @5:0.739 @10:0.754 | place @1:0.652 @3:0.725 @5:0.768 @10:0.797 | 3.2 s per photo

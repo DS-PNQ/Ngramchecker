@@ -90,4 +90,23 @@ theorem pLoc_le {u σ s : ℝ} (hσ : 0 < σ) (h : u ≤ s) : pLoc u σ s ≤ 0.
     rw [Real.exp_le_one_iff]; apply div_nonpos_of_nonpos_of_nonneg <;> linarith
   nlinarith [Real.exp_pos (-(s - u) / σ)]
 
+/-- The gate as a threshold on the score. In its Bonferroni form n_eff · p_loc ≤ α, the peak
+score a frame must reach grows with the logarithm of the number of places searched, with
+slope σ, the mean excess of the frame's own background. -/
+theorem pLoc_bonferroni_threshold {u σ s neff α : ℝ} (hσ : 0 < σ) (hn : 0 < neff) (hα : 0 < α) :
+    neff * pLoc u σ s ≤ α ↔ u + σ * Real.log (0.1 / α) + σ * Real.log neff ≤ s := by
+  have h01 : (0 : ℝ) < 0.1 := by norm_num
+  have hpos : 0 < α / (0.1 * neff) := by positivity
+  have h1 : neff * pLoc u σ s ≤ α ↔ Real.exp (-(s - u) / σ) ≤ α / (0.1 * neff) := by
+    unfold pLoc
+    rw [le_div_iff₀ (by positivity)]
+    constructor <;> intro h <;> linarith
+  have h2 : Real.log (α / (0.1 * neff)) = Real.log α - Real.log 0.1 - Real.log neff := by
+    rw [Real.log_div hα.ne' (by positivity), Real.log_mul h01.ne' hn.ne']; ring
+  have h3 : Real.log (0.1 / α) = Real.log 0.1 - Real.log α := Real.log_div h01.ne' hα.ne'
+  rw [h1, ← Real.le_log_iff_exp_le hpos, h2, h3, div_le_iff₀ hσ]
+  constructor <;> intro h <;> nlinarith
+
+#print axioms pLoc_bonferroni_threshold
+
 end PaperMath

@@ -1,64 +1,71 @@
-# Zero-shot trên nhiều dataset: tra cứu Lacuna và kiểm tra khả năng truy cập (2026-12-21)
+# Zero-shot trên nhiều dataset: kết nối tìm bằng Lacuna, dữ liệu và kết quả
 
-Yêu cầu: (1) kiểm tra lỗi; (2) dùng Lacuna tìm thêm bài và kết nối; (3) cải thiện paper bằng cách chạy zero-shot trên nhiều dataset hơn.
+Cập nhật 2026-12-22 (bản đầu 2026-12-21). Yêu cầu: (1) kiểm tra lỗi; (2) dùng Lacuna nối với nhiều bài hơn; (3) cải thiện paper bằng cách chạy zero-shot trên nhiều dataset hơn.
 
-Ghi chú này chỉ gồm tra cứu, kiểm tra dữ liệu và đề xuất. **Chưa có thí nghiệm nào chạy trên dataset mới.** Dữ liệu chỉ được mở để xem định dạng: danh sách file trong archive và hai ảnh AerialVL. Mình không tính một số đo nào trên đó.
+## 1. Tóm tắt
 
----
+<!-- RESULTS -->
+Hai vòng thí nghiệm mới đã đăng ký trước và **đang chạy**; chưa chấm điểm vòng nào.
 
-## 1. Lỗi đã tìm và sửa
+- **C24** ([`prereg_c24.md`](prereg_c24.md)): một ảnh, độ cao và camera; không hướng, không huấn luyện. Dataset thứ hai là AirLock+ (bản đồ 43 km²), cộng với UAV-VisLoc flight 03.
+- **C25** ([`prereg_c25.md`](prereg_c25.md)): chỉ một ảnh và một bản đồ, không hướng, không độ cao, không camera. Dataset thứ ba là AerialVL.
+<!-- /RESULTS -->
+
+## 2. Kết nối đã dùng
+
+Ý chính của vòng này đến từ sinh học: **ảnh lật gương là mồi nhử**. Phổ khối protein không có đáp án thật cho từng phổ, nên người ta tìm thêm trong một cơ sở dữ liệu gồm các chuỗi đảo ngược, vốn sai chắc chắn, rồi đếm xem bao nhiêu chuỗi sai lọt qua. Ảnh lật trái–phải cũng vậy: nó chụp một nơi không tồn tại, nên mọi lần khớp của nó đều sai mà không cần nhãn.
+
+| Từ đâu | Bài | Nối vào đâu trong hệ của ta | Kiểm tra bằng gì |
+|---|---|---|---|
+| Phổ khối protein | [Target–decoy, Elias & Gygi 2007](https://pubmed.ncbi.nlm.nih.gov/17327847/); [decoy permutations](https://lacuna.tiptreesystems.com/work/null-free-false-discovery-rate-control-using-decoy) | Ngưỡng inlier từ ảnh lật (C24); mỗi ảnh "thi đấu" với ảnh lật của chính nó (C25) | C24, C25; Lean: `decoy_ratio_le_one` |
+| Chuỗi sinh học | [Approximate palindromes](https://lacuna.tiptreesystems.com/work/was-it-a-match-i-saw-approximate-palindromes) | Điểm yếu đã biết của mồi nhử: chuỗi gần đối xứng khớp với chính bản đảo của nó. Với ảnh, đó là đường thẳng và nhà đối xứng | Lean: `mirror_strip`: phần khớp đúng của ảnh lật chỉ nằm trong một dải hẹp hơn 3,6 m |
+| Chọn biến | [Knockoffs](https://lacuna.tiptreesystems.com/work/when-knockoffs-fail-diagnosing-and-fixing), Barber & Candès 2015 | Luật chọn của C25 chính là luật của bộ lọc knockoff; bài này chỉ rõ khi nào nó hỏng | Giả định ghi rõ trong bài |
+| Chọn có kiểm soát lỗi | [Model-agnostic selective labeling](https://lacuna.tiptreesystems.com/work/selective-labeling-with-false-discovery-rate-control) | Đối chứng: conformal selection cũng chặn tỉ lệ sai, nhưng cần mẫu có nhãn; mồi nhử thì không | Related work |
+| Mốc khuôn mặt | [Mirror, mirror on the wall…, CVPR 2015](https://lacuna.tiptreesystems.com/work/mirror-mirror-on-the-wall-tell-me) | Lần dùng ảnh gương gần nhất, nhưng ngược hướng: họ xem hai đáp án có khớp nhau không; ta hỏi một cặp chắc chắn sai trông tốt đến đâu | Related work |
+| Descriptor đóng băng | [When Position Favors the Wrong Part](https://lacuna.tiptreesystems.com/work/when-position-favors-the-wrong-part-evaluating-left) | DINOv2 phân biệt trái–phải chủ yếu nhờ vị trí. Điều này giải thích vì sao bước tìm kiếm hầu như không nhận ra ảnh bị lật, còn bước registration thì có | Số đo trên C25 |
+| Khớp token vi phân | [TokenGeo](https://lacuna.tiptreesystems.com/work/tokengeo-dense-differential-token-matching-for-zero-shot) | Thay bước truy hồi: không cần adapter huấn luyện trên chuyến bay | C24, H2 |
+| Tìm kiếm vét cạn (x, y, hướng) | [OrienterNet](https://lacuna.tiptreesystems.com/work/orienternet-visual-localization-in-2d-public-maps) | Tiền lệ học được của việc chấm điểm mọi vị trí và mọi hướng | C24, C25 |
+| Ảnh phi hành gia | [EarthLoc](https://lacuna.tiptreesystems.com/work/earthloc-astronaut-photography-localization-by-indexing-tq84), [EarthMatch](https://lacuna.tiptreesystems.com/work/earthmatch-iterative-coregistration-for-fine-grained) | Bài toán gần C25 nhất: không biết hướng lẫn kích thước ảnh trên mặt đất. Khác biệt: họ dùng descriptor có huấn luyện và bộ lọc tin cậy cần mẫu có nhãn | Related work |
+| Vệ tinh nhỏ | [GeoRefiner](https://lacuna.tiptreesystems.com/work/georefiner-ephemeris-and-attitude-free-georeferencing) | Cùng bài toán "chỉ có ảnh và bản đồ": vị trí trên vệ tinh lệch 5,6–35,9 km, và người vận hành vẫn phải nhìn bằng mắt để cắt vùng tham chiếu | Related work |
+| Định tuyến dịch vụ cho LLM | [ADAPT](https://lacuna.tiptreesystems.com/work/adapt-adaptive-decision-and-abstention-with-pool-size) | Họ tự tìm lại look-elsewhere effect: ngưỡng phải tăng theo `c0 + c1 ln K`. Đuôi mũ của C8 cho đúng luật đó, và hai hằng số đọc được từ chính khung hình | Lean: `pLoc_bonferroni_threshold` |
+| Tìm kiếm trên ảnh vệ tinh | [Lens](https://lacuna.tiptreesystems.com/work/lens-training-free-semantic-search-for-cross-tile) | Token đóng băng còn mang vị trí của ô trong ảnh; Lens chiếu bỏ phần đó. Ta chưa thử | Bước tiếp theo (mục 5) |
+| Xác minh khuôn mặt | [Identities, Not Pairs](https://lacuna.tiptreesystems.com/work/identities-not-pairs-distribution-free-false-accept-control) | Phải đếm theo ảnh, không theo cặp. Nhờ bài này mình tìm ra một **lỗi trong paper** (mục 3) | Đã sửa |
+| Phát hiện *a contrario* | [Meaningful Alignments](https://lacuna.tiptreesystems.com/work/meaningful-alignments), [Moisan & Stival](https://www.doi.org/10.1023/B:VISI.0000013094.38752.54) | Tiền lệ của ngưỡng RANSAC có kiểm soát số lần khớp nhầm; mô hình nền của họ là điểm ngẫu nhiên, của ta là số đo thật | Related work |
+| Nhận dạng nơi chốn | [To Match or Not to Match](https://lacuna.tiptreesystems.com/work/to-match-or-not-to-match-revisiting-image) | Số inlier báo được truy hồi sai; phần ta thêm là ngưỡng | Related work |
+| Thích nghi không nhãn | [Adapting fine-grained cross-view localization](https://lacuna.tiptreesystems.com/work/adapting-fine-grained-cross-view-localization-to-areas) | Tự chưng cất sang thành phố mới, bỏ mẫu mà teacher và student phụ bất đồng; gần với C9 | Related work |
+| Thích nghi tỉ lệ | [SaLPN theo độ cao](https://lacuna.tiptreesystems.com/work/scale-adaptive-uav-geo-localization-via-height-aware) | Họ đọc độ cao từ log; C25 tìm luôn kích thước ảnh trên mặt đất | C25 |
+
+## 3. Lỗi đã tìm và sửa trong đợt này
 
 | Lỗi | Sửa |
 |---|---|
-| Đoạn "Full re-run on GPUs" (do mình viết lần trước) nói rằng mọi verdict đăng ký trước của C17–C21 đều tái lập. Điều này **sai**. Ở lần chạy lại, C18 không có false accept trên split nào và non-inferior với C17 trên cả bốn split. H của C18 vì vậy **đúng** ở lần chạy lại, trong khi ở lần chạy của bài thì sai. | Đoạn này giờ viết: mọi so sánh từng cặp đều tái lập; các giả thuyết của C17, C19, C20, C21 tái lập; giả thuyết của C18 và H1 của C22 bị lật. Đã sửa tương ứng ở bảng tổng quan (dòng C18), mục giới hạn "Thresholds are sensitive to numerics", bản ghi `notebooks/runs/full_rerun_2026-12-17.md` và nhật ký `prereg_c18.md`. |
-| Bài nói "chúng tôi chỉ đánh giá trên UAV-VisLoc" nhưng không thảo luận dataset nào khác. | Thêm đoạn related work "Zero-shot transfer and other benchmarks" và mục giới hạn "One dataset". |
-| LaTeX | Build sạch: 0 undefined, 0 overfull, 0 cảnh báo bibtex. 38 trang. |
+| Chặn trên cho tỉ lệ lọt của C16 đếm ba lần registration của một ảnh như thể độc lập | Đếm theo ảnh: 0 trên 80 ảnh chỉ chặn được ở 3,7%, không phải 1,2% |
+| Đoạn "Full re-run on GPUs" nói mọi kết luận của C17–C21 đều tái lập | Sai với C18: giả thuyết của C18 đúng ở lần chạy lại, sai ở lần chạy của bài. Đã sửa ở mọi chỗ nhắc tới |
+| Bài viết "không có kết quả đã công bố nào khác" trên các chuyến bay này | GeoAnchor có báo cáo flight 03, 04 và 01; đã thêm bảng so sánh theo giao thức của họ |
+| Notebook C23 dừng hẳn ở flight 07 vì file CSV thiếu cột pitch/roll | Ghi nhận là lỗi hiệu chuẩn rồi chạy tiếp (Amendment 1 của C23) |
+| Kiểm định cặp coi các ảnh là độc lập, bài không nói | Thêm vào mục Limitations |
+| Kết luận còn dựa trên các vòng cũ (yaw, odometry, camera) | Viết lại theo C17, C20–C22 |
+| Mục "Thresholds are sensitive to numerics" nói ba quyết định bị lật, mục khác nói bốn, và gán cả ba cho C16 | Thống nhất: bốn, và nói rõ của vòng nào |
+| Sáu tài liệu tham khảo thiếu số arXiv; hai lỗi dấu câu | Đã sửa |
 
----
+## 4. Dữ liệu tải được từ môi trường này
 
-## 2. Bài liên quan mới (Lacuna)
+| Dataset | Nguồn | Có gì | Dùng thế nào |
+|---|---|---|---|
+| **AirLock+** (WACV 2026, CC BY 4.0) | `zhiyundeng/AirLock-WACV2026` trên Hugging Face | 7 chuyến video nadir 1080p, vị trí, độ cao, thông số camera; bản đồ Mapbox 43 km²; không có hướng | **C24**: bốn chuyến bay cao để kiểm tra, 1007 để thử script; hai chuyến thấp nằm ngoài thiết kế |
+| **AerialVL** (RA-L 2024, CC BY 4.0) | `hmf21/AerialVL` trên Hugging Face, 57,8 GB, đọc từng phần | 11 chuỗi ảnh nhìn thẳng xuống, chỉ có vị trí; bản đồ 5,7 × 3,4 km | **C25**: một chuỗi để phát triển, mười chuỗi để kiểm tra |
+| **UAV-VisLoc**, 8 chuyến còn lại | Google Drive của tác giả | Như đang dùng | **C23** đã đăng ký trước; notebook đã sẵn, chờ chạy trên Kaggle |
+| AnyVisLoc (mirror của bên thứ ba) | `haiduonghuynhle/AnyVisLoc` | Ảnh nghiêng khoảng 44°, bản đồ mỗi cảnh chỉ khoảng 230 m | Không hợp: không có gì để tìm kiếm trên bản đồ nhỏ như vậy |
+| University-1652, SUES-200, DenseUAV, OffNadir-test | Hugging Face | Truy hồi tile rời, không có bản đồ liên tục | Khác bài toán |
+| ALTO, VPAIR, OrthoLoC | không tìm thấy bản tải được từ đây | — | — |
 
-| Bài | Ý chính | Kết nối với hệ của ta |
-|---|---|---|
-| **TokenGeo** (Pan et al., arXiv 2612.25006, 15/12/2026) [link](https://lacuna.tiptreesystems.com/work/tokengeo-dense-differential-token-matching-for-zero-shot) | Zero-shot hoàn toàn: dùng DINOv3 đóng băng; so khớp *vi phân* token (DTF) với kiểm tra tương hỗ và đồng thuận dịch chuyển giữa các ô lân cận. Trên UAV-VisLoc: R@1 81,59%, nhưng tile top-1 cách ảnh trung bình 314 m. | (a) Đây là đối chứng zero-shot trực tiếp trên cùng dataset. Giao thức khác ta: họ đo truy hồi tile, ta đo khoảng cách trong 100 m. (b) DTF có thể thay descriptor truy hồi lúc khởi động lạnh, khi adapter C9/C13 chưa có nhãn. Ở dataset mới, đây là chỗ yếu nhất của ta. (c) Sai số 314 m chính là lỗi mà bước xác minh bằng null của ta được thiết kế để bắt. |
-| **RotSTHN/RotTTA** (Xiao, Zhang, Bojko, Loianno, arXiv 2612.23820) [link](https://lacuna.tiptreesystems.com/work/rotation-aware-uav-thermal-geo-localization-with-uncertainty) | Dùng mô hình ±45° kèm 4 hướng ứng viên thay cho mô hình ±180°. Cổng bất định + kiểm định χ² theo Kalman + bắt lại track. **Tác giả viết rằng ngưỡng hiệu chuẩn trên một chuyến không chuyển được đồng đều sang chuyến hay cảm biến khác.** | Đây là bằng chứng ngoài cho luận điểm chính của ta: phải hiệu chuẩn ngưỡng ngay trên chuyến bay. Nó cũng gợi ý cho C17: tìm hướng thô với mô hình chịu xoay hẹp, rồi chọn hướng theo độ bất định. Ta đang dùng 12 hướng. |
-| **OrthoLoC** (Dhaouadi et al., NeurIPS 2025) [link](https://lacuna.tiptreesystems.com/work/ortholoc-uav-6-dof-localization-and-calibration) | 16.425 ảnh UAV; 6-DoF so với orthophoto + DSM. AdHoP: khớp lần một, warp orthophoto theo pose ước lượng, rồi khớp lại. Có phân tích nhập nhằng tiêu cự ↔ độ cao. | AdHoP là bước tinh chỉnh dễ ghép vào pha registration của ta khi ảnh nghiêng. Nhập nhằng f ↔ t_z cũng chính là lý do C22 chỉ hiệu chuẩn được *footprint*. |
-| **AnyVisLoc** (Ye et al., arXiv 2503.10692) [link](https://lacuna.tiptreesystems.com/work/exploring-the-best-way-for-uav-visual-localization) | 18.000 ảnh tầm thấp, nghiêng, 15 thành phố; bản đồ aerial 0,07 m và bản đồ vệ tinh. Trong 5 m: 74,1% với bản đồ aerial, chỉ 18,5% với bản đồ vệ tinh. Re-rank top-N theo số inlier. | Ta đã re-rank theo inlier. Kết quả "vệ tinh khó hơn nhiều" cho thấy dataset này là phép thử khó cho registration. |
-| **OffNadirLoc** (Qiao et al., CVPR 2026 Findings) | Góc nghiêng 70–85°; giảm trọng số vùng lặp (mái nhà, đường). | Liên quan tới lỗi lặp cấu trúc trên flight 01. Dữ liệu là ảnh render, không phải ảnh bay thật. |
-| **ALTO** (Cisneros et al., 2022), **VPAIR** (Schleiss et al., 2022) | Chuyến bay dài chụp thẳng đứng từ máy bay có người lái; VPAIR có pose 6-DoF. | Gần với giả định nadir của ta, nhưng mình chưa tìm thấy bản nào tải được qua mạng của môi trường này. |
-| GeoAnchor (Günel, arXiv 2612.00042) | Đã trích dẫn từ trước. | Mười chuyến UAV-VisLoc, VO thật, hiệu chuẩn la bàn từ phần dư. |
-| Bearing-UAV (đã trích dẫn) | Có giới hạn mà chính tác giả nêu: chưa kiểm tra zero-shot sang thành phố mới. | — |
+## 5. Kết nối chưa dùng, đáng thử tiếp
 
----
+1. **Bỏ thành phần vị trí khỏi token** ([Lens](https://lacuna.tiptreesystems.com/work/lens-training-free-semantic-search-for-cross-tile)). Bản đồ của C24 chỉ giữ token ở giữa ô, còn ảnh dùng cả token ở rìa, nên thành phần vị trí của hai bên khác nhau. Phép chiếu ước lượng một lần từ ảnh trơn, không cần nhãn. Phép thử rẻ: hạng 1 trên flight 04 và 01.
+2. **Xác suất sai cho từng ảnh**, không chỉ cho cả nhóm ([Calibration without labels in multiple testing](https://lacuna.tiptreesystems.com/work/calibration-without-labels-in-multiple-testing)). Bộ lọc cần đúng con số này để trộn một fix với độ tin cậy phù hợp.
+3. **Ảnh lật làm mẫu hỏng miễn phí** ([Does VGGT Know What It Does Not Know?](https://lacuna.tiptreesystems.com/work/does-vggt-know-what-it-does-not-know)). Bài này huấn luyện một bộ dò lỗi trên các cặp ảnh có nhãn hỏng; ghép ảnh với bản lật của ảnh kia cho ra cặp hỏng mà không cần nhãn.
+4. **Chấm điểm trường token ngay tại các hạt** thay vì trên cả bản đồ ([BEV-Patch-PF](https://lacuna.tiptreesystems.com/work/bev-patch-pf-particle-filtering-with-bev-aerial)). Như vậy bộ lọc chạy được mà không cần yaw. Theo tóm tắt của Lacuna, hệ của họ mất dấu ở bãi trống khi một lần khớp nhầm kéo cả đám hạt đi, đúng lỗi mà bước xác minh của ta nhắm tới.
+5. **Độ cao thay đổi trong chuyến bay** ([SWA-PF và dataset MAFS](https://lacuna.tiptreesystems.com/work/swa-pf-semantic-weighted-adaptive-particle-filter), 100–500 m). Đây là phép thử tự nhiên cho bước tìm kích thước của C25, nếu dữ liệu được phát hành.
+6. **Warp lại nhiều vòng cho ảnh nghiêng** ([OrthoLoC](https://lacuna.tiptreesystems.com/work/ortholoc-uav-6-dof-localization-and-calibration), EarthMatch): bước cần có trước khi thử các dataset nghiêng.
 
-## 3. Các dataset tải được từ môi trường này
-
-Huggingface.co nằm trong danh sách host được phép. Archive chia phần được đọc qua HTTP range, không cần tải hết.
-
-| Dataset | Bản HF | Dung lượng | Có gì | Hợp với hệ của ta? |
-|---|---|---|---|---|
-| **UAV-VisLoc**, 8 chuyến còn lại | Drive của tác giả (đang dùng); mirror `mvidem/UAV-VisLoc` | ~16 GB | Như hiện tại | **Có, và đã đăng ký trước (C23)**. Đây là zero-shot ở mức "chuyến bay chưa từng dùng". Notebook đã sẵn; chỉ còn chạy. |
-| **AerialVL** | `hmf21/AerialVL` (CC-BY-4.0) | VAL 57,8 GB, chia 27 phần | 11 chuỗi (6 dài, 5 ngắn; 501–2603 ảnh/chuỗi; 2 Hz). Tên file chỉ có timestamp + kinh độ/vĩ độ. Ảnh PNG 2048×1536, nhìn thẳng xuống (đã xem 2 ảnh). Hai bản đồ GeoTIFF, bản lớn phủ khoảng 5,6 × 3,4 km. **Không có hướng (heading), độ cao hay nội tham số.** | Đây là phép thử zero-shot thật nhất, vì dataset, khu vực và camera đều khác. Nhưng hệ phải chạy *không có yaw* (C17/C19) và *không có độ cao/FOV* (C22) cùng lúc, một tổ hợp chưa từng thử. Lấy một chuỗi ngắn (2–4 GB) qua range-read được, không cần tải 58 GB. |
-| **AnyVisLoc** (mirror bên thứ ba, đã định dạng lại) | `haiduonghuynhle/AnyVisLoc` (AGPL-3.0) | 10 scene, 1–9,6 GB | Mỗi ảnh có pose 6-DoF, K, hệ số méo; bản đồ aerial + vệ tinh + DSM. Nhưng **bản đồ mỗi scene rất nhỏ**: Scene_10 có bản đồ vệ tinh 904×918 px ở 0,25 m, tức khoảng 230 m. Ảnh nghiêng khoảng 44° pitch, bay ở khoảng 50 m. | Chỉ kiểm tra được *registration* với ảnh nghiêng, không kiểm tra được tìm kiếm diện rộng. Đây cũng không phải bản phát hành chính thức. Ưu tiên thấp. |
-| University-1652, SUES-200, DenseUAV, OffNadir-test | Có trên HF | 5–17 GB | Bài toán truy hồi tile, mỗi ảnh một tile, không có bản đồ liên tục | Khác bài toán của ta (bộ lọc + xác minh trên bản đồ lớn). Chỉ dùng được cho thành phần truy hồi. |
-| GTA-UAV (Game4Loc) | `Yux1ang/GTA-UAV-LR/HR` | — | Ảnh tổng hợp từ game | Không phải ảnh bay thật. |
-| ALTO, VPAIR, OrthoLoC | Không tìm thấy trên HF | — | — | Cần nguồn khác; host có thể không nằm trong allowlist. |
-
----
-
-## 4. Đề xuất (theo thứ tự)
-
-1. **Chạy C23 (8 chuyến UAV-VisLoc mới), đã đăng ký trước.** Đây là bằng chứng zero-shot rẻ nhất và sạch nhất. Notebook đã có (`STAGES = part3` rồi `part4`), chỉ cần GPU Kaggle.
-2. **C24: AerialVL zero-shot, không metadata.** Cần đăng ký trước *trước khi* mở thêm dữ liệu. Phác thảo:
-   - Một chuỗi ngắn để phát triển, ví dụ `2023-03-16-16-58-43` (501 ảnh). Đánh giá trên các chuỗi còn lại, chạy một lần.
-   - Bản đồ: GeoTIFF lớn. Lưới tile giống UAV-VisLoc.
-   - Không yaw: tìm hướng C17. Không có prior ±30°, vì tạo prior cần GPS.
-   - Không độ cao/FOV: tự hiệu chuẩn footprint của C22 trên chuỗi phát triển. C22 chỉ đúng trên các chuyến mà truy hồi tốt, nên đây là rủi ro lớn nhất.
-   - Ngưỡng: null tại chỗ sai của chính chuỗi, đúng theo cách C16 làm. Không học gì từ GT.
-   - Chỉ số: tỉ lệ trong 100 m, false accept, Median@S; ảnh đơn và bộ lọc. Hướng tương đối giữa hai ảnh liên tiếp lấy từ VO (C21), không dùng GPS.
-   - Việc cần xây: loader AerialVL (đọc range từ zip nhiều phần, GeoTIFF → lưới), và chế độ "không yaw + không footprint" cho `p_c16_*`.
-   - Ước tính: vài giờ code + kiểm tra thử trên CPU; phần chạy chính cần GPU Kaggle.
-3. **(Thăm dò, không đăng ký trước)** Thay descriptor truy hồi lúc khởi động lạnh bằng DTF của TokenGeo, đo top-1 trong 100 m trên flight 03. Chỉ dùng flight phát triển.
-4. AnyVisLoc chỉ nên làm nếu muốn thử ảnh nghiêng; cần thêm bước warp kiểu AdHoP.
-
-Kết luận thẳng: hiện **chưa có kết quả zero-shot ngoài 5 chuyến UAV-VisLoc**. Paper giờ nói rõ điều đó.
+Nguồn: các trang Lacuna ở trên. Những ý ghi "theo tóm tắt của Lacuna" chưa được đối chiếu với toàn văn, vì toàn văn không mở theo giấy phép CC.

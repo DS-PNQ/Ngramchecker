@@ -103,3 +103,11 @@ All times are UTC, 2026-12-22.
 - 09:20 C27 scored on AerialVL (`prereg_c27.md`).
 - 09:22 `plain.py` turns on 16-bit autocasting on a CPU only, so that the Kaggle notebook can run it on a GPU without bfloat16. The
   output on a CPU is identical (checked), and the runs use the committed copy.
+- 09:34 all ten AerialVL searches done, no run repeated. 09:35 **AerialVL scored**, once (`c29_score.py aerialvl`, the committed copy ->
+  `proto/c29/c29_aerialvl_results.json`). **H1 holds.** At the same footprint width the token search has the right place first for
+  84.4% of the 250 photos, the pooled descriptor for 25.2%: +59.2 points, interval +51.2 to +66.8. The right place is first for the
+  token search alone on 152 photos, for the pooled descriptor alone on 4 (McNemar p < 0.001).
+- Without a hypothesis: among five 90.8% against 49.6%. With the scale unknown, the token search still leads (79.2% first, +54.0
+  points, +45.2 to +62.4). The other variants of the baseline are close to it: 19.2% (`map`), 30.0% (`own` with CSLS), 27.6% (`map`
+  with CSLS) first; 40.8%, 51.6% and 49.6% among five. Either search has the right place among its five for 92.0%, so the pooled
+  descriptor would add little to the token search (90.8%).

@@ -6,3 +6,4 @@ import PaperMath.Heading
 import PaperMath.Filter
 import PaperMath.Calib
 import PaperMath.Mirror
+import PaperMath.Decoy

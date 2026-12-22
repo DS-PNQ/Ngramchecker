@@ -102,3 +102,18 @@ hours. The run log below is filled in from that run's outputs (`full_outputs.zip
   Orchestration only: no step, rule, threshold or endpoint above changes. Smoke test as in (1), with placeholder
   flights and flight 03's earlier outputs: preparation reported its heavy steps without starting them, the
   evaluation was skipped because no flight had development data, and the state was written.
+
+## Amendment 1 (2026-12-22, before any C23 result exists)
+
+- **What:** a new first step, `c23_check.py`, reads the column names of a flight's CSV. A flight without the logged
+  attitude (`Omega`, `Kappa`, `Phi1`) is recorded as a calibration failure before step 1 and is not run. Its photos stay
+  in H2's denominator as not localized, like those of any flight that fails step 2.
+- **Why:** flight 07's CSV has only `num, filename, date, lat, lon, height` (30 photos). C16 orthorectifies every photo
+  with its logged yaw, pitch and roll, so it cannot run there. Without this step `p_c22_selfcal.py` stops with a missing
+  column, the flight stays "not prepared", and the notebook never reaches the evaluation of the other flights.
+- **How it was found:** GeoAnchor (arXiv 2612.00042) leaves out one UAV-VisLoc flight for this reason. The column names
+  of all 11 CSVs, their row counts, and whether the attitude cells of the other ten are readable were then checked. No
+  position, height or photo of a new flight was looked at.
+- **Effect:** six same-area test photos of flight 07 count as not localized. No rule, threshold or endpoint changes.
+- **Checked:** `c23_check.py` and `c23_score.py` on flight 07's CSV (status "calibration failed", 0 of 6 within
+  100 m); every code cell of the notebook parses.

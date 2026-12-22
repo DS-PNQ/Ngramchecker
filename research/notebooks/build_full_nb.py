@@ -562,7 +562,8 @@ md(r"""
 
 **`c23prep`** (heavy; resumable). For each new flight 02, 05, 06, 07, 08, 09, 10, 11: C22's self-calibration (no
 position read) and the initial guess it gives (`c23_init.py`), the GT camera calibration (`p_v2_prep_fl.py`; if a round
-registers fewer than 6 of 24 photos the flight is recorded as **calibration failed** and stops there), the null
+registers fewer than 6 of 24 photos the flight is recorded as **calibration failed** and stops there; so is flight 07,
+whose CSV has no logged attitude, see amendment 1 of the pre-registration), the null
 studies, the query descriptors, the self-labels (filter with simulated odometry), and C16's development data. Flight 03
 is prepared the same way with its own scripts. Two flights run at a time. No new step starts after `BUDGET_H` hours;
 the notebook then goes on to save `full_state.tar.gz`, and the next session (with that file attached) continues.
@@ -598,6 +599,9 @@ def c23_prepare(fl):
         step("c23_03_frozen_filter", ["p_v2.py", "0", "cold"], dict(TRACK_BIAS=0, LOST_N=0, REANCHOR=0), ["cache/p_v2_cold_s0.npz"])
         step("c23_03_dev", ["p_c16_dev.py"], E, ["c16_dev_03.json"])
         return "prepared"
+    step(f"c23_check_{fl}", ["c23_check.py"], E, [f"c23_check_{fl}.json"])
+    if os.path.exists(P(f"p_v2_prep_{fl}_failed.json")):      # amendment 1: no logged attitude (flight 07)
+        return "calibration failed"
     step(f"c22_selfcal_{fl}", ["p_c22_selfcal.py"], E, [f"c22_selfcal_{fl}.json"])
     step(f"c23_init_{fl}", ["c23_init.py"], E, [f"c23_init_{fl}.json"])
     if os.path.exists(P(f"p_v2_prep_{fl}_failed.json")):

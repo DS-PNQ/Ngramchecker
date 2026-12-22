@@ -192,3 +192,5 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   - Median error 5.8 and 4.9 m. As expected at 07:20, the threshold of 220 inliers leaves many right answers unverified: 57.1% and 71.4%
     of the photos are verified, 63 and 43 right answers are not.
   - Against ContinuLoc+GIM (99.33% and 98.00%, trained with the flight's positions): -1.3 and +1.4 points, both within two standard errors.
+  - After the fact (`c24_misses.py`): the two splits share photos; 277 different photos were run and three are missed (467, 577 and 632, the
+    last in both splits). None of the three has a candidate within 160 m, and all 274 photos with one are placed within 100 m.

@@ -151,3 +151,14 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
 - 05:17 threshold for AirLock+ frozen from 79 mirrored development photos (790 registrations): 22 pass both stages, the
   largest count is 50, and C16's exponential tail rule gives a threshold of 80. The frozen file is
   `research/prototypes/proto/c24/c24_params.json`; it was committed before any test photo was scored.
+- 06:18 AirLock+ main runs complete (236 test photos, the baseline A0). **First scoring, 06:18**, on the complete AirLock+ runs
+  only; nothing of UAV-VisLoc or of the flipped test photos existed yet.
+  - **H1 holds.** All 236 photos are placed within 100 m and all are verified, none at a wrong place (allowed: 2). The bootstrap
+    interval is 100-100%, which only says that nothing failed; taking the 41 one-minute blocks as the independent units, 41 of 41
+    gives a one-sided 95% lower bound of 93%. Median error 10.9 m; per flight 10.7, 12.3, 13.0 and 7.7 m.
+  - **H2 holds.** The token search has the right place first for all 236 photos. A0 has it first for 50.4% and among ten for 66.5%.
+    The paired difference between C24's success rate and the latter is 33.5 points, 95% interval 23.7 to 43.9.
+  - After the fact (`c24_after.py`): the smallest count of a verified photo is 80, the threshold itself; the 5th percentile is 132.
+    14 photos are off by more than 35 m, 11 of them on flight 1004. Every one is displaced along the camera's forward axis
+    (35 to 86 m) and at most 6 m sideways. AirLock+ logs no attitude and C24 assumes a level camera; a gimbal tilted 5 to 11
+    degrees forward gives this error, a wrong match does not. Sideways, the median error over all photos is 2.3 m.

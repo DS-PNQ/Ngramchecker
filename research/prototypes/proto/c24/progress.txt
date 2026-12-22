@@ -1,0 +1,16 @@
+04:37:26 start
+04:55:40 done null airlock:1003
+04:56:00 done null airlock:1001
+05:11:36 drive2: four processes of one thread from here on
+05:15:29 done null airlock:1004
+05:17:32 done null airlock:1006
+05:17:34 frozen airlock
+05:45:07 done eval airlock:1004
+05:49:55 done eval airlock:1006
+06:00:38 done eval airlock:1003
+06:03:51 done eval airlock:1001
+06:10:25 done pairs airlock:1001 global
+06:16:50 done pairs airlock:1004 global
+06:17:16 done pairs airlock:1006 global
+06:18:30 done pairs airlock:1003 global
+06:18:30 AIRLOCK MAIN COMPLETE

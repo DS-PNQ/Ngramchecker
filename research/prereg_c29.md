@@ -111,3 +111,5 @@ All times are UTC, 2026-12-22.
   points, +45.2 to +62.4). The other variants of the baseline are close to it: 19.2% (`map`), 30.0% (`own` with CSLS), 27.6% (`map`
   with CSLS) first; 40.8%, 51.6% and 49.6% among five. Either search has the right place among its five for 92.0%, so the pooled
   descriptor would add little to the token search (90.8%).
+- 09:40 flight 05 of UAV-VisLoc searched. About 09:45 the machine was stopped, and at 12:44 started again; no search was in progress. The
+  remaining flights follow as before, each after its C27 run.

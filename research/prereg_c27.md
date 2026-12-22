@@ -132,3 +132,5 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   among five and 15 do not register there. 51 photos are right without being accepted. A registration was tried 1,094 times with a photo
   and 1,690 times with a mirror image where neither the candidate nor the position it led to was within 160 m of the photo's own
   place; none passed.
+- 09:38 flight 05 of UAV-VisLoc done. About 09:45 the machine was stopped, and at 12:44 started again. The run in progress (flight 10, 9 of
+  its 36 photos) had written no output and starts again from its beginning at 12:46.

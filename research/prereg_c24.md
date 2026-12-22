@@ -181,3 +181,7 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
     are within 160 m of the photo's true place, four within 230 m, where the two footprints still overlap, and one, with 8 inliers, is
     2.2 km away and fails stage 2. All 22 that pass both stages lie within 210 m. So this null consists of near-symmetric ground,
     and the threshold taken from it is higher than wrong places alone would ask for.
+- About 09:45 the machine was stopped, and at 12:44 started again. The one run in progress (flight 03, part 4 of 4, 61 of its 69 photos) had
+  written no output and starts again from its beginning at 12:46. A new queue (one process of one thread per job, four at a time) makes all the
+  remaining runs in the order of the fourth part of the driver; flights 04 and 01 are cut into eight parts each instead of four, so that
+  another stop would cost less.

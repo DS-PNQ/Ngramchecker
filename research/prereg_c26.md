@@ -105,3 +105,7 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   the other experiments on the same machine, two more processes would not have fitted into its memory. A second part of the driver
   started them again and went on with the same runs in the same order, one process at a time at first. A run that is killed for
   lack of memory writes no output; it is started again, and the log says so.
+- 08:37, 09:15 and 09:22 flights 05, 10 and 06 done, each in one run. About 09:45 the machine was stopped, and at 12:44 started again. The two
+  runs in progress (flight 02, 15 and 10 of 18 photos) had written no output. Flight 02 starts again from its beginning at 12:46, and it and the
+  flights 11, 08 and 09 are cut into four parts each, so that another stop would cost less. Each photo is processed by itself, so the cut
+  changes no result. Nothing has been scored.

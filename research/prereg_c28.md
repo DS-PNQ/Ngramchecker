@@ -100,3 +100,6 @@ Each run is made once; the scripts refuse to overwrite. The runs start when the 
 
 All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c28/progress.txt`.
 
+- 08:41 the driver started from a snapshot of commit 33233d7; 08:43 the token raster of the map done. It then waited for C26.
+- About 09:45 the machine was stopped, and at 12:44 started again. No photo had been processed. The 200 photos are cut into ten parts per
+  flight instead of four, so that another stop would cost less; each photo is processed by itself, so the cut changes no result.

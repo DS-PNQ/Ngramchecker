@@ -14,7 +14,10 @@ Bảy vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm 
 | [C25](prereg_c25.md) | AerialVL, 250 ảnh, bản đồ 19 km² | không gì | 79,6% | 0 trong 155 | H1 **sai** (mốc đặt ra là 80% cho cận dưới), H2 đúng |
 | [C27](prereg_c27.md) | AerialVL, lượt hai ở tỉ lệ chung của chuyến | ảnh nào cùng chuyến | 85,2% | 0 trong 162 | H1 đúng, H3 đúng trên tập này |
 | [C29](prereg_c29.md) | AerialVL, đối chứng gộp ảnh thành một vector | tỉ lệ mà C27 tìm được | đúng chỗ ở hạng nhất: 25,2%, so với 84,4% của trường token | – | H1 đúng |
-| [C26](prereg_c26.md), C27, C29, [C30](prereg_c30.md) | bảy chuyến UAV-VisLoc chưa dùng | không gì | đang chạy | | |
+| [C26](prereg_c26.md) | bảy chuyến UAV-VisLoc chưa dùng, 246 ảnh | không gì | 47,2% (nhãn đã sửa: 50,0%) | không nhận ảnh nào: cần ít nhất 100 ảnh khớp, chỉ có 95 | H1, H2, H3 đều **sai** |
+| C27 | cũng các ảnh đó, lượt hai | ảnh nào cùng chuyến | 72,8% (nhãn đã sửa: 76,4%) | 7 trong 152 (nhãn đã sửa: 0) | H2 đúng, H3 **sai** vì nhãn lệch của flight 06 |
+| [C30](prereg_c30.md) | cũng các ảnh đó, nhận thêm ảnh không khớp được nhờ khoảng cách hạng nhất–hạng nhì | như C27 | ảnh đúng và được nhận: 58,9% → 63,0% | 8 trong 163 (nhãn đã sửa: 1) | H1 **sai**, cùng lý do |
+| C29 | cũng các ảnh đó, đối chứng gộp ảnh thành một vector | tỉ lệ mà C27 tìm được | đúng chỗ ở hạng nhất: 30,1%, so với 66,7% của trường token | – | H2 đúng |
 | [C28](prereg_c28.md), C29, C30 | XIAN-VisLoc, thành phố chưa thấy | không gì | đang chạy | | |
 <!-- /RESULTS -->
 

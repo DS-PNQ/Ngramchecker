@@ -116,3 +116,11 @@ All times are UTC, 2026-12-22.
 - 14:12, before the UAV-VisLoc part is scored: nine test photos of flight 06 (rows 100 to 176) carry positions that are six rows off, about 360 m
   (`prereg_c26.md`, run log). The registered scoring uses the table as published and stays the result; the same script is run a second time on the repaired table
   (`fix_labels_06.py`) and reported beside it as an analysis after the fact.
+- 14:52:12 all seven UAV-VisLoc searches done. 14:52:16 **UAV-VisLoc scored**, once (-> `proto/c29/c29_visloc_results.json`). **H2 holds.** At the same footprint width
+  the token search has the right place first for 66.7% of the 246 answerable photos, the pooled descriptor for 30.1%: +36.6 points, interval +29.4 to +43.4. Token search
+  alone right on 99 photos, pooled descriptor alone on 9 (McNemar p < 0.001).
+- Without a hypothesis: among five 79.7% against 52.0%. With the scale unknown, the token search leads by 13.8 points for the first place (+6.5 to +21.1) and
+  by 3.3 among five (-5.0 to +11.2, no difference shown): on these flights knowing the scale is worth about as much as the token field. On flight 09 the pooled descriptor that is told
+  the scale is ahead of the token search that is not (19 against 8% first, 39 against 17% among five). The other variants: 20.7% (`map`), 37.0% (`own` with CSLS), 32.9% (`map` with
+  CSLS) first; 41.5%, 51.6% and 50.4% among five. Either search has the right place among its five for 81.7%.
+- 14:53 after the fact, the same script on the repaired table (-> `c29_visloc_results_repaired_labels.json`): 69.5% against 32.1% first, +37.4 (+30.2 to +44.3).

@@ -10,3 +10,12 @@
 09:33:31 done aerialvl 2023-03-18-16-43-16
 09:34:14 done aerialvl 2023-03-18-16-55-37
 09:34:14 AERIALVL SEARCHES COMPLETE
+09:40:37 done visloc 05
+12:45:55 the machine was stopped about 09:45 and started again at 12:44; runs without an output start again from their beginning (sched.py)
+12:58:48 done visloc 06
+13:11:43 done visloc 10
+13:32:57 done visloc 11
+13:40:37 done visloc 02
+14:16:58 done visloc 08
+14:52:12 done visloc 09
+14:52:12 VISLOC SEARCHES COMPLETE

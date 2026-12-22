@@ -1,0 +1,26 @@
+08:43:50 raster
+12:45:55 the machine was stopped about 09:45 and started again at 12:44; runs without an output start again from their beginning (sched.py)
+14:06:39 done first 01 0/10
+14:10:45 done first 02 0/10
+14:16:12 done first 01 1/10
+14:20:58 done first 02 1/10
+14:26:22 done first 01 2/10
+14:26:58 done first 02 2/10
+14:31:21 done first 01 3/10
+14:37:34 done first 02 3/10
+14:37:48 done first 01 4/10
+14:42:15 done first 02 4/10
+14:47:52 done first 01 5/10
+14:48:23 done first 02 5/10
+14:52:56 done first 01 6/10
+14:58:12 done first 02 6/10
+14:58:42 done first 01 7/10
+15:02:21 done first 02 7/10
+15:03:04 done first 01 8/10
+15:08:31 done first 01 9/10
+15:08:35 done first 02 8/10
+15:12:43 done first 02 9/10
+15:12:43 FIRST PASS COMPLETE
+15:12:51 done second 01
+15:32:32 done second 02
+15:32:32 ALL COMPLETE

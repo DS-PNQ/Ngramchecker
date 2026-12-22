@@ -1,0 +1,142 @@
+{
+ "photos": 200,
+ "answerable": 200,
+ "distance": {
+  "first place of the search": {
+   "mean": 190.77929965222773,
+   "ci95": [
+    76.30408161587425,
+    328.36938601328654
+   ],
+   "blocks": 20,
+   "median": 15.422931810301177
+  },
+  "first pass": {
+   "mean": 94.9455,
+   "ci95": [
+    33.6176875,
+    182.8921124999999
+   ],
+   "blocks": 20,
+   "median": 12.9
+  },
+  "final": {
+   "mean": 13.274000000000001,
+   "ci95": [
+    10.674,
+    16.0035875
+   ],
+   "blocks": 20,
+   "median": 12.25
+  }
+ },
+ "within100": {
+  "first place of the search": {
+   "mean": 0.905,
+   "ci95": [
+    0.83,
+    0.965
+   ],
+   "blocks": 20
+  },
+  "first pass": {
+   "mean": 0.95,
+   "ci95": [
+    0.905,
+    0.99
+   ],
+   "blocks": 20
+  },
+  "final": {
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "blocks": 20
+  }
+ },
+ "within160": {
+  "first place of the search": {
+   "mean": 0.91,
+   "ci95": [
+    0.835,
+    0.97
+   ],
+   "blocks": 20
+  },
+  "first pass": {
+   "mean": 0.955,
+   "ci95": [
+    0.91,
+    0.99
+   ],
+   "blocks": 20
+  },
+  "final": {
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "blocks": 20
+  }
+ },
+ "per_flight": {
+  "01": {
+   "distance": {
+    "first place of the search": 158.14276064661223,
+    "first pass": 59.993999999999986,
+    "final": 14.557
+   },
+   "within100": {
+    "first place of the search": 0.92,
+    "first pass": 0.97,
+    "final": 1.0
+   },
+   "accepted": 100,
+   "width": 478.35935174247334,
+   "altitude": 349.9
+  },
+  "02": {
+   "distance": {
+    "first place of the search": 223.41583865784324,
+    "first pass": 129.89700000000002,
+    "final": 11.991000000000001
+   },
+   "within100": {
+    "first place of the search": 0.89,
+    "first pass": 0.93,
+    "final": 1.0
+   },
+   "accepted": 93,
+   "width": 502.1188905662171,
+   "altitude": 374.9
+  }
+ },
+ "accepted": 193,
+ "false": 0,
+ "published": {
+  "UCVL": 632.05,
+  "StructGeo": 285.42
+ },
+ "H1": {
+  "ci95": [
+   1.0,
+   1.0
+  ],
+  "holds": true
+ },
+ "H2": {
+  "ci95": [
+   10.674,
+   16.0035875
+  ],
+  "holds": true
+ },
+ "H3": {
+  "accepted": 193,
+  "false": 0,
+  "holds": true
+ }
+}

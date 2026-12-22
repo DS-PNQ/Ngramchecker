@@ -1,0 +1,142 @@
+{
+ "set": "visloc",
+ "photos": 200,
+ "answerable": 200,
+ "gained": {
+  "photos": 10,
+  "registered": 7,
+  "accepted": 7,
+  "largest_error": 24.1,
+  "list": [
+   {
+    "flight": "01",
+    "i": 41,
+    "error": 24.1,
+    "first_error": 2127.4,
+    "count": 35,
+    "accepted": true
+   },
+   {
+    "flight": "01",
+    "i": 268,
+    "error": 4.0,
+    "first_error": 2283.9,
+    "count": 281,
+    "accepted": true
+   },
+   {
+    "flight": "01",
+    "i": 273,
+    "error": 3.2,
+    "first_error": 150.4,
+    "count": 232,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 194,
+    "error": 11.0,
+    "first_error": 2496.0,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "02",
+    "i": 280,
+    "error": 15.7,
+    "first_error": 789.5,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "02",
+    "i": 285,
+    "error": 16.2,
+    "first_error": 283.5,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "02",
+    "i": 290,
+    "error": 11.5,
+    "first_error": 915.7,
+    "count": 30,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 311,
+    "error": 16.0,
+    "first_error": 2930.9,
+    "count": 193,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 316,
+    "error": 15.0,
+    "first_error": 2208.8,
+    "count": 38,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 321,
+    "error": 16.4,
+    "first_error": 2261.6,
+    "count": 195,
+    "accepted": true
+   }
+  ]
+ },
+ "lost": {
+  "photos": 0,
+  "registered": 0,
+  "accepted_before": 0,
+  "list": []
+ },
+ "acceptance": {
+  "first": 184,
+  "final": 193,
+  "newly": 9,
+  "no_longer": 0,
+  "right_not_accepted": 7
+ },
+ "misses": {
+  "total": 0,
+  "right_place_not_found": 0,
+  "found_not_registered": 0
+ },
+ "registrations": {
+  "photo, own place": {
+   "tried": 218,
+   "passed": 197,
+   "largest": 373
+  },
+  "photo, elsewhere": {
+   "tried": 209,
+   "passed": 0,
+   "largest": 0
+  },
+  "mirror, own place": {
+   "tried": 75,
+   "passed": 14,
+   "largest": 48
+  },
+  "mirror, elsewhere": {
+   "tried": 1047,
+   "passed": 4,
+   "largest": 21
+  }
+ },
+ "votes": {
+  "n": 184,
+  "within_2_percent": 0.75,
+  "within_5_percent": 0.9239130434782609,
+  "widths": [
+   478.35935174247334,
+   502.1188905662171
+  ]
+ }
+}

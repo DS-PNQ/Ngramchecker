@@ -103,3 +103,15 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
 - 08:41 the driver started from a snapshot of commit 33233d7; 08:43 the token raster of the map done. It then waited for C26.
 - About 09:45 the machine was stopped, and at 12:44 started again. No photo had been processed. The 200 photos are cut into ten parts per
   flight instead of four, so that another stop would cost less; each photo is processed by itself, so the cut changes no result.
+- 13:41-15:12 first pass (200 photos), 15:09-15:32 second pass (26 photos), no run repeated.
+- 15:32:36 **scored**, once (`c28.py c27_score.py visloc`, then `c28_score.py` -> `proto/c28/c27_visloc_results.json`, `c28_results.json`). **H1, H2 and H3 hold.**
+  All 200 photos are within 100 m of the logged position (98.5% within 25 m). Mean distance 13 m, interval 11 to 16 (the bar was 632 m, and StructGeo's published mean is
+  285 m). 193 photos accepted, none wrong (upper bound of the share 1.5%), threshold 8, no mirror image wins.
+- The first pass alone: 95.0% within 100 m (90.5-99.0), mean 95 m (34 to 183), 184 accepted, none wrong. The search's first place alone: 90.5%, mean 191 m (76 to 328). The second pass
+  gained 10 photos and lost none, +5.0 points (+1.0 to +10.0).
+- The flights agree on widths of 478 m (96 of 96 votes) and 502 m (88 of 88). Over the logged altitudes that is 1.367 and 1.339, 2% apart, as one camera should give.
+- **Checks, because the result is so clean.** No position is read before the scoring (`truth` in `xian.py` is called by the scoring scripts only). Four photos drawn at random were compared with
+  the map by eye: the places are the right ones, and the map is another picture, taken at another time (shadows fall the other way, and two sports fields have been resurfaced), not a mosaic of the
+  drone's photos.
+- After the fact (`c27_after.py`): for the first time mirror images register away from the photo's own place, 4 of 1,047 tries, the best with 21 inliers. City blocks repeat. No photo did (0 of 209).
+  Of 75 tries at the photo's own place 14 mirror images register, up to 48 inliers. In each case the photo's own count was higher.

@@ -98,3 +98,7 @@ All times are UTC, 2026-12-22.
 - 14:50 after the fact, the same script on the repaired table (-> `c30_visloc_results_repaired_labels.json`): 163 accepted, 1 wrong (0.6%), +4.1 points, interval +1.5 to +7.4;
   both halves of H1 would be met. The one wrong answer is real: photo 387 of flight 08, without a registration, 2,808 m off, margin 2.43 against 1.87 for its mirror image.
 - With q = 5% and 10% (repaired table) 4 of 180 and 17 of 196 are wrong, 2.2% and 8.7%. Of 64 wrong answers without a registration 35 beat their mirror image, so the decoy looks fair here.
+- 15:32:40 **XIAN-VisLoc scored**, once (`c30_score.py xian` -> `proto/c30/c30_xian_results.json`). **H2 fails**, because there was almost nothing left to gain: seven photos had no
+  registration, all seven are accepted and right, so all 200 photos are accepted and none is wrong. Right and accepted 96.5 -> 100.0%, +3.5 points, but the interval is 0.0 to +8.0, and H2 asked for a lower end above
+  0. The seven photos are all on flight 02, close together, so some bootstrap samples miss them altogether.
+- The fairness of the decoy, on all three sets: of 103 wrong answers without a registration 51 beat their mirror image with the margin (49.5%, p = 1.0), 53 with the score of the best place (51.5%).

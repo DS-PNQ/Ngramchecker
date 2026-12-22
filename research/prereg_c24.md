@@ -162,3 +162,11 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
     14 photos are off by more than 35 m, 11 of them on flight 1004. Every one is displaced along the camera's forward axis
     (35 to 86 m) and at most 6 m sideways. AirLock+ logs no attitude and C24 assumes a level camera; a gimbal tilted 5 to 11
     degrees forward gives this error, a wrong match does not. Sideways, the median error over all photos is 2.3 m.
+- 06:21 two runs in progress (control on flights 1001 and 1006) were killed because the machine ran out of memory: extra
+  development runs for a later round had been started next to them. They had written nothing. The driver stopped after the runs
+  that were still in progress (07:20), and a third part of it (07:20) started the two runs again and went on with the same runs
+  in the same order. It uses three or four processes, as memory allows.
+- 07:20 threshold for UAV-VisLoc frozen from 44 mirrored development photos (440 registrations): two pass both stages, with 110
+  inliers on flight 03 and 19 on flight 04. Two are too few for the tail model, so C15's rule applies, twice the largest count:
+  the threshold is 220. It was committed before any UAV-VisLoc test photo was scored. It is high, so many right answers on
+  flight 03 will probably stay unverified; H4 is about the answers, verified or not, and is not affected.

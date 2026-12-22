@@ -14,3 +14,13 @@
 06:17:16 done pairs airlock:1006 global
 06:18:30 done pairs airlock:1003 global
 06:18:30 AIRLOCK MAIN COMPLETE
+06:21:31 FAILED control airlock:1001
+06:21:33 FAILED control airlock:1006
+07:00:07 done null visloc:01
+07:04:51 done control airlock:1004
+07:08:34 done null visloc:03
+07:14:29 done control airlock:1003
+07:20:37 done null visloc:04
+07:20:37 stopped after a failure
+07:20:40 drive3 takes over
+07:20:42 frozen visloc

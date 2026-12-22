@@ -1,0 +1,325 @@
+{
+ "02": {
+  "logged_height": 405.8,
+  "tilt_median_deg": 2.1,
+  "height": {
+   "from_tilt": 445.9,
+   "se": 72.9,
+   "from_width": 374.3,
+   "width": 365.7,
+   "effective_fov": 48.5,
+   "r_ahead": 0.82,
+   "r_right": 0.92,
+   "residual_median": 7.5
+  },
+  "mean_offset_east_north": [
+   1.6,
+   -4.7
+  ],
+  "zero_shot": {
+   "n": 7,
+   "within100": 7,
+   "within50": 7,
+   "within25": 5,
+   "median": 8.7,
+   "median_at_success": 8.7,
+   "largest": 38.4
+  },
+  "as_c16": {
+   "n": 7,
+   "within100": 7,
+   "within50": 7,
+   "within25": 7,
+   "median": 5.4,
+   "median_at_success": 5.4,
+   "largest": 21.7
+  }
+ },
+ "05": {
+  "logged_height": 2313.0,
+  "tilt_median_deg": 3.2,
+  "height": {
+   "from_tilt": 377.2,
+   "se": 16.6,
+   "from_width": 396.6,
+   "width": 387.4,
+   "effective_fov": 9.6,
+   "r_ahead": 0.99,
+   "r_right": 0.97,
+   "residual_median": 3.7
+  },
+  "mean_offset_east_north": [
+   4.7,
+   -4.9
+  ],
+  "zero_shot": {
+   "n": 13,
+   "within100": 13,
+   "within50": 12,
+   "within25": 7,
+   "median": 23.2,
+   "median_at_success": 23.2,
+   "largest": 54.9
+  },
+  "as_c16": {
+   "n": 13,
+   "within100": 7,
+   "within50": 3,
+   "within25": 1,
+   "median": 92.2,
+   "median_at_success": 61.0,
+   "largest": 262.7
+  }
+ },
+ "06": {
+  "logged_height": 839.5,
+  "tilt_median_deg": 2.9,
+  "height": {
+   "from_tilt": 252.6,
+   "se": 23.1,
+   "from_width": 313.7,
+   "width": 306.5,
+   "effective_fov": 20.7,
+   "r_ahead": 0.88,
+   "r_right": 0.89,
+   "residual_median": 5.0
+  },
+  "mean_offset_east_north": [
+   -0.7,
+   -1.9
+  ],
+  "zero_shot": {
+   "n": 19,
+   "within100": 19,
+   "within50": 19,
+   "within25": 17,
+   "median": 14.7,
+   "median_at_success": 14.7,
+   "largest": 27.8
+  },
+  "as_c16": {
+   "n": 19,
+   "within100": 19,
+   "within50": 17,
+   "within25": 6,
+   "median": 31.2,
+   "median_at_success": 31.2,
+   "largest": 53.3
+  }
+ },
+ "08": {
+  "logged_height": 551.5,
+  "tilt_median_deg": 1.9,
+  "height": {
+   "from_tilt": 303.7,
+   "se": 85.0,
+   "from_width": 554.8,
+   "width": 542.1,
+   "effective_fov": 52.4,
+   "r_ahead": 0.73,
+   "r_right": 0.86,
+   "residual_median": 8.7
+  },
+  "mean_offset_east_north": [
+   -1.0,
+   3.8
+  ],
+  "zero_shot": {
+   "n": 5,
+   "within100": 5,
+   "within50": 5,
+   "within25": 5,
+   "median": 13.9,
+   "median_at_success": 13.9,
+   "largest": 19.0
+  },
+  "as_c16": {
+   "n": 5,
+   "within100": 5,
+   "within50": 5,
+   "within25": 4,
+   "median": 5.7,
+   "median_at_success": 5.7,
+   "largest": 27.3
+  }
+ },
+ "09": {
+  "logged_height": 546.5,
+  "tilt_median_deg": 1.8,
+  "height": {
+   "from_tilt": 294.0,
+   "se": 190.2,
+   "from_width": 580.7,
+   "width": 567.4,
+   "effective_fov": 54.9,
+   "r_ahead": 0.85,
+   "r_right": 0.32,
+   "residual_median": 7.5
+  },
+  "mean_offset_east_north": [
+   7.3,
+   0.9
+  ],
+  "zero_shot": {
+   "n": 5,
+   "within100": 5,
+   "within50": 5,
+   "within25": 5,
+   "median": 10.6,
+   "median_at_success": 10.6,
+   "largest": 24.8
+  },
+  "as_c16": {
+   "n": 5,
+   "within100": 5,
+   "within50": 5,
+   "within25": 5,
+   "median": 4.9,
+   "median_at_success": 4.9,
+   "largest": 17.4
+  }
+ },
+ "10": {
+  "logged_height": 773.1,
+  "tilt_median_deg": 2.0,
+  "height": {
+   "from_tilt": 96.8,
+   "se": 52.6,
+   "from_width": 299.7,
+   "width": 292.8,
+   "effective_fov": 21.4,
+   "r_ahead": 0.55,
+   "r_right": 0.71,
+   "residual_median": 4.8
+  },
+  "mean_offset_east_north": [
+   -9.0,
+   15.9
+  ],
+  "zero_shot": {
+   "n": 5,
+   "within100": 5,
+   "within50": 5,
+   "within25": 3,
+   "median": 21.9,
+   "median_at_success": 21.9,
+   "largest": 35.5
+  },
+  "as_c16": {
+   "n": 5,
+   "within100": 5,
+   "within50": 5,
+   "within25": 4,
+   "median": 15.9,
+   "median_at_success": 15.9,
+   "largest": 48.0
+  }
+ },
+ "11": {
+  "logged_height": 2573.5,
+  "tilt_median_deg": 3.3,
+  "height": {
+   "from_tilt": 739.3,
+   "se": 34.6,
+   "from_width": 783.6,
+   "width": 765.5,
+   "effective_fov": 16.9,
+   "r_ahead": 0.91,
+   "r_right": 0.94,
+   "residual_median": 9.4
+  },
+  "mean_offset_east_north": [
+   -4.7,
+   -2.8
+  ],
+  "zero_shot": {
+   "n": 36,
+   "within100": 36,
+   "within50": 34,
+   "within25": 17,
+   "median": 27.3,
+   "median_at_success": 27.3,
+   "largest": 73.2
+  },
+  "as_c16": {
+   "n": 36,
+   "within100": 30,
+   "within50": 17,
+   "within25": 4,
+   "median": 51.4,
+   "median_at_success": 44.6,
+   "largest": 193.6
+  },
+  "predicted": {
+   "same": {
+    "n": 118,
+    "within100": {
+     "mean": 98.7,
+     "range95": [
+      95.0,
+      102.0
+     ]
+    },
+    "within25": {
+     "mean": 10.8,
+     "range95": [
+      6.0,
+      16.0
+     ]
+    },
+    "median_at_success": {
+     "mean": 53.6,
+     "range95": [
+      49.6,
+      58.0
+     ]
+    },
+    "beyond100": {
+     "mean": 19.4,
+     "range95": [
+      16.0,
+      23.0
+     ]
+    }
+   },
+   "cross": {
+    "n": 118,
+    "within100": {
+     "mean": 85.5,
+     "range95": [
+      80.0,
+      91.0
+     ]
+    },
+    "within25": {
+     "mean": 7.5,
+     "range95": [
+      4.0,
+      11.0
+     ]
+    },
+    "median_at_success": {
+     "mean": 61.4,
+     "range95": [
+      57.0,
+      65.9
+     ]
+    },
+    "beyond100": {
+     "mean": 32.5,
+     "range95": [
+      27.0,
+      38.0
+     ]
+    }
+   },
+   "beyond100_both": {
+    "mean": 51.9,
+    "range95": [
+     44.0,
+     60.0
+    ]
+   }
+  }
+ }
+}

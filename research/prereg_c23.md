@@ -152,3 +152,95 @@ hours. The run log below is filled in from that run's outputs (`full_outputs.zip
   `notebooks/uav_c23_kaggle.ipynb` is the same notebook set to `part34`. No step, rule, threshold or endpoint changes. Tested by resuming from a
   stand-in state with exactly the outputs that run 1 reports as done: no preparation step started again, flight 07 was recorded as a calibration
   failure, and the freeze, the ten evaluations (stand-in outputs), the scoring and the table ran.
+
+## Run log, continued: second Kaggle session (evaluation)
+
+- **Run 2**, 2026-12-22, 19:12 to 20:08 UTC (56 minutes), by the user on 2x Tesla T4, `STAGES = "part34"`, commit d5fdc4b (torch 2.11.0, transformers
+  5.26.0, timm 1.0.31), data from the same Kaggle copy of UAV-VisLoc. It resumed from the state that run 1 had saved. No preparation step ran again;
+  the new `c23_check.py` recorded flight 07 as a calibration failure (amendment 1). Then the freeze, the ten evaluations and the scoring ran, once
+  each. The scripts that freeze, evaluate and score are unchanged since the pre-registration. The executed notebook is
+  `notebooks/runs/uav_c23_run2_evaluation_2xT4.ipynb`; its code cells are those of `notebooks/uav_c23_kaggle.ipynb`.
+- **H1 does not hold.** 67 false accepts among 719 accepted photos, 9.32%; the bar was 2%. The one-sided 95% upper bound is 11.30%; the bar was 5%.
+- **H2 does not hold.** 366 of 891 same-area photos are within 100 m, 41.1%; the bar was 50%. Cross-area, reported beside it: 325 of 893, 36.4%.
+- A photo counts as accepted when the map stage or the photo-to-photo fallback reached its frozen threshold, and as a false accept when it is accepted
+  and lies 100 m or more from its published position. A photo that belongs to both splits is counted in each.
+
+  | flight | region | status | initial guess | same-area photos | same < 100 m | cross < 100 m | same < 25 m | same Median@S (m) | false accepts, both splits |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 01 | Changjiang-20 | C16's committed evaluation | paper | 163 | 74.8% | 60.4% | 54.6% | 18.0 | 0 |
+  | 02 | Changjiang-23 | evaluated | default (03/04 camera) | 214 | 51.4% | 38.1% | 43.0% | 13.2 | 0 |
+  | 03 | Taizhou-1 | evaluated, development flight | built in | 154 | 98.7% | 100.0% | 98.7% | 5.4 | 0 |
+  | 04 | Taizhou-6 | C16's committed evaluation | paper | 148 | 100.0% | 89.9% | 88.5% | 10.4 | 0 |
+  | 05 | Yunnan | calibration failed | default (03/04 camera) | 95 | - | - | - | - | - |
+  | 06 | Zhuxi | evaluated | C22 self-calibration | 69 | 43.5% | 78.3% | 15.9% | 32.8 | 12 |
+  | 07 | Donghuayuan | calibration failed (no logged attitude) | - | 6 | - | - | - | - | - |
+  | 08 | Huzhou-3 | calibration failed | default (03/04 camera) | 207 | - | - | - | - | - |
+  | 09 | Huzhou-6 | evaluated | C22 self-calibration | 153 | 91.5% | 81.2% | 85.6% | 9.0 | 0 |
+  | 10 | Huailai | calibration failed | default (03/04 camera) | 29 | - | - | - | - | - |
+  | 11 | Shandan | evaluated | C22 self-calibration | 118 | 72.9% | 54.2% | 11.0% | 51.0 | 55 |
+
+- **Checked** (`collect_c23.py`, which reads the printed output of the stored notebook, and `c23/c23_printed.json`): 67/719 = 9.32% and its
+  Clopper-Pearson bound 11.30%; 366/891 = 41.1% and 325/893 = 36.4%. Every printed share belongs to exactly one count of photos: 110, 30, 140 and 86
+  same-area photos within 100 m on flights 02, 06, 09 and 11 add up to 366, and 82, 54, 125 and 64 cross-area photos to 325. The false accepts per
+  flight (0, 12, 0, 55) add up to 67, and the test photos per flight to 891 and 893. The number of accepted photos per flight is not printed and could
+  not be checked.
+- **What the failure means.** C16's acceptance rule, frozen on the flights' own development data, does not keep the precision on new flights that it
+  had on flights 01 and 04 (no false accept there). The false accepts are on two of the four flights it could be run on, 06 and 11, and the
+  development positives of flight 11 gave no sign of the problem (below). H2 fails first of all because C16 cannot be run on half of the new flights: the four that
+  failed hold 337 of the 891 photos. On the other four, 66.1% of the same-area photos are within 100 m, where 80.5% were needed.
+- **Promised and not in the notebook's output:** the shares within 50 and 10 m, the shares within 25 m and Median@S cross-area, the accepted photos
+  and the false accepts per split, the number of self-labels, C22's agreement with the ground-truth calibration, and the calibrations themselves. They
+  are in `proto/c23_results.json`, and the self-labels in `proto/p_v2_FL_cold_s0_tb2.json`, in the run's `full_outputs.zip`, which this project does
+  not have yet.
+
+### Flight 06 without the shifted stretch
+
+- This count was promised above. It needs the result of every photo, which the notebook does not print, so **it cannot be given yet**. The files that
+  settle it are `proto/cache/p_c23_single_06_same.npy` and `proto/cache/p_d2d_c16_p_c23_single_06_same_hop2.npy` in `full_outputs.zip` (the same files
+  are in `full_state.tar.gz`).
+- What the printed numbers bound: rows 98 to 183 hold 17 same-area test photos and no cross-area one, because the cross-area split starts at row 275.
+  Between 0 and 12 of the 12 false accepts of flight 06 lie in the stretch. Without the stretch the share of H1 is between 7.8% and 9.5%, and that of
+  H2, over 874 photos, between 39.9% and 41.9%. **Neither verdict can change.** Six of the 24 photos with which flight 06 was calibrated (rows 104,
+  119, 134, 149, 164 and 178) are in the stretch as well.
+
+### Flight 11, after the fact
+
+Nothing in this part was pre-registered, and it changes no verdict. It was done after the result was known, with `c23_after.py`
+(`c23/c23_after.json`), on the 36 photos of the flight that C26 had placed; C23's own results per photo were not available.
+
+- **The question.** 55 of the 67 false accepts are on flight 11, and 86 of its 236 test photos (32 same-area, 54 cross-area) are 100 m or more off.
+  Are these wrong places, or right places with a wrong position? A constant offset of 50 m cannot be the cause. A false accept is at least 100 m off,
+  the calibrated lever removes an offset that is constant for the camera, and a shift of the map is not there: C26's registrations lie on average 5 m
+  west and 3 m south of the logged positions.
+- **What the data show.** The flight logs a height of 2574 m, which must be a height above sea level. The zero-shot search of C26, which reads neither
+  height nor attitude, places all 36 photos within 73 m of the logged position (median 27 m), so the published positions and the map agree on this
+  flight. The distance from the logged position to the centre of the photo follows the logged tilt (correlation 0.91 ahead and 0.94 to the right), as
+  it would for a camera 739 m (standard error 35) above the ground. The width of the footprint gives 784 m with the lens of flight 03.
+- **The mechanism.** C16 projects a photo with the logged height, and the calibration makes up for the wrong height with an effective field of view,
+  about 17 degrees here where the lens has about 52. That sets the size of the footprint right. It does not set the tilt right: the nadir is placed at
+  (logged height) x tan(tilt) from the photo's centre, 3.5 times too far. With the flight's median tilt of 3.3 degrees that is about 105 m too much.
+  The calibrated lever removes the median of this error, and its scatter stays. "What this does not test" says above that the effective field of view
+  absorbs a constant ratio of the heights. That holds for the footprint only.
+- **Its size.** The 36 registrations of C26, turned into positions the way C16 does it, are 51 m off in the median and up to 194 m; 4 of 36 are within
+  25 m and 30 within 100 m. For the 236 test photos of C23, the logged tilts predict a same-area Median@S of 54 m (observed: 51.0), 9% within 25 m
+  (observed: 11.0%), and 52 photos beyond 100 m (95% range 44 to 60) if every photo were found at its right place. That is the ideal case: it would
+  leave 84% of the same-area and 72% of the cross-area photos within 100 m, and C16 had 72.9% and 54.2%, so it also misses photos for other reasons.
+  The same step helps where the logged height is the height above ground: on flights 02, 08 and 09 it lowers the median error of C26's registered
+  photos (17 in all) from 9, 14 and 11 m to 5, 6 and 5 m.
+- **Why the development data did not show it.** All 160 development registrations of flight 11 landed within 50 m of their self-label, more than on
+  any other flight of this round. A self-label comes from the same photo with the same projection, so it carries the same displacement, and the two
+  agree.
+- **Conjecture:** most of the 55 false accepts of flight 11 are photos registered at the right place whose camera position is computed wrongly. The
+  predicted size and number fit. Which of the 55 are of this kind cannot be said without the results per photo:
+  `proto/cache/p_c23_single_11_{same,cross}.npy`, `proto/cache/p_d2d_c16_p_c23_single_11_{same,cross}_hop2.npy` and `proto/p_v2_prep_11.json` in
+  `full_outputs.zip`. A photo of this kind is a false accept all the same: the position that C16 gives, and vouches for, is wrong.
+- **Flight 06** also logs a height above sea level (840 m, against about 250 to 310 m above ground). The same computation gives a median error of 31 m
+  (observed Median@S: 32.8) and no photo beyond 53 m, so it explains the accuracy there and not the 12 false accepts. Those may be photos of the
+  shifted stretch. That is a conjecture which the files named above would test.
+- **Flight 05** logs 2313 m, about 380 to 400 m above ground. Its effective field of view would be about 10 degrees. The calibration started at 52.8
+  degrees, and C22's grid starts at 20. This may be why it failed (conjecture). Flight 08 logs a height above ground, and its failure has another
+  cause, which was not looked for.
+- **Both problems of the data together do not rescue H2.** If all 32 same-area photos of flight 11 beyond 100 m and all 17 photos of the shifted
+  stretch had counted as right, the share would be at most 415 of 891, 46.6%.
+- A corrected projection (the height above ground from the footprint and the known lens) has not been run. It would be a new system with its own
+  pre-registration.

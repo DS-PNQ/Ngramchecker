@@ -54,7 +54,7 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   and connections C6 and C7.
   Section 11 tests connections C8–C10. Section 12 tests C11–C15 and compares
   the resulting system with the state of the art on UAV-VisLoc flight 03.
-  Sections 13–19 cover the pre-registered rounds C16–C22.
+  Sections 13–20 cover the pre-registered rounds C16–C23.
 - [`lacuna_zero_shot_datasets.md`](lacuna_zero_shot_datasets.md) (Vietnamese):
   the zero-shot rounds C24–C30 on AirLock+, AerialVL, UAV-VisLoc and XIAN-VisLoc. Lists the
   papers behind them, the errors found in the paper and the code, the datasets
@@ -62,7 +62,8 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
 - [`lacuna_next_directions.md`](lacuna_next_directions.md) (Vietnamese): an
   earlier search for next steps, with a note on what has been done since.
 - `prereg_c16.md` to `prereg_c30.md`: the pre-registrations. Each was committed
-  before its first run and ends with a run log. C23 has not been run yet.
+  before its first run and ends with a run log. C23 (C16 on all eleven flights of
+  UAV-VisLoc) was evaluated on 2026-12-22; both of its hypotheses fail.
 - [`prototypes/README.md`](prototypes/README.md): every script behind the CPU
   results, in the order of the runs.
 - [`paper/neurips/neurips.pdf`](paper/neurips/neurips.pdf): the zero-shot part as a paper of nine pages in the NeurIPS style, with appendix and checklist
@@ -144,6 +145,7 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   - [`notebooks/uav_full_c15_c22_kaggle.ipynb`](notebooks/uav_full_c15_c22_kaggle.ipynb):
     C15 to C22 (3.4 hours), and C23 on all eleven flights.
   - [`notebooks/uav_c23_kaggle.ipynb`](notebooks/uav_c23_kaggle.ipynb): the same notebook set to
-    C23 alone (C16 on all eleven flights); resumes from the output of an earlier session.
+    C23 alone (C16 on all eleven flights); resumes from the output of an earlier session. It has been
+    run in two sessions, and both executed notebooks are in [`notebooks/runs/`](notebooks/runs/).
   - [`notebooks/uav_zero_shot_c24_c30_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c30_kaggle.ipynb):
     the zero-shot rounds C24 to C30.

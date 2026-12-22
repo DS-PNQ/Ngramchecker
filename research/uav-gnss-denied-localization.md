@@ -1981,3 +1981,68 @@ Self-calibration works where the system works (03, 04). Where retrieval over
 the whole map is weak (01, 10) it fails, so the flight selection stands: the
 reported flights are those on which retrieval works. Flight 06 had been dropped
 partly by accident: a quarter of its published positions are wrong.
+
+## 20. C23: C16 on all eleven flights (pre-registered)
+
+Pre-registration and run log: `research/prereg_c23.md`. What the run printed:
+`research/prototypes/proto/c23/`. Both executed notebooks are in
+`research/notebooks/runs/`.
+
+### 20a. What was tested
+
+C16 unchanged on the eight UAV-VisLoc flights it had never run on. Every
+flight is calibrated at 24 ground-truth positions and gets its own self-labels
+and development data; one joint freeze, one evaluation. A flight that cannot
+be calibrated counts with all its photos as not localized.
+
+- **H1:** at most 2% of the accepted photos of the new flights are false
+  accepts (100 m or more off), with a one-sided 95% upper bound of at most 5%.
+- **H2:** at least 50% of the same-area photos of all eight flights are within
+  100 m.
+
+### 20b. Results (one run)
+
+| flight | status | same < 100 m | cross < 100 m | same < 25 m | same Median@S (m) | false accepts |
+|---|---|---|---|---|---|---|
+| 02 | evaluated | 51.4% | 38.1% | 43.0% | 13.2 | 0 |
+| 05 | calibration failed | – | – | – | – | – |
+| 06 | evaluated | 43.5% | 78.3% | 15.9% | 32.8 | 12 |
+| 07 | no logged attitude | – | – | – | – | – |
+| 08 | calibration failed | – | – | – | – | – |
+| 09 | evaluated | 91.5% | 81.2% | 85.6% | 9.0 | 0 |
+| 10 | calibration failed | – | – | – | – | – |
+| 11 | evaluated | 72.9% | 54.2% | 11.0% | 51.0 | 55 |
+| 03 (development) | evaluated, not in H1 or H2 | 98.7% | 100.0% | 98.7% | 5.4 | 0 |
+
+- **H1 fails:** 67 false accepts of 719 accepted photos, 9.3% (upper bound
+  11.3%).
+- **H2 fails:** 366 of 891 same-area photos within 100 m, 41.1%. Cross-area:
+  325 of 893, 36.4%.
+- 17 same-area photos of flight 06 have wrong published positions (section
+  19b). Without them H1's share is between 7.8% and 9.5% and H2's between
+  39.9% and 41.9%, so neither verdict can change. The exact count needs the
+  run's `full_outputs.zip`.
+
+### 20c. Flight 11 (after the fact)
+
+- Flight 11 logs 2574 m, a height above sea level. Two estimates from C26's
+  registrations give 739 and 784 m above the ground.
+- The calibration absorbs the wrong height in an effective field of view of
+  about 17°. The footprint is then right, but the correction for tilt is 3.5
+  times too large.
+- C26's 36 registrations of this flight are 27 m off in the median and 73 m at
+  most. With C16's correction for tilt the same registrations are 51 m off in
+  the median and up to 194 m.
+- From the logged tilts, 52 of the 236 test photos (95% range 44 to 60) would
+  be 100 m or more off even if every photo were registered at its right place.
+  C23 counted 55 false accepts there. Most of them are probably right places with a
+  wrongly computed position. This has not been checked photo by photo.
+
+### 20d. What this means
+
+C16's acceptance test compares a photo with a place on the map. It does not
+check the step from the place to the camera's position, and the self-labels
+used in development carry the same error, so development does not show it. The
+effective field of view of section 19 does not replace a height above the
+ground. The height could be taken from the footprint and a known lens; that is
+untested and would need its own pre-registration.

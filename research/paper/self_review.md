@@ -242,7 +242,8 @@ results, so flight 03 is a development set.
   heading prior, and a run without the yaw for training photos and the
   filter as well.
 - Run the full-scale GPU notebook. So far it is only smoke-tested on a CPU.
-- Run more seeds on flight 04, and a third held-out flight.
+- Run more seeds on flight 04, and a third held-out flight. Single photos:
+  done in C23 (Round 10). For the filter it is still open.
 - Pre-register and test a lower map threshold (the photos C16 misses often
   register correctly with 9–39 inliers; no wrong place exceeded 8) on a new
   flight. This applies only while the heading is known: without it, C17
@@ -398,3 +399,26 @@ results, so flight 03 is a development set.
   queue's duplicate 06 run was stopped and it scored once without 06 (that
   partial output was seen); scoring was re-run with all five flights. All logged
   in the pre-registrations.
+
+## Round 10: C23 results
+
+- Claims checked against the stored notebook (`collect_c23.py`,
+  `c23/c23_printed.json`):
+  - "Both hypotheses fail": 67 of 719 accepted photos are false accepts (9.3%,
+    upper bound 11.3%), and 366 of 891 same-area photos are within 100 m
+    (41.1%). Rates, bound and sums recomputed. **pass**
+  - "Neither verdict can change" without the shifted stretch of flight 06:
+    bounds over every split of the printed counts, 7.8 to 9.5% and 39.9 to
+    41.9%. **pass**
+  - Flight 11's false accepts are "probably right places with a wrongly
+    computed position": after the fact and labelled so. The evidence is C26's
+    registrations and the logged tilts (`c23_after.py`), not C23's photos.
+    **needs the per-photo outputs of the run** (`full_outputs.zip`)
+- Claims corrected because of C23:
+  - "The evidence of safety is empirical: no false accept in the evaluation"
+    (limitations) held for flights 01 and 04 only. The item now says that the
+    error control fails on new flights.
+  - The C16 contribution and the conclusion said "no false accepts" and the
+    abstract did not mention new flights. All three now report C23.
+  - "The flights we could not use" (C26) became "seven more flights": C16 runs
+    on four of them.

@@ -142,5 +142,5 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
     C16 and C17, with a leakage test.
   - [`notebooks/uav_full_c15_c22_kaggle.ipynb`](notebooks/uav_full_c15_c22_kaggle.ipynb):
     C15 to C22 (3.4 hours), and C23 on all eleven flights.
-  - [`notebooks/uav_zero_shot_c24_c27_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c27_kaggle.ipynb):
+  - [`notebooks/uav_zero_shot_c24_c28_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c28_kaggle.ipynb):
     the zero-shot rounds C24 to C28.

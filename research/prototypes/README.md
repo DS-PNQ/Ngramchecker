@@ -112,7 +112,7 @@ that SuperPoint cannot register (0 of 20 passed its null threshold).
 Licences: SuperPoint's weights are for non-commercial use. Check the licences of the models before using this code
 for anything else.
 
-To re-run C24 to C27 yourself, run [`../notebooks/uav_zero_shot_c24_c27_kaggle.ipynb`](../notebooks/uav_zero_shot_c24_c27_kaggle.ipynb)
+To re-run C24 to C28 yourself, run [`../notebooks/uav_zero_shot_c24_c28_kaggle.ipynb`](../notebooks/uav_zero_shot_c24_c28_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_zero_shot_nb.py`). It downloads AirLock+ and AerialVL from Hugging Face
 and takes the UAV-VisLoc flights from an attached dataset or from the authors' archive, freezes C24's threshold from the flipped
 development photos, runs every test photo once and compares the results with the committed ones. C24's runs on UAV-VisLoc are not in it.

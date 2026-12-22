@@ -118,3 +118,6 @@ All times are UTC.
   so the function stopped with a NameError. The line now comes before the comment; no rule changed. The function was then checked on the 200 photos of
   C28, whose results are known, and gives C28's numbers (95.0% and 100% within 100 m, mean error 13 m, 193 accepted, none wrong). No output of C31 was
   read for this.
+- **Interruption.** The machine was restarted at about 21:30, with 33 of the 346 jobs finished. The jobs that were running started again from their
+  beginning at 21:32; the finished outputs were kept. They are stored in `prototypes/proto/c31/` as they come, unread, so that another restart cannot
+  lose them.

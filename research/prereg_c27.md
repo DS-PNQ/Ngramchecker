@@ -116,3 +116,15 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   logged heights; the calibration with 24 positioned photos gives 50.5 degrees.
 - 08:04 the development run on AerialVL's development sequence was killed for lack of memory once more, after five of its 8 photos
   (counts 0, 21, 52, 20 and 26, mirror images 0). It was started by a separate script and does not concern the registered runs.
+- 08:15-09:19 the other nine AerialVL sequences done, 09:19:28 all ten. One process at a time, no run repeated.
+- 09:20 **AerialVL scored**, once (`c27_score.py aerialvl` -> `proto/c27/c27_aerialvl_results.json`). **H1 holds:** 85.2% of the 250
+  photos within 100 m after both passes (interval 77.6-92.0%), 79.6% after the first; paired difference +5.6 points, interval +2.0 to
+  +9.6. 18 photos gained, 4 lost, McNemar p = 0.004. **H3 holds on this set:** 162 photos accepted, none wrong (upper bound of the
+  share 1.8%), threshold 8, no mirror image wins. The same at 2%, 5% and 10%; fixed thresholds of 40 and 80 accept 123 and 54, none
+  wrong. The bar of C25's H1 (interval above 80%) is still not cleared.
+- 132 photos were processed again. All ten sequences agree on a width (183-324 m, 10 to 20 votes each). Median error 18.6 m instead of
+  20.1 m, 68.4% within 25 m instead of 61.2%. The right place is the first candidate for 84.4% instead of 79.2%, among five for 90.8%
+  instead of 86.8%.
+- After the fact: 16 of the 18 photos gained have no registration. Their answer is the search's first place at the agreed width, 1 to
+  52 m off. The other two have 18 and 65 inliers and are accepted. The four photos lost had no registration in either pass; their first
+  place moved from the right place (3 to 47 m off) to a wrong one.

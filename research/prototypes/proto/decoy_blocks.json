@@ -13,17 +13,31 @@
   "wrong_block_share_upper95": 0.06304930167405448,
   "mirror_block_share_upper95": 0.05815507911697225
  },
- "all final answers from image and map alone": {
+ "AvlTwo": {
+  "what": "AerialVL, both passes (C27)",
+  "block": 5,
   "photos": 250,
-  "accepted": 155,
+  "accepted": 162,
   "wrong": 0,
   "mirror_wins": 0,
   "blocks": 50,
-  "blocks_accepting": 46,
+  "blocks_accepting": 47,
+  "blocks_with_wrong": 0,
+  "blocks_with_mirror_win": 0,
+  "wrong_block_share_upper95": 0.06175013471082448,
+  "mirror_block_share_upper95": 0.05815507911697225
+ },
+ "all final answers from image and map alone": {
+  "photos": 250,
+  "accepted": 162,
+  "wrong": 0,
+  "mirror_wins": 0,
+  "blocks": 50,
+  "blocks_accepting": 47,
   "blocks_with_wrong": 0,
   "blocks_with_mirror_win": 0,
   "sets": 1,
-  "wrong_block_share_upper95": 0.06304930167405448,
-  "wrong_share_upper95": 0.019141730108768275
+  "wrong_block_share_upper95": 0.06175013471082448,
+  "wrong_share_upper95": 0.018322243346577734
  }
 }

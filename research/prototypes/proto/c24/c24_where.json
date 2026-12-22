@@ -1,0 +1,103 @@
+{
+ "flipped": {
+  "photos": 79,
+  "own_place_first": 40,
+  "own_place_among_ten": 59,
+  "registrations_beyond_600": 681,
+  "stage1": {
+   "passing": 30,
+   "within_160": 25,
+   "from_160_to_600": [
+    [
+     226,
+     8
+    ],
+    [
+     221,
+     13
+    ],
+    [
+     190,
+     16
+    ],
+    [
+     209,
+     22
+    ]
+   ],
+   "beyond_600": [
+    [
+     2213,
+     8
+    ]
+   ]
+  },
+  "both_stages": {
+   "passing": 22,
+   "within_160": 20,
+   "from_160_to_600": [
+    [
+     190,
+     16
+    ],
+    [
+     209,
+     22
+    ]
+   ],
+   "beyond_600": []
+  }
+ },
+ "unflipped": {
+  "photos": 79,
+  "own_place_first": 79,
+  "own_place_among_ten": 79,
+  "registrations_beyond_600": 676,
+  "stage1": {
+   "passing": 83,
+   "within_160": 79,
+   "from_160_to_600": [
+    [
+     415,
+     76
+    ],
+    [
+     449,
+     22
+    ],
+    [
+     487,
+     14
+    ],
+    [
+     426,
+     19
+    ]
+   ],
+   "beyond_600": []
+  },
+  "both_stages": {
+   "passing": 83,
+   "within_160": 79,
+   "from_160_to_600": [
+    [
+     415,
+     76
+    ],
+    [
+     449,
+     22
+    ],
+    [
+     487,
+     14
+    ],
+    [
+     426,
+     19
+    ]
+   ],
+   "beyond_600": []
+  }
+ }
+}

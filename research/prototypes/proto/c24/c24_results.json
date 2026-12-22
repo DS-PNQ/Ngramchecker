@@ -192,5 +192,27 @@
    }
   },
   "holds": true
+ },
+ "H3_airlock": {
+  "photos": 79,
+  "mirrored": {
+   "pairs": 790,
+   "g1_8": 0.0379746835443038,
+   "largest": 50
+  },
+  "wrong": {
+   "pairs": 676,
+   "g1_8": 0.0,
+   "largest": 0
+  },
+  "right": {
+   "pairs": 79,
+   "g1_8": 1.0,
+   "reach_thr": 1.0
+  },
+  "thr": 80,
+  "difference": -0.0379746835443038,
+  "upper95": -0.02875,
+  "holds": true
  }
 }

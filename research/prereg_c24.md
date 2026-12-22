@@ -173,3 +173,11 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
 - 07:55 change of order, for time: once flight 03 is complete, a fourth part of the driver runs the controls of UAV-VisLoc and the
   flipped AirLock+ test photos (S1) before the descriptive runs on flights 04 and 01, which come last. Scripts, thresholds and photos
   are unchanged. H4 needs flight 03 only and H3 the AirLock+ controls only, so neither depends on the order.
+- 08:21 the control runs on AirLock+ are complete. **Second scoring, 08:21** (H1 and H2 come out unchanged).
+  - **H3 holds.** Of the 676 registrations of unflipped development photos at places more than 600 m from the truth, none passes
+    stage 1. Of the 790 registrations of the same photos flipped, 3.8% do. The difference is -3.8 points and its upper 95% bound -2.9
+    (allowed: +1). At the right place all 79 photos pass, all of them above the threshold of 80.
+  - After the fact (`c24_where.py`): the flipped photos register on their own ground. Of their 30 registrations that pass stage 1, 25
+    are within 160 m of the photo's true place, four within 230 m, where the two footprints still overlap, and one, with 8 inliers, is
+    2.2 km away and fails stage 2. All 22 that pass both stages lie within 210 m. So this null consists of near-symmetric ground,
+    and the threshold taken from it is higher than wrong places alone would ask for.

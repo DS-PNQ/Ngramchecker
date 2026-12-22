@@ -103,9 +103,36 @@ theorem exchangeable_wins {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X
   rw [h] at a
   exact a.symm.trans b
 
+open MeasureTheory in
+/-- The same for real scores, which C30 needs: a photo's score is its inlier count, or, without a registration, `squash` of the margin
+between the first and the second place of its search. -/
+theorem exchangeable_wins_real {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X D : Ω → ℝ) (hX : Measurable X) (hD : Measurable D)
+    (h : μ.map (fun ω => (X ω, D ω)) = μ.map (fun ω => (D ω, X ω))) (t : ℝ) :
+    μ {ω | D ω < X ω ∧ t ≤ X ω} = μ {ω | X ω < D ω ∧ t ≤ D ω} := by
+  have m : MeasurableSet {p : ℝ × ℝ | p.2 < p.1 ∧ t ≤ p.1} :=
+    (measurableSet_lt measurable_snd measurable_fst).inter (measurableSet_le measurable_const measurable_fst)
+  have a := Measure.map_apply (μ := μ) (hX.prodMk hD) m
+  have b := Measure.map_apply (μ := μ) (hD.prodMk hX) m
+  rw [h] at a
+  exact a.symm.trans b
+
+/-- The margin as a score: `m / (1 + m)`. -/
+noncomputable def squash (m : ℝ) : ℝ := m / (1 + m)
+
+/-- It stays below 1, hence below every inlier count of a registration (at least 8). -/
+theorem squash_lt_one (m : ℝ) (h : 0 ≤ m) : squash m < 1 := by
+  unfold squash; rw [div_lt_one (by linarith)]; linarith
+
+/-- It keeps the order of the margins. -/
+theorem squash_lt_squash_iff (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : squash a < squash b ↔ a < b := by
+  unfold squash; rw [div_lt_div_iff₀ (by linarith) (by linarith)]; constructor <;> intro h <;> nlinarith
+
 end PaperMath
 
 #print axioms PaperMath.decoy_ratio
 #print axioms PaperMath.decoy_ratio_le_one
 #print axioms PaperMath.decoy_expect_le
 #print axioms PaperMath.exchangeable_wins
+#print axioms PaperMath.exchangeable_wins_real
+#print axioms PaperMath.squash_lt_one
+#print axioms PaperMath.squash_lt_squash_iff

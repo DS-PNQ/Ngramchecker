@@ -1,4 +1,18 @@
 {
+ "Air": {
+  "what": "AirLock+, C24's photos and their mirror images, competition after the fact",
+  "block": 6,
+  "photos": 236,
+  "accepted": 236,
+  "wrong": 0,
+  "mirror_wins": 0,
+  "blocks": 41,
+  "blocks_accepting": 41,
+  "blocks_with_wrong": 0,
+  "blocks_with_mirror_win": 0,
+  "wrong_block_share_upper95": 0.07046111727016405,
+  "mirror_block_share_upper95": 0.07046111727016405
+ },
  "Avl": {
   "what": "AerialVL, first pass (C25)",
   "block": 5,

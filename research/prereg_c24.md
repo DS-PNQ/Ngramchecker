@@ -194,3 +194,17 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   - Against ContinuLoc+GIM (99.33% and 98.00%, trained with the flight's positions): -1.3 and +1.4 points, both within two standard errors.
   - After the fact (`c24_misses.py`): the two splits share photos; 277 different photos were run and three are missed (467, 577 and 632, the
     last in both splits). None of the three has a candidate within 160 m, and all 274 photos with one are placed within 100 m.
+- 16:32 the flipped AirLock+ test photos are complete. **Fourth scoring, 16:33** (H1, H2, H3 and H4 come out unchanged).
+  - **S1.** None of the 236 flipped photos is verified. The estimate (D + 1) / T is 1/236 = 0.4%, the true share is 0 of 236. The two agree, but
+    there was no wrong answer to find, so this is a weak test of the estimate.
+  - A zero looked suspicious, because 22 of 790 flipped registrations of the development photos had passed both stages. The reason is in the
+    code: with the threshold in place, stage 2 runs only if stage 1 reaches it. 74 of the 2360 registrations (3.1%, on 73 photos) pass stage 1,
+    as in development (3.8%), but with at most 53 inliers, and the threshold is 80. The scorer's field `largest_decoy_count` is 0 for that
+    reason and says nothing about the largest count; it is not used.
+  - The control runs on UAV-VisLoc's 44 development photos (no hypothesis): 0.9% of 440 flipped registrations pass stage 1, none of 352 at wrong
+    places, 77.5% of 40 at the right place.
+  - After the fact (`c25_on_c24.py`): C25's competition accepts the same 236 photos, none wrong (at most 1.3%), and no flipped photo wins. The count
+    of a flipped photo is taken from stage 1 alone, which can only favour it.
+- 16:35 the queue was stopped by hand. **The descriptive runs on flights 04 and 01 were not finished**: four of the sixteen parts were in progress.
+  No output was written. The logs print a running share of verified photos, and that was seen for the four parts (0.64 after 11 photos, and one
+  photo each); nothing was scored. The search was chosen on these two flights, so their numbers would have been development numbers.

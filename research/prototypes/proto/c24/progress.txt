@@ -32,3 +32,12 @@
 12:45:55 the machine was stopped about 09:45 and started again at 12:44; runs without an output start again from their beginning (sched.py)
 13:23:29 done eval visloc:03 token 3/4
 13:23:29 FLIGHT 03 COMPLETE
+15:17:30 done control visloc:03 token 0/1
+15:21:21 done control visloc:04 token 0/1
+15:30:04 done control visloc:01 token 0/1
+16:27:00 done decoy airlock:1004 token 0/1
+16:29:43 done decoy airlock:1006 token 0/1
+16:31:49 done decoy airlock:1003 token 0/1
+16:32:28 done decoy airlock:1001 token 0/1
+16:32:28 CONTROLS AND DECOYS COMPLETE
+16:34:42 queue stopped by hand: the descriptive runs on flights 04 and 01 were not finished, no output was written

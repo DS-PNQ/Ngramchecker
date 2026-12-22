@@ -1,0 +1,2005 @@
+{
+ "0.01": {
+  "threshold": 8,
+  "photos": 236,
+  "accepted": 236,
+  "wrong": 0,
+  "share": 0.0,
+  "upper95": 0.012613554601181881,
+  "decoy_wins": 0,
+  "per_flight": {
+   "1001": [
+    69,
+    69
+   ],
+   "1003": [
+    68,
+    68
+   ],
+   "1004": [
+    47,
+    47
+   ],
+   "1006": [
+    52,
+    52
+   ]
+  }
+ },
+ "0.02": {
+  "threshold": 8,
+  "photos": 236,
+  "accepted": 236,
+  "wrong": 0,
+  "share": 0.0,
+  "upper95": 0.012613554601181881,
+  "decoy_wins": 0,
+  "per_flight": {
+   "1001": [
+    69,
+    69
+   ],
+   "1003": [
+    68,
+    68
+   ],
+   "1004": [
+    47,
+    47
+   ],
+   "1006": [
+    52,
+    52
+   ]
+  }
+ },
+ "0.05": {
+  "threshold": 8,
+  "photos": 236,
+  "accepted": 236,
+  "wrong": 0,
+  "share": 0.0,
+  "upper95": 0.012613554601181881,
+  "decoy_wins": 0,
+  "per_flight": {
+   "1001": [
+    69,
+    69
+   ],
+   "1003": [
+    68,
+    68
+   ],
+   "1004": [
+    47,
+    47
+   ],
+   "1006": [
+    52,
+    52
+   ]
+  }
+ },
+ "0.1": {
+  "threshold": 8,
+  "photos": 236,
+  "accepted": 236,
+  "wrong": 0,
+  "share": 0.0,
+  "upper95": 0.012613554601181881,
+  "decoy_wins": 0,
+  "per_flight": {
+   "1001": [
+    69,
+    69
+   ],
+   "1003": [
+    68,
+    68
+   ],
+   "1004": [
+    47,
+    47
+   ],
+   "1006": [
+    52,
+    52
+   ]
+  }
+ },
+ "decoys_at_8_or_more": 73,
+ "decoys_that_win_at_8_or_more": 0,
+ "largest_decoy_stage1": 53,
+ "smallest_photo": 80,
+ "decoy_stage1_passes": 73,
+ "per_photo": [
+  {
+   "flight": "1001",
+   "k": 5,
+   "count": 255,
+   "mirror": 0,
+   "error": 14.6,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 15,
+   "count": 246,
+   "mirror": 0,
+   "error": 13.7,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 25,
+   "count": 287,
+   "mirror": 0,
+   "error": 12.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 35,
+   "count": 260,
+   "mirror": 0,
+   "error": 12.3,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 45,
+   "count": 207,
+   "mirror": 0,
+   "error": 14.3,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 55,
+   "count": 80,
+   "mirror": 0,
+   "error": 13.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 65,
+   "count": 126,
+   "mirror": 0,
+   "error": 14.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 75,
+   "count": 117,
+   "mirror": 0,
+   "error": 10.0,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 85,
+   "count": 158,
+   "mirror": 0,
+   "error": 11.3,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 95,
+   "count": 128,
+   "mirror": 0,
+   "error": 11.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 105,
+   "count": 98,
+   "mirror": 0,
+   "error": 9.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 115,
+   "count": 128,
+   "mirror": 0,
+   "error": 10.7,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 125,
+   "count": 220,
+   "mirror": 0,
+   "error": 10.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 135,
+   "count": 213,
+   "mirror": 0,
+   "error": 12.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 145,
+   "count": 170,
+   "mirror": 0,
+   "error": 16.1,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 155,
+   "count": 242,
+   "mirror": 0,
+   "error": 14.1,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 165,
+   "count": 239,
+   "mirror": 0,
+   "error": 12.0,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 175,
+   "count": 256,
+   "mirror": 0,
+   "error": 11.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 185,
+   "count": 264,
+   "mirror": 0,
+   "error": 12.6,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 195,
+   "count": 284,
+   "mirror": 0,
+   "error": 13.8,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 205,
+   "count": 307,
+   "mirror": 0,
+   "error": 13.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 215,
+   "count": 247,
+   "mirror": 0,
+   "error": 10.1,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 225,
+   "count": 247,
+   "mirror": 0,
+   "error": 11.3,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 235,
+   "count": 319,
+   "mirror": 0,
+   "error": 13.6,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 245,
+   "count": 381,
+   "mirror": 0,
+   "error": 11.3,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 255,
+   "count": 328,
+   "mirror": 0,
+   "error": 9.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 265,
+   "count": 365,
+   "mirror": 0,
+   "error": 11.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 275,
+   "count": 422,
+   "mirror": 0,
+   "error": 11.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 285,
+   "count": 366,
+   "mirror": 0,
+   "error": 10.8,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 295,
+   "count": 384,
+   "mirror": 0,
+   "error": 9.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 305,
+   "count": 367,
+   "mirror": 11,
+   "error": 9.7,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 315,
+   "count": 320,
+   "mirror": 0,
+   "error": 4.2,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 325,
+   "count": 299,
+   "mirror": 0,
+   "error": 8.8,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 335,
+   "count": 411,
+   "mirror": 0,
+   "error": 6.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 345,
+   "count": 410,
+   "mirror": 0,
+   "error": 7.6,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 355,
+   "count": 396,
+   "mirror": 0,
+   "error": 7.8,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 365,
+   "count": 415,
+   "mirror": 0,
+   "error": 7.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 375,
+   "count": 355,
+   "mirror": 0,
+   "error": 6.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 385,
+   "count": 411,
+   "mirror": 0,
+   "error": 4.1,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 395,
+   "count": 424,
+   "mirror": 0,
+   "error": 5.0,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 405,
+   "count": 371,
+   "mirror": 0,
+   "error": 5.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 415,
+   "count": 412,
+   "mirror": 0,
+   "error": 7.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 425,
+   "count": 384,
+   "mirror": 0,
+   "error": 6.6,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 435,
+   "count": 365,
+   "mirror": 0,
+   "error": 6.0,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 445,
+   "count": 371,
+   "mirror": 0,
+   "error": 7.7,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 455,
+   "count": 380,
+   "mirror": 0,
+   "error": 9.8,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 465,
+   "count": 358,
+   "mirror": 0,
+   "error": 12.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 475,
+   "count": 366,
+   "mirror": 0,
+   "error": 8.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 485,
+   "count": 383,
+   "mirror": 0,
+   "error": 9.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 495,
+   "count": 329,
+   "mirror": 0,
+   "error": 9.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 505,
+   "count": 371,
+   "mirror": 0,
+   "error": 6.8,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 515,
+   "count": 386,
+   "mirror": 0,
+   "error": 9.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 525,
+   "count": 253,
+   "mirror": 0,
+   "error": 86.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 535,
+   "count": 394,
+   "mirror": 0,
+   "error": 35.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 545,
+   "count": 384,
+   "mirror": 0,
+   "error": 36.7,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 555,
+   "count": 383,
+   "mirror": 13,
+   "error": 34.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 565,
+   "count": 407,
+   "mirror": 30,
+   "error": 31.6,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 575,
+   "count": 388,
+   "mirror": 32,
+   "error": 31.7,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 585,
+   "count": 322,
+   "mirror": 39,
+   "error": 31.1,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 595,
+   "count": 351,
+   "mirror": 37,
+   "error": 9.4,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 605,
+   "count": 357,
+   "mirror": 40,
+   "error": 9.1,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 615,
+   "count": 322,
+   "mirror": 0,
+   "error": 7.7,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 625,
+   "count": 315,
+   "mirror": 0,
+   "error": 7.8,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 635,
+   "count": 388,
+   "mirror": 0,
+   "error": 5.6,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 645,
+   "count": 397,
+   "mirror": 0,
+   "error": 7.9,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 655,
+   "count": 364,
+   "mirror": 0,
+   "error": 10.0,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 665,
+   "count": 300,
+   "mirror": 0,
+   "error": 12.0,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 675,
+   "count": 329,
+   "mirror": 0,
+   "error": 15.5,
+   "accepted": true
+  },
+  {
+   "flight": "1001",
+   "k": 685,
+   "count": 305,
+   "mirror": 0,
+   "error": 15.4,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 5,
+   "count": 295,
+   "mirror": 0,
+   "error": 7.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 15,
+   "count": 249,
+   "mirror": 0,
+   "error": 8.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 25,
+   "count": 255,
+   "mirror": 0,
+   "error": 9.2,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 35,
+   "count": 213,
+   "mirror": 0,
+   "error": 9.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 45,
+   "count": 244,
+   "mirror": 0,
+   "error": 9.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 55,
+   "count": 276,
+   "mirror": 0,
+   "error": 10.7,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 65,
+   "count": 268,
+   "mirror": 20,
+   "error": 8.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 75,
+   "count": 261,
+   "mirror": 23,
+   "error": 8.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 85,
+   "count": 255,
+   "mirror": 0,
+   "error": 9.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 95,
+   "count": 275,
+   "mirror": 0,
+   "error": 7.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 105,
+   "count": 240,
+   "mirror": 0,
+   "error": 8.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 115,
+   "count": 207,
+   "mirror": 0,
+   "error": 9.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 125,
+   "count": 141,
+   "mirror": 0,
+   "error": 11.2,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 135,
+   "count": 107,
+   "mirror": 0,
+   "error": 9.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 145,
+   "count": 133,
+   "mirror": 8,
+   "error": 7.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 155,
+   "count": 177,
+   "mirror": 0,
+   "error": 8.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 165,
+   "count": 250,
+   "mirror": 25,
+   "error": 31.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 175,
+   "count": 307,
+   "mirror": 18,
+   "error": 30.4,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 185,
+   "count": 308,
+   "mirror": 0,
+   "error": 29.9,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 195,
+   "count": 290,
+   "mirror": 0,
+   "error": 28.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 205,
+   "count": 313,
+   "mirror": 21,
+   "error": 26.4,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 215,
+   "count": 270,
+   "mirror": 8,
+   "error": 26.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 225,
+   "count": 322,
+   "mirror": 0,
+   "error": 25.5,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 235,
+   "count": 329,
+   "mirror": 0,
+   "error": 23.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 245,
+   "count": 307,
+   "mirror": 0,
+   "error": 25.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 255,
+   "count": 314,
+   "mirror": 21,
+   "error": 23.2,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 265,
+   "count": 248,
+   "mirror": 0,
+   "error": 24.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 275,
+   "count": 250,
+   "mirror": 0,
+   "error": 26.4,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 285,
+   "count": 246,
+   "mirror": 0,
+   "error": 27.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 295,
+   "count": 272,
+   "mirror": 0,
+   "error": 27.5,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 305,
+   "count": 260,
+   "mirror": 0,
+   "error": 26.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 315,
+   "count": 253,
+   "mirror": 25,
+   "error": 24.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 325,
+   "count": 220,
+   "mirror": 36,
+   "error": 26.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 335,
+   "count": 247,
+   "mirror": 0,
+   "error": 26.9,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 345,
+   "count": 278,
+   "mirror": 0,
+   "error": 26.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 355,
+   "count": 227,
+   "mirror": 0,
+   "error": 26.4,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 365,
+   "count": 248,
+   "mirror": 0,
+   "error": 26.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 375,
+   "count": 205,
+   "mirror": 34,
+   "error": 29.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 385,
+   "count": 195,
+   "mirror": 29,
+   "error": 29.7,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 395,
+   "count": 172,
+   "mirror": 37,
+   "error": 28.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 405,
+   "count": 178,
+   "mirror": 29,
+   "error": 27.7,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 415,
+   "count": 186,
+   "mirror": 24,
+   "error": 28.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 425,
+   "count": 193,
+   "mirror": 0,
+   "error": 25.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 435,
+   "count": 135,
+   "mirror": 0,
+   "error": 30.7,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 445,
+   "count": 153,
+   "mirror": 31,
+   "error": 30.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 455,
+   "count": 157,
+   "mirror": 31,
+   "error": 27.7,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 465,
+   "count": 171,
+   "mirror": 32,
+   "error": 25.7,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 475,
+   "count": 166,
+   "mirror": 40,
+   "error": 10.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 485,
+   "count": 171,
+   "mirror": 35,
+   "error": 8.7,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 495,
+   "count": 175,
+   "mirror": 49,
+   "error": 16.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 505,
+   "count": 136,
+   "mirror": 46,
+   "error": 17.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 515,
+   "count": 115,
+   "mirror": 0,
+   "error": 12.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 525,
+   "count": 115,
+   "mirror": 9,
+   "error": 12.0,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 535,
+   "count": 145,
+   "mirror": 0,
+   "error": 11.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 545,
+   "count": 245,
+   "mirror": 0,
+   "error": 3.2,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 555,
+   "count": 237,
+   "mirror": 0,
+   "error": 1.5,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 565,
+   "count": 275,
+   "mirror": 0,
+   "error": 2.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 575,
+   "count": 282,
+   "mirror": 0,
+   "error": 9.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 585,
+   "count": 375,
+   "mirror": 28,
+   "error": 6.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 595,
+   "count": 323,
+   "mirror": 0,
+   "error": 5.8,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 605,
+   "count": 303,
+   "mirror": 0,
+   "error": 9.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 615,
+   "count": 313,
+   "mirror": 0,
+   "error": 7.9,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 625,
+   "count": 268,
+   "mirror": 0,
+   "error": 12.1,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 635,
+   "count": 305,
+   "mirror": 0,
+   "error": 7.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 645,
+   "count": 296,
+   "mirror": 0,
+   "error": 7.3,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 655,
+   "count": 242,
+   "mirror": 17,
+   "error": 9.6,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 665,
+   "count": 291,
+   "mirror": 0,
+   "error": 9.9,
+   "accepted": true
+  },
+  {
+   "flight": "1003",
+   "k": 675,
+   "count": 280,
+   "mirror": 0,
+   "error": 10.3,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 5,
+   "count": 254,
+   "mirror": 0,
+   "error": 11.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 15,
+   "count": 211,
+   "mirror": 0,
+   "error": 17.3,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 25,
+   "count": 181,
+   "mirror": 0,
+   "error": 15.6,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 35,
+   "count": 185,
+   "mirror": 0,
+   "error": 19.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 45,
+   "count": 164,
+   "mirror": 0,
+   "error": 53.1,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 55,
+   "count": 192,
+   "mirror": 0,
+   "error": 10.1,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 65,
+   "count": 210,
+   "mirror": 26,
+   "error": 7.3,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 75,
+   "count": 197,
+   "mirror": 13,
+   "error": 7.7,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 85,
+   "count": 221,
+   "mirror": 13,
+   "error": 6.6,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 95,
+   "count": 236,
+   "mirror": 16,
+   "error": 5.3,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 105,
+   "count": 258,
+   "mirror": 14,
+   "error": 9.6,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 115,
+   "count": 289,
+   "mirror": 0,
+   "error": 17.2,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 125,
+   "count": 285,
+   "mirror": 0,
+   "error": 7.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 135,
+   "count": 320,
+   "mirror": 0,
+   "error": 5.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 145,
+   "count": 332,
+   "mirror": 0,
+   "error": 5.7,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 155,
+   "count": 320,
+   "mirror": 0,
+   "error": 5.1,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 165,
+   "count": 286,
+   "mirror": 0,
+   "error": 7.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 175,
+   "count": 272,
+   "mirror": 0,
+   "error": 13.3,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 185,
+   "count": 246,
+   "mirror": 0,
+   "error": 9.4,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 195,
+   "count": 202,
+   "mirror": 12,
+   "error": 14.8,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 205,
+   "count": 216,
+   "mirror": 0,
+   "error": 13.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 215,
+   "count": 307,
+   "mirror": 0,
+   "error": 16.2,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 225,
+   "count": 327,
+   "mirror": 0,
+   "error": 14.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 235,
+   "count": 335,
+   "mirror": 0,
+   "error": 9.8,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 245,
+   "count": 309,
+   "mirror": 0,
+   "error": 13.4,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 255,
+   "count": 294,
+   "mirror": 12,
+   "error": 12.8,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 265,
+   "count": 304,
+   "mirror": 20,
+   "error": 13.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 275,
+   "count": 240,
+   "mirror": 16,
+   "error": 10.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 285,
+   "count": 262,
+   "mirror": 0,
+   "error": 7.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 295,
+   "count": 337,
+   "mirror": 0,
+   "error": 6.3,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 305,
+   "count": 274,
+   "mirror": 0,
+   "error": 7.7,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 315,
+   "count": 219,
+   "mirror": 0,
+   "error": 5.1,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 325,
+   "count": 179,
+   "mirror": 0,
+   "error": 10.6,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 335,
+   "count": 160,
+   "mirror": 0,
+   "error": 53.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 345,
+   "count": 124,
+   "mirror": 0,
+   "error": 54.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 355,
+   "count": 108,
+   "mirror": 0,
+   "error": 56.6,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 365,
+   "count": 117,
+   "mirror": 0,
+   "error": 74.3,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 375,
+   "count": 195,
+   "mirror": 0,
+   "error": 75.5,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 385,
+   "count": 194,
+   "mirror": 0,
+   "error": 68.4,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 395,
+   "count": 198,
+   "mirror": 0,
+   "error": 67.6,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 405,
+   "count": 200,
+   "mirror": 0,
+   "error": 68.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 415,
+   "count": 195,
+   "mirror": 0,
+   "error": 66.2,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 425,
+   "count": 160,
+   "mirror": 0,
+   "error": 70.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 435,
+   "count": 223,
+   "mirror": 0,
+   "error": 16.9,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 445,
+   "count": 222,
+   "mirror": 0,
+   "error": 15.2,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 455,
+   "count": 191,
+   "mirror": 0,
+   "error": 12.0,
+   "accepted": true
+  },
+  {
+   "flight": "1004",
+   "k": 465,
+   "count": 200,
+   "mirror": 0,
+   "error": 12.9,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 5,
+   "count": 269,
+   "mirror": 0,
+   "error": 5.8,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 15,
+   "count": 277,
+   "mirror": 8,
+   "error": 9.0,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 25,
+   "count": 231,
+   "mirror": 26,
+   "error": 10.1,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 35,
+   "count": 184,
+   "mirror": 15,
+   "error": 8.4,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 45,
+   "count": 184,
+   "mirror": 16,
+   "error": 8.8,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 55,
+   "count": 239,
+   "mirror": 19,
+   "error": 11.2,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 65,
+   "count": 243,
+   "mirror": 25,
+   "error": 11.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 75,
+   "count": 227,
+   "mirror": 16,
+   "error": 6.9,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 85,
+   "count": 229,
+   "mirror": 0,
+   "error": 8.2,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 95,
+   "count": 245,
+   "mirror": 15,
+   "error": 7.0,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 105,
+   "count": 244,
+   "mirror": 13,
+   "error": 5.0,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 115,
+   "count": 253,
+   "mirror": 13,
+   "error": 4.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 125,
+   "count": 255,
+   "mirror": 15,
+   "error": 3.9,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 135,
+   "count": 245,
+   "mirror": 15,
+   "error": 5.3,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 145,
+   "count": 271,
+   "mirror": 20,
+   "error": 4.8,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 155,
+   "count": 272,
+   "mirror": 18,
+   "error": 7.3,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 165,
+   "count": 276,
+   "mirror": 8,
+   "error": 5.4,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 175,
+   "count": 289,
+   "mirror": 0,
+   "error": 4.6,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 185,
+   "count": 282,
+   "mirror": 0,
+   "error": 3.8,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 195,
+   "count": 283,
+   "mirror": 15,
+   "error": 3.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 205,
+   "count": 286,
+   "mirror": 14,
+   "error": 3.6,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 215,
+   "count": 262,
+   "mirror": 12,
+   "error": 3.8,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 225,
+   "count": 277,
+   "mirror": 12,
+   "error": 4.9,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 235,
+   "count": 293,
+   "mirror": 23,
+   "error": 5.1,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 245,
+   "count": 311,
+   "mirror": 14,
+   "error": 3.6,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 255,
+   "count": 313,
+   "mirror": 13,
+   "error": 3.5,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 265,
+   "count": 300,
+   "mirror": 8,
+   "error": 4.3,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 275,
+   "count": 305,
+   "mirror": 21,
+   "error": 5.5,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 285,
+   "count": 331,
+   "mirror": 14,
+   "error": 4.8,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 295,
+   "count": 292,
+   "mirror": 0,
+   "error": 4.6,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 305,
+   "count": 319,
+   "mirror": 32,
+   "error": 4.1,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 315,
+   "count": 298,
+   "mirror": 0,
+   "error": 6.1,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 325,
+   "count": 292,
+   "mirror": 0,
+   "error": 6.5,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 335,
+   "count": 298,
+   "mirror": 0,
+   "error": 13.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 345,
+   "count": 298,
+   "mirror": 0,
+   "error": 14.3,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 355,
+   "count": 319,
+   "mirror": 0,
+   "error": 15.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 365,
+   "count": 312,
+   "mirror": 8,
+   "error": 17.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 375,
+   "count": 318,
+   "mirror": 41,
+   "error": 14.3,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 385,
+   "count": 322,
+   "mirror": 0,
+   "error": 16.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 395,
+   "count": 312,
+   "mirror": 53,
+   "error": 17.0,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 405,
+   "count": 337,
+   "mirror": 0,
+   "error": 15.6,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 415,
+   "count": 315,
+   "mirror": 0,
+   "error": 16.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 425,
+   "count": 339,
+   "mirror": 0,
+   "error": 14.1,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 435,
+   "count": 283,
+   "mirror": 0,
+   "error": 12.9,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 445,
+   "count": 314,
+   "mirror": 0,
+   "error": 12.3,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 455,
+   "count": 277,
+   "mirror": 10,
+   "error": 12.4,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 465,
+   "count": 250,
+   "mirror": 16,
+   "error": 12.0,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 475,
+   "count": 249,
+   "mirror": 0,
+   "error": 11.4,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 485,
+   "count": 250,
+   "mirror": 27,
+   "error": 10.7,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 495,
+   "count": 288,
+   "mirror": 0,
+   "error": 12.1,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 505,
+   "count": 313,
+   "mirror": 0,
+   "error": 10.5,
+   "accepted": true
+  },
+  {
+   "flight": "1006",
+   "k": 515,
+   "count": 290,
+   "mirror": 0,
+   "error": 10.0,
+   "accepted": true
+  }
+ ]
+}

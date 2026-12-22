@@ -22,6 +22,8 @@ Bảy vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm 
 | C29 | cũng các ảnh đó, đối chứng gộp ảnh thành một vector | tỉ lệ mà C27 tìm được | đúng chỗ ở hạng nhất: 31,5%, so với 95,5% của trường token | – | H3 đúng |
 | C30 | cũng các ảnh đó, nhận thêm nhờ khoảng cách hạng nhất–hạng nhì | như C27 | ảnh đúng và được nhận: 96,5% → 100% | 0 trong 200 | H2 **sai**: tăng 3,5 điểm nhưng khoảng tin cậy chạm 0 (0,0 đến 8,0) |
 
+Ở C24, 236 ảnh thử của AirLock+ được lật gương và chạy lại với ngưỡng cũ: không ảnh lật nào được nhận (cao nhất 53 điểm khớp ở bước một, ngưỡng là 80). Phần mô tả của C24 trên flight 04 và 01 của UAV-VisLoc **chưa chạy xong**; cách tìm được chọn trên chính hai chuyến này nên số của chúng không phải bằng chứng độc lập.
+
 Trên XIAN-VisLoc, năm phương pháp đã huấn luyện ở Tây An báo lệch trung bình từ 285 m (StructGeo) đến 1808 m (DenseUAV) khi sang Vị Nam. Số của họ tính trên cả 943 ảnh và đo tới tâm ô bản đồ; số của C28 tính trên 200 ảnh lấy đều và đo tới vị trí tìm được, nên hai bên không đo hoàn toàn giống nhau.
 <!-- /RESULTS -->
 

@@ -193,6 +193,16 @@
   },
   "holds": true
  },
+ "S1_airlock": {
+  "flights": 4,
+  "photos": 236,
+  "decoys_verified": 0,
+  "photos_verified": 236,
+  "estimate": 0.00423728813559322,
+  "true_false": 0,
+  "true_proportion": 0.0,
+  "largest_decoy_count": 0
+ },
  "H3_airlock": {
   "photos": 79,
   "mirrored": {
@@ -213,6 +223,28 @@
   "thr": 80,
   "difference": -0.0379746835443038,
   "upper95": -0.02875,
+  "holds": true
+ },
+ "H3_visloc": {
+  "photos": 44,
+  "mirrored": {
+   "pairs": 440,
+   "g1_8": 0.00909090909090909,
+   "largest": 110
+  },
+  "wrong": {
+   "pairs": 352,
+   "g1_8": 0.0,
+   "largest": 0
+  },
+  "right": {
+   "pairs": 40,
+   "g1_8": 0.775,
+   "reach_thr": 0.375
+  },
+  "thr": 220,
+  "difference": -0.00909090909090909,
+  "upper95": -0.0022727272727272726,
   "holds": true
  },
  "visloc_03_same": {

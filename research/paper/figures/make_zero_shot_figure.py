@@ -24,13 +24,13 @@ P = [p for p in P if p[1]]; fig, axes = plt.subplots(1, len(P), figsize=(max(1.7
 for ax, (title, d, thr) in zip(axes[0], P):
     r = [x for x in d["per_photo"] if x.get("answerable", True)]; n = len(r); right = [x["count"] for x in r if x["error"] is not None and x["error"] < 100]; wrong = [x["count"] for x in r if x["error"] is None or x["error"] >= 100]
     for v, col, name, z in ((right, BLUE, "right place", 3), (wrong, ORANGE, "wrong place", 4), ([x["mirror"] for x in r], AQUA, "mirror image", 5)):
-        v = np.array(v); t = np.arange(8, 401); y = np.array([(v >= s).sum() for s in t], float); m = int((y > 0).sum())      # y falls with t: the line ends at the largest count
+        v = np.array(v); t = np.arange(8, 601); y = np.array([(v >= s).sum() for s in t], float); m = int((y > 0).sum())      # y falls with t: the line ends at the largest count
         ax.step(t[:m], y[:m], where="post", color=col, lw=1.8, label=name, zorder=z)
         if m:
             ax.plot(t[m - 1], y[m - 1], "o", ms=3.2, color=col, zorder=z)
     if thr and thr > 8:                                                                                                     # 8 is the smallest count a registration can report: the left edge
         ax.axvline(thr, color=INK, lw=0.9, ls=(0, (4, 2)), zorder=2); ax.annotate(f"accept at {thr}", (thr, 1.0), xytext=(3, 2), textcoords="offset points", fontsize=7, color=INK, rotation=90, va="bottom")
-    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(7.6, 440); ax.set_ylim(0.8, 300); ax.set_xticks([10, 30, 100, 300], ["10", "30", "100", "300"]); ax.set_yticks([1, 10, 100], ["1", "10", "100"]); ax.minorticks_off()
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(7.6, 600); ax.set_ylim(0.8, 300); ax.set_xticks([10, 30, 100, 300], ["10", "30", "100", "300"]); ax.set_yticks([1, 10, 100], ["1", "10", "100"]); ax.minorticks_off()
     ax.set_title(f"{title} ({n})", fontsize=8, color=INK, loc="left"); ax.set_xlabel("inliers $t$")
 axes[0][0].set_ylabel("photos with at least $t$ inliers"); h, l = axes[0][0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.02), handlelength=1.6)
 fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=1.2); out = os.environ.get("ZS_OUT", "figures/zero_shot_counts.pdf"); fig.savefig(out); print(out)

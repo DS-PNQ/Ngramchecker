@@ -47,6 +47,7 @@
 \IfFileExists{data/v2_c26.tex}{\input{data/v2_c26.tex}}{}
 \IfFileExists{data/v2_c27.tex}{\input{data/v2_c27.tex}}{}
 \IfFileExists{data/v2_c28.tex}{\input{data/v2_c28.tex}}{}
+\IfFileExists{data/v2_c29.tex}{\input{data/v2_c29.tex}}{}
 \input{data/v2_him.tex}
 \input{data/v2_blocks.tex}
 \input{data/v2_geo.tex}
@@ -84,7 +85,7 @@ This paper makes seven contributions. All are tested on real flights except \cc{
 \item \textbf{What the map's history can and cannot do (\cc{C10}), and three negative results.} Change between two archive epochs predicts where retrieval fails, but down-weighting changed places in the likelihood does nothing. Averaging the epochs' descriptors does help. Random-field-theory corrections, astronomy-style local background subtraction, and stacking frames along the VIO track all hurt (Section~\ref{sec:neg}).
 \end{enumerate}
 The probabilistic and geometric statements these methods rely on (the look-elsewhere correction, the conformal guarantee, the error budget of the thresholds, the heading grid, the argument behind \cc{C18}'s null, where a mirrored photo can match the map at all, the count behind \cc{C25}'s competition, and the symmetry that \cc{C27}'s vote keeps) are proved in Lean~4 with Mathlib. Appendix~\ref{app:lean} lists each statement with what it assumes and does not prove.
-The experiments were run in rounds, which we label \cc{C8}--\cc{C28} in the order they were planned. Table~\ref{tab:rounds} gives each round's descriptive name, the scale at which it was tested and whether the final system uses it; the rest of the paper uses the labels as short names.
+The experiments were run in rounds, which we label \cc{C8}--\cc{C29} in the order they were planned. Table~\ref{tab:rounds} gives each round's descriptive name, the scale at which it was tested and whether the final system uses it; the rest of the paper uses the labels as short names.
 
 \begin{table}[t]
 \centering
@@ -116,6 +117,7 @@ label & name & tested on & in the final system \\
 \cc{C26} & \cc{C25} unchanged on the unused flights & pre-registered; UAV-VisLoc flights 02, 05, 06, 08--11 & pre-registered, running \\
 \cc{C27} & second pass at the scale the flight agrees on & pre-registered; the photos of \cc{C25} and \cc{C26} & pre-registered, running \\
 \cc{C28} & \cc{C25} and \cc{C27} unchanged, against trained methods & pre-registered; XIAN-VisLoc's unseen-city test & pre-registered, running \\
+\cc{C29} & baseline: the same network pooled into one vector per image & pre-registered; the photos of \cc{C25}, \cc{C26} and \cc{C28} & pre-registered, running \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -408,6 +410,8 @@ and the photos that win with $x_i \ge t$ are accepted. This is target-decoy comp
 Taking a setting from the same data that is then tested can spoil the control of false accepts. Here it does not, because the vote never knows which copy is the photo. Exchanging a photo with its mirror image leaves the width and the list of photos to process again unchanged and exchanges the photo's two final counts, nothing else (\lean{secondPass_exchange}, \lean{secondPass_flip}). So if the two copies of a wrongly placed photo were exchangeable before the vote, they still are after it (\lean{secondPass_law}). Interactive multiple testing protects itself in the same way: whoever chooses the settings sees the data only through a mask that hides which values are candidates for acceptance~\citep{lei2021star}. The knockoff filter can be steered by side information on the same terms~\citep{ren2023knockoffs}; ours is which photos share a flight. The hypotheses, committed before any test photo of \cc{C25} or \cc{C26} was scored, are that the second pass raises the success rate within 100\,m on AerialVL (H1) and on the seven UAV-VisLoc flights (H2), each with the 95\% block-bootstrap interval of the paired difference above zero, and that on each of the two sets at least 100 photos are accepted and at most 1\% of them are wrong (H3).
 
 \paragraph{Against training (\cc{C28}, pre-registered).} How far is a search without training from training? On the datasets above the published results cannot say, because they use other inputs or other photos. XIAN-VisLoc~\citep{bi2026coarse} has a fixed split for the question: 6,913 photos of 15 flights over Xi'an for training, and two flights over Weinan, a city not seen in training, as the cross-area test. \citet{chen2026structgeo} report five trained methods on that test, all measured in one way. \cc{C28} runs the two passes of \cc{C25} and \cc{C27} without any change on 100 evenly spaced photos of each of the two flights, over one map of 28.8\,km$^2$. The dataset logs no heading, and we use none of what it does log. The hypotheses, committed before any test photo was looked at, are that the 95\% interval of the success rate within 100\,m lies above 50\% (H1); that the mean distance between the answer and the logged position, over all photos, is below the 632\,m of UCVL, the method of the dataset's authors, with the whole 95\% interval (H2); and that at least 100 photos are accepted and at most 1\% of them are wrong (H3). Blocks have ten photos here, about 500\,m of flight.
+
+\paragraph{Is the token field needed? (\cc{C29}, pre-registered)} \cc{C25}--\cc{C28} count successes, but they have no baseline on the same photos, so a success could mean that the photos are easy. \cc{C29} adds one. The same frozen network is pooled into one vector per image, the class token and the mean of the patch tokens, and whitened on the tiles of the map: the retrieval descriptor of the rest of this paper without its adapter. The mean of the patch tokens is there on purpose. In a controlled audit of frozen DINOv2 features on another matching task, means of patch tokens added to a global vector recover 6.3 of the 8.6 points that comparing single patches gains~\citep{fang2026before}, so a baseline without them would be too weak. The baseline searches the same 12 headings over tiles as large as the photo's footprint allows, at most 280\,m, one every 80\,m, and keeps five candidates at least 400\,m apart. It is told the footprint width that the photos of the flight agree on in \cc{C27}, a width that the token search has found. The token search enters at the same width, with the candidates of the second pass. The hypotheses, one per dataset, are that the token search puts the right place first more often, with the whole 95\% interval of the paired difference above zero (H1 AerialVL, H2 the seven UAV-VisLoc flights, H3 XIAN-VisLoc). The baseline's centring was chosen on development photos, where it did better than that of \cc{C24}'s baseline; the other variants are reported as well.
 
 \section{Experimental setup}
 \label{sec:setup}
@@ -1209,7 +1213,7 @@ agreement & -- & -- & inlier-weighted group within a factor 1.1, at least 2 phot
 acceptance & $\theta=\vZAirThr$ (AirLock+) and \vZVisThr\ (UAV-VisLoc) from flipped development photos, $\alpha'=0.01/10$ & competition with the mirror image, $q=1\%$, at least 8 inliers & same, on the final counts \\
 \bottomrule
 \end{tabular}
-\caption{Hyperparameters of the zero-shot rounds. All were fixed before the evaluations and are the same on every dataset; only \cc{C24}'s threshold is set per dataset.}
+\caption{Hyperparameters of the zero-shot rounds. All were fixed before the evaluations and are the same on every dataset; only \cc{C24}'s threshold is set per dataset. The baseline of \cc{C29} uses the same network with one vector per image (class token and mean patch token), whitened with exponent 0.5, over square tiles with the short side of the agreed footprint, rounded to 20\,m and at most 280\,m, one every 80\,m; photos are centred on the mean of their flight, tiles on the mean of the map, and the scores of crops at 250/280, 1 and 320/280 of the tile side are averaged.}
 \label{tab:hyperzero}
 \end{table}
 

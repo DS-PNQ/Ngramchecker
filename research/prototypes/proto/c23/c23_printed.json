@@ -1,0 +1,212 @@
+{
+ "flights": {
+  "01": {
+   "status": "C16 evaluation (committed)",
+   "photos": null,
+   "initial_guess": "paper",
+   "same100": "74.8",
+   "cross100": "60.4",
+   "same25": "54.6",
+   "median_at_success": "18.0",
+   "false_accepts": 0
+  },
+  "02": {
+   "status": "evaluated",
+   "photos": 1071,
+   "initial_guess": "default",
+   "same100": "51.4",
+   "cross100": "38.1",
+   "same25": "43.0",
+   "median_at_success": "13.2",
+   "false_accepts": 0,
+   "n_same": 214,
+   "n_cross": 215,
+   "k_same100": 110,
+   "k_cross100": 82,
+   "k_same25": 92
+  },
+  "03": {
+   "status": "evaluated",
+   "photos": 768,
+   "initial_guess": "built in",
+   "same100": "98.7",
+   "cross100": "100.0",
+   "same25": "98.7",
+   "median_at_success": "5.4",
+   "false_accepts": 0,
+   "n_same": 154,
+   "n_cross": 154,
+   "k_same100": 152,
+   "k_cross100": 154,
+   "k_same25": 152
+  },
+  "04": {
+   "status": "C16 evaluation (committed)",
+   "photos": null,
+   "initial_guess": "paper",
+   "same100": "100.0",
+   "cross100": "89.9",
+   "same25": "88.5",
+   "median_at_success": "10.4",
+   "false_accepts": 0
+  },
+  "05": {
+   "status": "calibration failed",
+   "photos": 473,
+   "initial_guess": "default",
+   "n_same": 95,
+   "n_cross": 95
+  },
+  "06": {
+   "status": "evaluated",
+   "photos": 344,
+   "initial_guess": "C22 self-calibration",
+   "same100": "43.5",
+   "cross100": "78.3",
+   "same25": "15.9",
+   "median_at_success": "32.8",
+   "false_accepts": 12,
+   "n_same": 69,
+   "n_cross": 69,
+   "k_same100": 30,
+   "k_cross100": 54,
+   "k_same25": 11
+  },
+  "07": {
+   "status": "calibration failed",
+   "photos": 30,
+   "initial_guess": null,
+   "n_same": 6,
+   "n_cross": 6
+  },
+  "08": {
+   "status": "calibration failed",
+   "photos": 1033,
+   "initial_guess": "default",
+   "n_same": 207,
+   "n_cross": 207
+  },
+  "09": {
+   "status": "evaluated",
+   "photos": 766,
+   "initial_guess": "C22 self-calibration",
+   "same100": "91.5",
+   "cross100": "81.2",
+   "same25": "85.6",
+   "median_at_success": "9.0",
+   "false_accepts": 0,
+   "n_same": 153,
+   "n_cross": 154,
+   "k_same100": 140,
+   "k_cross100": 125,
+   "k_same25": 131
+  },
+  "10": {
+   "status": "calibration failed",
+   "photos": 144,
+   "initial_guess": "default",
+   "n_same": 29,
+   "n_cross": 29
+  },
+  "11": {
+   "status": "evaluated",
+   "photos": 590,
+   "initial_guess": "C22 self-calibration",
+   "same100": "72.9",
+   "cross100": "54.2",
+   "same25": "11.0",
+   "median_at_success": "51.0",
+   "false_accepts": 55,
+   "n_same": 118,
+   "n_cross": 118,
+   "k_same100": 86,
+   "k_cross100": 64,
+   "k_same25": 13
+  }
+ },
+ "development_positives": {
+  "02": 146,
+  "06": 99,
+  "09": 154,
+  "11": 160,
+  "03": 156
+ },
+ "H1": {
+  "false_accepts": 67,
+  "accepted": 719,
+  "rate": 0.09318497913769123,
+  "upper95": 0.11297854305423555,
+  "holds": false
+ },
+ "H2": {
+  "within100": 366,
+  "n": 891,
+  "share": 0.4107744107744108,
+  "holds": false
+ },
+ "cross": {
+  "within100": 325,
+  "n": 893
+ },
+ "evaluated": {
+  "same": [
+   366,
+   554
+  ],
+  "cross": [
+   325,
+   556
+  ]
+ },
+ "flight06_stretch": {
+  "rows": [
+   102,
+   107,
+   112,
+   117,
+   122,
+   127,
+   132,
+   137,
+   142,
+   147,
+   152,
+   157,
+   162,
+   167,
+   172,
+   177,
+   182
+  ],
+  "same_area": 17,
+  "cross_area": 0,
+  "h1_rate": [
+   0.07779349363507779,
+   0.09544159544159544
+  ],
+  "h1_upper95": [
+   0.09641847580405813,
+   0.11568373618521087
+  ],
+  "h2_share": [
+   0.39931350114416475,
+   0.41876430205949655
+  ],
+  "h2_all_right": 0.4298540965207632
+ },
+ "flight11": {
+  "beyond100": {
+   "same": 32,
+   "cross": 54
+  },
+  "false_accepts": 55
+ },
+ "without_flight11": {
+  "false_accepts": 12,
+  "accepted": [
+   483,
+   664
+  ]
+ },
+ "h2_at_most": 0.4657687991021324
+}

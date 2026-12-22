@@ -59,7 +59,7 @@ Kết quả trong bài báo, để đối chiếu. Một bản chạy lại trun
 | C20 | nhiễu pitch/roll 2° | **không đứng**: <100 m giữ được, nhưng Median@S tăng từ 10–18 m lên 25–28 m |
 | C21 | VO thật thay VIO mô phỏng | đứng trên 04 và 03, **không đứng** trên 01 (−12 điểm) |
 | C22 | tự hiệu chuẩn trong lúc bay | khớp trên 03 và 04, **không đứng** trên 01, 06 và 10 |
-| C23 | C16 trên cả 11 chuyến | **chưa có kết quả**: phần chuẩn bị đã chạy một lần (22/12), phần đánh giá chưa; đăng ký trước ở `research/prereg_c23.md` |
+| C23 | C16 trên cả 11 chuyến | H1 và H2 đều **không đứng**: 4 trong 8 chuyến mới không hiệu chuẩn được; trên 4 chuyến còn lại 67 trong 719 ảnh được nhận lệch từ 100 m trở lên (9,3%, mức cho phép 2%); 41,1% ảnh cùng khu vực trong 100 m (cần 50%). Nhật ký ở `research/prereg_c23.md`, notebook đã chạy ở `notebooks/runs/` |
 
 ## What runs where
 
@@ -1018,6 +1018,9 @@ gắn: notebook vẫn chạy đúng, nhưng làm lại phần chuẩn bị từ 
 Các chuyến đã chuẩn bị xong hoặc hiệu chuẩn thất bại được giữ nguyên. Chuyến 07 không có góc của máy ảnh trong file CSV nên được ghi là
 hiệu chuẩn thất bại (bổ sung 1 của `research/prereg_c23.md`), rồi phần đánh giá chạy. Kết quả nằm ở bảng 11 chuyến và hai dòng H1, H2
 của phần L. Khi xong, hãy gửi lại notebook đã chạy, và nếu được thì cả `full_outputs.zip` (kết quả từng ảnh).
+
+**Đã chạy xong ngày 22/12/2026** (hai lượt; H1 và H2 đều không đứng, xem nhật ký trong `research/prereg_c23.md`). Theo đăng ký trước, phần đánh giá chỉ
+chạy một lần; chạy lại notebook này là để kiểm tra, không phải để lấy kết quả mới.
 """
 one = json.loads(json.dumps(nb)); one["cells"][0]["source"] = C23.strip("\n"); a = 'os.environ.get("FULL_STAGES", "all")'
 assert one["cells"][1]["source"].count(a) == 1; one["cells"][1]["source"] = one["cells"][1]["source"].replace(a, 'os.environ.get("FULL_STAGES", "part34")')

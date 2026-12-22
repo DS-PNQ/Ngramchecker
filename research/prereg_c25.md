@@ -110,4 +110,22 @@ once, when all ten sequences are complete.
 
 ## Amendments and run log
 
-(none yet)
+**2026-12-22, runs.** The ten sequences ran from 05:29 to 07:47 UTC, two at a time, each once. The inlier counts in the logs
+were visible while they ran. Nothing was changed.
+
+**2026-12-22, 07:51 UTC, scored once**, after `prereg_c27.md` had been committed (a329c9b). All 250 photos are answerable.
+
+- **H1 fails.** 79.6% of the photos (199 of 250) are placed within 100 m; the 95% interval is 71.2% to 87.2%, and its lower end
+  had to be above 80%. The same 199 photos are within 50 m; 61.2% of all photos are within 25 m. Median error 20.1 m.
+- **H2 holds.** 155 photos are accepted and none of them is wrong (95% upper bound on the share: 1.9%). The competition put its
+  threshold at the smallest possible count, 8, because no mirror image won. So "accepted" means here: registered twice at all.
+- The result is the same at 2%, 5% and 10%. A fixed threshold of 40 accepts 118 photos, 80 accepts 54, 220 accepts one, none
+  of them wrong.
+- By sequence, success ranges from 56% (11 March, 11:48) to 100% (18 March, 16:43).
+
+**After the fact** (`c25_after.py`, written before scoring): of the 51 misses, 32 do not have the right place among the five
+candidates and 19 have it but do not register there. Another 44 photos are right without being accepted: the search was right
+and the registration failed. No registration at a wrong place passed both stages, neither the 521 of photos nor the 1,105 of
+mirror images. All 8 mirrored counts, the largest of them 39, come from the photo's own place, where the ground happens to be
+nearly symmetric. The search is less strict about the flip than the registration: the own place of the flipped photo is its
+first candidate for 35% of the photos (79% unflipped) and among the five for 58% (87%).

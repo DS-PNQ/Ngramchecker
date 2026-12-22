@@ -1,0 +1,336 @@
+{
+ "sequences": 10,
+ "complete": true,
+ "q": 0.01,
+ "threshold": 8,
+ "decoy_wins": 0,
+ "all": {
+  "n": 250,
+  "answerable": 250,
+  "r100": 0.796,
+  "r50": 0.796,
+  "r25": 0.612,
+  "median": 20.05502048591922,
+  "median_at_success": 18.187775787655326,
+  "place160": {
+   "1": 0.792,
+   "3": 0.832,
+   "5": 0.868
+  },
+  "verified": 155,
+  "coverage": 0.62,
+  "false": 0,
+  "false_share": 0.0,
+  "median_verified": 17.7888974773985,
+  "largest_mirror": 39,
+  "width_median_verified": 256.34206414833477,
+  "seconds": [
+   28.65444242954254,
+   32.21643042564392
+  ]
+ },
+ "r100_ci95": [
+  0.712,
+  0.872
+ ],
+ "false_share_upper95": 0.019141730108768275,
+ "per_sequence": {
+  "2023-03-11-11-48-35": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.56,
+   "r50": 0.56,
+   "r25": 0.2,
+   "median": 43.57617914795366,
+   "median_at_success": 31.15027624109034,
+   "place160": {
+    "1": 0.56,
+    "3": 0.64,
+    "5": 0.64
+   },
+   "verified": 13,
+   "coverage": 0.52,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 29.586464005658726,
+   "largest_mirror": 23,
+   "width_median_verified": 260.8977768269449,
+   "seconds": [
+    32.088618755340576,
+    29.874955415725708
+   ]
+  },
+  "2023-03-16-18-04-01": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.8,
+   "r50": 0.8,
+   "r25": 0.36,
+   "median": 27.700389733489725,
+   "median_at_success": 26.25812097864999,
+   "place160": {
+    "1": 0.84,
+    "3": 0.92,
+    "5": 0.96
+   },
+   "verified": 12,
+   "coverage": 0.48,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 26.25812097864999,
+   "largest_mirror": 14,
+   "width_median_verified": 242.0395445547283,
+   "seconds": [
+    30.099371910095215,
+    31.620037078857422
+   ]
+  },
+  "2023-03-18-12-18-25": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.8,
+   "r50": 0.8,
+   "r25": 0.8,
+   "median": 18.514153483023996,
+   "median_at_success": 17.514127349718954,
+   "place160": {
+    "1": 0.76,
+    "3": 0.92,
+    "5": 0.92
+   },
+   "verified": 14,
+   "coverage": 0.56,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 17.514127349718954,
+   "largest_mirror": 9,
+   "width_median_verified": 191.63986643282107,
+   "seconds": [
+    43.74356651306152,
+    44.59874439239502
+   ]
+  },
+  "2023-03-18-12-47-05": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.84,
+   "r50": 0.84,
+   "r25": 0.56,
+   "median": 23.74491522176767,
+   "median_at_success": 17.634135187274758,
+   "place160": {
+    "1": 0.88,
+    "3": 0.88,
+    "5": 0.96
+   },
+   "verified": 20,
+   "coverage": 0.8,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 18.70504676144698,
+   "largest_mirror": 18,
+   "width_median_verified": 324.16405160868237,
+   "seconds": [
+    27.766155004501343,
+    40.947641372680664
+   ]
+  },
+  "2023-03-18-14-38-32": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.88,
+   "r50": 0.88,
+   "r25": 0.56,
+   "median": 21.733397299271736,
+   "median_at_success": 14.819221678427624,
+   "place160": {
+    "1": 0.84,
+    "3": 0.84,
+    "5": 0.92
+   },
+   "verified": 18,
+   "coverage": 0.72,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 13.107248351137997,
+   "largest_mirror": 8,
+   "width_median_verified": 257.2010036530565,
+   "seconds": [
+    29.938496589660645,
+    37.17404294013977
+   ]
+  },
+  "2023-03-18-15-01-14": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.6,
+   "r50": 0.6,
+   "r25": 0.56,
+   "median": 22.24643063369752,
+   "median_at_success": 12.483230039902972,
+   "place160": {
+    "1": 0.56,
+    "3": 0.6,
+    "5": 0.72
+   },
+   "verified": 12,
+   "coverage": 0.48,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 11.060003160063577,
+   "largest_mirror": 0,
+   "width_median_verified": 183.92355845268847,
+   "seconds": [
+    31.20634174346924,
+    32.42735052108765
+   ]
+  },
+  "2023-03-18-15-40-18": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.76,
+   "r50": 0.76,
+   "r25": 0.72,
+   "median": 17.12814951420911,
+   "median_at_success": 14.060554550089922,
+   "place160": {
+    "1": 0.76,
+    "3": 0.76,
+    "5": 0.76
+   },
+   "verified": 15,
+   "coverage": 0.6,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 11.357800172626195,
+   "largest_mirror": 0,
+   "width_median_verified": 253.8053369891495,
+   "seconds": [
+    21.978309392929077,
+    30.247937440872192
+   ]
+  },
+  "2023-03-18-16-30-27": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.8,
+   "r50": 0.8,
+   "r25": 0.68,
+   "median": 18.427503186041747,
+   "median_at_success": 16.282851111001428,
+   "place160": {
+    "1": 0.8,
+    "3": 0.8,
+    "5": 0.84
+   },
+   "verified": 14,
+   "coverage": 0.56,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 14.633110152920954,
+   "largest_mirror": 39,
+   "width_median_verified": 257.46464221931376,
+   "seconds": [
+    21.852529048919678,
+    30.516902446746826
+   ]
+  },
+  "2023-03-18-16-43-16": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 1.0,
+   "r50": 1.0,
+   "r25": 0.88,
+   "median": 18.477402230610576,
+   "median_at_success": 18.477402230610576,
+   "place160": {
+    "1": 1.0,
+    "3": 1.0,
+    "5": 1.0
+   },
+   "verified": 18,
+   "coverage": 0.72,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 18.36867784817416,
+   "largest_mirror": 0,
+   "width_median_verified": 263.89520587865263,
+   "seconds": [
+    22.924520254135132,
+    31.684574127197266
+   ]
+  },
+  "2023-03-18-16-55-37": {
+   "n": 25,
+   "answerable": 25,
+   "r100": 0.92,
+   "r50": 0.92,
+   "r25": 0.8,
+   "median": 19.795446977713624,
+   "median_at_success": 19.46168136041238,
+   "place160": {
+    "1": 0.92,
+    "3": 0.96,
+    "5": 0.96
+   },
+   "verified": 19,
+   "coverage": 0.76,
+   "false": 0,
+   "false_share": 0.0,
+   "median_verified": 19.12551707643427,
+   "largest_mirror": 15,
+   "width_median_verified": 260.29818881930265,
+   "seconds": [
+    22.474696159362793,
+    31.301832914352417
+   ]
+  }
+ },
+ "fixed_threshold": {
+  "C15's floor": {
+   "threshold": 40,
+   "verified": 118,
+   "false": 0
+  },
+  "C24, airlock": {
+   "threshold": 80,
+   "verified": 54,
+   "false": 0
+  },
+  "C24, visloc": {
+   "threshold": 220,
+   "verified": 1,
+   "false": 0
+  }
+ },
+ "other_q": {
+  "0.02": {
+   "threshold": 8,
+   "verified": 155,
+   "false": 0
+  },
+  "0.05": {
+   "threshold": 8,
+   "verified": 155,
+   "false": 0
+  },
+  "0.1": {
+   "threshold": 8,
+   "verified": 155,
+   "false": 0
+  }
+ },
+ "H1": {
+  "ci95": [
+   0.712,
+   0.872
+  ],
+  "holds": false
+ },
+ "H2": {
+  "verified": 155,
+  "false": 0,
+  "share": 0.0,
+  "holds": true
+ }
+}

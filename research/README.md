@@ -54,6 +54,17 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   and connections C6 and C7.
   Section 11 tests connections C8–C10. Section 12 tests C11–C15 and compares
   the resulting system with the state of the art on UAV-VisLoc flight 03.
+  Sections 13–19 cover the pre-registered rounds C16–C22.
+- [`lacuna_zero_shot_datasets.md`](lacuna_zero_shot_datasets.md) (Vietnamese):
+  the zero-shot rounds C24–C27 on AirLock+, AerialVL and UAV-VisLoc. Lists the
+  papers behind them, the errors found in the paper and the code, the datasets
+  that can be downloaded, and the results.
+- [`lacuna_next_directions.md`](lacuna_next_directions.md) (Vietnamese): an
+  earlier search for next steps, with a note on what has been done since.
+- `prereg_c16.md` to `prereg_c27.md`: the pre-registrations. Each was committed
+  before its first run and ends with a run log. C23 has not been run yet.
+- [`prototypes/README.md`](prototypes/README.md): every script behind the CPU
+  results, in the order of the runs.
 - [`paper/main.pdf`](paper/main.pdf): the paper written from these experiments
   (LaTeX sources in `paper/`). Rebuild it with
   `pdflatex main && bibtex main && pdflatex main && pdflatex main` in `paper/`.
@@ -123,3 +134,13 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
 
   Registration uses SuperPoint + LightGlue from `transformers`. The SuperPoint
   weights are licensed for non-commercial use only.
+- Four notebooks re-run the CPU scripts of the paper on Kaggle and compare every
+  headline number with the committed results. They need the same Kaggle settings.
+  - [`notebooks/uav_c15_verify_kaggle.ipynb`](notebooks/uav_c15_verify_kaggle.ipynb):
+    C15, with a leakage test.
+  - [`notebooks/uav_c17_verify_kaggle.ipynb`](notebooks/uav_c17_verify_kaggle.ipynb):
+    C16 and C17, with a leakage test.
+  - [`notebooks/uav_full_c15_c22_kaggle.ipynb`](notebooks/uav_full_c15_c22_kaggle.ipynb):
+    C15 to C22 (3.4 hours), and C23 on all eleven flights.
+  - [`notebooks/uav_zero_shot_c24_c27_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c27_kaggle.ipynb):
+    the zero-shot rounds C24 to C27.

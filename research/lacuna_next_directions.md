@@ -5,6 +5,8 @@ Yêu cầu: dùng Lacuna cho ba hướng.
 2. Khắc phục điểm yếu của tìm kiếm hướng (C17).
 3. Kiểm thử trên dữ liệu VIO thật và địa hình 3D.
 
+> **Cập nhật 2026-12-22.** Từ khi viết ghi chú này: GeoAnchor đã được trích dẫn và so sánh trong paper; hướng thô (C19), sai số pitch/roll (C20), odometry thật từ ảnh (C21) và tự hiệu chuẩn camera (C22) đã chạy; flight 06 và 10 được thử lại ở C26 mà không cần hiệu chuẩn. Xem `lacuna_zero_shot_datasets.md` cho các kết nối và dataset mới.
+
 Ghi chú này chỉ là tra cứu và đề xuất, chưa có thí nghiệm nào chạy. Mọi con số của bài khác lấy từ bản tóm tắt hoặc toàn văn trên Lacuna. Con số của ta lấy từ `paper/data/*.tex`.
 
 ---

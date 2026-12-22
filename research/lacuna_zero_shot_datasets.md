@@ -60,9 +60,10 @@ Hai vòng thí nghiệm mới đã đăng ký trước và **đang chạy**; ch�
 | "Trên các ảnh cả hai hệ đều định vị được" và một chỗ 57% / 58% không giải thích | Sửa lại đúng tập ảnh được so sánh |
 | Paper thiếu hai chi tiết của phương pháp C25; repo thiếu script tải AerialVL | Đã thêm |
 | `p=<0.001` ở năm chỗ, dấu gạch nối thay cho dấu trừ, sáu tài liệu tham khảo thiếu số arXiv, hai lỗi dấu câu | Đã sửa |
+| Ba tài liệu tham khảo ghi theo tên và nơi đăng cũ: Lajoie & Beltrame, DenseUAV (Dai và cs.), Huang và cs. | Ghi lại theo bản đã xuất bản, sau khi so tên của mọi mục với bản gốc |
 | Lỗi vận hành của mình: chạy thêm tiến trình thử nghiệm làm máy hết bộ nhớ, hai lần chạy đối chứng của C24 bị dừng khi chưa ghi gì | Chạy lại từ đầu; ghi trong nhật ký của `prereg_c24.md` |
 
-Ngoài ra đã đối chiếu các câu trích dẫn với bản gốc của 35 bài arXiv trong danh mục tham khảo (tải PDF từ kho công khai của arXiv trên Google Cloud). Hai bài mới quá chưa có ở đó (TokenGeo và Xiao và cs. 2026), và một câu về Huang và cs. 2025 chưa xác nhận được trong toàn văn.
+Ngoài ra đã đối chiếu các câu trích dẫn với bản gốc của 35 bài arXiv trong danh mục tham khảo (tải PDF từ kho công khai của arXiv trên Google Cloud). Hai bài mới quá chưa có ở đó (TokenGeo và Xiao và cs. 2026), nên các câu về hai bài này chỉ dựa trên tóm tắt.
 
 ## 4. Dữ liệu tải được từ môi trường này
 
@@ -73,6 +74,7 @@ Ngoài ra đã đối chiếu các câu trích dẫn với bản gốc của 35 
 | **UAV-VisLoc**, 8 chuyến còn lại | Google Drive của tác giả, đọc từng phần | Ảnh, vị trí, độ cao, hướng, bản đồ từng chuyến | **C26**: bảy chuyến, 36 ảnh mỗi chuyến, chỉ dùng ảnh và bản đồ (flight 07 có bản đồ rộng 50 m nên nằm ngoài thiết kế). **C23** (C16 trên mọi chuyến) đã đăng ký trước; notebook đã sẵn, chờ chạy trên Kaggle |
 | AnyVisLoc (mirror của bên thứ ba) | `haiduonghuynhle/AnyVisLoc` | Ảnh nghiêng khoảng 44°, bản đồ mỗi cảnh chỉ khoảng 230 m | Không hợp: không có gì để tìm kiếm trên bản đồ nhỏ như vậy |
 | University-1652, SUES-200, DenseUAV, OffNadir-test | Hugging Face | Truy hồi tile rời, không có bản đồ liên tục | Khác bài toán |
+| [MTA-Dataset](https://lacuna.tiptreesystems.com/work/mta-dataset-multiple-tilt-angle-dataset-for-uavsatellite) (Applied Sciences 2026) | chưa tìm chỗ tải | 1.892 ảnh nghiêng từ 0° đến gần 90°, bản đồ 0,3 m, năm điểm mốc mỗi ảnh | Ứng viên đầu tiên khi đã xử lý được ảnh nghiêng (mục 5) |
 | ALTO, VPAIR, OrthoLoC | không tìm thấy bản tải được từ đây | — | — |
 
 ## 5. Kết nối chưa dùng, đáng thử tiếp
@@ -82,6 +84,8 @@ Ngoài ra đã đối chiếu các câu trích dẫn với bản gốc của 35 
 3. **Ảnh lật làm mẫu hỏng miễn phí** ([Does VGGT Know What It Does Not Know?](https://lacuna.tiptreesystems.com/work/does-vggt-know-what-it-does-not-know)). Bài này huấn luyện một bộ dò lỗi trên các cặp ảnh có nhãn hỏng; ghép ảnh với bản lật của ảnh kia cho ra cặp hỏng mà không cần nhãn.
 4. **Chấm điểm trường token ngay tại các hạt** thay vì trên cả bản đồ ([BEV-Patch-PF](https://lacuna.tiptreesystems.com/work/bev-patch-pf-particle-filtering-with-bev-aerial)). Như vậy bộ lọc chạy được mà không cần yaw. Theo tóm tắt của Lacuna, hệ của họ mất dấu ở bãi trống khi một lần khớp nhầm kéo cả đám hạt đi, đúng lỗi mà bước xác minh của ta nhắm tới.
 5. **Độ cao thay đổi trong chuyến bay** ([SWA-PF và dataset MAFS](https://lacuna.tiptreesystems.com/work/swa-pf-semantic-weighted-adaptive-particle-filter), 100–500 m). Đây là phép thử tự nhiên cho bước tìm kích thước của C25, nếu dữ liệu được phát hành.
-6. **Warp lại nhiều vòng cho ảnh nghiêng** ([OrthoLoC](https://lacuna.tiptreesystems.com/work/ortholoc-uav-6-dof-localization-and-calibration), EarthMatch): bước cần có trước khi thử các dataset nghiêng.
+6. **Ảnh nghiêng.** Warp lại nhiều vòng ([OrthoLoC](https://lacuna.tiptreesystems.com/work/ortholoc-uav-6-dof-localization-and-calibration), EarthMatch) là bước cần có trước khi thử các dataset nghiêng. [PiLoT v2](https://lacuna.tiptreesystems.com/work/pilot-v2-pixel-to-orthogonal-map-alignment) gợi ý cách rẻ hơn: lấy pitch và roll từ cảm biến trọng lực, độ cao từ một điểm đo laser, rồi khớp với ảnh trực giao và bản đồ độ cao. Phần lớn sai số còn lại của C24 chính là pitch không biết.
+7. **Cộng bằng chứng của nhiều ảnh trước khi quyết định** ([PadLoc](https://lacuna.tiptreesystems.com/work/padloc-training-free-floor-plan-localization-by-sparse)). PadLoc cộng cả mặt tương quan dọc theo quỹ đạo trên bản vẽ mặt bằng. Trên AerialVL, 32 trong 51 ảnh trượt của C25 trượt ngay ở bước tìm kiếm, nên đây là hướng đáng thử nhất. [Meridian](https://lacuna.tiptreesystems.com/work/meridian-metric-semantic-primitive-matching-for-cross-view-9tv8) (robot mặt đất, cũng không huấn luyện) gặp đúng chỗ nghẽn này.
+8. **Hướng bay không biết, cho descriptor toàn ảnh** ([SSP-DINO-Net](https://lacuna.tiptreesystems.com/work/ssp-dino-net-spatial-spectral-and-polar-frequency), [OrbitLoRA](https://lacuna.tiptreesystems.com/work/orbitlora-learning-rotation-aware-low-data-adaptation)). Cả hai dạy mô hình chịu được phép xoay thay vì thử từng hướng, nhưng đều cần dữ liệu huấn luyện có nhãn. SSP-DINO-Net tự nêu chỗ hỏng của mình là cảnh lặp lại, và đề nghị thêm bước kiểm chứng hình học, đúng việc mà ngưỡng inlier của ta làm.
 
-Nguồn: các trang Lacuna ở trên. Những ý ghi "theo tóm tắt của Lacuna" chưa được đối chiếu với toàn văn, vì toàn văn không mở theo giấy phép CC.
+Nguồn: các trang Lacuna ở trên. Các bài chỉ nêu trong mục 5 được đọc qua tóm tắt của Lacuna, trừ Lens và PadLoc đã đọc bản gốc.

@@ -100,3 +100,9 @@ that SuperPoint cannot register (0 of 20 passed its null threshold).
 
 Licences: SuperPoint's weights are for non-commercial use. Check the licences of the models before using this code
 for anything else.
+
+To re-run C24 on AirLock+ and C25 on AerialVL yourself, run [`../notebooks/uav_zero_shot_c24_c25_kaggle.ipynb`](../notebooks/uav_zero_shot_c24_c25_kaggle.ipynb)
+on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_zero_shot_nb.py`). It downloads both datasets from Hugging Face, freezes
+C24's threshold from the flipped development photos, runs every test photo once and compares the results with the committed ones. Its
+cells were tested on a CPU with synthetic outputs in place of the runs; its run time on Kaggle is not measured. `proto/scalefield.py`
+has since been made to run on a GPU as well; on a CPU its output is bit-identical to that of the pre-registered version.

@@ -41,9 +41,9 @@ class ScaleField(TF.TokenField):
     @torch.inference_mode()
     def field_covered(self, q, cov):
         """(12, H, W), TokenField.field with the mean over the covered tokens only; in chunks, with buffers that stay in cache"""
-        G, H, W = TF.G, self.H, self.W; out = torch.zeros(len(q), H, W); bv, ba, bb = (torch.empty(CHUNK, H * W) for _ in range(3)); mx = torch.maximum
+        G, H, W, dev = TF.G, self.H, self.W, self.ZT.device; out = torch.zeros(len(q), H, W, device=dev); bv, ba, bb = (torch.empty(CHUNK, H * W, device=dev) for _ in range(3)); mx = torch.maximum
         for h in range(len(q)):
-            t = np.flatnonzero(cov[h]); S = torch.zeros(H + 2 * G, W + 2 * G); Q = q[h][torch.from_numpy(t)]
+            t = np.flatnonzero(cov[h]); S = torch.zeros(H + 2 * G, W + 2 * G, device=dev); Q = q[h][torch.from_numpy(t).to(dev)]
             for k in range(0, len(t), CHUNK):
                 m = min(CHUNK, len(t) - k); torch.matmul(Q[k:k + m], self.ZT, out=bv[:m]); v, a, b = (x[:m].view(m, H, W) for x in (bv, ba, bb))
                 a.copy_(v); mx(a[:, :, 1:], v[:, :, :-1], out=a[:, :, 1:]); mx(a[:, :, :-1], v[:, :, 1:], out=a[:, :, :-1])            # max3

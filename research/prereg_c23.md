@@ -159,7 +159,8 @@ hours. The run log below is filled in from that run's outputs (`full_outputs.zip
   5.26.0, timm 1.0.31), data from the same Kaggle copy of UAV-VisLoc. It resumed from the state that run 1 had saved. No preparation step ran again;
   the new `c23_check.py` recorded flight 07 as a calibration failure (amendment 1). Then the freeze, the ten evaluations and the scoring ran, once
   each. The scripts that freeze, evaluate and score are unchanged since the pre-registration. The executed notebook is
-  `notebooks/runs/uav_c23_run2_evaluation_2xT4.ipynb`; its code cells are those of `notebooks/uav_c23_kaggle.ipynb`.
+  `notebooks/runs/uav_c23_run2_evaluation_2xT4.ipynb`; its code cells are those of `notebooks/uav_c23_kaggle.ipynb`. One account name in a path was replaced by `ACCOUNT`; nothing else differs
+  from the file received.
 - **H1 does not hold.** 67 false accepts among 719 accepted photos, 9.32%; the bar was 2%. The one-sided 95% upper bound is 11.30%; the bar was 5%.
 - **H2 does not hold.** 366 of 891 same-area photos are within 100 m, 41.1%; the bar was 50%. Cross-area, reported beside it: 325 of 893, 36.4%.
 - A photo counts as accepted when the map stage or the photo-to-photo fallback reached its frozen threshold, and as a false accept when it is accepted

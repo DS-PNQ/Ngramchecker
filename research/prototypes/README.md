@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C27)
+# CPU prototypes (C8–C28)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -22,6 +22,7 @@ C24 to C27 read their data through environment variables:
   spaced frames of each of the 11 sequences without the rest of the 57.8 GB; `proto/aerialvl.py` reads them.
 - `VISLOC_ZERO=<dir>`: the seven UAV-VisLoc flights of C26, laid out like the archive (`02/02.csv`, `02/drone/`, `02/*.tif`, …).
   `PYTHONPATH=../nbdev python visloc_zero.py <dir> 02 05 06 08 09 10 11` fetches their maps, tables and 36 photos each by range requests.
+- `XIAN=<dir>`: the two Weinan flights of C28 and their map, as `python proto/xian.py <dir>` leaves them.
 
 Get UAV-VisLoc from its authors and put each flight under `visloc/`. `nbdev/uavloc_utils.py` has `visloc_fetch`,
 which downloads one flight. Python packages: torch, timm (DINOv2), transformers (SuperPoint and LightGlue), opencv-python, numpy,
@@ -75,6 +76,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | C26: scoring, run once when all seven flights are complete; macros (run inside `c26/`) | `python c26_score.py`; `python ../collect_c26.py` | `c26_results.json`; `../../paper/data/v2_c26.tex` |
 | **C27** the photos of a flight agree on one scale and the weak ones are searched again at it (pre-registered, [`../prereg_c27.md`](../prereg_c27.md)) | `SET=aerialvl KEY={sequence} python p_c27.py`, `SET=visloc KEY=05 python p_c27.py`, next to the outputs of C25 and C26 | `c27_{set}_{key}.json` |
 | C27: scoring, once per set; macros (run inside `c27/`) | `python c27_score.py aerialvl`, `python c27_score.py visloc`; `python ../collect_c27.py` | `c27_{set}_results.json`; `../../paper/data/v2_c27.tex` |
+| **C28** C26's and C27's scripts unchanged on the unseen-city test of XIAN-VisLoc, where trained methods have been measured (pre-registered, [`../prereg_c28.md`](../prereg_c28.md)) | `python xian.py DIR`; in a directory of its own `FL=01 PART=0/4 python c28.py p_c26.py`, `SET=visloc KEY=01 python c28.py p_c27.py` | `c26_{flight}_part{i}of4.json`, `c27_visloc_{flight}.json` in [`proto/c28/`](proto/c28/) |
+| C28: scoring, once | `python c28.py c27_score.py visloc`; `python c28_score.py` | `c27_visloc_results.json`, `c28_results.json` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`

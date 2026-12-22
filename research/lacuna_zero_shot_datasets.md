@@ -18,7 +18,11 @@ Bảy vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm 
 | C27 | cũng các ảnh đó, lượt hai | ảnh nào cùng chuyến | 72,8% (nhãn đã sửa: 76,4%) | 7 trong 152 (nhãn đã sửa: 0) | H2 đúng, H3 **sai** vì nhãn lệch của flight 06 |
 | [C30](prereg_c30.md) | cũng các ảnh đó, nhận thêm ảnh không khớp được nhờ khoảng cách hạng nhất–hạng nhì | như C27 | ảnh đúng và được nhận: 58,9% → 63,0% | 8 trong 163 (nhãn đã sửa: 1) | H1 **sai**, cùng lý do |
 | C29 | cũng các ảnh đó, đối chứng gộp ảnh thành một vector | tỉ lệ mà C27 tìm được | đúng chỗ ở hạng nhất: 30,1%, so với 66,7% của trường token | – | H2 đúng |
-| [C28](prereg_c28.md), C29, C30 | XIAN-VisLoc, thành phố chưa thấy | không gì | đang chạy | | |
+| [C28](prereg_c28.md) | XIAN-VisLoc, hai chuyến ở Vị Nam (thành phố chưa thấy), 200 trong 943 ảnh, bản đồ 28,8 km² | ảnh nào cùng chuyến | 100%, lệch trung bình 13 m (lượt đầu một mình: 95,0%) | 0 trong 193 | H1, H2, H3 đều đúng |
+| C29 | cũng các ảnh đó, đối chứng gộp ảnh thành một vector | tỉ lệ mà C27 tìm được | đúng chỗ ở hạng nhất: 31,5%, so với 95,5% của trường token | – | H3 đúng |
+| C30 | cũng các ảnh đó, nhận thêm nhờ khoảng cách hạng nhất–hạng nhì | như C27 | ảnh đúng và được nhận: 96,5% → 100% | 0 trong 200 | H2 **sai**: tăng 3,5 điểm nhưng khoảng tin cậy chạm 0 (0,0 đến 8,0) |
+
+Trên XIAN-VisLoc, năm phương pháp đã huấn luyện ở Tây An báo lệch trung bình từ 285 m (StructGeo) đến 1808 m (DenseUAV) khi sang Vị Nam. Số của họ tính trên cả 943 ảnh và đo tới tâm ô bản đồ; số của C28 tính trên 200 ảnh lấy đều và đo tới vị trí tìm được, nên hai bên không đo hoàn toàn giống nhau.
 <!-- /RESULTS -->
 
 ## 2. Kết nối đã dùng

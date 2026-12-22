@@ -10,7 +10,7 @@ YEAR = {"mapbox": "Now", "y2022": "TwentyTwo", "y2015": "Fifteen", "y2008": "Eig
 
 def ci(n, v):
     for k, x in zip(("Sh", "Lo", "Hi"), v if v else (None,) * 3):
-        m(n + k, "--" if x is None else pc(x))
+        m(n + k, "--" if x is None or x != x else pc(x))      # no photo accepted: no share
 
 
 def rule(n, o):

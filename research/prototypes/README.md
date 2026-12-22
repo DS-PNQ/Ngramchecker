@@ -14,7 +14,7 @@ so they are not packaged. Each one is short, and each reads and writes files rel
   visloc_full/01/, visloc_full/04/   flights 01 and 04, same layout (paths in proto/fine.py ROOTS)
 ```
 
-C24 to C27 read their data through environment variables:
+C24 to C28 read their data through environment variables:
 
 - `AIRLOCK=<dir>`: AirLock+ (`zhiyundeng/AirLock-WACV2026` on Hugging Face, CC BY 4.0), with the release's own folders
   `uav-video/`, `telemetry/` and `reference-map/`. `proto/airlock.py` reads it.
@@ -77,7 +77,7 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | **C27** the photos of a flight agree on one scale and the weak ones are searched again at it (pre-registered, [`../prereg_c27.md`](../prereg_c27.md)) | `SET=aerialvl KEY={sequence} python p_c27.py`, `SET=visloc KEY=05 python p_c27.py`, next to the outputs of C25 and C26 | `c27_{set}_{key}.json` |
 | C27: scoring, once per set; macros (run inside `c27/`) | `python c27_score.py aerialvl`, `python c27_score.py visloc`; `python ../collect_c27.py` | `c27_{set}_results.json`; `../../paper/data/v2_c27.tex` |
 | **C28** C26's and C27's scripts unchanged on the unseen-city test of XIAN-VisLoc, where trained methods have been measured (pre-registered, [`../prereg_c28.md`](../prereg_c28.md)) | `python xian.py DIR`; in a directory of its own `FL=01 PART=0/4 python c28.py p_c26.py`, `SET=visloc KEY=01 python c28.py p_c27.py` | `c26_{flight}_part{i}of4.json`, `c27_visloc_{flight}.json` in [`proto/c28/`](proto/c28/) |
-| C28: scoring, once | `python c28.py c27_score.py visloc`; `python c28_score.py` | `c27_visloc_results.json`, `c28_results.json` |
+| C28: scoring, once; macros (run inside `c28/`) | `python c28.py c27_score.py visloc`; `python c28_score.py`; `python ../collect_c28.py` | `c27_visloc_results.json`, `c28_results.json`; `../../paper/data/v2_c28.tex` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`

@@ -9,6 +9,8 @@ Hai vòng thí nghiệm mới đã đăng ký trước và **đang chạy**; ch�
 
 - **C24** ([`prereg_c24.md`](prereg_c24.md)): một ảnh, độ cao và camera; không hướng, không huấn luyện. Dataset thứ hai là AirLock+ (bản đồ 43 km²), cộng với UAV-VisLoc flight 03.
 - **C25** ([`prereg_c25.md`](prereg_c25.md)): chỉ một ảnh và một bản đồ, không hướng, không độ cao, không camera. Dataset thứ ba là AerialVL.
+- **C26** ([`prereg_c26.md`](prereg_c26.md)), **C27** ([`prereg_c27.md`](prereg_c27.md)): bảy chuyến UAV-VisLoc chưa dùng; lượt thứ hai ở tỉ lệ mà cả chuyến thống nhất.
+- **C28** ([`prereg_c28.md`](prereg_c28.md)): C25 và C27 giữ nguyên trên dataset thứ tư, XIAN-VisLoc, nơi đã có kết quả của các phương pháp có huấn luyện.
 <!-- /RESULTS -->
 
 ## 2. Kết nối đã dùng
@@ -41,6 +43,10 @@ Hai vòng thí nghiệm mới đã đăng ký trước và **đang chạy**; ch�
 | Nhận dạng nơi chốn | [To Match or Not to Match](https://lacuna.tiptreesystems.com/work/to-match-or-not-to-match-revisiting-image) | Số inlier báo được truy hồi sai; phần ta thêm là ngưỡng | Related work |
 | Thích nghi không nhãn | [Adapting fine-grained cross-view localization](https://lacuna.tiptreesystems.com/work/adapting-fine-grained-cross-view-localization-to-areas) | Tự chưng cất sang thành phố mới, bỏ mẫu mà teacher và student phụ bất đồng; gần với C9 | Related work |
 | Thích nghi tỉ lệ | [SaLPN theo độ cao](https://lacuna.tiptreesystems.com/work/scale-adaptive-uav-geo-localization-via-height-aware) | Họ đọc độ cao từ log; C25 tìm luôn kích thước ảnh trên mặt đất | C25 |
+| Tỉ lệ đọc từ xe hơi trong ảnh | [Scale-Aware UAV-to-Satellite (Ye và cs.)](https://lacuna.tiptreesystems.com/paper/scale-aware-uav-to-satellite-cross-view-geo-localization-a-semantic-geometric/art_ca346bbe6fd21cf196a5ad4211d1be0d) | Cùng bài toán "không biết tỉ lệ", cùng dataset UAV-VisLoc. Họ đo tỉ lệ từ xe hơi, làm được trên nửa số ảnh, sai 4,4%; C27 để cả chuyến tự thống nhất | Đối chiếu bề rộng của C27 với độ cao so với mặt đất mà họ dựng lại; tỉ lệ thành công theo từng vùng |
+| Đồng thuận của nhiều lần khớp yếu | [Ground-to-Satellite Localization (Daruna và cs.)](https://lacuna.tiptreesystems.com/work/ground-to-satellite-localization-in-unconstrained-image) | Họ đặt cả một bộ ảnh đường phố lên ảnh vệ tinh bằng chỗ mà đa số lần khớp đồng ý; C27 làm vậy với tỉ lệ | Related work |
+| Hệ cần được cho vị trí đầu | [AeroMap3D](https://arxiv.org/pdf/2607.14009), [OrthoSLAM](https://lacuna.tiptreesystems.com/work/orthoslam-aerial-localization-and-mapping-without-a-surface) | Hai hệ mới đều bắt đầu từ một vị trí gần đúng do người dùng hay hệ khác đưa vào; bước tìm kiếm của C24 và C25 tìm đúng thứ đó. OrthoSLAM còn chỉ ra rằng trên đất phẳng khó tách độ nghiêng khỏi vị trí khi độ cao cảnh vật cũng chưa biết | Related work; mục Limitations |
+| Dataset có phép thử "thành phố chưa thấy" | XIAN-VisLoc (Bi và cs., ISPRS J. 2026), kết quả của năm phương pháp có huấn luyện trong [StructGeo](https://lacuna.tiptreesystems.com/work/structgeo-beyond-element-similarity-via-scene-structure) | Lần đầu đo được khoảng cách giữa tìm kiếm không huấn luyện và phương pháp có huấn luyện, trên cùng các chuyến bay | C28 |
 
 ## 3. Lỗi đã tìm và sửa trong đợt này
 
@@ -72,9 +78,12 @@ Ngoài ra đã đối chiếu các câu trích dẫn với bản gốc của 35 
 | **AirLock+** (WACV 2026, CC BY 4.0) | `zhiyundeng/AirLock-WACV2026` trên Hugging Face | 7 chuyến video nadir 1080p, vị trí, độ cao, thông số camera; bản đồ Mapbox 43 km²; không có hướng | **C24**: bốn chuyến bay cao để kiểm tra, 1007 để thử script; hai chuyến thấp nằm ngoài thiết kế |
 | **AerialVL** (RA-L 2024, CC BY 4.0) | `hmf21/AerialVL` trên Hugging Face, 57,8 GB, đọc từng phần | 11 chuỗi ảnh nhìn thẳng xuống, chỉ có vị trí; bản đồ 5,7 × 3,4 km | **C25**: một chuỗi để phát triển, mười chuỗi để kiểm tra |
 | **UAV-VisLoc**, 8 chuyến còn lại | Google Drive của tác giả, đọc từng phần | Ảnh, vị trí, độ cao, hướng, bản đồ từng chuyến | **C26**: bảy chuyến, 36 ảnh mỗi chuyến, chỉ dùng ảnh và bản đồ (flight 07 có bản đồ rộng 50 m nên nằm ngoài thiết kế). **C23** (C16 trên mọi chuyến) đã đăng ký trước; notebook đã sẵn, chờ chạy trên Kaggle |
+| **XIAN-VisLoc** (ISPRS J. 2026, không ghi giấy phép nên chỉ dùng để đo, không phát lại) | `VERYBC/XIAN_Visloc` trên Hugging Face, đọc từng phần | 21 chuyến, 9.871 ảnh, Tây An và Vị Nam; vị trí và độ cao; không có hướng | **C28**: hai chuyến Vị Nam, 100 ảnh mỗi chuyến, bản đồ 28,8 km² |
 | AnyVisLoc (mirror của bên thứ ba) | `haiduonghuynhle/AnyVisLoc` | Ảnh nghiêng khoảng 44°, bản đồ mỗi cảnh chỉ khoảng 230 m | Không hợp: không có gì để tìm kiếm trên bản đồ nhỏ như vậy |
 | University-1652, SUES-200, DenseUAV, OffNadir-test | Hugging Face | Truy hồi tile rời, không có bản đồ liên tục | Khác bài toán |
 | [MTA-Dataset](https://lacuna.tiptreesystems.com/work/mta-dataset-multiple-tilt-angle-dataset-for-uavsatellite) (Applied Sciences 2026) | chưa tìm chỗ tải | 1.892 ảnh nghiêng từ 0° đến gần 90°, bản đồ 0,3 m, năm điểm mốc mỗi ảnh | Ứng viên đầu tiên khi đã xử lý được ảnh nghiêng (mục 5) |
+| UAV-Terra3D (của AeroMap3D) | không có trên Hugging Face | 20 quỹ đạo, tám khu ở Austin, 55 km | — |
+| Bản UAV-VisLoc mở rộng ([Zenodo 19603534](https://zenodo.org/records/19603534)) | không tải được từ đây | 14.998 ảnh, 30 quỹ đạo, 21 trong số đó là chuyến bay thật | Đáng thử tiếp trên Kaggle |
 | ALTO, VPAIR, OrthoLoC | không tìm thấy bản tải được từ đây | — | — |
 
 ## 5. Kết nối chưa dùng, đáng thử tiếp

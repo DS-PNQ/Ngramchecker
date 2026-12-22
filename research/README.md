@@ -56,12 +56,12 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   the resulting system with the state of the art on UAV-VisLoc flight 03.
   Sections 13–19 cover the pre-registered rounds C16–C22.
 - [`lacuna_zero_shot_datasets.md`](lacuna_zero_shot_datasets.md) (Vietnamese):
-  the zero-shot rounds C24–C27 on AirLock+, AerialVL and UAV-VisLoc. Lists the
+  the zero-shot rounds C24–C28 on AirLock+, AerialVL, UAV-VisLoc and XIAN-VisLoc. Lists the
   papers behind them, the errors found in the paper and the code, the datasets
   that can be downloaded, and the results.
 - [`lacuna_next_directions.md`](lacuna_next_directions.md) (Vietnamese): an
   earlier search for next steps, with a note on what has been done since.
-- `prereg_c16.md` to `prereg_c27.md`: the pre-registrations. Each was committed
+- `prereg_c16.md` to `prereg_c28.md`: the pre-registrations. Each was committed
   before its first run and ends with a run log. C23 has not been run yet.
 - [`prototypes/README.md`](prototypes/README.md): every script behind the CPU
   results, in the order of the runs.
@@ -143,4 +143,4 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   - [`notebooks/uav_full_c15_c22_kaggle.ipynb`](notebooks/uav_full_c15_c22_kaggle.ipynb):
     C15 to C22 (3.4 hours), and C23 on all eleven flights.
   - [`notebooks/uav_zero_shot_c24_c27_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c27_kaggle.ipynb):
-    the zero-shot rounds C24 to C27.
+    the zero-shot rounds C24 to C28.

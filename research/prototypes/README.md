@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C25)
+# CPU prototypes (C8–C27)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -14,12 +14,14 @@ so they are not packaged. Each one is short, and each reads and writes files rel
   visloc_full/01/, visloc_full/04/   flights 01 and 04, same layout (paths in proto/fine.py ROOTS)
 ```
 
-C24 and C25 use two more datasets, each found through an environment variable:
+C24 to C27 read their data through environment variables:
 
 - `AIRLOCK=<dir>`: AirLock+ (`zhiyundeng/AirLock-WACV2026` on Hugging Face, CC BY 4.0), with the release's own folders
   `uav-video/`, `telemetry/` and `reference-map/`. `proto/airlock.py` reads it.
 - `AERIALVL=<dir>`: AerialVL (`hmf21/AerialVL` on Hugging Face, CC BY 4.0). `python proto/aerialvl_fetch.py <dir>` downloads the maps and 49 evenly
   spaced frames of each of the 11 sequences without the rest of the 57.8 GB; `proto/aerialvl.py` reads them.
+- `VISLOC_ZERO=<dir>`: the seven UAV-VisLoc flights of C26, laid out like the archive (`02/02.csv`, `02/drone/`, `02/*.tif`, …).
+  `PYTHONPATH=../nbdev python visloc_zero.py <dir> 02 05 06 08 09 10 11` fetches their maps, tables and 36 photos each by range requests.
 
 Get UAV-VisLoc from its authors and put each flight under `visloc/`. `nbdev/uavloc_utils.py` has `visloc_fetch`,
 which downloads one flight. Python packages: torch, timm (DINOv2), transformers (SuperPoint and LightGlue), opencv-python, numpy,
@@ -67,6 +69,11 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | **C25** one image and one map: search over six footprint widths, competition of every photo with its mirror image (pre-registered, [`../prereg_c25.md`](../prereg_c25.md)) | `SEQ=2023-03-16-18-04-01 python p_c25.py`, once per test sequence | `c25_{sequence}.json` |
 | C25: scoring, run once when all ten sequences are complete; after-the-fact analysis; macros (run inside `c25/`) | `python c25_score.py`; `python c25_after.py`; `python ../collect_c25.py` | `c25_results.json`, `c25_after.json`; `../../paper/data/v2_c25.tex` |
 | after the fact: C25's competition on C24's AirLock+ outputs | `python c25_on_c24.py` | `c25_on_c24.json` |
+| after the fact: where C24's flipped photos register; the axis of C25's errors; C25 and C27 beside HIM's published results | `python c24_where.py`; `python c25_axis.py`; `python c25_him.py` | `c24_where.json`; `c25_axis.json`; `c25/c25_him.json`, `../../paper/data/v2_him.tex` |
+| **C26** C25 unchanged on seven UAV-VisLoc flights that no earlier round could use (pre-registered, [`../prereg_c26.md`](../prereg_c26.md)) | `FL=05 python p_c26.py`, once per flight (`PART=i/n` splits a flight) | `c26_{flight}*.json` |
+| C26: scoring, run once when all seven flights are complete; macros (run inside `c26/`) | `python c26_score.py`; `python ../collect_c26.py` | `c26_results.json`; `../../paper/data/v2_c26.tex` |
+| **C27** the photos of a flight agree on one scale and the weak ones are searched again at it (pre-registered, [`../prereg_c27.md`](../prereg_c27.md)) | `SET=aerialvl KEY={sequence} python p_c27.py`, `SET=visloc KEY=05 python p_c27.py`, next to the outputs of C25 and C26 | `c27_{set}_{key}.json` |
+| C27: scoring, once per set; macros (run inside `c27/`) | `python c27_score.py aerialvl`, `python c27_score.py visloc`; `python ../collect_c27.py` | `c27_{set}_results.json`; `../../paper/data/v2_c27.tex` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`
@@ -88,8 +95,8 @@ on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_full_nb.py`). I
 runs C15/C16 to C20 on flights 04 and 01, C21 on 04, 03 and 01, C22 on 03, 01, 04, 06 and 10, and compares every number
 in each committed `cXX_results.json` (and every photo's outcome) with the re-run. `STAGES = "part1"` / `"part2"` splits it
 over two Kaggle sessions (`"part3"` / `"part4"` add C23); each later one resumes from the first one's `full_state.tar.gz`. `rederive` in `STAGES` also
-re-derives the C16/C17/C18 parameters from fresh development data. Smoke-tested on CPU with the outputs in place (every
-heavy step skipped, the comparison steps run); its run time on Kaggle is not measured yet.
+re-derives the C16/C17/C18 parameters from fresh development data. A run of C15 to C22 took 3.4 hours on
+two T4 GPUs; it is in [`../notebooks/runs/`](../notebooks/runs/). C23 has not been run yet.
 
 `qA2.sh` to `qH2.sh` are the queue scripts used for the final runs (seeds 0–3, single photo, fallback, flight 01); `qI.sh` runs flight 04; `qK.sh` runs the C16 evaluation and `qN.sh` the C17 evaluation (`qN_resume.sh` re-ran the steps a container restart interrupted, from their start; see the run log in the pre-registration). The C16 and C17 inputs and outputs as run (development records, frozen parameters, per-photo results and every registration's log) are in [`proto/c16/`](proto/c16/), [`proto/c17/`](proto/c17/) and [`proto/c18/`](proto/c18/); `qP.sh` runs the C18 evaluation. Then, from `research/paper`, run
 `python figures/make_v2_tables.py` and `python figures/make_v2_figures.py`.
@@ -101,8 +108,9 @@ that SuperPoint cannot register (0 of 20 passed its null threshold).
 Licences: SuperPoint's weights are for non-commercial use. Check the licences of the models before using this code
 for anything else.
 
-To re-run C24 on AirLock+ and C25 on AerialVL yourself, run [`../notebooks/uav_zero_shot_c24_c25_kaggle.ipynb`](../notebooks/uav_zero_shot_c24_c25_kaggle.ipynb)
-on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_zero_shot_nb.py`). It downloads both datasets from Hugging Face, freezes
-C24's threshold from the flipped development photos, runs every test photo once and compares the results with the committed ones. Its
-cells were tested on a CPU with synthetic outputs in place of the runs; its run time on Kaggle is not measured. `proto/scalefield.py`
+To re-run C24 to C27 yourself, run [`../notebooks/uav_zero_shot_c24_c27_kaggle.ipynb`](../notebooks/uav_zero_shot_c24_c27_kaggle.ipynb)
+on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_zero_shot_nb.py`). It downloads AirLock+ and AerialVL from Hugging Face
+and takes the UAV-VisLoc flights from an attached dataset or from the authors' archive, freezes C24's threshold from the flipped
+development photos, runs every test photo once and compares the results with the committed ones. C24's runs on UAV-VisLoc are not in it.
+Its cells were tested on a CPU with synthetic outputs in place of the runs; its run time on Kaggle is not measured. `proto/scalefield.py`
 has since been made to run on a GPU as well; on a CPU its output is bit-identical to that of the pre-registered version.

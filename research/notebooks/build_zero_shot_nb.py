@@ -1,5 +1,5 @@
-"""Builds uav_zero_shot_c24_c25_kaggle.ipynb: the two zero-shot rounds (C24 on AirLock+, C25 on AerialVL) re-run on Kaggle and
-compared with the committed results.
+"""Builds uav_zero_shot_c24_c27_kaggle.ipynb: the zero-shot rounds (C24 on AirLock+, C25 on AerialVL, C26 on seven UAV-VisLoc flights,
+C27 on the last two) re-run on Kaggle and compared with the committed results.
 
 python build_zero_shot_nb.py   (writes the notebook next to this file)"""
 import json, os
@@ -16,23 +16,29 @@ def code(s):
 
 
 md(r"""
-# Zero-shot trên hai dataset mới: chạy lại C24 (AirLock+) và C25 (AerialVL), so với kết quả trong bài
+# Zero-shot trên ba dataset: chạy lại C24 (AirLock+), C25 (AerialVL), C26 (UAV-VisLoc) và C27, so với kết quả trong bài
 
 ## Hướng dẫn nhanh
 
 1. Kaggle: **Create → New Notebook → File → Import Notebook**, chọn file này.
-2. **Settings**: Accelerator = **GPU T4 ×2**, Internet = **On**. Không cần thêm dữ liệu: notebook tự tải AirLock+ (khoảng 2,8 GB)
-   và phần cần dùng của AerialVL (khoảng 1,8 GB) từ Hugging Face.
-3. **Run All**, hoặc **Save Version → Save & Run All** để chạy nền. Bước nào có kết quả rồi thì tự bỏ qua khi chạy lại.
-4. Đọc bảng cuối: *paper* là số đã commit, *re-run* là số của bạn. `ok` là khớp trong dung sai.
+2. **Settings**: Accelerator = **GPU T4 ×2**, Internet = **On**. Notebook tự tải AirLock+ (khoảng 2,8 GB) và phần cần dùng của
+   AerialVL (khoảng 1,8 GB) từ Hugging Face.
+3. C26 cần UAV-VisLoc. Nên **Add Input** một Kaggle dataset chứa các thư mục chuyến bay `02/`, `05/`, `06/`, `08/`, `09/`, `10/`,
+   `11/` (mỗi thư mục có `drone/`, file `.csv` và ảnh vệ tinh `.tif`). Không có thì notebook tự tải bản đồ và 36 ảnh của mỗi chuyến từ
+   Google Drive của tác giả.
+4. **Run All**, hoặc **Save Version → Save & Run All** để chạy nền. Bước nào có kết quả rồi thì tự bỏ qua khi chạy lại. Muốn chạy một
+   phần thì sửa `PARTS` ở ô cấu hình. C27 đọc kết quả của C25 và C26, nên phải chạy cùng hoặc sau hai vòng đó.
+5. Đọc bảng cuối: *paper* là số đã commit, *re-run* là số của bạn. `ok` là khớp trong dung sai.
 
 | Vòng | Đầu vào của mỗi ảnh | Dữ liệu | Đăng ký trước |
 |---|---|---|---|
 | **C24** | ảnh, độ cao, thông số camera; **không** hướng, **không** huấn luyện | AirLock+: 236 ảnh, bản đồ 43 km² | `research/prereg_c24.md` |
 | **C25** | **chỉ** ảnh và bản đồ | AerialVL: 250 ảnh từ 10 chuỗi, bản đồ 19 km² | `research/prereg_c25.md` |
+| **C26** | như C25, không đổi gì | UAV-VisLoc: 252 ảnh từ 7 chuyến chưa dùng, mỗi chuyến một bản đồ (2–114 km²) | `research/prereg_c26.md` |
+| **C27** | như C25, thêm việc các ảnh của một chuyến có cùng tỉ lệ | ảnh của C25 và C26 | `research/prereg_c27.md` |
 
 Ảnh lật trái–phải làm mồi nhử: nó chụp một nơi không tồn tại, nên mọi lần khớp của nó đều sai mà không cần nhãn. C24 lấy ngưỡng
-inlier từ các ảnh lật. C25 cho mỗi ảnh thi với ảnh lật của chính nó.
+inlier từ các ảnh lật. Từ C25, mỗi ảnh thi với ảnh lật của chính nó.
 
 **Lưu ý.** Bài chạy trên CPU. Ở đây DINOv2 và LightGlue chạy trên GPU, nên một ảnh nằm sát ngưỡng có thể đổi kết quả. Phần
 UAV-VisLoc của C24 (flight 03, 04, 01) không nằm trong notebook này vì cần dữ liệu và hiệu chuẩn của các vòng trước. Thời gian chạy trên Kaggle
@@ -42,7 +48,7 @@ chưa được đo.
 code(r"""
 # ---- configuration ----
 import os, sys, subprocess, shutil, json, glob, time, itertools
-PARTS = os.environ.get("ZS_PARTS", "c24,c25").split(",")
+PARTS = os.environ.get("ZS_PARTS", "c24,c25,c26,c27").split(",")      # C27 needs the outputs of C25 and C26
 THETA = os.environ.get("ZS_THETA", "paper")            # C24's threshold: "paper" = the committed one, "rerun" = the one frozen from this run's flipped photos
 REPO, BRANCH = "https://github.com/ds-pnq/ngramchecker.git", "claude/bold-noether-jcdy89"
 WORK = os.environ.get("ZS_WORK", "/kaggle/working/wzero"); DATA = os.environ.get("ZS_DATA", "/tmp/zero_data" if os.path.exists("/kaggle") else WORK + "/data")
@@ -51,7 +57,7 @@ if os.environ.get("ZS_INSTALL", "1") == "1":           # the versions used for t
 import torch
 GPUS = list(range(torch.cuda.device_count())); print("torch", torch.__version__, "| GPUs", [torch.cuda.get_device_name(i) for i in GPUS])
 if not GPUS:
-    print("WARNING: no GPU. On four CPU cores this takes about six hours.")
+    print("WARNING: no GPU. On CPU a photo takes about a minute, and there are more than a thousand to process.")
 """)
 
 code(r"""
@@ -69,20 +75,35 @@ print("commit", subprocess.run(["git", "-C", SRC, "rev-parse", "--short", "HEAD"
 """)
 
 code(r"""
-# ---- data, both under CC BY 4.0 ----
+# ---- data: AirLock+ and AerialVL (both CC BY 4.0) from Hugging Face, UAV-VisLoc from an attached dataset or the authors' archive ----
 AIR, AVL = DATA + "/airlock", DATA + "/aerialvl"; FL = ["1001", "1003", "1004", "1006"]
 WANT = [f"telemetry/uav/DJI_{f}.csv" for f in FL] + [f"uav-video/1080p/DJI_{f}_1080p.mp4" for f in FL] + ["uav-video/calibration/dji_air2s_1080p.yaml", "reference-map/basemap/mapbox-satellite_z17.tif"]
 if "c24" in PARTS and not all(os.path.exists(f"{AIR}/{f}") for f in WANT):
     from huggingface_hub import snapshot_download
     snapshot_download("zhiyundeng/AirLock-WACV2026", repo_type="dataset", local_dir=AIR, allow_patterns=WANT)
-if "c25" in PARTS and not os.path.exists(AVL + "/truth.json"):
+if {"c25", "c27"} & set(PARTS) and not os.path.exists(AVL + "/truth.json"):
     subprocess.run([sys.executable, PROTO + "/aerialvl_fetch.py", AVL], check=True)
+VIS, VF = DATA + "/visloc", ["02", "05", "06", "08", "09", "10", "11"]; ready = lambda f: os.path.exists(f"{VIS}/{f}/{f}.csv") and glob.glob(f"{VIS}/{f}/*.tif") and os.path.isdir(f"{VIS}/{f}/drone")
+if {"c26", "c27"} & set(PARTS):
+    os.makedirs(VIS, exist_ok=True); have = {}
+    for p in glob.glob(os.environ.get("ZS_INPUT", "/kaggle/input") + "/**/*.csv", recursive=True):       # an attached dataset with the flight folders
+        d, f = os.path.dirname(p), os.path.basename(p)[:-4]
+        if f in VF and os.path.isdir(d + "/drone") and glob.glob(d + "/*.tif"):
+            have[f] = d
+        if "coordinates_range" in p and not os.path.lexists(f"{VIS}/{os.path.basename(p)}"):
+            os.symlink(p, f"{VIS}/{os.path.basename(p)}")
+    for f, d in have.items():
+        if not os.path.lexists(f"{VIS}/{f}"):
+            os.symlink(d, f"{VIS}/{f}")
+    need = [f for f in VF if not ready(f)]; print("UAV-VisLoc: attached", sorted(have), "| to fetch", need)
+    if need:                                              # maps, tables and 36 photos per flight, by range requests; files already complete are skipped
+        subprocess.run([sys.executable, PROTO + "/visloc_zero.py", VIS] + need, cwd=PROTO, env=dict(os.environ, PYTHONPATH=f"{WORK}/nbdev"), check=True)
 print("data ready")
 """)
 
 code(r"""
 # ---- runner: two processes per GPU, a log per run; a run whose output exists is skipped ----
-ENV = dict(os.environ, AIRLOCK=AIR, AERIALVL=AVL, PYTHONPATH=f"{WORK}/nbdev", PYTHONUNBUFFERED="1", UAV_DEVICE="cuda" if GPUS else "cpu", UAV_FP32="1", THREADS="1", OMP_NUM_THREADS="1")
+ENV = dict(os.environ, AIRLOCK=AIR, AERIALVL=AVL, VISLOC_ZERO=VIS, PYTHONPATH=f"{WORK}/nbdev", PYTHONUNBUFFERED="1", UAV_DEVICE="cuda" if GPUS else "cpu", UAV_FP32="1", THREADS="1", OMP_NUM_THREADS="1")
 
 
 def run(jobs, width=None):
@@ -129,6 +150,24 @@ if "c25" in PARTS:
 """)
 
 code(r"""
+# ---- C26: C25 unchanged on seven UAV-VisLoc flights, 36 photos each ----
+if "c26" in PARTS:
+    run([(f"c26_{f}.json", dict(FL=f), ["p_c26.py"]) for f in VF])                   # one process per flight, so each map is built once
+    subprocess.run([sys.executable, "c26_score.py"], cwd=PROTO, env=ENV, check=True, stdout=open(LOGS + "/c26_score.log", "w"))
+""")
+
+code(r"""
+# ---- C27: the scale that the photos of a flight agree on, and a second pass at that scale ----
+if "c27" in PARTS:
+    SETS = {"aerialvl": sorted(f[4:-5] for f in map(os.path.basename, glob.glob(PROTO + "/c25_20*.json"))), "visloc": [f for f in VF if os.path.exists(f"{PROTO}/c26_{f}.json")]}
+    for S, n in (("aerialvl", 10), ("visloc", 7)):
+        if len(SETS[S]) != n:
+            print(f"{S}: the first pass is not complete ({len(SETS[S])} of {n}), skipped"); continue
+        run([(f"c27_{S}_{k}.json", dict(SET=S, KEY=k), ["p_c27.py"]) for k in SETS[S]])
+        subprocess.run([sys.executable, "c27_score.py", S], cwd=PROTO, env=ENV, check=True, stdout=open(f"{LOGS}/c27_score_{S}.log", "w"))
+""")
+
+code(r"""
 # ---- paper vs re-run ----
 import pandas as pd
 
@@ -141,10 +180,12 @@ def get(d, path):
 
 SHOW = {"c24": ["H1/holds", "H2/holds", "H3_airlock/holds", "airlock_test/r100", "airlock_test/r25", "airlock_test/median", "airlock_test/verified", "airlock_test/false_accepts", "airlock_test/place160/1", "airlock_test/place160/10",
                 "H2/global_place160/1", "H2/global_place160/10", "S1_airlock/decoys_verified", "S1_airlock/photos_verified", "S1_airlock/true_false"] + [f"airlock_token/{f}/r100" for f in FL],
-        "c25": ["H1/holds", "H2/holds", "threshold", "all/r100", "all/r50", "all/median", "all/verified", "all/false", "all/place160/1", "all/place160/5"]}
-rows = []
-for c in PARTS:
-    a, b = (json.load(open(p)) if os.path.exists(p) else {} for p in (f"{P0}/proto/{c}/{c}_results.json", f"{PROTO}/{c}_results.json")); keys = SHOW[c] + ([f"per_sequence/{s}/r100" for s in sorted(b.get("per_sequence", {}))] if c == "c25" else [])
+        "c25": ["H1/holds", "H2/holds", "threshold", "all/r100", "all/r50", "all/median", "all/verified", "all/false", "all/place160/1", "all/place160/5"],
+        "c26": ["H1/holds", "H2/holds", "H3/holds", "threshold", "all/r100", "all/r50", "all/median", "all/verified", "all/false", "all/place160/1", "all/place160/5"],
+        "c27": ["improves", "error_control/holds", "difference", "first_pass/r100", "final/r100", "final/median", "final/threshold", "final/accepted", "final/false", "again"]}
+PER = {"c25": ("per_sequence", ["r100"]), "c26": ("per_flight", ["r100"]), "c27": ("per_flight", ["width", "r100"])}; rows = []
+for c, name in [(c, n) for c in PARTS for n in (["c27_aerialvl", "c27_visloc"] if c == "c27" else [c])]:
+    a, b = (json.load(open(p)) if os.path.exists(p) else {} for p in (f"{P0}/proto/{c}/{name}_results.json", f"{PROTO}/{name}_results.json")); per, what = PER.get(c, ("", [])); keys = SHOW[c] + [f"{per}/{s}/{w}" for s in sorted(b.get(per, {})) for w in what]
     for k in keys:
         x, y = get(a, k), get(b, k)
         if x is None or y is None:
@@ -153,7 +194,7 @@ for c in PARTS:
             v = "ok" if x == y else "DIFFERS"
         else:
             v = "ok" if abs(x - y) <= (0.03 if 0 <= x <= 1 and isinstance(x, float) else max(2, 0.15 * abs(x))) else "DIFFERS"
-        rows.append(dict(round=c.upper(), quantity=k, paper=x, rerun=y, verdict=v))
+        rows.append(dict(round=name.upper(), quantity=k, paper=x, rerun=y, verdict=v))
 T = pd.DataFrame(rows); pd.set_option("display.max_rows", 200); print("shares agree within 3 points, other numbers within 2 or 15 %"); display(T)
 T.to_csv(WORK + "/comparison.csv", index=False)
 """)
@@ -161,7 +202,7 @@ T.to_csv(WORK + "/comparison.csv", index=False)
 code(r"""
 # ---- everything to download: results, logs, comparison ----
 out = os.path.dirname(WORK) + "/zero_shot_outputs"; os.makedirs(out, exist_ok=True)
-for f in glob.glob(PROTO + "/c2[45]*.json") + glob.glob(LOGS + "/*.log") + [WORK + "/comparison.csv"]:
+for f in glob.glob(PROTO + "/c2[4567]*.json") + glob.glob(LOGS + "/*.log") + [WORK + "/comparison.csv"]:
     shutil.copy(f, out)
 print(shutil.make_archive(out, "zip", out))
 """)
@@ -170,4 +211,4 @@ nb = dict(cells=cells, metadata=dict(kernelspec=dict(display_name="Python 3", la
 for i, c in enumerate(cells):
     c["id"] = f"c{i:02d}"
 if __name__ == "__main__":
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uav_zero_shot_c24_c25_kaggle.ipynb"); json.dump(nb, open(p, "w"), indent=1, ensure_ascii=False); print(p, len(cells), "cells")
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uav_zero_shot_c24_c27_kaggle.ipynb"); json.dump(nb, open(p, "w"), indent=1, ensure_ascii=False); print(p, len(cells), "cells")

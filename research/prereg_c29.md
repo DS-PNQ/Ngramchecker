@@ -98,3 +98,8 @@ Each run is made once; `p_c29.py` refuses to overwrite. The scoring script is ru
 ## Amendments and run log
 
 All times are UTC, 2026-12-22.
+
+- 09:19 committed (2b3dce7). 09:20 the searches started, from a copy of that commit, one process of one thread.
+- 09:20 C27 scored on AerialVL (`prereg_c27.md`).
+- 09:22 `plain.py` turns on 16-bit autocasting on a CPU only, so that the Kaggle notebook can run it on a GPU without bfloat16. The
+  output on a CPU is identical (checked), and the runs use the committed copy.

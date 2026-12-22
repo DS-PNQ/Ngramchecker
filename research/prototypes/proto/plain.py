@@ -24,7 +24,7 @@ class Plain:
 
     @torch.inference_mode()
     def __call__(self, batch):
-        with torch.autocast(self.D.device.type, torch.bfloat16):
+        with torch.autocast("cpu", torch.bfloat16, enabled=self.D.device.type == "cpu"):      # on a GPU as the environment says (UAV_FP32)
             return np.asarray(self.D(batch), np.float32)
 
 

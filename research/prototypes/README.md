@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C28)
+# CPU prototypes (C8–C29)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -14,7 +14,7 @@ so they are not packaged. Each one is short, and each reads and writes files rel
   visloc_full/01/, visloc_full/04/   flights 01 and 04, same layout (paths in proto/fine.py ROOTS)
 ```
 
-C24 to C28 read their data through environment variables:
+C24 to C29 read their data through environment variables:
 
 - `AIRLOCK=<dir>`: AirLock+ (`zhiyundeng/AirLock-WACV2026` on Hugging Face, CC BY 4.0), with the release's own folders
   `uav-video/`, `telemetry/` and `reference-map/`. `proto/airlock.py` reads it.
@@ -79,6 +79,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | C27: scoring, once per set; macros (run inside `c27/`) | `python c27_score.py aerialvl`, `python c27_score.py visloc`; `python ../collect_c27.py` | `c27_{set}_results.json`; `../../paper/data/v2_c27.tex` |
 | **C28** C26's and C27's scripts unchanged on the unseen-city test of XIAN-VisLoc, where trained methods have been measured (pre-registered, [`../prereg_c28.md`](../prereg_c28.md)) | `python xian.py DIR`; in a directory of its own `FL=01 PART=0/4 python c28.py p_c26.py`, `SET=visloc KEY=01 python c28.py p_c27.py` | `c26_{flight}_part{i}of4.json`, `c27_visloc_{flight}.json` in [`proto/c28/`](proto/c28/) |
 | C28: scoring, once; macros (run inside `c28/`) | `python c28.py c27_score.py visloc`; `python c28_score.py`; `python ../collect_c28.py` | `c27_visloc_results.json`, `c28_results.json`; `../../paper/data/v2_c28.tex` |
+| **C29** baseline on the photos of C25, C26 and C28: the same network pooled into one vector per image, at the widths of C27 (pre-registered, [`../prereg_c29.md`](../prereg_c29.md)) | `SET=aerialvl KEY=<sequence> python p_c29.py`, `SET=visloc KEY=05 python p_c29.py`; in C28's directory `SET=xian KEY=01 python p_c29.py` | `c29_{set}_{key}.json` |
+| C29: scoring, once per set; macros (run inside `c29/`) | `python c29_score.py aerialvl\|visloc\|xian`; `python ../collect_c29.py` | `c29_{set}_results.json`; `../../paper/data/v2_c29.tex` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`
@@ -113,7 +115,7 @@ that SuperPoint cannot register (0 of 20 passed its null threshold).
 Licences: SuperPoint's weights are for non-commercial use. Check the licences of the models before using this code
 for anything else.
 
-To re-run C24 to C28 yourself, run [`../notebooks/uav_zero_shot_c24_c28_kaggle.ipynb`](../notebooks/uav_zero_shot_c24_c28_kaggle.ipynb)
+To re-run C24 to C29 yourself, run [`../notebooks/uav_zero_shot_c24_c29_kaggle.ipynb`](../notebooks/uav_zero_shot_c24_c29_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on; built by `../notebooks/build_zero_shot_nb.py`). It downloads AirLock+ and AerialVL from Hugging Face
 and takes the UAV-VisLoc flights from an attached dataset or from the authors' archive, freezes C24's threshold from the flipped
 development photos, runs every test photo once and compares the results with the committed ones. C24's runs on UAV-VisLoc are not in it.

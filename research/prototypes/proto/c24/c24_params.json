@@ -1,0 +1,47 @@
+{
+ "k_cand": 10,
+ "radius": 100.0,
+ "thr": {
+  "airlock": 80
+ },
+ "null": {
+  "airlock": {
+   "flights": {
+    "1001": {
+     "photos": 23,
+     "registrations": 230,
+     "stage1_passes": 3,
+     "passes": 2,
+     "largest": 39
+    },
+    "1003": {
+     "photos": 23,
+     "registrations": 230,
+     "stage1_passes": 12,
+     "passes": 8,
+     "largest": 50
+    },
+    "1004": {
+     "photos": 16,
+     "registrations": 160,
+     "stage1_passes": 4,
+     "passes": 1,
+     "largest": 16
+    },
+    "1006": {
+     "photos": 17,
+     "registrations": 170,
+     "stage1_passes": 11,
+     "passes": 11,
+     "largest": 25
+    }
+   },
+   "alpha": 0.01,
+   "n": 790,
+   "passes": 22,
+   "pass_rate_upper95": 0.039528025525898784,
+   "model": "exp",
+   "tail_mean_upper95": 19.538412011869475
+  }
+ }
+}

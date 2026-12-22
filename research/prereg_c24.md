@@ -142,4 +142,12 @@ are scored when the AirLock+ runs are complete, H4 when flight 03 is; the result
 
 ## Amendments and run log
 
-(none yet)
+All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c24/progress.txt`.
+
+- 04:37 start, two processes of two threads each. 05:11: the machine has four cores and one thread per process turned out to be
+  as fast as two, so the remaining runs use four processes of one thread, and long runs are split into parts (`PART=i/n`, which
+  takes every n-th photo). Order, scripts, thresholds and photos are unchanged. The two mirrored-photo runs in progress at
+  that moment were left to finish.
+- 05:17 threshold for AirLock+ frozen from 79 mirrored development photos (790 registrations): 22 pass both stages, the
+  largest count is 50, and C16's exponential tail rule gives a threshold of 80. The frozen file is
+  `research/prototypes/proto/c24/c24_params.json`; it was committed before any test photo was scored.

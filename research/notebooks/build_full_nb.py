@@ -59,7 +59,7 @@ Kết quả trong bài báo, để đối chiếu. Một bản chạy lại trun
 | C20 | nhiễu pitch/roll 2° | **không đứng**: <100 m giữ được, nhưng Median@S tăng từ 10–18 m lên 25–28 m |
 | C21 | VO thật thay VIO mô phỏng | đứng trên 04 và 03, **không đứng** trên 01 (−12 điểm) |
 | C22 | tự hiệu chuẩn trong lúc bay | khớp trên 03 và 04, **không đứng** trên 01, 06 và 10 |
-| C23 | C16 trên cả 11 chuyến | **chưa chạy**: đăng ký trước ở `research/prereg_c23.md`; kết quả đầu tiên sẽ là của bạn |
+| C23 | C16 trên cả 11 chuyến | **chưa có kết quả**: phần chuẩn bị đã chạy một lần (22/12), phần đánh giá chưa; đăng ký trước ở `research/prereg_c23.md` |
 
 ## What runs where
 
@@ -169,10 +169,16 @@ import numpy as np, pandas as pd
 os.makedirs(WORK, exist_ok=True)
 if not os.path.exists(os.path.join(WORK, "proto")):
     states = [h for b in STATE_SEARCH for h in glob.glob(os.path.join(b, "**", "full_state.tar.gz"), recursive=True)]
+    def progress(p):                                   # several earlier outputs may be attached: take the one that got furthest with C23
+        with tarfile.open(p) as t:
+            return sum(os.path.basename(n).startswith(("c16_dev_", "c23_", "p_v2_prep_")) for n in t.getnames())
     if states:
-        with tarfile.open(states[0]) as t:
+        best = max(states, key=progress) if len(states) > 1 else states[0]
+        with tarfile.open(best) as t:
             t.extractall(WORK)
-        print("resumed from", states[0])
+        print("resumed from", best, "" if len(states) == 1 else f"(of {len(states)} attached)")
+    else:
+        print("no full_state.tar.gz attached: starting from the beginning")
 SRC = os.path.join(WORK, "repo")
 if CLONE and not os.path.exists(SRC):
     subprocess.run(["git", "clone", "--depth", "1", "-b", BRANCH, REPO, SRC], check=True)
@@ -989,6 +995,30 @@ nb = dict(cells=cells, metadata=dict(kernelspec=dict(display_name="Python 3", la
                                      language_info=dict(name="python"),
                                      kaggle=dict(accelerator="nvidiaTeslaT4", isInternetEnabled=True, isGpuEnabled=True)),
           nbformat=4, nbformat_minor=5)
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uav_full_c15_c22_kaggle.ipynb")
+here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, "uav_full_c15_c22_kaggle.ipynb")
 json.dump(nb, open(out, "w"), indent=1)
 print("wrote", out, len(cells), "cells")
+
+# the same notebook, set to C23 alone, with its own instructions; picks up the output of an earlier session
+C23 = r"""
+# C23: C16 trên cả 11 chuyến UAV-VisLoc, chạy tiếp từ lượt trước
+
+Đây là notebook đầy đủ, đặt sẵn `STAGES = "part34"`. Các phần C15–C22 tự bỏ qua. Không cần sửa ô nào.
+
+1. Kaggle: **Create → New Notebook → File → Import Notebook**, chọn file này.
+2. **Settings**: Accelerator = **GPU T4 ×2**, Internet = **On**.
+3. **Add Input**, hai thứ:
+   - dataset UAV-VisLoc như lượt trước (các thư mục `02/` … `11/` và `03/`);
+   - **output của lượt chạy trước** (tab *Your Work* → notebook lượt trước). Trong đó có `full_state.tar.gz`.
+4. **Save Version → Save & Run All**.
+
+Ô thứ ba phải in `resumed from …/full_state.tar.gz`. Nếu nó in `no full_state.tar.gz attached` thì output lượt trước chưa được
+gắn: notebook vẫn chạy đúng, nhưng làm lại phần chuẩn bị từ đầu (lượt trước mất khoảng 1 giờ 20 phút).
+
+Các chuyến đã chuẩn bị xong hoặc hiệu chuẩn thất bại được giữ nguyên. Chuyến 07 không có góc của máy ảnh trong file CSV nên được ghi là
+hiệu chuẩn thất bại (bổ sung 1 của `research/prereg_c23.md`), rồi phần đánh giá chạy. Kết quả nằm ở bảng 11 chuyến và hai dòng H1, H2
+của phần L. Khi xong, hãy gửi lại notebook đã chạy, và nếu được thì cả `full_outputs.zip` (kết quả từng ảnh).
+"""
+one = json.loads(json.dumps(nb)); one["cells"][0]["source"] = C23.strip("\n"); a = 'os.environ.get("FULL_STAGES", "all")'
+assert one["cells"][1]["source"].count(a) == 1; one["cells"][1]["source"] = one["cells"][1]["source"].replace(a, 'os.environ.get("FULL_STAGES", "part34")')
+out = os.path.join(here, "uav_c23_kaggle.ipynb"); json.dump(one, open(out, "w"), indent=1); print("wrote", out)

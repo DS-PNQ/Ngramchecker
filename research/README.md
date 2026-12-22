@@ -134,7 +134,7 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
 
   Registration uses SuperPoint + LightGlue from `transformers`. The SuperPoint
   weights are licensed for non-commercial use only.
-- Four notebooks re-run the CPU scripts of the paper on Kaggle and compare every
+- Five notebooks re-run the CPU scripts of the paper on Kaggle and compare every
   headline number with the committed results. They need the same Kaggle settings.
   - [`notebooks/uav_c15_verify_kaggle.ipynb`](notebooks/uav_c15_verify_kaggle.ipynb):
     C15, with a leakage test.
@@ -142,5 +142,7 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
     C16 and C17, with a leakage test.
   - [`notebooks/uav_full_c15_c22_kaggle.ipynb`](notebooks/uav_full_c15_c22_kaggle.ipynb):
     C15 to C22 (3.4 hours), and C23 on all eleven flights.
+  - [`notebooks/uav_c23_kaggle.ipynb`](notebooks/uav_c23_kaggle.ipynb): the same notebook set to
+    C23 alone (C16 on all eleven flights); resumes from the output of an earlier session.
   - [`notebooks/uav_zero_shot_c24_c30_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c30_kaggle.ipynb):
     the zero-shot rounds C24 to C30.

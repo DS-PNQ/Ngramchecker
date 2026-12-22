@@ -120,3 +120,35 @@ hours. The run log below is filled in from that run's outputs (`full_outputs.zip
 - 2026-12-22, before any result of C23 is known: C26 found that UAV-VisLoc's table is wrong on a stretch of flight 06. The photos of rows 98 to 183 of 344
   show the places logged six rows further on, about 360 m away (`prereg_c26.md`, run log; `prototypes/proto/c26_labels.py`). Nothing in C23 changes. Its result on flight 06
   is scored on the table as published; photos of this stretch, labels of its calibration included, will be reported apart.
+
+## Run log, continued: first Kaggle session (preparation only)
+
+- **Run 1**, 2026-12-22, about 03:25 to 04:53 UTC, by the user on 2x Tesla T4, `STAGES = "part34"`, commit a818794, data from an attached Kaggle copy of
+  UAV-VisLoc. The executed notebook is `notebooks/runs/uav_c23_run1_preparation_2xT4.ipynb`; this project received it at 16:42 UTC.
+- The run used the code from before amendment 1 (90bd4ed, 03:33 UTC, two minutes after the preparation had started), so flight 07 stopped with the
+  missing-column error that the amendment describes. The notebook then skipped the evaluation, as designed. **No test photo was run, and there is
+  no result for H1 or H2.** The amendment was written without knowledge of this run.
+- Status of the flights. "Prepared" means calibrated, filtered and developed; in brackets the development positives (at least 10 are needed).
+
+  | flight | status |
+  |---|---|
+  | 02 | prepared (146) |
+  | 05 | calibration failed |
+  | 06 | prepared (99) |
+  | 07 | crashed; a calibration failure under amendment 1 |
+  | 08 | calibration failed |
+  | 09 | prepared (154) |
+  | 10 | calibration failed |
+  | 11 | prepared (160) |
+  | 03 | prepared (156), development flight |
+
+- What this already fixes for H2: its denominator has 891 same-area photos, and the four flights that failed hold 337 of them. H2 therefore needs 446 of the
+  554 photos of flights 02, 06, 09 and 11 within 100 m, 80.5%. It can still hold or fail.
+- Stated before the evaluation: 17 of the 69 same-area photos of flight 06 lie in the stretch whose published positions are about 360 m off
+  (rows 98 to 183, see above). If C16 finds the true place of such a photo and accepts it, the published table counts it as a false accept, so
+  H1 can fail for that reason alone. H1 and H2 are decided on the published table, as registered; the count without the stretch is reported beside it.
+- Orchestration changes for the second session: the notebook picks, of several attached states, the one that got furthest; `uavloc_utils.load_visloc_map`
+  writes its cache file under a temporary name first, because the state holds no maps and two runs of a flight now build the same one at once;
+  `notebooks/uav_c23_kaggle.ipynb` is the same notebook set to `part34`. No step, rule, threshold or endpoint changes. Tested by resuming from a
+  stand-in state with exactly the outputs that run 1 reports as done: no preparation step started again, flight 07 was recorded as a calibration
+  failure, and the freeze, the ten evaluations (stand-in outputs), the scoring and the table ran.

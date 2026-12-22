@@ -961,7 +961,7 @@ def load_visloc_map(root, flight="03", gsd=0.8, cache_dir=None):
     b = (lat_top, lon_left, lat_bot, lon_right)
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
-        np.savez(cp, img=canvas, bounds=np.array(b))
+        tmp = f"{cp[:-4]}.{os.getpid()}.tmp.npz"; np.savez(tmp, img=canvas, bounds=np.array(b)); os.replace(tmp, cp)     # whole or absent: another process may look for it now
     return _visloc_geomap(canvas, gsd, b, flight), b
 
 

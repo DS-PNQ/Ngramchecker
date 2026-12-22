@@ -113,7 +113,7 @@ label & name & tested on & in the final system \\
 \cc{C21} & real frame-to-frame odometry in the filter & pre-registered; flights 04, 03, 01 & no (holds on 04 and 03, fails on 01) \\
 \cc{C22} & camera self-calibration from the system's own fixes & pre-registered; flights 03, 01, 04, 06, 10 & no (agrees with ground truth on 03 and 04; fails on 01, 06, 10; 01 passes in a GPU re-run) \\
 \cc{C23} & \cc{C16} on all eleven flights & pre-registered, not yet run & --- \\
-\cc{C24} & zero-shot search with mirrored photos as the null & pre-registered; AirLock+ and flight 03 & pre-registered, running \\
+\cc{C24} & zero-shot search with mirrored photos as the null & pre-registered; AirLock+ and flight 03 & apart from it (all four hypotheses hold) \\
 \cc{C25} & image and map only: search over scale, competition with the mirror image & pre-registered; AerialVL & apart from it (error control holds, recall below its bar) \\
 \cc{C26} & \cc{C25} unchanged on the unused flights & pre-registered; UAV-VisLoc flights 02, 05, 06, 08--11 & pre-registered, running \\
 \cc{C27} & second pass at the scale the flight agrees on & pre-registered; the photos of \cc{C25} and \cc{C26} & pre-registered, running \\
@@ -921,6 +921,28 @@ all four & \vZAllN & \vZAllTopOne & \vZAllTopTen & \vZAllRh & \vZAllRt & \vZAllM
 \paragraph{Decoys against real wrong places (H3).} H3 \vZAirHThree. Of the \vZAirMPairs\ registrations of flipped development frames, \vZAirMRate\% pass stage~1. The same frames, unflipped, were registered at \vZAirWPairs\ places more than 600\,m from the truth, and none passed. The difference is \vZAirHThreeD\ points with an upper 95\% bound of \vZAirHThreeUp, so the decoys do not flatter the system: they are harder to reject than real wrong places. The surplus is symmetry again (exploratory). All \vZAirNullPass\ flipped registrations that pass both stages lie within 210\,m of the photo's true position, on ground that the photo shows. At the right place every unflipped frame clears the threshold.
 
 \paragraph{Where the remaining error comes from (exploratory).} Fourteen photos are off by more than 35\,m, eleven of them on flight~1004. All fourteen are displaced along the camera's forward axis, by 35 to 86\,m, and by at most 6\,m sideways. AirLock+ logs no attitude, and \cc{C24} assumes that the camera looks straight down. A camera tilted forward by 4.5 to 11$^\circ$ produces this error; a wrong match would not prefer an axis. Over all photos the median error is 10.3\,m along this axis and 2.3\,m across it. So the registration is accurate to a few metres, and most of the error is the missing pitch, as \cc{C20} found on UAV-VisLoc (Section~\ref{sec:res-c20}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{\cc{C24} on flight~03 of UAV-VisLoc, \vZThreeSameN\ photos per split: share within 100\,m (\%), median error (m), verified share (\%), and photos verified at a wrong place. \cc{C15}, with the logged heading and an adapter trained on the flight, is given on the same photos without and with its photo-to-photo fallback. Paired difference: \cc{C24} minus \cc{C15} with fallback, in points, with its 95\% bootstrap interval. Last column: ContinuLoc with GIM, trained with the flight's positions, as published for its own splits of this flight.}
+\label{tab:c24visloc}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{\cc{C24}} & \multicolumn{2}{c}{\cc{C15}, $<$100\,m} & paired & ContinuLoc \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+split & $<$100\,m & med. & verified & false & map & fallback & difference & + GIM \\
+\midrule
+same-area & \vZThreeSameRh & \vZThreeSameMed & \vZThreeSameVer & \vZThreeSameFa & \vZThreeSameFivMRh & \vZThreeSameFivRh & \vZThreeSameFivD\ [\vZThreeSameFivLo, \vZThreeSameFivHi] & 99.3 \\
+cross-area & \vZThreeCrossRh & \vZThreeCrossMed & \vZThreeCrossVer & \vZThreeCrossFa & \vZThreeCrossFivMRh & \vZThreeCrossFivRh & \vZThreeCrossFivD\ [\vZThreeCrossFivLo, \vZThreeCrossFivHi] & 98.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{UAV-VisLoc (H4).} H4 \vZHFour\ (Table~\ref{tab:c24visloc}). On flight~03, \cc{C24} places \vZThreeSameRh\% and \vZThreeCrossRh\% of the photos within 100\,m. \cc{C15} with its fallback places every one, but it has the logged heading, an adapter trained on this flight and the neighbouring photos, and \cc{C24} has none of the three. The lower ends of the paired differences are \vZThreeSameFivLo\ and \vZThreeCrossFivLo\ points; the bar was $-5$. The splits share photos: \cc{C24} misses three of the 277 different ones. None of the three has a candidate within 160\,m, and the 274 photos that have one are all placed. ContinuLoc with GIM was trained with the flight's positions; the differences to its published numbers, \vZThreeSameClD\ and \vZThreeCrossClD\ points, are within two standard errors. GeoAnchor's single-frame baseline, with heading and height known, solves 76.6\% of the frames of this flight~\citep{gunel2026knowing}.
+
+The threshold is the weak point. Its \vZVisThr\ inliers come from a photo that matches its own mirror image, and they leave \vZThreeSameVer\% and \vZThreeCrossVer\% of the photos verified, none of them at a wrong place. A photo that is right but not verified is of no use to a drone, which cannot tell it from a wrong one. \cc{C25} therefore gives up the common threshold.
 
 \subsection{Image and map only (\cc{C25} and \cc{C27}, pre-registered)}
 \label{sec:res-c25}

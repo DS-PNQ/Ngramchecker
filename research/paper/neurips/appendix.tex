@@ -1,0 +1,264 @@
+\section{Proofs}
+\label{app:proofs}
+
+The statements below, except Proposition~\ref{prop:fdr}, are also proved in Lean~4 with Mathlib; the checked files will accompany the code.
+
+\textbf{Proposition~\ref{prop:fdr}.} This is the control of the false discovery rate by knockoff+~\citep{barber2015knockoffs} and by target-decoy competition~\citep{he2018nullfree}, applied to the signs of $x_i-d_i$ ordered by $\max(x_i,d_i)$. Two details differ from the usual statement. Ties go to the mirror image, so for exchangeable copies a photo in $W$ wins with probability at most $1/2$. And the rule looks only at thresholds $t\ge 8$. For every such $t$, both counts in \eqref{eq:compete} are the same as if the photos with $\max(x_i,d_i)<8$ had been left out beforehand, which is a choice made from the larger counts alone. The theorem therefore applies to the remaining photos. \hfill$\square$
+
+\textbf{Proposition~\ref{prop:strip}.} Let $z$ be a point with $|\alpha z+\beta-\gamma\bar z-\delta|\le\varepsilon$. Choose a unit number $u$ with $u^2=-\frac{\gamma}{|\gamma|}\frac{|\alpha|}{\alpha}$ and let $w=\alpha u/|\alpha|$, so that $\alpha u=|\alpha|w$ and $\gamma\bar u=-|\gamma|w$. Write $z=(s+ir)u$ with real $s,r$. Then
+\[
+\alpha z-\gamma\bar z=(s+ir)|\alpha|w+(s-ir)|\gamma|w=\big[(|\alpha|+|\gamma|)\,s+i(|\alpha|-|\gamma|)\,r\big]w .
+\]
+Divide the assumption by $w$, which has modulus 1, and take real parts: $\big|(|\alpha|+|\gamma|)s+c\big|\le\varepsilon$ with the constant $c=\mathrm{Re}((\beta-\delta)/w)$. So $s$ lies in an interval of length $2\varepsilon/(|\alpha|+|\gamma|)$, which is a strip in $z$. For $\varepsilon=0$ the interval is a point and the strip a line. \hfill$\square$
+
+\emph{Numbers.} At a footprint of 384\,m the registration window is $1.25\cdot384+200=680$\,m wide and drawn on 832 pixels. With $\varepsilon=4$ pixels, $|\gamma|=1$ and $|\alpha|\ge0.85$, the strip is at most $\frac{2\cdot4}{1.85}\cdot\frac{680}{832}<3.6$\,m wide.
+
+\textbf{Proposition~\ref{prop:second}.} Let $(a_i,b_i)$ be the data of the two copies of photo $i$, and let $\theta=f(\{a_1,b_1\},\{a_2,b_2\},\dots)$ be the settings. The final counts are $x_i=g_i(a_i,\theta)$ and $d_i=g_i(b_i,\theta)$ with the same $g_i$ for both copies. Exchanging $a_i$ and $b_i$ for all $i$ in a set $S$ leaves every unordered pair and hence $\theta$ as they were. So it exchanges $x_i$ and $d_i$ for $i\in S$ and changes no other count: the map from the data to the final counts commutes with the exchange. If the law of the data is invariant under the exchange, its image under this map is invariant too. \hfill$\square$
+
+In our second pass, $\theta$ consists of the agreed width and the list of pairs to repeat. A pair votes with the width of its better copy, and a pair with equal counts does not vote, so $\theta$ is a function of the unordered pairs. The rule that accepts photos without a registration (Appendix~\ref{app:margin}) has the same form: whether it applies is decided by the pair.
+
+\textbf{Proposition~\ref{prop:dep}.} By linearity of expectation, the expected number of photos in $W$ that win with a count of at least $t$ is $\sum_{i\in W}P(x_i>d_i,\,x_i\ge t)\le\sum_{i\in W}P(d_i\ge x_i,\,d_i\ge t)$. The right side is at most the expected number of all mirror images that win at $t$. No independence is used. \hfill$\square$
+
+\section{Settings}
+\label{app:details}
+
+Table~\ref{tab:hyper} lists all settings. They are the same on every dataset and were fixed before the evaluations. The pooled baseline of Section~\ref{sec:tokens} uses the same network on square tiles whose side is the short side of the agreed footprint, rounded to 20\,m and at most 280\,m, one every 80\,m. Its descriptor concatenates class token and mean patch token and is whitened with exponent 0.5 on the map's tiles. Photos are centred on the mean of their flight, tiles on the mean of the map; twelve headings are tried, and the scores of three crop sizes are averaged. This variant was the best of four on development photos.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{Settings of the method.}
+\label{tab:hyper}
+\begin{tabular}{@{}p{2.5cm}p{10.9cm}@{}}
+\toprule
+tokens & DINOv2 ViT-S/14 with registers, input $224\times224$ for 280\,m, so 17.5\,m per token; signed central differences along both axes; 192 principal axes fitted on 60{,}000 tokens of the map \\
+map raster & 280\,m tiles every 140\,m, of which the central $8\times8$ tokens are kept \\
+search & headings $0^\circ,30^\circ,\dots,330^\circ$; widths 120, 168, 235, 329, 461 and 645\,m; tokens covered by the photo to at least 75\% count; matching tolerance one token; scores standardized per width by median and $1.4826\times$ median absolute deviation over the map \\
+candidates & 5 places at least 400\,m apart (AirLock+: 10); the list ends early once a count reaches 40 \\
+registration & SuperPoint and LightGlue on $832\times832$ pixels; window $1.25L+200$\,m wide; photos at half resolution; at least 8 matches; similarity by RANSAC, tolerance 4 pixels, 10{,}000 iterations, confidence 0.9999 \\
+gates & stage~1: rotation $\le30^\circ$, scale 0.61--1.65 (0.85--1.18 once the width is agreed or known); stage~2: rotation $\le15^\circ$, scale 0.85--1.18; at least 8 inliers in each \\
+second pass & votes of pairs with a larger count of at least 8; widths within a factor 1.1; group with the most inliers, at least two votes; pairs with a larger count below 40 are repeated; a flight without agreement keeps its first pass \\
+answer & registration with the largest count; otherwise the stage-1 position with the most inliers; otherwise the first place of the search \\
+acceptance & rule \eqref{eq:compete} over all photos of a dataset, $q=1\%$, $t\ge8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data, development and hypotheses}
+\label{app:data}
+
+Table~\ref{tab:data} lists the datasets. Photos of a flight are taken at even spacing over the whole flight, and the lists were fixed with the hypotheses. Logged positions are read by the scoring scripts only.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Datasets and their licences as stated by their publishers.}
+\label{tab:data}
+\begin{tabular}{@{}p{2.1cm}p{3.6cm}p{2.0cm}p{2.7cm}p{2.3cm}@{}}
+\toprule
+dataset & test photos & map & given to the method & licence \\
+\midrule
+AerialVL & 10 sequences, 25 photos each & one, 19\,km$^2$ & photo, map & CC BY 4.0 \\
+UAV-VisLoc & flights 02, 05, 06, 08, 09, 10, 11; 36 photos each & one per flight, 2--114\,km$^2$ & photo, map & none stated \\
+XIAN-VisLoc & 2 flights of its unseen-city test, 100 photos each & one, 28.8\,km$^2$ & photo, map & none stated \\
+AirLock+ & 4 flights, one frame every 10\,s, \vZAllN\ in all & one, 43\,km$^2$ & photo, map, height above take-off, camera & CC BY 4.0 \\
+UAV-VisLoc 03 & two published splits of 154 photos & one & photo, map, height, tilt, camera & none stated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What was known when.} The search was chosen on UAV-VisLoc flights 01 and 04, and its range of scales on one further AerialVL sequence. AirLock+ flight 1007 served to test the code. The second pass was developed on flights 01 and 04 and on the same AerialVL sequence. It was registered after the first pass had been run on the AerialVL test photos and before any of these results was scored; we had seen inlier counts and, for two sequences, widths in the logs. The fixed thresholds of 80 and 220 inliers come from mirrored photos of the test flights of AirLock+ and of UAV-VisLoc flight~03 that belong to no test set, and no position was used for them. Flights 06 and 10 had served earlier, with their logged heading and height, in an unrelated attempt to calibrate the camera. The margin of Appendix~\ref{app:margin} was chosen among four statistics on AerialVL, which is therefore not a test set for it.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\caption{All 20 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
+\label{tab:hyp}
+\begin{tabular}{@{}p{3.1cm}p{8.6cm}p{1.4cm}@{}}
+\toprule
+experiment & hypothesis & verdict \\
+\midrule
+AirLock+, height known & interval of the share within 100\,m above 80\%, at most 1\% of accepted photos wrong & holds \\
+ & more photos within 100\,m than the pooled baseline has right places among ten candidates & holds \\
+ & flipped photos pass the first stage more often than real photos at wrong places & holds \\
+UAV-VisLoc 03 & at most 5 points worse than our earlier system, which knows heading and neighbours & holds \\
+\midrule
+AerialVL, one pass & interval of the share within 100\,m above 80\% & fails \\
+ & at least 100 photos accepted, at most 1\% of them wrong & holds \\
+UAV-VisLoc (7), one pass & interval of the share within 100\,m above 50\% & fails \\
+ & at least 100 photos accepted, at most 1\% of them wrong & fails \\
+ & on flights 06 and 10, more than half of the photos within 100\,m & fails \\
+\midrule
+second pass & raises the share within 100\,m on AerialVL (interval of the difference above 0) & holds \\
+ & the same on UAV-VisLoc (7) & holds \\
+ & at least 100 accepted and at most 1\% wrong, on both datasets & fails$^\ast$ \\
+\midrule
+XIAN-VisLoc & interval of the share within 100\,m above 80\% & holds \\
+ & mean distance below 632\,m, with its interval & holds \\
+ & at least 100 photos accepted, at most 1\% of them wrong & holds \\
+\midrule
+tokens or one vector & tokens have the right place first more often at the same width: AerialVL & holds \\
+ & UAV-VisLoc (7) & holds \\
+ & XIAN-VisLoc & holds \\
+\midrule
+acceptance by margin & more photos right and accepted on UAV-VisLoc (7), at most 1\% wrong & fails$^\ast$ \\
+ & the same on XIAN-VisLoc & fails \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{$^\ast$ would hold with the repaired labels of flight~06 (Section~\ref{sec:labels})}
+\end{tabular}
+\end{table}
+
+\section{Results by flight}
+\label{app:flights}
+
+Tables~\ref{tab:avl} and~\ref{tab:vis} split the results of Table~\ref{tab:main}. On AirLock+, all photos of each of the four flights are placed within 100\,m and accepted, with median errors of \vZAMed, \vZCMed, \vZDMed\ and \vZFMed\,m. The pooled baseline has the right place first for \vZOldTopOne\% of these photos.
+
+\textbf{UAV-VisLoc flight 03.} Most published results on UAV-VisLoc are for this flight, on two splits of 154 photos. Our one-pass system with the logged height places \vZThreeSameRh\% and \vZThreeCrossRh\% within 100\,m. ContinuLoc~\citep{zhou2026continuloc} with an added matcher reports 99.3 and 98.0\% after training on the flight; both differences are within two standard errors. With the fixed threshold of \vZVisThr\ inliers only \vZThreeSameVer\% and \vZThreeCrossVer\% of the photos were accepted, none of them wrong. This was our reason for replacing fixed thresholds by the competition.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\caption{AerialVL, 25 photos per sequence. Right place: a candidate of the first pass within 160\,m. Med.: median error in metres. Acc.: accepted at $q=1\%$ over all ten sequences together; none is wrong. Votes: photos that agree on the width, of those that vote. Again: photos repeated.}
+\label{tab:avl}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{right place (\%)} & \multicolumn{3}{c}{one pass} & \multicolumn{6}{c}{two passes} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-12}
+sequence & first & top 5 & $<$100\,m & med. & acc. & width (m) & votes & again & $<$100\,m & med. & acc. \\
+\midrule
+11 March, 11:48 & \vAATopOne & \vAATopFive & \vAARh & \vAAMed & \vAAAcc & \vWAAWidth & \vWAAVotes & \vWAAAgain & \vWAARh & \vWAAMed & \vWAAAcc \\
+16 March, 18:04 & \vABTopOne & \vABTopFive & \vABRh & \vABMed & \vABAcc & \vWABWidth & \vWABVotes & \vWABAgain & \vWABRh & \vWABMed & \vWABAcc \\
+18 March, 12:18 & \vACTopOne & \vACTopFive & \vACRh & \vACMed & \vACAcc & \vWACWidth & \vWACVotes & \vWACAgain & \vWACRh & \vWACMed & \vWACAcc \\
+18 March, 12:47 & \vADTopOne & \vADTopFive & \vADRh & \vADMed & \vADAcc & \vWADWidth & \vWADVotes & \vWADAgain & \vWADRh & \vWADMed & \vWADAcc \\
+18 March, 14:38 & \vAETopOne & \vAETopFive & \vAERh & \vAEMed & \vAEAcc & \vWAEWidth & \vWAEVotes & \vWAEAgain & \vWAERh & \vWAEMed & \vWAEAcc \\
+18 March, 15:01 & \vAFTopOne & \vAFTopFive & \vAFRh & \vAFMed & \vAFAcc & \vWAFWidth & \vWAFVotes & \vWAFAgain & \vWAFRh & \vWAFMed & \vWAFAcc \\
+18 March, 15:40 & \vAGTopOne & \vAGTopFive & \vAGRh & \vAGMed & \vAGAcc & \vWAGWidth & \vWAGVotes & \vWAGAgain & \vWAGRh & \vWAGMed & \vWAGAcc \\
+18 March, 16:30 & \vAHTopOne & \vAHTopFive & \vAHRh & \vAHMed & \vAHAcc & \vWAHWidth & \vWAHVotes & \vWAHAgain & \vWAHRh & \vWAHMed & \vWAHAcc \\
+18 March, 16:43 & \vAITopOne & \vAITopFive & \vAIRh & \vAIMed & \vAIAcc & \vWAIWidth & \vWAIVotes & \vWAIAgain & \vWAIRh & \vWAIMed & \vWAIAcc \\
+18 March, 16:55 & \vAJTopOne & \vAJTopFive & \vAJRh & \vAJMed & \vAJAcc & \vWAJWidth & \vWAJVotes & \vWAJAgain & \vWAJRh & \vWAJMed & \vWAJAcc \\
+\midrule
+all ten & \vAAllTopOne & \vAAllTopFive & \vAAllRh & \vAAllMed & \vAAllAcc & & & \vWAAgain & \vWARh & \vWAMed & \vWAAcc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\caption{UAV-VisLoc, 36 photos per flight, against the positions as published. Columns as in Table~\ref{tab:avl}; $n$: photos whose logged position is at least 100\,m inside the map. With one pass nothing is accepted, because fewer than 100 photos win. All \vWVFa\ wrong accepted photos are on flight~06.}
+\label{tab:vis}
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+& & & \multicolumn{2}{c}{right place (\%)} & \multicolumn{2}{c}{one pass} & \multicolumn{6}{c}{two passes} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-13}
+flight & map (km$^2$) & $n$ & first & top 5 & $<$100\,m & med. & width (m) & votes & again & $<$100\,m & med. & acc. \\
+\midrule
+02 & \vBTwoKm & \vBTwoOk & \vBTwoTopOne & \vBTwoTopFive & \vBTwoRh & \vBTwoMed & \vWVTwoWidth & \vWVTwoVotes & \vWVTwoAgain & \vWVTwoRh & \vWVTwoMed & \vWVTwoAcc \\
+05 & \vBFiveKm & \vBFiveOk & \vBFiveTopOne & \vBFiveTopFive & \vBFiveRh & \vBFiveMed & \vWVFiveWidth & \vWVFiveVotes & \vWVFiveAgain & \vWVFiveRh & \vWVFiveMed & \vWVFiveAcc \\
+06 & \vBSixKm & \vBSixOk & \vBSixTopOne & \vBSixTopFive & \vBSixRh & \vBSixMed & \vWVSixWidth & \vWVSixVotes & \vWVSixAgain & \vWVSixRh & \vWVSixMed & \vWVSixAcc \\
+08 & \vBEightKm & \vBEightOk & \vBEightTopOne & \vBEightTopFive & \vBEightRh & \vBEightMed & \vWVEightWidth & \vWVEightVotes & \vWVEightAgain & \vWVEightRh & \vWVEightMed & \vWVEightAcc \\
+09 & \vBNineKm & \vBNineOk & \vBNineTopOne & \vBNineTopFive & \vBNineRh & \vBNineMed & \vWVNineWidth & \vWVNineVotes & \vWVNineAgain & \vWVNineRh & \vWVNineMed & \vWVNineAcc \\
+10 & \vBTenKm & \vBTenOk & \vBTenTopOne & \vBTenTopFive & \vBTenRh & \vBTenMed & \vWVTenWidth & \vWVTenVotes & \vWVTenAgain & \vWVTenRh & \vWVTenMed & \vWVTenAcc \\
+11 & \vBElevenKm & \vBElevenOk & \vBElevenTopOne & \vBElevenTopFive & \vBElevenRh & \vBElevenMed & \vWVElevenWidth & \vWVElevenVotes & \vWVElevenAgain & \vWVElevenRh & \vWVElevenMed & \vWVElevenAcc \\
+\midrule
+all seven & & \vBAllOk & \vBAllTopOne & \vBAllTopFive & \vBAllRh & \vBAllMed & & & \vWVAgain & \vWVRh & \vWVMed & \vWVAcc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The estimate from the mirror images, in detail}
+\label{app:calib}
+
+\textbf{Search alone.} Table~\ref{tab:searchonly} gives the comparison of Section~\ref{sec:calib} at four targets. We fixed its design before computing it: the answer is the first place of the last search of a photo, it is wrong if it lies 160\,m or more from the logged position, and the two copies compete by the margin or by the standardized score of the first place. It was not registered with the experiments and should be read as exploratory. The margin had been chosen on AerialVL for another purpose (Appendix~\ref{app:margin}). With the margin, the true share never exceeds the estimate at any threshold with at least 20 accepted photos on AerialVL, XIAN-VisLoc and the repaired UAV-VisLoc; with the published labels of UAV-VisLoc it does at one, by \vJSoVisPubMarWorst\ points. With the score it exceeds the estimate on UAV-VisLoc at \vJSoVisScoUnder\ of \vJSoVisScoCv\ thresholds, by up to \vJSoVisScoWorst\ points. The shares near the 5\% target rest on few photos: 41 accepted, of which 3 are wrong.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\caption{Accepting by the search alone: number of accepted photos, share of wrong answers estimated from the mirror images (\%) and true share (\%), at four targets $q$. Where two targets show the same numbers, all winners are already accepted at the smaller one.}
+\label{tab:searchonly}
+\begin{tabular}{@{}llcccccccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{$q=5\%$} & \multicolumn{3}{c}{$q=10\%$} & \multicolumn{3}{c}{$q=20\%$} & \multicolumn{3}{c}{$q=30\%$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+dataset & rival & acc. & est. & true & acc. & est. & true & acc. & est. & true & acc. & est. & true \\
+\midrule
+\vJSoRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Accepting photos without a registration}
+\label{app:margin}
+
+If neither copy of a photo registers, the pre-registered variant of Section~\ref{sec:calib} scores a copy by $m/(1+m)$, where $m$ is the difference between the standardized scores of its first and second place. These scores lie below 1 and hence below every inlier count, so registered photos are ranked first. Table~\ref{tab:margin} gives the result. The one real error is a photo of flight~08 without a registration, answered 2.8\,km from its place. On the repaired labels, \vMVisLabNewFa\ of \vMVisLabNew\ accepted photos is wrong (95\% upper bound \vMVisLabShareUp\%). Of all \vMAllFairN\ wrong answers without a registration on the three datasets, \vMAllFairMar\ beat their mirror image by the margin (\vMAllFairMarPc\%).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Acceptance at $q=1\%$ by inlier counts alone and with the search margin for photos without a registration. Right and accepted: share of the answerable photos after adding the margin, and the difference it makes, in points. Published labels.}
+\label{tab:margin}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{counts alone} & \multicolumn{2}{c}{with the margin} & \multicolumn{2}{c}{right and accepted (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+dataset & accepted & wrong & accepted & wrong & after & difference \\
+\midrule
+AerialVL (development) & \vMAvlOld & \vMAvlOldFa & \vMAvlNew & \vMAvlNewFa & \vMAvlAfter & \vMAvlD\ [\vMAvlLo, \vMAvlHi] \\
+UAV-VisLoc (7) & \vMVisOld & \vMVisOldFa & \vMVisNew & \vMVisNewFa & \vMVisAfter & \vMVisD\ [\vMVisLo, \vMVisHi] \\
+XIAN-VisLoc & \vMXianOld & \vMXianOldFa & \vMXianNew & \vMXianNewFa & \vMXianAfter & \vMXianD\ [\vMXianLo, \vMXianHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The labelling error of UAV-VisLoc flight 06}
+\label{app:label}
+
+Of the \vBLabReg\ photos that register in the first pass, \vBLabWrong\ lie \vBLabOwnMin--\vBLabOwnMax\,m from their logged positions. All \vBLabWrong\ are on flight~06, taken within four minutes. Each is \vBLabBestMin--\vBLabBestMax\,m from the position logged \vBLabShift\ rows further on. The \vBLabOut\ registrations before and after this stretch agree with their own rows to \vBLabOutMax\,m, and the \vBLabOther\ registered photos of the other six flights to \vBLabOtherMax\,m. Between two pauses of the flight, from 10:43:23 to 10:48:25, photos and positions are thus out of step by \vBLabShift\ rows. This concerns the photos \texttt{06\_0099} to \texttt{06\_0184}. The repaired labels move the positions of these rows by \vBLabShift\ and change nothing else. Figure~\ref{fig:label} in the paper shows one of the photos.
+
+
+\section{Re-run and compute}
+\label{app:rerun}
+
+\textbf{Re-run.} Table~\ref{tab:rerun} compares the evaluation on a CPU with one re-run from a clean checkout on two T4 GPUs. The re-run repeats every step, including the mirror images and the competition; the threshold of AirLock+ is kept. Of \vYCmp\ numbers compared, \vYOk\ agree within 3 points for a share and within the larger of 2 and 15\% for other numbers. The mean distance on XIAN-VisLoc is among the rest: it goes from \vYXianMean\ to \vYXianMeanRe\,m through one misplaced photo that the competition does not accept.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Evaluation as registered (CPU) and re-run (GPU), published labels unless stated. Share: photos within 100\,m (\%); with margin: photos right and accepted (\%).}
+\label{tab:rerun}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{share (\%)} & \multicolumn{2}{c}{accepted} & \multicolumn{2}{c}{wrong} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+dataset & variant & CPU & GPU & CPU & GPU & CPU & GPU \\
+\midrule
+\vJReRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Compute.} The registered runs used a machine with four CPU cores and 15\,GB of memory. The first pass takes about a minute per photo and mirror image on one core; the second pass repeats a part of the photos at one width. The GPU re-run took 72 minutes for all datasets, about two seconds per photo and mirror image. We did not log the compute of development and of dropped variants, which comes on top.
+
+\textbf{Software and weights.} DINOv2 and LightGlue are released under Apache-2.0. The SuperPoint weights may be used for non-commercial research only.
+
+\section{Broader impact}
+\label{app:impact}
+
+Localization that does not depend on satellite signals makes civil drones safer where these signals are jammed, blocked or spoofed: in search and rescue, in inspection and in the delivery of medicine. A drone that knows when it is lost can hover, climb or land instead of flying on. The same ability serves military and other harmful uses, and jamming is one of the defences against hostile drones. Our components are public, and the step we add is a check of whether an answer can be trusted, which does not extend range, payload or speed. We release no trained model. Aerial photos can show people and private property; we use published datasets at resolutions at which persons are not identifiable, and we store positions and match counts only.
+
+A label-free error rate can also be trusted too much. It holds under the assumption of Proposition~\ref{prop:fdr}, on average over many photos, and it should not be the only safeguard of an aircraft.
+
+\section{Use of AI tools}
+\label{app:ai}
+
+An AI assistant was used throughout this work. It searched the literature, including a graph of papers in which the link to target-decoy competition was found, proposed and implemented variants of the method, ran the experiments, wrote the Lean proofs and drafted text. No language model is part of the method. All results come from running the code, hypotheses were committed before the runs, and the authors are responsible for the content.

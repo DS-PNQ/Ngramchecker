@@ -1,0 +1,365 @@
+% NeurIPS version: the zero-shot part of ../main.tex as a paper of its own, in the official NeurIPS 2026 style (nine content pages).
+% Build in this directory: pdflatex neurips; bibtex neurips; pdflatex neurips; pdflatex neurips
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{capt-of}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\cc}[1]{\textsf{#1}}
+\newcommand{\lean}[1]{{\small\path{#1}}}
+\makeatletter
+\newcommand{\num}[1]{\edef\pv@tmp{#1}\expandafter\num@l\pv@tmp\@nil}   % a gain without its plus sign, for running text
+\def\num@l#1#2\@nil{\ifx+#1#2\else#1#2\fi}
+\makeatother
+\input{../data/v2_c24.tex}
+\input{../data/v2_c25.tex}
+\input{../data/v2_c26.tex}
+\input{../data/v2_c27.tex}
+\input{../data/v2_c28.tex}
+\input{../data/v2_c29.tex}
+\input{../data/v2_c30.tex}
+\input{../data/v2_blocks.tex}
+\input{../data/v2_zrr.tex}
+\input{numbers.tex}
+
+\title{Competing with the Mirror Image: Label-Free Error Control for Zero-Shot UAV Localization}
+\author{Anonymous Author(s)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A drone that has lost satellite navigation can localize by matching a camera photo against a satellite map. Methods trained for this task lose accuracy over new places, and a threshold that separates right matches from wrong ones has to be tuned with labels that a new place does not have. We let every photo compete with its own mirror image. A mirrored photo shows a scene that exists nowhere on the map, so its matches are wrong by construction, and the number of mirror images that beat their photo estimates how many accepted answers are wrong. This is the target-decoy principle of protein identification, and it needs no label and no development data. The test sits on a search that trains nothing: frozen DINOv2 tokens are matched over place, heading and scale, and the photos of a flight then agree on one scale. We prove that this agreement leaves the test intact, because it never learns which copy is the photo. Methods and hypotheses were fixed in advance and evaluated once. From one image and one map, \vWARh\% of \vAAllN\ AerialVL photos, \vWVRh\% of \vWVOk\ from seven UAV-VisLoc flights and all \vXN\ XIAN-VisLoc photos are placed within 100\,m. The last set is a city that trained methods had not seen either: our mean error is \vXFinalMean\,m, and the best of five published ones reports 285\,m on the full test. Of \vDAllAcc\ accepted photos, \vDAllFa\ count as wrong. All \vDAllFa\ lie in one stretch of UAV-VisLoc whose published positions are misaligned, a labelling error that the method brought to light.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A drone whose satellite navigation is jammed can still look down. If it carries a satellite map, one photo is in principle enough to tell where it is: find the place on the map that the photo shows. A navigation system needs a second thing as much as the position, which is to know when the answer is wrong. A photo that is left unanswered costs little, since the next one follows within seconds. A wrong position that is believed can cost the aircraft.
+
+Both parts depend on data from the place itself. The strongest methods are trained on pairs of drone photos and map tiles, and they lose accuracy over ground they have not seen: on the unseen-city test of XIAN-VisLoc~\citep{bi2026coarse}, the best of five trained methods still ranks a wrong tile first for almost a fifth of the photos~\citep{chen2026structgeo}. The decision to trust an answer usually rests on a threshold on match quality, such as an inlier count, and that number does not travel either. A threshold calibrated on one of our datasets rejects two thirds of the registrations on another, all of which are right, and nothing on the second dataset says that it could be lowered. Labels would say it. A drone over new ground has none.
+
+We obtain the missing reference from the photo itself. Flip a photo left to right, and it shows a scene that exists nowhere on the map (Figure~\ref{fig:overview}). Whatever the mirror image matches, it matches wrongly, and this is known without a position, a heading or a label. If a photo is matched to a wrong place, its mirror image had about the same chance of a match as good. So we send both copies through the same pipeline and let them compete. The number of mirror images that beat their photo then estimates the number of photos accepted at a wrong place. Protein identification has controlled its error rates in this way for two decades, with reversed sequences as decoys~\citep{elias2007target}, and the knockoff filter uses the same rule for variable selection~\citep{barber2015knockoffs}. To our knowledge, images have not been used like this for localization.
+
+The test needs a pipeline that works without training, because the whole point is a place without data. Ours searches the map with frozen DINOv2 patch tokens~\citep{oquab2024dinov2} whose spatial layout is kept rigid, over all places, twelve headings and six scales, and then registers the photo at the best places with a pretrained matcher. Its only input is one image and one map. The camera, the height and the heading are not read. A second pass exploits that the photos of one flight share one scale. It chooses that scale from the data that are then tested, which would normally void the error control. Here it does not, because the choice is made without knowing which copy is the photo.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/overview.pdf}
+\caption{A photo competes with its mirror image. (a)~Both copies enter the same pipeline. (b)~A token search scores every place on the map ($5.7\times3.4$\,km, AerialVL) over twelve headings and six scales; circles are the five best places. The search sends the mirror image to the photo's own place as well. (c)~A registration at each candidate tells the two apart: 61 consistent matches for the photo, none that passes for its mirror image. (d)~All \vAAllN\ test photos: inlier counts of the photos (up) and of their mirror images (down). Mirror images that beat their photo would reveal wrong answers; here none does. The example is the accepted photo with the median inlier count.}
+\label{fig:overview}
+\end{figure}
+
+\textbf{Contributions.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \textbf{A label-free test of trust.} We turn mirror images into decoys for visual localization, show geometrically why they are wrong almost everywhere, even at the photo's own place, and accept photos by a competition that bounds the share of wrong answers under a stated assumption (Section~\ref{sec:compete}).
+\item \textbf{A training-free search that needs only image and map,} and a second pass in which a flight agrees on its own scale. We prove that this second pass preserves the assumption behind the test (Sections~\ref{sec:search} and~\ref{sec:second}).
+\item \textbf{Evidence from four public datasets,} with 20 hypotheses fixed in advance, each evaluated once, and seven of them rejected. The estimate from the mirror images is also checked where it is hardest to get right, on answers of which up to a third are wrong (Section~\ref{sec:exp}).
+\item \textbf{A labelling error in a public benchmark,} found because the method contradicted the labels: \vBLabRowN\ photos of UAV-VisLoc carry positions about \vBLabDist\,m off (Section~\ref{sec:labels}).
+\end{itemize}
+
+\section{Related work}
+\label{sec:related}
+
+\textbf{Matching drone photos to maps.} Most work treats the task as retrieval of map tiles with a trained embedding~\citep{dai2022denseuav,deuser2023sample4geo,ji2024game4loc,bi2026coarse,zhang2026infogeo,chen2026structgeo}; ContinuLoc~\citep{zhou2026continuloc} trains a neural field on each flight area. Without training, AnyLoc~\citep{keetha2023anyloc} aggregates frozen features into one vector per image. TokenGeo~\citep{pan2026tokengeo} matches differences of neighbouring DINOv3 tokens, and Lens~\citep{asanjan2026lens} searches mosaics with frozen tokens after removing their positional part. Our search builds on TokenGeo's differential tokens. It differs in keeping the layout of the photo's tokens rigid, as OrienterNet~\citep{sarlin2023orienternet} does with learned features for street views, and in searching the scale instead of reading the height~\citep{chen2024scale}. None of these methods says which of its answers to trust.
+
+\textbf{Knowing when a match is wrong.} An inlier count is known to be a good sign of a failed retrieval~\citep{sferrazza2025match,zaffar2024uncertainty}, but where to cut is left to labelled data. GeoAnchor~\citep{gunel2026knowing} filters whole UAV-VisLoc flights and reports that a stronger matcher makes localization worse, because it finds hundreds of inliers at unrelated places. Conformal methods give guarantees for a chosen set of answers, and they calibrate on labelled examples from the same distribution~\citep{angelopoulos2021gentle,huang2025selective}. Our test replaces those examples by mirror images of the test photos themselves.
+
+\textbf{Decoys, knockoffs and mirrors.} In a target-decoy search, spectra are matched against real and reversed sequences, and accepted decoys count the false matches~\citep{elias2007target,he2018nullfree}. The guarantee needs decoys that score like false targets. It fails when they are weaker, as for machine paraphrases used as knockoffs of a text~\citep{wang2026aktd}, and it becomes conservative when targets resemble their own decoys, as palindromic sequences do~\citep{gliddenhandgis2024palindromes}. We examine both cases for mirror images. \citet{yang2015mirror} run a landmark detector on an image and its mirror image and read disagreement as a sign of error; that tests an answer that should be equivariant, whereas we ask how good a match looks when no right answer exists. CORAL~\citep{liu2026coral} controls hallucinated objects with a mirror statistic in which the noise is reflected, not the image.
+
+\section{Method}
+\label{sec:method}
+
+Given a north-up satellite map and one photo taken looking down, we want the ground position at the photo's centre, together with a decision to accept or to withhold it. No label, height, heading, camera parameter or neighbouring photo is given. The networks are pretrained and never adapted: DINOv2 ViT-S/14 for the search, SuperPoint with LightGlue~\citep{detone2018superpoint,lindenberger2023lightglue} for the registration. Appendix~\ref{app:details} lists every setting.
+
+\subsection{Searching place, heading and scale with frozen tokens}
+\label{sec:search}
+
+The map becomes one raster $m$ of patch tokens, one per 17.5\,m. Following TokenGeo~\citep{pan2026tokengeo}, each token is replaced by its signed differences to its neighbours along both axes, which removes what a whole region has in common; the differences are projected on the 192 leading principal axes of the map's own tokens and normalized. The photo is drawn as a 280\,m crop at heading $h$ (every $30^\circ$) and footprint width $L$ (six widths from 120 to 645\,m, a factor 1.4 apart), which gives tokens $q^{h,L}_i$ on a $16\times16$ grid. With $C_L$ the set of tokens that the photo covers, the score of a place $x$ is
+\begin{equation}
+S_L(x)=\max_h \frac{1}{|C_L|}\sum_{i\in C_L}\ \max_{\|\delta\|_\infty\le 1}\big\langle q^{h,L}_i,\ m_{x+i+\delta}\big\rangle .
+\label{eq:search}
+\end{equation}
+The inner maximum allows each token to match within one token of its place. This absorbs the steps in heading and scale, and parallax. The layout of the photo is otherwise rigid, which is what a single vector per image throws away. In the terms of text retrieval, \eqref{eq:search} is a late-interaction score~\citep{khattab2020colbert} with a spatial constraint.
+
+A mean over few tokens is noisier than a mean over many, so the raw maximum over widths would favour the smallest. We therefore standardize the scores of each width by their median and median absolute deviation over the map. The five best places over all widths, at least 400\,m apart, are the candidates.
+
+\subsection{Registration}
+\label{sec:reg}
+
+At each candidate the photo is drawn at the candidate's heading and width and matched to the map within $\pm100$\,m. RANSAC~\citep{fischler1981ransac} fits a similarity transform to the matches, with a tolerance of 4 pixels. Stage~1 corrects heading and width; stage~2 repeats the registration with the corrected values. A stage counts only if its transform is close to the identity (rotation within $15^\circ$ and scale within 0.85--1.18 in stage~2; wider by one search step in stage~1). The \emph{count} of a candidate is the smaller of the two inlier numbers, or 0 if a stage fails; the smallest count that can be reported is 8. The answer is the registration with the largest count. If nothing registers, the answer falls back to stage~1 or to the first place of the search.
+
+\subsection{Competing with the mirror image}
+\label{sec:compete}
+
+\textbf{Rule.} Every test photo $i$ is flipped left to right, and the flipped copy goes through the same search and registration. Let $x_i$ be the photo's largest count and $d_i$ that of its mirror image. The photo \emph{wins} if $x_i>d_i$; a tie goes to the mirror image. For a target share $q$ of wrong answers, the threshold is the smallest $t\ge 8$ with
+\begin{equation}
+\frac{1+\#\{i: x_i\le d_i,\ d_i\ge t\}}{\#\{i: x_i>d_i,\ x_i\ge t\}}\ \le\ q ,
+\label{eq:compete}
+\end{equation}
+and the photos that win with $x_i\ge t$ are accepted. The left side is an estimate of the share of wrong answers among them that uses no label. We set $q=1\%$ throughout, which means that nothing can be accepted before 100 photos have won.
+
+\begin{proposition}[error control~\citep{barber2015knockoffs,he2018nullfree}]
+\label{prop:fdr}
+Let $W$ be a set of photos such that an accepted photo is wrong only if it is in $W$. Suppose that, given the larger count $\max(x_i,d_i)$ of every photo and the outcome of every photo outside $W$, the photos in $W$ win independently and each with probability at most $1/2$. Then the expected share of wrong answers among the accepted ones is at most $q$.
+\end{proposition}
+
+This is the known guarantee of target-decoy competition and of the knockoff filter. What has to be argued is its assumption: a photo that is matched to a wrong place must not beat its mirror image more often than it loses.
+
+\textbf{Why the mirror image is a fair rival.} Flipping is its own inverse, and a mirrored landscape is about as natural as the original, with the same texture, the same density of roads and the same repeated structures. Lettering, shadows and the side of the road on which cars drive are exceptions. The mirror image could be too weak a rival only if wrong places resembled the photo but not its mirror image, for example in rows of identical houses. We test this directly in Section~\ref{sec:calib}.
+
+The mirror image could also be too strong, because the search often sends it to the photo's own place (Figure~\ref{fig:overview}b). There the geometry decides. A registration places the photo by a similarity that preserves orientation, whereas the true correspondence of a flipped photo reverses it.
+
+\begin{proposition}[mirror strip]
+\label{prop:strip}
+Write points of the plane as complex numbers, with $\alpha,\gamma\ne0$. The points $z$ at which a similarity $\alpha z+\beta$ agrees within $\varepsilon$ with a reversing similarity $\gamma\bar z+\delta$ lie in a strip of width $2\varepsilon/(|\alpha|+|\gamma|)$. If $\varepsilon=0$, they lie on a line.
+\end{proposition}
+
+With our tolerance and gate the strip is at most 3.6\,m wide at a footprint of 384\,m, so true correspondences can support a flipped photo only along one line of the scene. What remains is real symmetry. A straight road or a symmetric building matches its own mirror image, as a palindrome matches its reversal (Figure~\ref{fig:palindrome}). Such cases raise the counts of the mirror images, which costs accepted photos and not correctness. They are also why a threshold calibrated on mirrored photos of one place can be far too high for another.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.27\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_photo.jpg}\\[2pt]\small(a) the photo, north up\end{minipage}\hspace{0.03\linewidth}
+\begin{minipage}{0.27\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_flipped.jpg}\\[2pt]\small(b) flipped, as registered\end{minipage}\hspace{0.03\linewidth}
+\begin{minipage}{0.27\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_map.jpg}\\[2pt]\small(c) the map there\end{minipage}
+\caption{A visual palindrome (UAV-VisLoc flight~03, a photo in no test set). Forecourt, canals and road are symmetric, so the flipped photo (b) fits the map (c) as well as the photo itself (a) does: 110 inliers in stage~1 and 128 in stage~2, the most of any flipped photo that we met. Cross: where it is placed, 45\,m from the logged position (circle).}
+\label{fig:palindrome}
+\end{figure}
+
+\subsection{A flight agrees on its own scale}
+\label{sec:second}
+
+One camera at one height gives footprints of nearly equal width. The few photos of a flight that register well therefore know the scale of all the others. In a second pass, each photo--mirror pair casts one vote, the width found by whichever copy has the larger count, if that count is at least 8 and there is no tie. The width of the flight is the median of the largest group of votes that agree within a factor 1.1, weighted by inliers. Pairs whose larger count is below 40 are searched and registered again, both copies, at this width only. Each copy keeps its better answer, and the competition \eqref{eq:compete} runs on the final counts.
+
+Choosing a setting from the same data that are then tested can spoil error control. It does not here, because neither the vote nor the list of pairs to repeat depends on which copy is the photo.
+
+\begin{proposition}[the second pass keeps the test intact]
+\label{prop:second}
+Let the settings of the second pass be any function of the unordered pairs of copies, and let both copies of a photo be processed alike given these settings. Then exchanging the two copies of any set of photos before the second pass exchanges their final counts and changes nothing else. In particular, if the joint law of the data is unchanged by such exchanges, so is the joint law of the final counts.
+\end{proposition}
+
+Interactive multiple testing protects itself in the same way, by hiding from the analyst which values are candidates~\citep{lei2021star}, and knockoffs may use side information on the same terms~\citep{ren2023knockoffs}. Our side information is that photos share a flight.
+
+\subsection{Photos of one flight are not independent}
+\label{sec:dep}
+
+Neighbouring photos overlap, so one repeated structure can fool several of them at once, and the independence in Proposition~\ref{prop:fdr} is an idealization. The average number of errors survives this.
+
+\begin{proposition}[any dependence]
+\label{prop:dep}
+Fix $t$. If each photo in $W$ wins with a count of at least $t$ no more often than its mirror image beats it with a count of at least $t$, then the expected number of wrong accepted photos at $t$ is at most the expected number of mirror images that win at $t$, however the photos depend on one another.
+\end{proposition}
+
+What dependence costs is certainty: errors can arrive together~\citep{kanduri2025beware}, so a count of zero says less than it would for independent photos. We therefore also count errors by blocks of consecutive photos. Appendix~\ref{app:proofs} gives the proofs. All statements except Proposition~\ref{prop:fdr}, which we cite, are also checked in the proof assistant Lean~4.
+
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Protocol}
+\label{sec:protocol}
+
+\textbf{Datasets.} \emph{AerialVL}~\citep{he2024aerialvl} publishes nadir photos and their positions, without height, heading or camera data; we use 25 evenly spaced photos of each of ten sequences over one map of 19\,km$^2$. \emph{UAV-VisLoc}~\citep{xu2024visloc} has eleven flights over different regions of China, each with its own map; we use 36 photos of each of seven flights (maps of 2 to 114\,km$^2$). \emph{XIAN-VisLoc}~\citep{bi2026coarse} has an official test on a city absent from its training data; we use 100 photos of each of its two test flights (28.8\,km$^2$). On these three sets the method sees image and map only. \emph{AirLock+}~\citep{deng2026airlock} was our first dataset. There an earlier version reads the known height and keeps ten candidates, and accepts photos above a fixed threshold of \vZAirThr\ inliers calibrated on mirrored development photos; we give the result of the competition on its counts, computed after the fact.
+
+\textbf{Pre-registration.} The method was developed on one AerialVL sequence, one AirLock+ flight and two UAV-VisLoc flights that appear in no test. Methods, test photos and decision rules were then committed to version control, and each evaluation was made once. Appendix~\ref{app:data} lists what was known at each point. Of the 20 hypotheses, 13 hold and 7 fail (Table~\ref{tab:hyp} in the appendix). Analyses made afterwards are marked as such.
+
+\textbf{Measures.} A photo is placed right if the answer is within 100\,m of the logged position. Rates are over photos whose true position is at least 100\,m inside the map (all but six). Brackets are 95\% intervals from a bootstrap over blocks of consecutive photos (5; on XIAN-VisLoc 10). For the search we report whether a candidate lies within 160\,m of the true position.
+
+\subsection{Four datasets, no training}
+\label{sec:main}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\caption{Localization without training, from one image and one map (AirLock+: height known, one pass). The second pass raises the share of photos placed right, and no accepted photo is wrong except where the published labels are. Accepted: by the competition with the mirror image at $q=1\%$. Repaired: positions of one stretch of flight~06 corrected (Section~\ref{sec:labels}).}
+\label{tab:main}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{placed within 100\,m (\%)} & median & & \\
+\cmidrule(lr){3-4}
+dataset & photos & one pass & two passes & error (m) & accepted & wrong \\
+\midrule
+AerialVL, 10 sequences & \vAAllOk & \vAAllRh\ [\vALo, \vAHi] & \textbf{\vWARh} [\vWARLo, \vWARHi] & \vWAMed & \vWAAcc & \vWAFa \\
+UAV-VisLoc, 7 flights & \vWVOk & \vWVFirstRh\ [\vWVFirstRLo, \vWVFirstRHi] & \textbf{\vWVRh} [\vWVRLo, \vWVRHi] & \vWVMed & \vWVAcc & \vWVFa \\
+\quad repaired labels & \vWVOk & \vWVLabFirstRh\ [\vBLabLo, \vBLabHi] & \textbf{\vWVLabRh} [\vWVLabRLo, \vWVLabRHi] & \vWVLabMed & \vWVLabAcc & \vWVLabFa \\
+XIAN-VisLoc, 2 flights & \vXN & \vXFirstRh\ [\vXFirstRhLo, \vXFirstRhHi] & \textbf{\vXFinalRh} [\vXFinalRhLo, \vXFinalRhHi] & \vJXianMed & \vXAcc & \vXFa \\
+\midrule
+AirLock+, 4 flights & \vZAllN & \vZAllRh & -- & \vZAllMed & \vZCmpAcc & \vZCmpFa \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} gives the main result. The second pass helps most where the first does worst. It adds \num{\vWAD} points on AerialVL (\num{\vWALo} to \num{\vWAHi}) and \num{\vWVD} on UAV-VisLoc (\num{\vWVLo} to \num{\vWVHi}), where three flights go from \vWVEightFirst, \vWVNineFirst\ and \vWVTenFirst\% to \vWVEightRh, \vWVNineRh\ and \vWVTenRh\% although only five photos vote on each. The flights remain uneven, from \vWVTwoRh\% to \vWVElevenRh\% (Appendix~\ref{app:flights}).
+
+These results do not meet every bar that we had set. We had asked for an interval above 80\% on AerialVL and above 50\% on UAV-VisLoc after one pass, and both hypotheses fail. With one pass, UAV-VisLoc also has too few winners at $q=1\%$ to accept any photo.
+
+\textbf{What fails is the search.} After both passes, \vWAXMissSearch\ of the \vWAXMiss\ misses on AerialVL and \vWVLabMissNone\ of the \vWVLabMiss\ on UAV-VisLoc (repaired labels) do not have the right place among their candidates. The registration hardly errs. On AerialVL it was tried \vWAXFar\ times at wrong places with a photo and \vWAXMirFar\ times with a mirror image, and never passed.
+
+\subsection{Do mirror images count the wrong answers?}
+\label{sec:calib}
+
+\textbf{Accepted photos.} At $q=1\%$ the competition accepts \vDAllAcc\ photos of the three image-and-map sets. Seven count as wrong on the published labels and none on the repaired ones (95\% upper bound \vJAllUp\%; counted by blocks, \vJAllBlockUp\%). Figure~\ref{fig:counts} shows why it can go so low. Mirror images do register now and then, with up to \vZCmpMirMax\ inliers, and each of them loses to its own photo.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/counts.pdf}
+\caption{Number of photos and of mirror images with at least $t$ inliers. At $q=1\%$ the competition accepts from $t=8$, the left edge, on all four sets. The wrong places on UAV-VisLoc are those of the stretch with wrong labels. AirLock+: the count of a mirror image is an upper bound (first stage only).}
+\label{fig:counts}
+\end{figure}
+
+\textbf{Where many answers are wrong.} A registration that never fails says little about the estimate itself. After the fact, we therefore removed the registration and accepted photos by the search alone, whose first place is wrong for \vJSoAvlWrong\ of \vJSoAvlN\ photos on AerialVL, \vJSoVisWrong\ of \vJSoVisN\ on UAV-VisLoc and \vJSoXianWrong\ of \vJSoXianN\ on XIAN-VisLoc. The two copies now compete by the margin between the standardized scores of the first and the second place. Figure~\ref{fig:calib} compares the estimate of \eqref{eq:compete} with the truth at every threshold. The estimate follows the true share and stays above it on all three sets. On UAV-VisLoc it reads \vJSoVisMarTenEst, \vJSoVisMarTwentyEst\ and \vJSoVisMarThirtyEst\% where \vJSoVisMarTenTrue, \vJSoVisMarTwentyTrue\ and \vJSoVisMarThirtyTrue\% are wrong (published labels: \vJSoVisPubMarTenTrue, \vJSoVisPubMarTwentyTrue\ and \vJSoVisPubMarThirtyTrue\%). It is conservative because a right answer can lose to its mirror image too. The score of the first place in place of the margin is less safe: on UAV-VisLoc the true share exceeds the estimate at some thresholds, by up to \vJSoVisScoWorst\ points (Table~\ref{tab:searchonly}).
+
+\textbf{Is the rival fair?} Of the \vJSoWrong\ wrong first places, \vJSoBeat\ beat their mirror image (\vJSoBeatPc\%, 95\% interval \vJSoBeatLo\ to \vJSoBeatHi\% if photos were independent), and a fair rival would lose half of the time. A second check was registered in advance on AirLock+: real photos at places more than 600\,m from the truth passed stage~1 in none of \vZAirWPairs\ tries, flipped photos in \vZAirMRate\% of \vZAirMPairs. Mirror images are thus harder to reject than wrong places, not easier.
+
+\begin{figure}[t]
+\begin{minipage}[t]{0.435\linewidth}
+\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{figures/calibration.pdf}
+\caption{Accepting by the search alone, where many answers are wrong: share of wrong answers as estimated from the mirror images and in truth, for every threshold with at least 20 accepted photos. The estimate stays on the safe side. Dotted: UAV-VisLoc with the published labels.}
+\label{fig:calib}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.535\linewidth}
+\vspace{0pt}\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\captionof{table}{Photos accepted after both passes. On the repaired labels only the search margin accepts a wrong answer, one on UAV-VisLoc. Thresholds taken over from other data reject many right answers; the competition finds its own on each set.}
+\label{tab:rules}
+\vspace{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+rule & Aerial- & UAV- & XIAN- & all \\
+ & VL & VisLoc & VisLoc & \\
+\midrule
+$t=220$ (UAV-VisLoc) & \vJAvlTBig & \vJVisTBig & \vJXianTBig & \vJAllTBig \\
+$t=80$ (AirLock+) & \vJAvlTEighty & \vJVisTEighty & \vJXianTEighty & \vJAllTEighty \\
+$t=40$ (by hand) & \vJAvlTForty & \vJVisTForty & \vJXianTForty & \vJAllTForty \\
+\midrule
+competition, $q=1\%$ & \textbf{\vJAvlComp} & \textbf{\vJVisComp} & \textbf{\vJXianComp} & \textbf{\vJAllComp} \\
+\quad with search margin & \vMAvlNew$^\ast$ & \vMVisNew & \vMXianNew & \vJAllMargin \\
+\midrule
+placed right & \vJAvlRight & \vJVisRight & \vJXianRight & \vJAllRight \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\scriptsize $^\ast$development set of this variant}
+\vspace{4pt}
+\end{minipage}
+\end{figure}
+
+\textbf{Fixed thresholds.} Table~\ref{tab:rules} compares the competition with thresholds on the photo's count alone. Two of them come from mirrored development photos of AirLock+ and UAV-VisLoc, by a rule fixed in advance; the third was set by hand during development. All are safe, and they accept \vJAllTBig\ to \vJAllTForty\ photos where the competition accepts \vJAllComp. A threshold of 8, the smallest count that a registration reports, would have accepted the same \vJAllTEight\ photos. Nothing but labels, or the mirror images, could have told us that on these data 8 is enough.
+
+\textbf{Photos without a registration.} Many photos that do not register are still placed right by the search. When neither copy of a photo registers, a pre-registered variant lets the search margin decide between them, ranked below all counts. It accepts \vMVisAdd\ more photos on UAV-VisLoc and \vMXianAdd\ more on XIAN-VisLoc. Both of its hypotheses fail: on UAV-VisLoc \vMVisNewFa\ of the \vMVisNew\ accepted photos count as wrong, one of them not because of its label, and on XIAN-VisLoc the interval of the gain touches zero (Appendix~\ref{app:margin}).
+
+\subsection{Against trained methods, in a city they have not seen}
+\label{sec:trained}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Unseen-city test of XIAN-VisLoc. Upper part: methods trained on 6{,}913 photos of another city, as reported by \citet{chen2026structgeo} for all 943 test photos; distance to the first retrieved tile. Lower part: ours, without training, on 200 evenly spaced photos of the same two flights; distance to the answered position. Tile R@1 is not defined for ours.}
+\label{tab:xian}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+method & tile R@1 (\%) & within 100\,m (\%) & mean distance (m) \\
+\midrule
+DenseUAV~\citep{dai2022denseuav} & 26.9 & -- & 1808 \\
+Sample4Geo~\citep{deuser2023sample4geo} & 24.6 & -- & 1644 \\
+InfoGeo~\citep{zhang2026infogeo} & 44.9 & -- & 724 \\
+UCVL~\citep{bi2026coarse} & 55.9 & -- & 632 \\
+StructGeo~\citep{chen2026structgeo} & 81.8 & -- & 285 \\
+\midrule
+ours, search only & -- & \vXSearchRh\ [\vXSearchRhLo, \vXSearchRhHi] & \vXSearchMean\ [\vXSearchMeanLo, \vXSearchMeanHi] \\
+ours, one pass & -- & \vXFirstRh\ [\vXFirstRhLo, \vXFirstRhHi] & \vXFirstMean\ [\vXFirstMeanLo, \vXFirstMeanHi] \\
+ours, two passes & -- & \textbf{\vXFinalRh} [\vXFinalRhLo, \vXFinalRhHi] & \textbf{\vXFinalMean} [\vXFinalMeanLo, \vXFinalMeanHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:xian} sets our result beside five trained methods. The registered hypothesis, a mean distance below the 632\,m of the method by the dataset's authors, holds with the whole interval. The two parts of the table are not measured alike. The published numbers cover all 943 photos and end at the centre of a tile, whereas ours cover 200 photos and end at a position, and the galleries differ. A perfect tile retrieval would still be some tens of metres off. That does not explain a gap of this size, since almost a fifth of StructGeo's first tiles are wrong ones. The price of our method is time: the published methods compare vectors, and our first pass takes about a minute per photo pair on one CPU core.
+
+A mean over 200 photos hangs on single misses. In a re-run on GPUs one photo is misplaced, by about \vYXianJump\,km judging by the mean, and the mean becomes \vYXianMeanRe\,m; the photo is not accepted (Section~\ref{sec:rerun}).
+
+\subsection{What keeping the tokens apart is worth}
+\label{sec:tokens}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Share of photos (\%) with the right place first and among the first five. All columns use the same frozen network. Pooled: one whitened vector per image, told the footprint width that the flight agrees on. Difference: tokens minus pooled at the same width, first place, in points.}
+\label{tab:plain}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{pooled, width given} & \multicolumn{2}{c}{tokens, width given} & \multicolumn{2}{c}{tokens, width searched} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+dataset & first & top 5 & first & top 5 & first & top 5 & difference \\
+\midrule
+AerialVL & \vLAvlPlOne & \vLAvlPlFive & \textbf{\vLAvlTokOne} & \vLAvlTokFive & \vLAvlUnkOne & \vLAvlUnkFive & \vLAvlDOne\ [\vLAvlDLoOne, \vLAvlDHiOne] \\
+UAV-VisLoc & \vLVisPlOne & \vLVisPlFive & \textbf{\vLVisTokOne} & \vLVisTokFive & \vLVisUnkOne & \vLVisUnkFive & \vLVisDOne\ [\vLVisDLoOne, \vLVisDHiOne] \\
+XIAN-VisLoc & \vLXianPlOne & \vLXianPlFive & \textbf{\vLXianTokOne} & \vLXianTokFive & \vLXianUnkOne & \vLXianUnkFive & \vLXianDOne\ [\vLXianDLoOne, \vLXianDHiOne] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Are the photos simply easy? Table~\ref{tab:plain} answers with a baseline on the same photos: the same frozen network, pooled into one vector per image (class token and mean patch token, whitened on the map). The baseline is told the footprint width that only our second pass finds. At equal width, the token search ranks the right place first for two to three times as many photos, and all three registered hypotheses hold. A registration can only confirm a place that is among the candidates, so the pooled top-5 share (\vLAvlPlFive, \vLVisPlFive\ and \vLXianPlFive\%) is close to the most that any verification could reach from there, well below the \vWARh, \vWVRh\ and \vXFinalRh\% of Table~\ref{tab:main}.
+
+Scale matters about as much as layout on UAV-VisLoc. Without the width, the token search ranks the right place first for \vLVisUnkOne\% instead of \vLVisTokOne\% of the photos, and its lead over the baseline that knows the width disappears among the first five. This is what the second pass recovers. We did not test a descriptor trained for place recognition.
+
+\subsection{Wrong labels in UAV-VisLoc}
+\label{sec:labels}
+
+All \vWVFa\ accepted photos that count as wrong are on flight~06. They lie \vWVFaMin--\vWVFaMax\,m from their logged positions, always ahead in the direction of flight, and register with \vJLabInMin\ to \vJLabInMax\ inliers. After the fact we compared them with the rest of the table. Each lies \vJLabMin--\vJLabMax\,m from the position logged exactly \vBLabShift\ rows further on, and the \vJLabOutN\ other accepted photos of the flight agree with their own rows to \vJLabOutMax\,m (Figure~\ref{fig:label}). For five minutes of the flight, photos and positions are out of step: \vBLabRowN\ of \vBLabOf\ photos, about \vBLabDist\,m each. We found no earlier report of this, though label errors are common in test sets~\citep{northcutt2021pervasive}.
+
+One may object that the method repairs the labels on which it is then judged. The repair is a single number, six rows for the whole stretch between two pauses of the flight, and not a correction per photo. An earlier system of ours, with another search and the logged heading, had seemed to fail on four photos of this flight, and they fit the same shift. The registered results remain those on the published table. With the repaired one, two of the seven rejected hypotheses would hold (Table~\ref{tab:hyp}).
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.27\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_photo.jpg}\\[2pt]\small(a) the photo, north up\end{minipage}\hspace{0.03\linewidth}
+\begin{minipage}{0.27\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_logged.jpg}\\[2pt]\small(b) map at its logged position\end{minipage}\hspace{0.03\linewidth}
+\begin{minipage}{0.27\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_found.jpg}\\[2pt]\small(c) map where it registers\end{minipage}
+\caption{Photo \texttt{06\_0168}. Cross in (b): its logged position. Circle in (c): the place found, with \vBLabInlMax\ inliers. Cross in (c): the position logged six rows further on, 8\,m away. The row of houses along the road appears in (a) and (c) and not in (b). Each map is 420\,m wide.}
+\label{fig:label}
+\end{figure}
+
+\subsection{Re-run on other hardware}
+\label{sec:rerun}
+
+The evaluation ran on a CPU. A single re-run from a clean checkout on two T4 GPUs took 72 minutes for all four datasets. No hypothesis changes its verdict. The shares placed within 100\,m are identical on AerialVL and UAV-VisLoc and differ by one photo on XIAN-VisLoc. The number of photos accepted by their registration moves by up to five, and no accepted photo is wrong on the repaired labels (Appendix~\ref{app:rerun}).
+
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{The guarantee rests on an assumption.} Proposition~\ref{prop:fdr} needs wrong answers that beat their mirror image at most half of the time, and independently. Section~\ref{sec:calib} supports the first part on three datasets and cannot prove it for a fourth. Independence does not hold within a flight. One wrong answer in our data, accepted by the search margin, shows that the control is one of shares and not of single photos.
+
+\textbf{The decision is made after the flight.} The competition ranks all photos of a set together and accepts nothing at $q=1\%$ before 100 have won, and the second pass pools a flight. We have not tested either online, where early photos would have to wait or be judged at a looser target.
+
+\textbf{Scope.} All photos look straight down, over ground that is close to flat at the scale of a footprint. Three of the four sets have a single map, and we evaluate evenly spaced subsets of the published photos. Steep views, night, snow and maps that are out of date are untested. The search costs about a minute per photo pair on a CPU core and about two seconds on two T4 GPUs, too slow for a small drone without further work. The SuperPoint weights are licensed for non-commercial use only. Localization without satellite navigation also has military uses, which Appendix~\ref{app:impact} discusses.
+
+\section{Conclusion}
+
+A mirrored photo is a wrong answer that costs nothing to make. Letting each photo compete with its own mirror image tells a localizer how many of its answers to doubt, on new ground and without a label. Together with a rigid search over frozen tokens and a flight that agrees on its own scale, it places most photos of three public datasets from the image and the map alone, and it was right about every photo that it accepted on its registration once the labels were. The recipe needs an involution that destroys the right answer and leaves everything else about as plausible as before. We expect that other matching problems have one, and that finding it is easier than finding labels.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{../refs}
+}
+
+\appendix
+\input{appendix}
+
+\newpage
+\input{checklist}
+
+\end{document}

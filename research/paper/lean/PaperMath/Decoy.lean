@@ -116,6 +116,17 @@ theorem exchangeable_wins_real {Ω : Type*} [MeasurableSpace Ω] (μ : Measure �
   rw [h] at a
   exact a.symm.trans b
 
+/-- The competition looks at thresholds of at least `c` only. That is the same as leaving out, before it starts, the photos for which neither
+copy reaches `c`, a choice that does not look at which copy is which: at every `t ≥ c` both counts of the rule stay the same. -/
+theorem floor_same_counts {ι : Type*} (I : Finset ι) (x d : ι → ℝ) {c t : ℝ} (h : c ≤ t) :
+    (I.filter fun i => x i ≤ d i ∧ t ≤ d i) = ((I.filter fun i => c ≤ max (x i) (d i)).filter fun i => x i ≤ d i ∧ t ≤ d i) ∧
+    (I.filter fun i => d i < x i ∧ t ≤ x i) = ((I.filter fun i => c ≤ max (x i) (d i)).filter fun i => d i < x i ∧ t ≤ x i) := by
+  constructor <;> ext i <;> simp only [Finset.mem_filter] <;> constructor
+  · rintro ⟨a, b, e⟩; exact ⟨⟨a, le_max_of_le_right (h.trans e)⟩, b, e⟩
+  · rintro ⟨⟨a, _⟩, b, e⟩; exact ⟨a, b, e⟩
+  · rintro ⟨a, b, e⟩; exact ⟨⟨a, le_max_of_le_left (h.trans e)⟩, b, e⟩
+  · rintro ⟨⟨a, _⟩, b, e⟩; exact ⟨a, b, e⟩
+
 /-- The margin as a score: `m / (1 + m)`. -/
 noncomputable def squash (m : ℝ) : ℝ := m / (1 + m)
 
@@ -134,5 +145,6 @@ end PaperMath
 #print axioms PaperMath.decoy_expect_le
 #print axioms PaperMath.exchangeable_wins
 #print axioms PaperMath.exchangeable_wins_real
+#print axioms PaperMath.floor_same_counts
 #print axioms PaperMath.squash_lt_one
 #print axioms PaperMath.squash_lt_squash_iff

@@ -65,6 +65,7 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   before its first run and ends with a run log. C23 has not been run yet.
 - [`prototypes/README.md`](prototypes/README.md): every script behind the CPU
   results, in the order of the runs.
+- [`paper/neurips/neurips.pdf`](paper/neurips/neurips.pdf): the zero-shot part as a paper of nine pages in the NeurIPS style, with appendix and checklist
 - [`paper/main.pdf`](paper/main.pdf): the paper written from these experiments
   (LaTeX sources in `paper/`). Rebuild it with
   `pdflatex main && bibtex main && pdflatex main && pdflatex main` in `paper/`.

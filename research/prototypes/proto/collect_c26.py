@@ -14,8 +14,9 @@ num = lambda x, d=1: "--" if x is None else f"{x:.{d}f}"
 
 
 def summary(t, s):
-    m(f"{t}N", s["n"]); m(f"{t}Ok", s["answerable"]); m(f"{t}Off", s["n"] - s["answerable"]); m(f"{t}Rh", pc(s["r100"])); m(f"{t}Rf", pc(s["r50"])); m(f"{t}Med", num(s["median"], 0)); m(f"{t}Mas", num(s["median_at_success"], 0)); m(f"{t}Right", round((s["r100"] or 0) * s["answerable"]))
-    m(f"{t}TopOne", pc(s["place160"]["1"])); m(f"{t}TopFive", pc(s["place160"]["5"])); m(f"{t}Acc", s["verified"]); m(f"{t}Cov", pc(s["coverage"])); m(f"{t}Fa", s["false"]); m(f"{t}Mirror", s["largest_mirror"]); m(f"{t}Width", num(s["width_median_verified"], 0))
+    k = 1 if t.endswith("All") else 0                                                                                   # a flight has 36 photos: whole percent
+    m(f"{t}N", s["n"]); m(f"{t}Ok", s["answerable"]); m(f"{t}Off", s["n"] - s["answerable"]); m(f"{t}Rh", pc(s["r100"], k)); m(f"{t}Rf", pc(s["r50"], k)); m(f"{t}Med", num(s["median"], k)); m(f"{t}Mas", num(s["median_at_success"], 0)); m(f"{t}Right", round((s["r100"] or 0) * s["answerable"]))
+    m(f"{t}TopOne", pc(s["place160"]["1"], k)); m(f"{t}TopFive", pc(s["place160"]["5"], k)); m(f"{t}Acc", s["verified"]); m(f"{t}Cov", pc(s["coverage"])); m(f"{t}Fa", s["false"]); m(f"{t}Mirror", s["largest_mirror"]); m(f"{t}Width", num(s["width_median_verified"], 0))
 
 
 summary("vBAll", R["all"]); m("vBLo", pc(R["r100_ci95"][0])); m("vBHi", pc(R["r100_ci95"][1])); m("vBThr", R["threshold"] if R["threshold"] is not None else "--"); m("vBDecoy", R["decoy_wins"]); m("vBShareUp", pc(R["false_share_upper95"]))

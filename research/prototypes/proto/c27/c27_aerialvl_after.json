@@ -1,0 +1,247 @@
+{
+ "set": "aerialvl",
+ "photos": 250,
+ "answerable": 250,
+ "gained": {
+  "photos": 18,
+  "registered": 2,
+  "accepted": 2,
+  "largest_error": 52.2,
+  "list": [
+   {
+    "flight": "2023-03-11-11-48-35",
+    "i": 115,
+    "error": 11.9,
+    "first_error": 2753.5,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-11-11-48-35",
+    "i": 307,
+    "error": 48.5,
+    "first_error": 2671.6,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-11-11-48-35",
+    "i": 768,
+    "error": 52.2,
+    "first_error": 2186.9,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-16-18-04-01",
+    "i": 275,
+    "error": 18.3,
+    "first_error": 151.4,
+    "count": 18,
+    "accepted": true
+   },
+   {
+    "flight": "2023-03-16-18-04-01",
+    "i": 330,
+    "error": 16.9,
+    "first_error": 1645.3,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-16-18-04-01",
+    "i": 440,
+    "error": 26.3,
+    "first_error": 1939.0,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-12-18-25",
+    "i": 1120,
+    "error": 17.9,
+    "first_error": 1875.6,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-12-47-05",
+    "i": 1211,
+    "error": 13.8,
+    "first_error": 999.6,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-12-47-05",
+    "i": 1269,
+    "error": 14.4,
+    "first_error": 121.1,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-12-47-05",
+    "i": 1384,
+    "error": 3.3,
+    "first_error": 2991.9,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-14-38-32",
+    "i": 703,
+    "error": 27.0,
+    "first_error": 1844.9,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-14-38-32",
+    "i": 1934,
+    "error": 0.9,
+    "first_error": 1648.6,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-14-38-32",
+    "i": 2110,
+    "error": 8.7,
+    "first_error": 876.0,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-15-01-14",
+    "i": 551,
+    "error": 13.3,
+    "first_error": 1880.0,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-15-40-18",
+    "i": 759,
+    "error": 22.1,
+    "first_error": 758.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-15-40-18",
+    "i": 2494,
+    "error": 37.5,
+    "first_error": 3343.9,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-16-30-27",
+    "i": 515,
+    "error": 14.1,
+    "first_error": 269.0,
+    "count": 65,
+    "accepted": true
+   },
+   {
+    "flight": "2023-03-18-16-55-37",
+    "i": 1030,
+    "error": 20.0,
+    "first_error": 1811.4,
+    "count": 0,
+    "accepted": false
+   }
+  ]
+ },
+ "lost": {
+  "photos": 4,
+  "registered": 0,
+  "accepted_before": 0,
+  "list": [
+   {
+    "flight": "2023-03-18-14-38-32",
+    "i": 1758,
+    "error": 2178.6,
+    "first_error": 2.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-15-01-14",
+    "i": 472,
+    "error": 1839.2,
+    "first_error": 46.8,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-15-40-18",
+    "i": 650,
+    "error": 454.1,
+    "first_error": 9.2,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "2023-03-18-16-30-27",
+    "i": 832,
+    "error": 2186.2,
+    "first_error": 37.1,
+    "count": 0,
+    "accepted": false
+   }
+  ]
+ },
+ "acceptance": {
+  "first": 155,
+  "final": 162,
+  "newly": 7,
+  "no_longer": 0,
+  "right_not_accepted": 51
+ },
+ "misses": {
+  "total": 37,
+  "right_place_not_found": 22,
+  "found_not_registered": 15
+ },
+ "registrations": {
+  "photo, own place": {
+   "tried": 329,
+   "passed": 196,
+   "largest": 221
+  },
+  "photo, elsewhere": {
+   "tried": 1094,
+   "passed": 0,
+   "largest": 0
+  },
+  "mirror, own place": {
+   "tried": 220,
+   "passed": 13,
+   "largest": 39
+  },
+  "mirror, elsewhere": {
+   "tried": 1690,
+   "passed": 0,
+   "largest": 0
+  }
+ },
+ "votes": {
+  "n": 155,
+  "within_2_percent": 0.3419354838709677,
+  "within_5_percent": 0.6774193548387096,
+  "widths": [
+   262.08020102892505,
+   239.76319989159737,
+   190.69743186576608,
+   324.16405160868237,
+   255.04806897522258,
+   183.13283559072607,
+   253.8053369891495,
+   257.46464221931376,
+   263.89520587865263,
+   259.9283901800427
+  ]
+ }
+}

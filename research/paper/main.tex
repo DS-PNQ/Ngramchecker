@@ -909,39 +909,43 @@ all four & \vZAllN & \vZAllTopOne & \vZAllTopTen & \vZAllRh & \vZAllRt & \vZAllM
 
 \paragraph{Where the remaining error comes from (exploratory).} Fourteen photos are off by more than 35\,m, eleven of them on flight~1004. All fourteen are displaced along the camera's forward axis, by 35 to 86\,m, and by at most 6\,m sideways. AirLock+ logs no attitude, and \cc{C24} assumes that the camera looks straight down. A camera tilted forward by 4.5 to 11$^\circ$ produces this error; a wrong match would not prefer an axis. Over all photos the median error is 10.3\,m along this axis and 2.3\,m across it. So the registration is accurate to a few metres, and most of the error is the missing pitch, as \cc{C20} found on UAV-VisLoc (Section~\ref{sec:res-c20}).
 
-\subsection{Image and map only (\cc{C25}, pre-registered)}
+\subsection{Image and map only (\cc{C25} and \cc{C27}, pre-registered)}
 \label{sec:res-c25}
 
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
-\caption{Pre-registered evaluation of \cc{C25} on AerialVL, ten test sequences of 25 photos each: one photo and one map, nothing else (Section~\ref{sec:c25}). Right place: share of photos for which a candidate lies within 160\,m of the true position, at rank one and among five. Median: over all photos. Accepted: photos that win the competition with their mirror image at $q=1\%$, over all ten sequences together; none of them is wrong. All photos lie on the map, and every photo that is within 100\,m is also within 50\,m.}
+\setlength{\tabcolsep}{3.6pt}
+\caption{AerialVL, ten test sequences of 25 photos each: one photo and one map, nothing else. \cc{C25} treats every photo by itself (Section~\ref{sec:c25}); \cc{C27} is its second pass at the footprint width that the sequence agrees on. Right place: share of photos for which a candidate of \cc{C25} lies within 160\,m of the true position. Median: over all photos, in metres. Acc.: photos accepted by the competition with the mirror image at $q=1\%$, over all ten sequences together; none is wrong, in either pass. Votes: photos that agree on the width, of those that vote. Again: photos processed again.}
 \label{tab:c25}
-\begin{tabular}{lcccccc}
+\begin{tabular}{lcccccccccccc}
 \toprule
-& \multicolumn{2}{c}{right place (\%)} & \multicolumn{2}{c}{success (\%)} & median & accepted \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-sequence & rank 1 & top 5 & $<$100\,m & $<$25\,m & (m) & (of 25) \\
+& \multicolumn{2}{c}{right place (\%)} & \multicolumn{3}{c}{\cc{C25}} & \multicolumn{6}{c}{\cc{C27}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-12}
+sequence & rank 1 & top 5 & $<$100\,m & median & acc. & width (m) & votes & again & $<$100\,m & median & acc. \\
 \midrule
-11 March, 11:48 & \vAATopOne & \vAATopFive & \vAARh & \vAARt & \vAAMed & \vAAAcc \\
-16 March, 18:04 & \vABTopOne & \vABTopFive & \vABRh & \vABRt & \vABMed & \vABAcc \\
-18 March, 12:18 & \vACTopOne & \vACTopFive & \vACRh & \vACRt & \vACMed & \vACAcc \\
-18 March, 12:47 & \vADTopOne & \vADTopFive & \vADRh & \vADRt & \vADMed & \vADAcc \\
-18 March, 14:38 & \vAETopOne & \vAETopFive & \vAERh & \vAERt & \vAEMed & \vAEAcc \\
-18 March, 15:01 & \vAFTopOne & \vAFTopFive & \vAFRh & \vAFRt & \vAFMed & \vAFAcc \\
-18 March, 15:40 & \vAGTopOne & \vAGTopFive & \vAGRh & \vAGRt & \vAGMed & \vAGAcc \\
-18 March, 16:30 & \vAHTopOne & \vAHTopFive & \vAHRh & \vAHRt & \vAHMed & \vAHAcc \\
-18 March, 16:43 & \vAITopOne & \vAITopFive & \vAIRh & \vAIRt & \vAIMed & \vAIAcc \\
-18 March, 16:55 & \vAJTopOne & \vAJTopFive & \vAJRh & \vAJRt & \vAJMed & \vAJAcc \\
-all ten & \vAAllTopOne & \vAAllTopFive & \vAAllRh & \vAAllRt & \vAAllMed & \vAAllAcc\ of \vAAllN \\
+11 March, 11:48 & \vAATopOne & \vAATopFive & \vAARh & \vAAMed & \vAAAcc & \vWAAWidth & \vWAAVotes & \vWAAAgain & \vWAARh & \vWAAMed & \vWAAAcc \\
+16 March, 18:04 & \vABTopOne & \vABTopFive & \vABRh & \vABMed & \vABAcc & \vWABWidth & \vWABVotes & \vWABAgain & \vWABRh & \vWABMed & \vWABAcc \\
+18 March, 12:18 & \vACTopOne & \vACTopFive & \vACRh & \vACMed & \vACAcc & \vWACWidth & \vWACVotes & \vWACAgain & \vWACRh & \vWACMed & \vWACAcc \\
+18 March, 12:47 & \vADTopOne & \vADTopFive & \vADRh & \vADMed & \vADAcc & \vWADWidth & \vWADVotes & \vWADAgain & \vWADRh & \vWADMed & \vWADAcc \\
+18 March, 14:38 & \vAETopOne & \vAETopFive & \vAERh & \vAEMed & \vAEAcc & \vWAEWidth & \vWAEVotes & \vWAEAgain & \vWAERh & \vWAEMed & \vWAEAcc \\
+18 March, 15:01 & \vAFTopOne & \vAFTopFive & \vAFRh & \vAFMed & \vAFAcc & \vWAFWidth & \vWAFVotes & \vWAFAgain & \vWAFRh & \vWAFMed & \vWAFAcc \\
+18 March, 15:40 & \vAGTopOne & \vAGTopFive & \vAGRh & \vAGMed & \vAGAcc & \vWAGWidth & \vWAGVotes & \vWAGAgain & \vWAGRh & \vWAGMed & \vWAGAcc \\
+18 March, 16:30 & \vAHTopOne & \vAHTopFive & \vAHRh & \vAHMed & \vAHAcc & \vWAHWidth & \vWAHVotes & \vWAHAgain & \vWAHRh & \vWAHMed & \vWAHAcc \\
+18 March, 16:43 & \vAITopOne & \vAITopFive & \vAIRh & \vAIMed & \vAIAcc & \vWAIWidth & \vWAIVotes & \vWAIAgain & \vWAIRh & \vWAIMed & \vWAIAcc \\
+18 March, 16:55 & \vAJTopOne & \vAJTopFive & \vAJRh & \vAJMed & \vAJAcc & \vWAJWidth & \vWAJVotes & \vWAJAgain & \vWAJRh & \vWAJMed & \vWAJAcc \\
+all ten & \vAAllTopOne & \vAAllTopFive & \vAAllRh & \vAAllMed & \vAAllAcc & & & \vWAAgain & \vWARh & \vWAMed & \vWAAcc \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Results.} Table~\ref{tab:c25} gives the evaluation, run once. H1 \vAHOne. From the image and the map alone, \cc{C25} places \vAAllRh\% of the \vAAllN\ photos within 100\,m, but the 95\% interval is \vALo\ to \vAHi\%, and its lower end had to be above 80\%. The sequences differ widely, from 56\% to 100\%. H2 \vAHTwo: the competition accepts \vAAllAcc\ photos, and none of them is wrong (95\% upper bound on the share \vAShareUp\%). No mirror image beat its photo, so the threshold sank to the smallest count a registration can report, eight inliers. To be accepted means here to be registered in both stages at all. Counted by blocks of five consecutive photos (after the fact), none of the \vDAvlAcc\ blocks with an accepted photo contains a wrong one, and none of all \vDAvlBlocks\ blocks contains a mirror image that wins. The 95\% upper bounds are then \vDAvlUp\% and \vDAvlMirrorUp\% of the blocks.
+\paragraph{Results.} Table~\ref{tab:c25} gives the evaluation, run once. H1 \vAHOne. From the image and the map alone, \cc{C25} places \vAAllRh\% of the \vAAllN\ photos within 100\,m, and the same photos within 50\,m, but the 95\% interval is \vALo\ to \vAHi\%, and its lower end had to be above 80\%. The sequences differ widely, from 56\% to 100\%. H2 \vAHTwo: the competition accepts \vAAllAcc\ photos, and none of them is wrong (95\% upper bound on the share \vAShareUp\%). No mirror image beat its photo, so the threshold sank to the smallest count a registration can report, eight inliers. To be accepted means here to be registered in both stages at all. Counted by blocks of five consecutive photos (after the fact), none of the \vDAvlAcc\ blocks with an accepted photo contains a wrong one, and none of all \vDAvlBlocks\ blocks contains a mirror image that wins. The 95\% upper bounds are then \vDAvlUp\% and \vDAvlMirrorUp\% of the blocks.
 
 \paragraph{What fails, and what does not (exploratory).} Of the \vAMissN\ misses, \vAMissSearch\ do not have the right place among their five candidates, and \vAMissReg\ have it but do not register there. Another \vALost\ photos are right without being accepted: the search found the place, and the registration did not confirm it. The registration itself made no error. It was tried at \vAFarN\ wrong places with photos and at \vAMirElseN\ with mirror images, and not one of them passed both stages. The \vAMirRegNz\ mirror images that did register, the best with \vAMirRegMax\ inliers, all did so at the photo's own place, where the ground is close to symmetric (Figure~\ref{fig:palindrome}). The search is easier to fool. The photo's own place is the first candidate for \vAMirOwnOne\% of the flipped photos, against \vAOwnOne\% of the unflipped ones, and among the first five for \vAMirOwnFive\% against \vAOwnFive\%. That agrees with a study of the features themselves: a frozen DINOv2 tells left from right mostly by the position of a token in the image and hardly by its content~\citep{wang2026position}. A search that compares contents, with a tolerance of one token in position, gives away part of that evidence; the geometric check restores it.
+
+\paragraph{The second pass (\cc{C27}).} H1 holds. The \vWAAgain\ photos without a sure registration are processed again, at the one width on which their sequence agrees, between \vWAXWidthMin\ and \vWAXWidthMax\,m. The share within 100\,m rises from \vWAFirstRh\% to \vWARh\% (95\% interval \vWARLo\ to \vWARHi\%). The paired difference is \vWAD\ points (\vWALo\ to \vWAHi), with \vWAGain\ photos gained and \vWALoss\ lost (McNemar \pval{\vWAP}). The lower end of the interval still does not reach the 80\% that H1 of \cc{C25} asked for. H3 holds here: the competition accepts \vWAAcc\ photos, \vWAXNew\ more than before, and none of them is wrong (95\% upper bound on the share \vWAShareUp\%; counted by blocks, none of \vDAvlTwoAcc, upper bound \vDAvlTwoUp\%).
+
+After the fact, the gain comes from the search more than from the registration. With one width in place of six, the right place is the first candidate for \vWATopOne\% of the photos instead of \vWAFirstTopOne\%. Of the \vWAGain\ photos gained, \vWAXGainReg\ have a registration; the answer of the others is the first place of the search, and it is not accepted. The \vWALoss\ photos lost had no registration in either pass. Of the \vWAXMiss\ misses that remain, \vWAXMissSearch\ do not have the right place among their candidates and \vWAXMissReg\ do not register there. In the two passes together, a registration was tried \vWAXFar\ times with a photo and \vWAXMirFar\ times with a mirror image where neither the candidate nor the position it led to was within 160\,m of the photo's own place. None passed.
 
 \paragraph{Where the remaining error comes from (exploratory).} Most of it is not a registration error. On straight stretches of flight, \vAAxBehind\ of the \vAAxN\ photos registered in both stages lie behind the logged position, by a median of \vAAxAlong\,m; across the track the median error is \vAAxAcross\,m. The drone always faces the same way, with the top of the image within a few degrees of east (\vAAxHeadLo--\vAAxHeadHi$^\circ$), and it flies both east and west. The photos lie \vAAxEast\,m behind when it flies east and \vAAxWest\,m when it flies west, so a shift of the map cannot be the cause: it would point the same way on the ground in both directions. A position logged about two seconds after the photo (at \vAAxSpeed\,m/s) or the tilt of a multirotor in forward flight would do it. At one constant speed the two cannot be told apart. Removing one delay of \vAAxDelay\,s from all sequences brings the median error on these stretches from \vAAxMed\ to \vAAxMedDelay\,m. The constant heading also means that AerialVL does not test the search over heading, although \cc{C25} searches all twelve; AirLock+ and UAV-VisLoc do.
 
@@ -1066,6 +1070,7 @@ HIM's pipeline with SuperPoint & UAV images & \vISpOk & \vISpMle \\
 HIM & UAV-VisLoc & \vIHimOk & \vIHimMle \\
 \midrule
 \cc{C25} & nothing\rlap{$^*$} & \vIOneOk & \vIOneMle \\
+\cc{C27} & nothing\rlap{$^*$} & \vITwoOk & \vITwoMle \\
 \bottomrule
 \end{tabular}
 
@@ -1073,7 +1078,7 @@ HIM & UAV-VisLoc & \vIHimOk & \vIHimMle \\
 {\footnotesize $^*$No part has seen a photo of a drone with its place on a map: DINOv2, SuperPoint and LightGlue are used as published.}
 \end{table}
 
-\paragraph{Against trained matching, on AerialVL.} HIM~\citep{zhang2025hierarchical} retrieves a map tile with an off-the-shelf place-recognition network and registers the photo to it with a matcher trained on the photos of UAV-VisLoc. It is the published result on AerialVL that we can set beside ours (Table~\ref{tab:him}). HIM is clearly ahead in the share of photos within 25\,m, \vIHimOk\% against \vIOneOk\%. Its text can also be read as counting that share among the photos within 50\,m only; read this way, \cc{C25} reaches \vIOneIn\%. The mean errors of the photos within 50\,m are close. So \cc{C25} is about as accurate where it finds the place, but it finds the place less often. It also uses less: nothing is trained, and neither the footprint nor the heading of a photo is given, whereas HIM first brings each photo to the resolution of its map tiles. Against the same pipeline with SIFT, or with a SuperPoint trained on UAV images, \cc{C25} is ahead in both measures.
+\paragraph{Against trained matching, on AerialVL.} HIM~\citep{zhang2025hierarchical} retrieves a map tile with an off-the-shelf place-recognition network and registers the photo to it with a matcher trained on the photos of UAV-VisLoc. It is the published result on AerialVL that we can set beside ours (Table~\ref{tab:him}). HIM is clearly ahead in the share of photos within 25\,m: \vIHimOk\%, against \vIOneOk\% for \cc{C25} and \vITwoOk\% with the second pass. Its text can also be read as counting that share among the photos within 50\,m only; read this way, the two reach \vIOneIn\% and \vITwoIn\%. The mean errors of the photos within 50\,m are close. So our search is about as accurate where it finds the place, but it finds the place less often. It also uses less: nothing is trained, and neither the footprint nor the heading of a photo is given, whereas HIM first brings each photo to the resolution of its map tiles. Against the same pipeline with SIFT, or with a SuperPoint trained on UAV images, \cc{C25} is ahead in both measures even without the second pass.
 
 ContinuLoc's other two test areas, Zurich and Zuchwil, use Wingtra survey imagery that we could not obtain, so we cannot test there. Elsewhere, numbers are not comparable: AirLock+~\citep{deng2026airlock} uses UAV-VisLoc only to train an orientation network, and OrthoTrack reports 1.5\,m trajectory error on UAVScenes with an orthophoto and a surface model~\citep{dhaouadi2026orthotrack}.
 

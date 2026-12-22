@@ -128,3 +128,7 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
 - After the fact: 16 of the 18 photos gained have no registration. Their answer is the search's first place at the agreed width, 1 to
   52 m off. The other two have 18 and 65 inliers and are accepted. The four photos lost had no registration in either pass; their first
   place moved from the right place (3 to 47 m off) to a wrong one.
+- 09:24 after the fact (`c27_after.py aerialvl` -> `c27_aerialvl_after.json`): of the 37 misses left, 22 do not have the right place
+  among five and 15 do not register there. 51 photos are right without being accepted. A registration was tried 1,094 times with a photo
+  and 1,690 times with a mirror image where neither the candidate nor the position it led to was within 160 m of the photo's own
+  place; none passed.

@@ -17,7 +17,7 @@ for st, T in (("aerialvl", "A"), ("visloc", "V")):
     R = json.load(open(f"c27_{st}_results.json")); t = "vW" + T; a, b = R["first_pass"], R["final"]; m(t + "Again", R["again"]); m(t + "Ok", R["answerable"]); m(t + "D", sg(R["difference"])); m(t + "Lo", sg(R["difference_ci95"][0])); m(t + "Hi", sg(R["difference_ci95"][1]))
     m(t + "Gain", R["gained"]); m(t + "Loss", R["lost"]); m(t + "P", f"{R['mcnemar_p']:.3f}" if R["mcnemar_p"] >= 0.001 else "<0.001"); m(t + "Improves", "holds" if R["improves"] else "fails"); m(t + "Control", "holds" if R["error_control"]["holds"] else "fails")
     for s, k in ((a, "First"), (b, "")):
-        m(t + k + "Rh", pc(s["r100"])); m(t + k + "RLo", pc(s["r100_ci95"][0])); m(t + k + "RHi", pc(s["r100_ci95"][1])); m(t + k + "Rf", pc(s["r50"])); m(t + k + "Med", num(s["median"], 0)); m(t + k + "Acc", s["accepted"]); m(t + k + "Cov", pc(s["coverage"])); m(t + k + "Fa", s["false"]); m(t + k + "Thr", s["threshold"] if s["threshold"] is not None else "--"); m(t + k + "Mirror", s["largest_mirror"])
+        m(t + k + "Rh", pc(s["r100"])); m(t + k + "RLo", pc(s["r100_ci95"][0])); m(t + k + "RHi", pc(s["r100_ci95"][1])); m(t + k + "Rf", pc(s["r50"])); m(t + k + "Med", num(s["median"])); m(t + k + "Acc", s["accepted"]); m(t + k + "Cov", pc(s["coverage"])); m(t + k + "Fa", s["false"]); m(t + k + "Thr", s["threshold"] if s["threshold"] is not None else "--"); m(t + k + "Mirror", s["largest_mirror"])
     m(t + "ShareUp", pc(b["false_share_upper95"])); m(t + "TopOne", pc(R["place160_top1_top5"]["final"][0])); m(t + "TopFive", pc(R["place160_top1_top5"]["final"][1])); m(t + "FirstTopOne", pc(R["place160_top1_top5"]["pass 1"][0])); m(t + "FirstTopFive", pc(R["place160_top1_top5"]["pass 1"][1]))
     for q, r in R["other_q"].items():
         k = t + "Q" + {"0.02": "Two", "0.05": "Five", "0.1": "Ten"}[q]; m(k + "Acc", r["accepted"]); m(k + "Fa", r["false"])
@@ -25,6 +25,12 @@ for st, T in (("aerialvl", "A"), ("visloc", "V")):
         k = t + "Fix" + {"40": "Floor", "80": "Air"}[v]; m(k + "Acc", r["accepted"]); m(k + "Fa", r["false"])
     for f, L in (VL.items() if st == "visloc" else zip(sorted(R["per_flight"]), "ABCDEFGHIJ")):
         s = R["per_flight"][f]; k = t + L; m(k + "Ok", s["answerable"]); m(k + "Width", num(s["width"], 0)); m(k + "Votes", f"{s['group']}/{s['voters']}"); m(k + "Again", s["again"]); m(k + "First", pc(s["first_r100"], 0)); m(k + "Rh", pc(s["r100"], 0)); m(k + "Med", num(s["median"], 0)); m(k + "FirstAcc", s["first_accepted"]); m(k + "Acc", s["accepted"]); m(k + "Fa", s["false"]); m(k + "Fov", num(s["nominal_fov"], 0))
+    if os.path.exists(f"c27_{st}_after.json"):                    # descriptive, after the fact
+        A = json.load(open(f"c27_{st}_after.json")); t = "vW" + T + "X"; g = lambda k, x: A["registrations"][k][x]
+        for k, v in dict(GainReg=A["gained"]["registered"], GainAcc=A["gained"]["accepted"], LossReg=A["lost"]["registered"], New=A["acceptance"]["newly"], Gone=A["acceptance"]["no_longer"], Open=A["acceptance"]["right_not_accepted"], Miss=A["misses"]["total"], MissSearch=A["misses"]["right_place_not_found"],
+                         MissReg=A["misses"]["found_not_registered"], Far=f"{g('photo, elsewhere', 'tried'):,}".replace(",", "{,}"), FarPass=g("photo, elsewhere", "passed"), MirFar=f"{g('mirror, elsewhere', 'tried'):,}".replace(",", "{,}"), MirFarPass=g("mirror, elsewhere", "passed"),
+                         WidthMin=num(min(x for x in A["votes"]["widths"] if x), 0), WidthMax=num(max(x for x in A["votes"]["widths"] if x), 0)).items():
+            m(t + k, v)
 if len(lines) > 1:
     open("../../../paper/data/v2_c27.tex", "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))

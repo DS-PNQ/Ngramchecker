@@ -14,8 +14,9 @@ num = lambda x, d=1: "--" if x is None else f"{x:.{d}f}"
 
 
 def summary(t, s):
-    m(f"{t}N", s["n"]); m(f"{t}Ok", s["answerable"]); m(f"{t}Rh", pc(s["r100"])); m(f"{t}Rf", pc(s["r50"])); m(f"{t}Rt", pc(s["r25"])); m(f"{t}Med", num(s["median"])); m(f"{t}Mas", num(s["median_at_success"]))
-    m(f"{t}TopOne", pc(s["place160"]["1"])); m(f"{t}TopFive", pc(s["place160"]["5"])); m(f"{t}Acc", s["verified"]); m(f"{t}Cov", pc(s["coverage"])); m(f"{t}Fa", s["false"]); m(f"{t}Share", pc(s["false_share"]))
+    k = 1 if t.endswith("All") else 0                                                                                   # a sequence has 25 photos: whole percent
+    m(f"{t}N", s["n"]); m(f"{t}Ok", s["answerable"]); m(f"{t}Rh", pc(s["r100"], k)); m(f"{t}Rf", pc(s["r50"], k)); m(f"{t}Rt", pc(s["r25"], k)); m(f"{t}Med", num(s["median"], k)); m(f"{t}Mas", num(s["median_at_success"]))
+    m(f"{t}TopOne", pc(s["place160"]["1"], k)); m(f"{t}TopFive", pc(s["place160"]["5"], k)); m(f"{t}Acc", s["verified"]); m(f"{t}Cov", pc(s["coverage"])); m(f"{t}Fa", s["false"]); m(f"{t}Share", pc(s["false_share"]))
     m(f"{t}VMed", num(s["median_verified"])); m(f"{t}Mirror", s["largest_mirror"]); m(f"{t}Width", num(s["width_median_verified"], 0)); m(f"{t}Sec", num(s["seconds"][0], 0)); m(f"{t}Off", s["n"] - s["answerable"]); m(f"{t}Right", round(s["r100"] * s["answerable"]))
 
 

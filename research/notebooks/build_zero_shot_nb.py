@@ -1,5 +1,5 @@
-"""Builds uav_zero_shot_c24_c29_kaggle.ipynb: the zero-shot rounds (C24 on AirLock+, C25 on AerialVL, C26 on seven UAV-VisLoc flights,
-C27 on the last two, C28 on XIAN-VisLoc, C29's baseline on the photos of C25, C26 and C28) re-run on Kaggle and compared with the committed results.
+"""Builds uav_zero_shot_c24_c30_kaggle.ipynb: the zero-shot rounds (C24 on AirLock+, C25 on AerialVL, C26 on seven UAV-VisLoc flights,
+C27 on the last two, C28 on XIAN-VisLoc, C29's baseline and C30's second statistic on the photos of C25, C26 and C28) re-run on Kaggle and compared with the committed results.
 
 python build_zero_shot_nb.py   (writes the notebook next to this file)"""
 import json, os
@@ -16,7 +16,7 @@ def code(s):
 
 
 md(r"""
-# Zero-shot trên bốn dataset: chạy lại C24 (AirLock+), C25 (AerialVL), C26 (UAV-VisLoc), C27, C28 (XIAN-VisLoc) và đối chứng C29, so với kết quả trong bài
+# Zero-shot trên bốn dataset: chạy lại C24 (AirLock+), C25 (AerialVL), C26 (UAV-VisLoc), C27, C28 (XIAN-VisLoc), đối chứng C29 và C30, so với kết quả trong bài
 
 ## Hướng dẫn nhanh
 
@@ -27,8 +27,8 @@ md(r"""
    `11/` (mỗi thư mục có `drone/`, file `.csv` và ảnh vệ tinh `.tif`). Không có thì notebook tự tải bản đồ và 36 ảnh của mỗi chuyến từ
    Google Drive của tác giả.
 4. **Run All**, hoặc **Save Version → Save & Run All** để chạy nền. Bước nào có kết quả rồi thì tự bỏ qua khi chạy lại. Muốn chạy một
-   phần thì sửa `PARTS` ở ô cấu hình. C27 đọc kết quả của C25 và C26, C29 đọc kết quả của C25 đến C28, nên phải chạy cùng hoặc sau các
-   vòng đó.
+   phần thì sửa `PARTS` ở ô cấu hình. C27 đọc kết quả của C25 và C26, C29 và C30 đọc kết quả của C25 đến C28, nên phải chạy cùng hoặc sau
+   các vòng đó.
 5. Đọc bảng cuối: *paper* là số đã commit, *re-run* là số của bạn. `ok` là khớp trong dung sai.
 
 | Vòng | Đầu vào của mỗi ảnh | Dữ liệu | Đăng ký trước |
@@ -39,6 +39,7 @@ md(r"""
 | **C27** | như C25, thêm việc các ảnh của một chuyến có cùng tỉ lệ | ảnh của C25 và C26 | `research/prereg_c27.md` |
 | **C28** | như C27, không đổi gì | XIAN-VisLoc: 200 ảnh từ hai chuyến ở thành phố mà các phương pháp có huấn luyện chưa thấy, bản đồ 28,8 km² | `research/prereg_c28.md` |
 | **C29** | đối chứng: cùng mạng, nhưng gộp mỗi ảnh thành một vector; cùng tỉ lệ với C27 | ảnh của C25, C26 và C28 | `research/prereg_c29.md` |
+| **C30** | không chạy ảnh nào thêm: ảnh chưa đăng ký được thì so độ chênh giữa hạng nhất và hạng nhì của bước tìm kiếm với ảnh lật | ảnh của C25, C26 và C28 | `research/prereg_c30.md` |
 
 Ảnh lật trái–phải làm mồi nhử: nó chụp một nơi không tồn tại, nên mọi lần khớp của nó đều sai mà không cần nhãn. C24 lấy ngưỡng
 inlier từ các ảnh lật. Từ C25, mỗi ảnh thi với ảnh lật của chính nó.
@@ -51,7 +52,7 @@ chưa được đo.
 code(r"""
 # ---- configuration ----
 import os, sys, subprocess, shutil, json, glob, time, itertools
-PARTS = os.environ.get("ZS_PARTS", "c24,c25,c26,c27,c28,c29").split(",")  # C27 needs the outputs of C25 and C26, C29 those of C25 to C28; C28 stands alone
+PARTS = os.environ.get("ZS_PARTS", "c24,c25,c26,c27,c28,c29,c30").split(",")  # C27 needs the outputs of C25 and C26, C29 and C30 those of C25 to C28; C28 stands alone
 THETA = os.environ.get("ZS_THETA", "paper")            # C24's threshold: "paper" = the committed one, "rerun" = the one frozen from this run's flipped photos
 REPO, BRANCH = "https://github.com/ds-pnq/ngramchecker.git", "claude/bold-noether-jcdy89"
 WORK = os.environ.get("ZS_WORK", "/kaggle/working/wzero"); DATA = os.environ.get("ZS_DATA", "/tmp/zero_data" if os.path.exists("/kaggle") else WORK + "/data")
@@ -199,6 +200,15 @@ if "c29" in PARTS:
 """)
 
 code(r"""
+# ---- C30: which answers without a registration can be accepted? Reads the results above, processes no photo ----
+if "c30" in PARTS:
+    for S, d, e in (("aerialvl", PROTO, ENV), ("visloc", PROTO, ENV), ("xian", W28, E28)):
+        if not os.path.exists(f"{d}/c27_{'aerialvl' if S == 'aerialvl' else 'visloc'}_results.json"):
+            print(f"{S}: C27's scores are missing, skipped"); continue
+        subprocess.run([sys.executable, PROTO + "/c30_score.py", S], cwd=d, env=e, check=True, stdout=open(f"{LOGS}/c30_score_{S}.log", "w"))
+""")
+
+code(r"""
 # ---- paper vs re-run ----
 import pandas as pd
 
@@ -215,10 +225,11 @@ SHOW = {"c24": ["H1/holds", "H2/holds", "H3_airlock/holds", "airlock_test/r100",
         "c26": ["H1/holds", "H2/holds", "H3/holds", "threshold", "all/r100", "all/r50", "all/median", "all/verified", "all/false", "all/place160/1", "all/place160/5"],
         "c27": ["improves", "error_control/holds", "difference", "first_pass/r100", "final/r100", "final/median", "final/threshold", "final/accepted", "final/false", "again"],
         "c28": ["H1/holds", "H2/holds", "H3/holds", "distance/final/mean", "distance/final/median", "distance/first place of the search/mean", "within100/first place of the search/mean", "within100/first pass/mean", "within100/final/mean", "accepted", "false"],
-        "c29": ["H/holds"] + [f"right_place/{a}/{n}/mean" for a in ("pooled, own", "token, scale given", "token, scale unknown") for n in (1, 5)] + ["token_minus_pooled/token, scale given/1/difference/mean"]}
+        "c29": ["H/holds"] + [f"right_place/{a}/{n}/mean" for a in ("pooled, own", "token, scale given", "token, scale unknown") for n in (1, 5)] + ["token_minus_pooled/token, scale given/1/difference/mean"],
+        "c30": ["holds", "counts_only/accepted", "with_margin/accepted", "with_margin/false", "right_and_accepted/before/mean", "right_and_accepted/after/mean", "right_and_accepted/difference/mean"]}
 PER = {"c25": ("per_sequence", ["r100"]), "c26": ("per_flight", ["r100"]), "c27": ("per_flight", ["width", "r100"]), "c28": ("per_flight", ["width", "accepted"])}; rows = []
-for c, name in [(c, n) for c in PARTS for n in {"c27": ["c27_aerialvl", "c27_visloc"], "c29": ["c29_aerialvl", "c29_visloc", "c29_xian"]}.get(c, [c])]:
-    a, b = (json.load(open(p)) if os.path.exists(p) else {} for p in (f"{P0}/proto/{c}/{name}_results.json", f"{W28 if c == 'c28' or name == 'c29_xian' else PROTO}/{name}_results.json")); per, what = PER.get(c, ("", [])); keys = SHOW[c] + [f"{per}/{s}/{w}" for s in sorted(b.get(per, {})) for w in what]
+for c, name in [(c, n) for c in PARTS for n in {"c27": ["c27_aerialvl", "c27_visloc"], "c29": ["c29_aerialvl", "c29_visloc", "c29_xian"], "c30": ["c30_aerialvl", "c30_visloc", "c30_xian"]}.get(c, [c])]:
+    a, b = (json.load(open(p)) if os.path.exists(p) else {} for p in (f"{P0}/proto/{c}/{name}_results.json", f"{W28 if c == 'c28' or name.endswith('_xian') else PROTO}/{name}_results.json")); per, what = PER.get(c, ("", [])); keys = SHOW[c] + [f"{per}/{s}/{w}" for s in sorted(b.get(per, {})) for w in what]
     for k in keys:
         x, y = get(a, k), get(b, k)
         if x is None or y is None:
@@ -235,10 +246,10 @@ T.to_csv(WORK + "/comparison.csv", index=False)
 code(r"""
 # ---- everything to download: results, logs, comparison ----
 out = os.path.dirname(WORK) + "/zero_shot_outputs"; os.makedirs(out, exist_ok=True)
-for f in glob.glob(PROTO + "/c2[45679]*.json") + glob.glob(LOGS + "/*.log") + [WORK + "/comparison.csv"]:
+for f in glob.glob(PROTO + "/c2[45679]*.json") + glob.glob(PROTO + "/c30*.json") + glob.glob(LOGS + "/*.log") + [WORK + "/comparison.csv"]:
     shutil.copy(f, out)
 if os.path.isdir(W28):                                    # C28's outputs carry the names of C26's and C27's, so they go in a folder of their own
-    os.makedirs(out + "/c28", exist_ok=True); [shutil.copy(f, out + "/c28") for f in glob.glob(W28 + "/c2*.json")]
+    os.makedirs(out + "/c28", exist_ok=True); [shutil.copy(f, out + "/c28") for f in glob.glob(W28 + "/c[23]*.json")]
 print(shutil.make_archive(out, "zip", out))
 """)
 
@@ -246,4 +257,4 @@ nb = dict(cells=cells, metadata=dict(kernelspec=dict(display_name="Python 3", la
 for i, c in enumerate(cells):
     c["id"] = f"c{i:02d}"
 if __name__ == "__main__":
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uav_zero_shot_c24_c29_kaggle.ipynb"); json.dump(nb, open(p, "w"), indent=1, ensure_ascii=False); print(p, len(cells), "cells")
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uav_zero_shot_c24_c30_kaggle.ipynb"); json.dump(nb, open(p, "w"), indent=1, ensure_ascii=False); print(p, len(cells), "cells")

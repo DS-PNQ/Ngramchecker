@@ -1965,12 +1965,19 @@ refine it (offset += median rotation; tan(f′/2) = s·tan(f/2), checked in Lean
 
 - **H1 fails** (flight 01), **H2 fails** (both).
 - Flight 06: the four far self-fixes are 340–372 m off with 63–134 inliers, in
-  one stretch of the flight and at both survey headings; cause not analysed.
+  one stretch of the flight and at both survey headings. **Corrected
+  2026-12-22:** they are not wrong places. In that stretch (photos 06_0099 to
+  06_0184) UAV-VisLoc's table is out of step with the photos by six rows, about
+  360 m ([`prereg_c26.md`](prereg_c26.md), run log). Against the position six
+  rows on, 10 of the 11 self-fixes lie within 50 m and the last at 84 m, so
+  flight 06 meets its part of H2; H2 still fails because of flight 10.
 - The 60-inlier self-fix test was not calibrated on known-wrong places, unlike
-  every other threshold; flight 06 shows it is not safe.
+  every other threshold. No self-fix that passed it was a wrong place, but they
+  are few.
 
 ### 19c. What this means
 
 Self-calibration works where the system works (03, 04). Where retrieval over
-the whole map is weak (01, 06, 10) it fails, so the flight selection stands:
-the reported flights are those on which retrieval works.
+the whole map is weak (01, 10) it fails, so the flight selection stands: the
+reported flights are those on which retrieval works. Flight 06 had been dropped
+partly by accident: a quarter of its published positions are wrong.

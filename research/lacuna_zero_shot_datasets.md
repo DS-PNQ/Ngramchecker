@@ -63,6 +63,7 @@ Bảy vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm 
 
 | Lỗi | Sửa |
 |---|---|
+| **Lỗi trong chính UAV-VisLoc:** ở flight 06, 86 ảnh liên tiếp (06_0099 đến 06_0184) mang vị trí lệch sáu hàng, khoảng 360 m. Vì thế C22 từng kết luận sai rằng 4 trong 11 fix trên chuyến này là nhầm chỗ và ngưỡng 60 inlier không an toàn | Phát hiện nhờ năm ảnh của C26 lệch cùng một khoảng về phía trước. Đã sửa kết luận của C22 ở bài, báo cáo và nhật ký; thêm mục và hình riêng trong bài; thêm script `fix_labels_06.py` để sửa bảng. Tìm trên web và Lacuna chưa thấy ai báo lỗi này |
 | Chặn trên cho tỉ lệ lọt của C16 đếm ba lần registration của một ảnh như thể độc lập | Đếm theo ảnh: 0 trên 80 ảnh chỉ chặn được ở 3,7%, không phải 1,2% |
 | Đoạn "Full re-run on GPUs" nói mọi kết luận của C17–C21 đều tái lập | Sai với C18: giả thuyết của C18 đúng ở lần chạy lại, sai ở lần chạy của bài. Đã sửa ở mọi chỗ nhắc tới |
 | Bài viết "không có kết quả đã công bố nào khác" trên các chuyến bay này | GeoAnchor có báo cáo flight 03, 04 và 01; đã thêm bảng so sánh theo giao thức của họ |

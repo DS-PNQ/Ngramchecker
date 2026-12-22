@@ -28,4 +28,11 @@ for q, r in R["other_q"].items():
     t = {"0.02": "Two", "0.05": "Five", "0.1": "Ten"}[q]; m(f"vBQ{t}Thr", r["threshold"] if r["threshold"] is not None else "--"); m(f"vBQ{t}Acc", r["verified"]); m(f"vBQ{t}Fa", r["false"])
 for h, t in (("H1", "One"), ("H2", "Two"), ("H3", "Three")):
     m("vBH" + t, "holds" if R[h]["holds"] else "fails")
+# after the fact: the shifted stretch of flight 06 (c26_labels.py) and the scores on the repaired table (fix_labels_06.py)
+L = json.load(open("c26_labels.json")); Y = L["summary"]; F = json.load(open("c26_results_repaired_labels.json")); B = L["block_06"]; w = L["wrong_as_logged"]; ib, ob = Y["in_block"], Y["outside_block"]; r0 = lambda x: f"{x:.0f}"
+for n, v in dict(Wrong=len(w), InlMin=min(x["count"] for x in w), InlMax=max(x["count"] for x in w), OwnMin=r0(min(x["error_own_row"] for x in w)), OwnMax=r0(max(x["error_own_row"] for x in w)), BestMin=r0(min(x["error_best_row"] for x in w)), BestMax=r0(max(x["error_best_row"] for x in w)),
+                 Shift=B["shift"], RowA=B["rows"][0], RowB=B["rows"][1], RowN=B["rows"][1] - B["rows"][0] + 1, Of=B["of"], Dist=r0(sorted(B["metres"])[len(B["metres"]) // 2]), In=ib["n"], InPhotos=len(ib["rows"]), Out=ob["n"], OutMax=r0(ob["error_own_row_max"]),
+                 Other=sum(x["n"] for x in Y["other_flights"].values()), OtherMax=r0(max(x["error_own_row_max"] for x in Y["other_flights"].values())), Self=Y["c22"], SelfRight=Y["c22_within_50_best_row"], SelfMax=r0(max(x["error_best_row"] for x in L["c22_selffixes_06"])),
+                 SelfBlockMin=r0(min(x["error_best_row"] for x in L["c22_selffixes_06"] if x["shift"] == 6)), Reg=Y["registered"], Rh=pc(F["all"]["r100"]), Right=round(F["all"]["r100"] * F["all"]["answerable"]), Lo=pc(F["r100_ci95"][0]), Hi=pc(F["r100_ci95"][1]), SixRh=pc(F["per_flight"]["06"]["r100"], 0), Fa=F["other_q"]["0.02"]["false"]).items():
+    m("vBLab" + n, v)
 open("../../../paper/data/v2_c26.tex", "w").write("\n".join(lines) + "\n"); print("\n".join(lines))

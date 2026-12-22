@@ -1160,6 +1160,8 @@ Decoys: when a wrong match beats the match of the photo's mirror image with prob
 
 \section{Hyperparameters}
 
+Table~\ref{tab:hyper} lists the settings of \cc{C8} to \cc{C15}; \cc{C16} to \cc{C22} change only what their sections say. Table~\ref{tab:hyperzero} lists those of the zero-shot rounds.
+
 \begin{table}[h]
 \centering
 \footnotesize
@@ -1179,6 +1181,32 @@ adapter & InfoNCE, $\tau = 0.05$, $\lambda = 1$, 150 steps, refit every 20 & 100
 other & \cc{C10} weight floor 0.3, top half of change ranks & -- & RANSAC similarity, 4\,px, scale $[0.85, 1.18]$, rotation $\le 15^\circ$; photos at half resolution \\
 \bottomrule
 \end{tabular}
+\caption{Hyperparameters of \cc{C8}--\cc{C15}.}
+\label{tab:hyper}
+\end{table}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.3cm}p{3.9cm}p{4.3cm}p{3.9cm}}
+\toprule
+& \cc{C24} & \cc{C25}, \cc{C26}, first pass of \cc{C28} & second pass (\cc{C27}, \cc{C28}) \\
+\midrule
+known beside photo and map & AirLock+: height above take-off, camera calibration; UAV-VisLoc: logged height, pitch and roll, field of view and lever from \cc{C15} & nothing & the other photos of the flight \\
+features & DINOv2 ViT-S/14 + registers, 280\,m crop at 224\,px, signed central differences, 192 principal axes of the map's tokens & same & same \\
+map raster & 17.5\,m per token, central $8\times8$ tokens of 280\,m tiles every 140\,m & same & same \\
+search & 12 headings; tolerance one token & 12 headings; footprint widths 120, 168, 235, 329, 461, 645\,m; tokens covered to at least 75\%; scores of each width standardized by median and MAD & 12 headings; the agreed width only \\
+candidates & 10, at least 400\,m apart & 5, at least 400\,m apart; the list ends at the first count of 40 & same, for photos whose better copy has fewer than 40 \\
+registration & SuperPoint + LightGlue at $832\times832$; photos at half resolution, AirLock+ frames at 1080p; RANSAC similarity, 4\,px, at least 8 matches; search radius $\pm$100\,m; two stages, the second at the corrected heading & same; width corrected as well & same \\
+gates & stage~1: rotation $30^\circ$, scale 0.85--1.18; stage~2: rotation $15^\circ$, scale 0.85--1.18 & stage~1: rotation $30^\circ$, scale 0.61--1.65; stage~2: rotation $15^\circ$, scale 0.85--1.18 & as \cc{C24} \\
+agreement & -- & -- & inlier-weighted group within a factor 1.1, at least 2 photos; median width \\
+acceptance & $\theta=\vZAirThr$ (AirLock+) and \vZVisThr\ (UAV-VisLoc) from flipped development photos, $\alpha'=0.01/10$ & competition with the mirror image, $q=1\%$, at least 8 inliers & same, on the final counts \\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameters of the zero-shot rounds. All were fixed before the evaluations and are the same on every dataset; only \cc{C24}'s threshold is set per dataset.}
+\label{tab:hyperzero}
 \end{table}
 
 \end{document}

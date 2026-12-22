@@ -28,4 +28,6 @@ for q, r in W["other_q"].items():
     k = "Q" + {"0.02": "Two", "0.05": "Five", "0.1": "Ten"}[q]; m(k + "Acc", r["accepted"]); m(k + "Fa", r["false"])
 for v, r in W["fixed_threshold"].items():
     k = "Fix" + {"40": "Floor", "80": "Air"}[v]; m(k + "Acc", r["accepted"]); m(k + "Fa", r["false"])
+A = json.load(open("c27_visloc_after.json"))["registrations"]; th = lambda n: f"{n:,}".replace(",", "{,}")               # descriptive, after the fact (c28.py c27_after.py visloc)
+m("FarN", th(A["photo, elsewhere"]["tried"])); m("FarPass", A["photo, elsewhere"]["passed"]); m("MirElseN", th(A["mirror, elsewhere"]["tried"])); m("MirElsePass", A["mirror, elsewhere"]["passed"]); m("MirElseMax", A["mirror, elsewhere"]["largest"])
 open("../../../paper/data/v2_c28.tex", "w").write("\n".join(lines) + "\n"); print("\n".join(lines))

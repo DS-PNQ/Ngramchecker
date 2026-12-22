@@ -1,0 +1,229 @@
+round,quantity,paper,rerun,verdict
+C24,H1/holds,True,True,ok
+C24,H2/holds,True,True,ok
+C24,H3_airlock/holds,True,True,ok
+C24,airlock_test/r100,1.0,1.0,ok
+C24,airlock_test/r25,0.8135593220338984,0.809322033898305,ok
+C24,airlock_test/median,10.860768090476306,10.810844940868783,ok
+C24,airlock_test/verified,1.0,0.9957627118644068,ok
+C24,airlock_test/false_accepts,0,0,ok
+C24,airlock_test/place160/1,1.0,1.0,ok
+C24,airlock_test/place160/10,1.0,1.0,ok
+C24,H2/global_place160/1,0.5042372881355932,0.5042372881355932,ok
+C24,H2/global_place160/10,0.6652542372881356,0.6652542372881356,ok
+C24,S1_airlock/decoys_verified,0,0,ok
+C24,S1_airlock/photos_verified,236,235,ok
+C24,S1_airlock/true_false,0,0,ok
+C24,airlock_token/1001/r100,1.0,1.0,ok
+C24,airlock_token/1003/r100,1.0,1.0,ok
+C24,airlock_token/1004/r100,1.0,1.0,ok
+C24,airlock_token/1006/r100,1.0,1.0,ok
+C25,H1/holds,False,False,ok
+C25,H2/holds,True,True,ok
+C25,threshold,8,8,ok
+C25,all/r100,0.796,0.796,ok
+C25,all/r50,0.796,0.796,ok
+C25,all/median,20.05502048591922,19.69882380244695,ok
+C25,all/verified,155,154,ok
+C25,all/false,0,0,ok
+C25,all/place160/1,0.792,0.788,ok
+C25,all/place160/5,0.868,0.864,ok
+C25,per_sequence/2023-03-11-11-48-35/r100,0.56,0.56,ok
+C25,per_sequence/2023-03-16-18-04-01/r100,0.8,0.8,ok
+C25,per_sequence/2023-03-18-12-18-25/r100,0.8,0.8,ok
+C25,per_sequence/2023-03-18-12-47-05/r100,0.84,0.84,ok
+C25,per_sequence/2023-03-18-14-38-32/r100,0.88,0.88,ok
+C25,per_sequence/2023-03-18-15-01-14/r100,0.6,0.6,ok
+C25,per_sequence/2023-03-18-15-40-18/r100,0.76,0.76,ok
+C25,per_sequence/2023-03-18-16-30-27/r100,0.8,0.8,ok
+C25,per_sequence/2023-03-18-16-43-16/r100,1.0,1.0,ok
+C25,per_sequence/2023-03-18-16-55-37/r100,0.92,0.92,ok
+C26,H1/holds,False,False,ok
+C26,H2/holds,False,False,ok
+C26,H3/holds,False,False,ok
+C26,threshold,,,-
+C26,all/r100,0.4715447154471545,0.4715447154471545,ok
+C26,all/r50,0.44308943089430897,0.44308943089430897,ok
+C26,all/median,260.41573773384744,260.41573773384744,ok
+C26,all/verified,0,0,ok
+C26,all/false,0,0,ok
+C26,all/place160/1,0.43902439024390244,0.43902439024390244,ok
+C26,all/place160/5,0.5528455284552846,0.556910569105691,ok
+C26,per_flight/02/r100,0.3333333333333333,0.3333333333333333,ok
+C26,per_flight/05/r100,0.6875,0.65625,DIFFERS
+C26,per_flight/06/r100,0.6666666666666666,0.6666666666666666,ok
+C26,per_flight/08/r100,0.16666666666666666,0.19444444444444445,ok
+C26,per_flight/09/r100,0.1388888888888889,0.1388888888888889,ok
+C26,per_flight/10/r100,0.3235294117647059,0.3235294117647059,ok
+C26,per_flight/11/r100,1.0,1.0,ok
+"C26, repaired labels",H1/holds,False,False,ok
+"C26, repaired labels",H2/holds,False,False,ok
+"C26, repaired labels",H3/holds,False,False,ok
+"C26, repaired labels",threshold,,,-
+"C26, repaired labels",all/r100,0.5,0.5,ok
+"C26, repaired labels",all/r50,0.4715447154471545,0.4715447154471545,ok
+"C26, repaired labels",all/median,94.83179511963955,94.8253396372313,ok
+"C26, repaired labels",all/verified,0,0,ok
+"C26, repaired labels",all/false,0,0,ok
+"C26, repaired labels",all/place160/1,0.45934959349593496,0.45934959349593496,ok
+"C26, repaired labels",all/place160/5,0.5772357723577236,0.5813008130081301,ok
+"C26, repaired labels",per_flight/02/r100,0.3333333333333333,0.3333333333333333,ok
+"C26, repaired labels",per_flight/05/r100,0.6875,0.65625,DIFFERS
+"C26, repaired labels",per_flight/06/r100,0.8611111111111112,0.8611111111111112,ok
+"C26, repaired labels",per_flight/08/r100,0.16666666666666666,0.19444444444444445,ok
+"C26, repaired labels",per_flight/09/r100,0.1388888888888889,0.1388888888888889,ok
+"C26, repaired labels",per_flight/10/r100,0.3235294117647059,0.3235294117647059,ok
+"C26, repaired labels",per_flight/11/r100,1.0,1.0,ok
+C27_AERIALVL,improves,True,True,ok
+C27_AERIALVL,error_control/holds,True,True,ok
+C27_AERIALVL,difference,0.056,0.056,ok
+C27_AERIALVL,first_pass/r100,0.796,0.796,ok
+C27_AERIALVL,final/r100,0.852,0.852,ok
+C27_AERIALVL,final/median,18.613790949832413,18.99216705685584,ok
+C27_AERIALVL,final/threshold,8,8,ok
+C27_AERIALVL,final/accepted,162,167,ok
+C27_AERIALVL,final/false,0,0,ok
+C27_AERIALVL,again,132,132,ok
+C27_AERIALVL,per_flight/2023-03-11-11-48-35/width,262.08020102892505,257.12224285903505,ok
+C27_AERIALVL,per_flight/2023-03-11-11-48-35/r100,0.68,0.68,ok
+C27_AERIALVL,per_flight/2023-03-16-18-04-01/width,239.76319989159737,237.7689371857378,ok
+C27_AERIALVL,per_flight/2023-03-16-18-04-01/r100,0.92,0.92,ok
+C27_AERIALVL,per_flight/2023-03-18-12-18-25/width,190.69743186576608,191.02146940555448,ok
+C27_AERIALVL,per_flight/2023-03-18-12-18-25/r100,0.84,0.84,ok
+C27_AERIALVL,per_flight/2023-03-18-12-47-05/width,324.16405160868237,325.01379349140024,ok
+C27_AERIALVL,per_flight/2023-03-18-12-47-05/r100,0.96,0.96,ok
+C27_AERIALVL,per_flight/2023-03-18-14-38-32/width,255.04806897522258,252.48417116515793,ok
+C27_AERIALVL,per_flight/2023-03-18-14-38-32/r100,0.96,0.96,ok
+C27_AERIALVL,per_flight/2023-03-18-15-01-14/width,183.13283559072607,184.76873336329024,ok
+C27_AERIALVL,per_flight/2023-03-18-15-01-14/r100,0.6,0.6,ok
+C27_AERIALVL,per_flight/2023-03-18-15-40-18/width,253.8053369891495,255.52113711083615,ok
+C27_AERIALVL,per_flight/2023-03-18-15-40-18/r100,0.8,0.8,ok
+C27_AERIALVL,per_flight/2023-03-18-16-30-27/width,257.46464221931376,259.7314636445584,ok
+C27_AERIALVL,per_flight/2023-03-18-16-30-27/r100,0.8,0.8,ok
+C27_AERIALVL,per_flight/2023-03-18-16-43-16/width,263.89520587865263,259.75078957211286,ok
+C27_AERIALVL,per_flight/2023-03-18-16-43-16/r100,1.0,1.0,ok
+C27_AERIALVL,per_flight/2023-03-18-16-55-37/width,259.9283901800427,262.61047775241786,ok
+C27_AERIALVL,per_flight/2023-03-18-16-55-37/r100,0.96,0.96,ok
+C27_VISLOC,improves,True,True,ok
+C27_VISLOC,error_control/holds,False,False,ok
+C27_VISLOC,difference,0.25609756097560976,0.25609756097560976,ok
+C27_VISLOC,first_pass/r100,0.4715447154471545,0.4715447154471545,ok
+C27_VISLOC,final/r100,0.7276422764227642,0.7276422764227642,ok
+C27_VISLOC,final/median,27.08499322424982,26.615743960344954,ok
+C27_VISLOC,final/threshold,8,8,ok
+C27_VISLOC,final/accepted,152,149,ok
+C27_VISLOC,final/false,7,7,ok
+C27_VISLOC,again,174,171,ok
+C27_VISLOC,per_flight/02/width,365.6921822301974,366.09445181310866,ok
+C27_VISLOC,per_flight/02/r100,0.5833333333333334,0.5833333333333334,ok
+C27_VISLOC,per_flight/05/width,391.09746451927805,390.7679045714749,ok
+C27_VISLOC,per_flight/05/r100,0.84375,0.84375,ok
+C27_VISLOC,per_flight/06/width,303.54169148943305,300.84475500652877,ok
+C27_VISLOC,per_flight/06/r100,0.6944444444444444,0.6944444444444444,ok
+C27_VISLOC,per_flight/08/width,542.065365648881,540.707562235563,ok
+C27_VISLOC,per_flight/08/r100,0.6111111111111112,0.6111111111111112,ok
+C27_VISLOC,per_flight/09/width,567.3777686530739,564.4890136102041,ok
+C27_VISLOC,per_flight/09/r100,0.7777777777777778,0.7777777777777778,ok
+C27_VISLOC,per_flight/10/width,292.80148100243406,292.7465945733497,ok
+C27_VISLOC,per_flight/10/r100,0.5882352941176471,0.5882352941176471,ok
+C27_VISLOC,per_flight/11/width,778.8600112565568,784.4498890387393,ok
+C27_VISLOC,per_flight/11/r100,1.0,1.0,ok
+"C27_VISLOC, repaired labels",improves,True,True,ok
+"C27_VISLOC, repaired labels",error_control/holds,True,True,ok
+"C27_VISLOC, repaired labels",difference,0.26422764227642276,0.26422764227642276,ok
+"C27_VISLOC, repaired labels",first_pass/r100,0.5,0.5,ok
+"C27_VISLOC, repaired labels",final/r100,0.7642276422764228,0.7642276422764228,ok
+"C27_VISLOC, repaired labels",final/median,24.425828515604167,25.352591522320623,ok
+"C27_VISLOC, repaired labels",final/threshold,8,8,ok
+"C27_VISLOC, repaired labels",final/accepted,152,149,ok
+"C27_VISLOC, repaired labels",final/false,0,0,ok
+"C27_VISLOC, repaired labels",again,174,171,ok
+"C27_VISLOC, repaired labels",per_flight/02/width,365.6921822301974,366.09445181310866,ok
+"C27_VISLOC, repaired labels",per_flight/02/r100,0.5833333333333334,0.5833333333333334,ok
+"C27_VISLOC, repaired labels",per_flight/05/width,391.09746451927805,390.7679045714749,ok
+"C27_VISLOC, repaired labels",per_flight/05/r100,0.84375,0.84375,ok
+"C27_VISLOC, repaired labels",per_flight/06/width,303.54169148943305,300.84475500652877,ok
+"C27_VISLOC, repaired labels",per_flight/06/r100,0.9444444444444444,0.9444444444444444,ok
+"C27_VISLOC, repaired labels",per_flight/08/width,542.065365648881,540.707562235563,ok
+"C27_VISLOC, repaired labels",per_flight/08/r100,0.6111111111111112,0.6111111111111112,ok
+"C27_VISLOC, repaired labels",per_flight/09/width,567.3777686530739,564.4890136102041,ok
+"C27_VISLOC, repaired labels",per_flight/09/r100,0.7777777777777778,0.7777777777777778,ok
+"C27_VISLOC, repaired labels",per_flight/10/width,292.80148100243406,292.7465945733497,ok
+"C27_VISLOC, repaired labels",per_flight/10/r100,0.5882352941176471,0.5882352941176471,ok
+"C27_VISLOC, repaired labels",per_flight/11/width,778.8600112565568,784.4498890387393,ok
+"C27_VISLOC, repaired labels",per_flight/11/r100,1.0,1.0,ok
+C28,H1/holds,True,True,ok
+C28,H2/holds,True,True,ok
+C28,H3/holds,True,True,ok
+C28,distance/final/mean,13.274000000000001,21.6915,DIFFERS
+C28,distance/final/median,12.25,12.7,ok
+C28,distance/first place of the search/mean,190.77929965222773,197.2006859940789,ok
+C28,within100/first place of the search/mean,0.905,0.905,ok
+C28,within100/first pass/mean,0.95,0.95,ok
+C28,within100/final/mean,1.0,0.995,ok
+C28,accepted,193,191,ok
+C28,false,0,0,ok
+C28,per_flight/01/width,478.35935174247334,478.5598630895959,ok
+C28,per_flight/01/accepted,100,100,ok
+C28,per_flight/02/width,502.1188905662171,501.7664577472815,ok
+C28,per_flight/02/accepted,93,91,ok
+C29_AERIALVL,H/holds,True,True,ok
+C29_AERIALVL,"right_place/pooled, own/1/mean",0.252,0.252,ok
+C29_AERIALVL,"right_place/pooled, own/5/mean",0.496,0.472,ok
+C29_AERIALVL,"right_place/token, scale given/1/mean",0.844,0.84,ok
+C29_AERIALVL,"right_place/token, scale given/5/mean",0.908,0.904,ok
+C29_AERIALVL,"right_place/token, scale unknown/1/mean",0.792,0.788,ok
+C29_AERIALVL,"right_place/token, scale unknown/5/mean",0.868,0.864,ok
+C29_AERIALVL,"token_minus_pooled/token, scale given/1/difference/mean",0.592,0.588,ok
+C29_VISLOC,H/holds,True,True,ok
+C29_VISLOC,"right_place/pooled, own/1/mean",0.3008130081300813,0.2845528455284553,ok
+C29_VISLOC,"right_place/pooled, own/5/mean",0.5203252032520326,0.491869918699187,ok
+C29_VISLOC,"right_place/token, scale given/1/mean",0.6666666666666666,0.6666666666666666,ok
+C29_VISLOC,"right_place/token, scale given/5/mean",0.7967479674796748,0.8048780487804879,ok
+C29_VISLOC,"right_place/token, scale unknown/1/mean",0.43902439024390244,0.43902439024390244,ok
+C29_VISLOC,"right_place/token, scale unknown/5/mean",0.5528455284552846,0.556910569105691,ok
+C29_VISLOC,"token_minus_pooled/token, scale given/1/difference/mean",0.36585365853658536,0.3821138211382114,ok
+"C29_VISLOC, repaired labels",H/holds,True,True,ok
+"C29_VISLOC, repaired labels","right_place/pooled, own/1/mean",0.32113821138211385,0.3089430894308943,ok
+"C29_VISLOC, repaired labels","right_place/pooled, own/5/mean",0.540650406504065,0.516260162601626,ok
+"C29_VISLOC, repaired labels","right_place/token, scale given/1/mean",0.6951219512195121,0.6951219512195121,ok
+"C29_VISLOC, repaired labels","right_place/token, scale given/5/mean",0.8252032520325203,0.8333333333333334,ok
+"C29_VISLOC, repaired labels","right_place/token, scale unknown/1/mean",0.45934959349593496,0.45934959349593496,ok
+"C29_VISLOC, repaired labels","right_place/token, scale unknown/5/mean",0.5772357723577236,0.5813008130081301,ok
+"C29_VISLOC, repaired labels","token_minus_pooled/token, scale given/1/difference/mean",0.37398373983739835,0.3861788617886179,ok
+C29_XIAN,H/holds,True,True,ok
+C29_XIAN,"right_place/pooled, own/1/mean",0.315,0.315,ok
+C29_XIAN,"right_place/pooled, own/5/mean",0.535,0.525,ok
+C29_XIAN,"right_place/token, scale given/1/mean",0.955,0.955,ok
+C29_XIAN,"right_place/token, scale given/5/mean",1.0,1.0,ok
+C29_XIAN,"right_place/token, scale unknown/1/mean",0.91,0.91,ok
+C29_XIAN,"right_place/token, scale unknown/5/mean",0.96,0.96,ok
+C29_XIAN,"token_minus_pooled/token, scale given/1/difference/mean",0.64,0.64,ok
+C30_AERIALVL,holds,True,True,ok
+C30_AERIALVL,counts_only/accepted,162,167,ok
+C30_AERIALVL,with_margin/accepted,191,190,ok
+C30_AERIALVL,with_margin/false,0,0,ok
+C30_AERIALVL,right_and_accepted/before/mean,0.648,0.668,ok
+C30_AERIALVL,right_and_accepted/after/mean,0.764,0.76,ok
+C30_AERIALVL,right_and_accepted/difference/mean,0.116,0.092,ok
+C30_VISLOC,holds,False,False,ok
+C30_VISLOC,counts_only/accepted,152,149,ok
+C30_VISLOC,with_margin/accepted,163,155,ok
+C30_VISLOC,with_margin/false,8,7,ok
+C30_VISLOC,right_and_accepted/before/mean,0.5894308943089431,0.5772357723577236,ok
+C30_VISLOC,right_and_accepted/after/mean,0.6300813008130082,0.6016260162601627,ok
+C30_VISLOC,right_and_accepted/difference/mean,0.04065040650406504,0.024390243902439025,ok
+"C30_VISLOC, repaired labels",holds,True,True,ok
+"C30_VISLOC, repaired labels",counts_only/accepted,152,149,ok
+"C30_VISLOC, repaired labels",with_margin/accepted,163,155,ok
+"C30_VISLOC, repaired labels",with_margin/false,1,0,ok
+"C30_VISLOC, repaired labels",right_and_accepted/before/mean,0.6178861788617886,0.6056910569105691,ok
+"C30_VISLOC, repaired labels",right_and_accepted/after/mean,0.6585365853658537,0.6300813008130082,ok
+"C30_VISLOC, repaired labels",right_and_accepted/difference/mean,0.04065040650406504,0.024390243902439025,ok
+C30_XIAN,holds,False,False,ok
+C30_XIAN,counts_only/accepted,193,191,ok
+C30_XIAN,with_margin/accepted,200,199,ok
+C30_XIAN,with_margin/false,0,0,ok
+C30_XIAN,right_and_accepted/before/mean,0.965,0.955,ok
+C30_XIAN,right_and_accepted/after/mean,1.0,0.995,ok
+C30_XIAN,right_and_accepted/difference/mean,0.035,0.04,ok

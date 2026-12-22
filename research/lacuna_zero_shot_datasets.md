@@ -5,12 +5,17 @@ Cập nhật 2026-12-22 (bản đầu 2026-12-21). Yêu cầu: (1) kiểm tra l�
 ## 1. Tóm tắt
 
 <!-- RESULTS -->
-Hai vòng thí nghiệm mới đã đăng ký trước và **đang chạy**; chưa chấm điểm vòng nào.
+Bảy vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm đúng một lần. Đúng nghĩa là lệch dưới 100 m.
 
-- **C24** ([`prereg_c24.md`](prereg_c24.md)): một ảnh, độ cao và camera; không hướng, không huấn luyện. Dataset thứ hai là AirLock+ (bản đồ 43 km²), cộng với UAV-VisLoc flight 03.
-- **C25** ([`prereg_c25.md`](prereg_c25.md)): chỉ một ảnh và một bản đồ, không hướng, không độ cao, không camera. Dataset thứ ba là AerialVL.
-- **C26** ([`prereg_c26.md`](prereg_c26.md)), **C27** ([`prereg_c27.md`](prereg_c27.md)): bảy chuyến UAV-VisLoc chưa dùng; lượt thứ hai ở tỉ lệ mà cả chuyến thống nhất.
-- **C28** ([`prereg_c28.md`](prereg_c28.md)): C25 và C27 giữ nguyên trên dataset thứ tư, XIAN-VisLoc, nơi đã có kết quả của các phương pháp có huấn luyện.
+| Vòng | Dataset | Biết gì ngoài ảnh và bản đồ | Đúng chỗ | Ảnh được nhận mà sai | Giả thuyết |
+|---|---|---|---|---|---|
+| [C24](prereg_c24.md) | AirLock+, 236 ảnh, bản đồ 43 km² | độ cao, camera | 100% | 0 trong 236 | H1, H2, H3 đúng |
+| C24 | UAV-VisLoc flight 03, hai tập 154 ảnh | độ cao, pitch, roll, camera | 98,1% và 99,4% | 0 | H4 đúng (không kém C15, vốn cần hướng và adapter) |
+| [C25](prereg_c25.md) | AerialVL, 250 ảnh, bản đồ 19 km² | không gì | 79,6% | 0 trong 155 | H1 **sai** (mốc đặt ra là 80% cho cận dưới), H2 đúng |
+| [C27](prereg_c27.md) | AerialVL, lượt hai ở tỉ lệ chung của chuyến | ảnh nào cùng chuyến | 85,2% | 0 trong 162 | H1 đúng, H3 đúng trên tập này |
+| [C29](prereg_c29.md) | AerialVL, đối chứng gộp ảnh thành một vector | tỉ lệ mà C27 tìm được | đúng chỗ ở hạng nhất: 25,2%, so với 84,4% của trường token | – | H1 đúng |
+| [C26](prereg_c26.md), C27, C29, [C30](prereg_c30.md) | bảy chuyến UAV-VisLoc chưa dùng | không gì | đang chạy | | |
+| [C28](prereg_c28.md), C29, C30 | XIAN-VisLoc, thành phố chưa thấy | không gì | đang chạy | | |
 <!-- /RESULTS -->
 
 ## 2. Kết nối đã dùng

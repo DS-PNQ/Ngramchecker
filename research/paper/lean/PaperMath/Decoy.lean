@@ -53,7 +53,59 @@ theorem decoy_ratio_le_one (n : ℕ) (p : ℝ) (h0 : 0 ≤ p) (h : p ≤ 1 / 2) 
   have d : p ^ n ≤ 1 := pow_le_one₀ h0 (by linarith)
   nlinarith
 
+/-! ### Photos that depend on one another
+
+Neighbouring photos of a flight share ground, so whether they are matched wrongly is not independent. At a threshold fixed in
+advance this does not matter for the average: expectation is linear. `I` are the photos whose place was not found, `X i` and
+`D i` the inlier counts of photo `i` and of its mirror image. Nothing is assumed about how different photos depend on one another.
+-/
+
+open MeasureTheory in
+/-- If each wrongly placed photo wins with a count of at least `t` no more often than its mirror image does, the expected number of
+false accepts at `t` is at most the expected number of wins of the mirror images at `t`, for any dependence between photos. -/
+theorem decoy_expect_le {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (I : Finset ι) (X D : ι → Ω → ℕ)
+    (hX : ∀ i ∈ I, Measurable (X i)) (hD : ∀ i ∈ I, Measurable (D i)) (t : ℕ)
+    (h : ∀ i ∈ I, μ {ω | D i ω < X i ω ∧ t ≤ X i ω} ≤ μ {ω | X i ω < D i ω ∧ t ≤ D i ω}) :
+    ∫⁻ ω, ((I.filter fun i => D i ω < X i ω ∧ t ≤ X i ω).card : ENNReal) ∂μ
+      ≤ ∫⁻ ω, ((I.filter fun i => X i ω < D i ω ∧ t ≤ D i ω).card : ENNReal) ∂μ := by
+  have key : ∀ (U V : ι → Ω → ℕ), (∀ i ∈ I, Measurable (U i)) → (∀ i ∈ I, Measurable (V i)) →
+      ∫⁻ ω, ((I.filter fun i => V i ω < U i ω ∧ t ≤ U i ω).card : ENNReal) ∂μ
+        = ∑ i ∈ I, μ {ω | V i ω < U i ω ∧ t ≤ U i ω} := by
+    intro U V hU hV
+    have m : ∀ i ∈ I, MeasurableSet {ω | V i ω < U i ω ∧ t ≤ U i ω} := fun i hi =>
+      (measurableSet_lt (hV i hi) (hU i hi)).inter (measurableSet_le measurable_const (hU i hi))
+    have e : ∀ ω, ((I.filter fun i => V i ω < U i ω ∧ t ≤ U i ω).card : ENNReal)
+        = ∑ i ∈ I, Set.indicator {ω | V i ω < U i ω ∧ t ≤ U i ω} (fun _ => (1 : ENNReal)) ω := by
+      intro ω
+      rw [Finset.card_filter]
+      push_cast
+      refine Finset.sum_congr rfl fun i _ => ?_
+      by_cases c : V i ω < U i ω ∧ t ≤ U i ω
+      · simp [Set.indicator, c]
+      · simp [Set.indicator, c]
+    simp_rw [e]
+    rw [lintegral_finsetSum I (fun i hi => measurable_const.indicator (m i hi))]
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [lintegral_indicator (m i hi)]
+    simp
+  rw [key X D hX hD, key D X hD hX]
+  exact Finset.sum_le_sum h
+
+open MeasureTheory in
+/-- Exchangeable copies satisfy the assumption, with equality: a photo and its mirror image whose counts have the same joint law
+in either order win equally often at every threshold. -/
+theorem exchangeable_wins {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X D : Ω → ℕ) (hX : Measurable X) (hD : Measurable D)
+    (h : μ.map (fun ω => (X ω, D ω)) = μ.map (fun ω => (D ω, X ω))) (t : ℕ) :
+    μ {ω | D ω < X ω ∧ t ≤ X ω} = μ {ω | X ω < D ω ∧ t ≤ D ω} := by
+  have m : MeasurableSet {p : ℕ × ℕ | p.2 < p.1 ∧ t ≤ p.1} := (Set.to_countable _).measurableSet
+  have a := Measure.map_apply (μ := μ) (hX.prodMk hD) m
+  have b := Measure.map_apply (μ := μ) (hD.prodMk hX) m
+  rw [h] at a
+  exact a.symm.trans b
+
 end PaperMath
 
 #print axioms PaperMath.decoy_ratio
 #print axioms PaperMath.decoy_ratio_le_one
+#print axioms PaperMath.decoy_expect_le
+#print axioms PaperMath.exchangeable_wins

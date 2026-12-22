@@ -1,11 +1,27 @@
 \section{Proofs}
 \label{app:proofs}
 
-Propositions~\ref{prop:strip}, \ref{prop:second} and~\ref{prop:dep} are also proved in Lean~4 with Mathlib; the checked files will accompany the code.
+All four propositions are also proved in Lean~4 with Mathlib; the checked files will accompany the code.
 
-\begin{proof}[Proposition~\ref{prop:fdr}: reduction to the known theorem]
-The statement is the control of the false discovery rate by knockoff+~\citep{barber2015knockoffs} and by target-decoy competition~\citep{he2018nullfree}, applied to the signs of $x_i-d_i$ ordered by $\max(x_i,d_i)$. Two details differ from the usual statement. First, ties go to the mirror image, so for exchangeable copies a photo in $W$ wins with probability at most $1/2$. Second, the rule looks only at thresholds $t\ge 8$. For every such $t$, both counts in \eqref{eq:compete} are the same as if the photos with $\max(x_i,d_i)<8$ had been left out beforehand, which is a choice made from the larger counts alone. The theorem therefore applies to the remaining photos.
+\begin{proof}[Proof of Proposition~\ref{prop:fdr}]
+The argument is that of \citet{barber2015knockoffs} with $p$ in the place of $1/2$. Fix the larger counts of all photos and the outcomes outside $W$. Number the photos of $W$ by decreasing larger count, and let $V_k$ and $D_k=k-V_k$ be the numbers of wins and losses among the first $k$. A threshold $t\ge8$ keeps the first $k$ photos of $W$ for some $k$, and whether it satisfies \eqref{eq:compete} depends on $k$ and $V_k$ alone. The rule takes the smallest such $t$, so it goes through $k$ from the largest value down and stops at the first one that passes, at $k=\tau$ say. Let $R$ be the number of accepted photos. At most $V_\tau$ of them are wrong, and \eqref{eq:compete} gives $1+D_\tau\le qR$. The share of wrong answers is therefore at most
+\[
+\frac{V_\tau}{R}\ \le\ q\,\frac{V_\tau}{1+D_\tau},
+\]
+and it remains to show that the last fraction has expectation at most $p/(1-p)$.
+
+Let photo $i$ win with probability $p_i=p\,e_i$, $e_i\le1$. This is the same as putting $i$ in a set $A$ with probability $e_i$ and letting it win with probability $p$ if it is in $A$ and never otherwise. Fix $A$ and let $a_k$ be the number of its photos among the first $k$. Then $V_k/(1+D_k)\le M_k:=V_k/(1+a_k-V_k)$. Consider $M_k$ as $k$ decreases. If photo $k$ is not in $A$, then $M_{k-1}=M_k$. If it is, let $V_k=v$ and $a_k=a$. The photos of $A$ among the first $k$ win with equal probability and independently, so photo $k$ is one of the $v$ winners with probability $v/a$, and for $v<a$
+\[
+\mathbb{E}[M_{k-1}\mid V_k=v,\ \text{later outcomes}]=\frac va\cdot\frac{v-1}{1+a-v}+\frac{a-v}a\cdot\frac{v}{a-v}=\frac{v}{1+a-v}=M_k .
+\]
+For $v=a$ the left side is $a-1\le M_k$. Thus $M$ is a supermartingale as $k$ decreases, and $\tau$ is a stopping time. With $a$ photos of $A$ in all,
+\[
+\mathbb{E}\,M_\tau\le\sum_{v=0}^{a}\binom av p^v(1-p)^{a-v}\frac{v}{1+a-v}=\frac p{1-p}\,(1-p^a)\le\frac p{1-p}.
+\]
+If no $k$ passes, nothing is accepted and the share is 0.
 \end{proof}
+
+Two details differ from the usual setting. Ties go to the mirror image, so for exchangeable copies a photo in $W$ wins with probability at most $1/2$. The rule looks only at thresholds $t\ge8$, which removes values of $k$ from the search and changes nothing in the proof.
 
 \begin{proof}[Proof of Proposition~\ref{prop:strip}]
 Let $z$ be a point with $|\alpha z+\beta-\gamma\bar z-\delta|\le\varepsilon$. Choose a unit number $u$ with $u^2=-\frac{\gamma}{|\gamma|}\frac{|\alpha|}{\alpha}$ and let $w=\alpha u/|\alpha|$, so that $\alpha u=|\alpha|w$ and $\gamma\bar u=-|\gamma|w$. Write $z=(s+ir)u$ with real $s,r$. Then
@@ -64,7 +80,7 @@ acceptance & rule \eqref{eq:compete} over all photos of a dataset, $q=1\%$, $t\g
 \section{Data, development and hypotheses}
 \label{app:data}
 
-Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions.
+Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions. Of the eleven flights of UAV-VisLoc, 01, 03 and 04 had been used in development. Flight 07 has 30 photos and a map of $0.68\times0.05$\,km, on which a search over places has nothing to decide.
 
 \begin{table}[ht]
 \centering

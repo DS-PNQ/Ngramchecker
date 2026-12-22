@@ -54,7 +54,7 @@ Both the position and the decision to trust it usually depend on data from the p
 
 We obtain the missing reference from the photo itself. A photo flipped left to right shows a scene that exists nowhere on the map (Figure~\ref{fig:overview}). Whatever it matches, it matches wrongly, and this is known without a position, a heading or a label. When a photo is matched to a wrong place, its mirror image had about the same chance of an equally good match. We therefore send both copies through the same pipeline and let them compete; the number of mirror images that beat their photo estimates the number of photos accepted at a wrong place. Protein identification has controlled its error rates in this way for two decades, with reversed sequences as decoys~\citep{elias2007target}, and the knockoff filter applies the same rule to variable selection~\citep{barber2015knockoffs}. To our knowledge, mirror images have not been used as decoys for localization before.
 
-Since the test is meant for places without data, the pipeline that it judges has to work without training. Ours searches the map with frozen DINOv2 patch tokens~\citep{oquab2024dinov2}, kept in their spatial layout, over all places, twelve headings and six scales. It then registers the photo at the best places with a pretrained matcher. The only input is one image and one map; camera, height and heading are not read. A second pass uses the fact that the photos of one flight share one scale. This scale is chosen from the same photos that are then tested, which in general invalidates error control. We prove that the control survives in this case, because the choice is made without knowing which copy is the photo.
+Since the test is meant for places without data, the pipeline that it judges has to work without training. Ours searches the map with frozen DINOv2 patch tokens~\citep{oquab2024dinov2}, kept in their spatial layout, over all places, twelve headings and six scales. It then registers the photo at the best places with a pretrained matcher. Its first pass takes one image and one map; camera, height and heading are not read. A second pass also uses which photos belong to one flight, because these share one scale. The scale is chosen from the same photos that are then tested, which in general invalidates error control. We prove that the control survives in this case, because the choice is made without knowing which copy is the photo.
 
 \begin{figure}[t]
 \centering
@@ -66,7 +66,7 @@ Since the test is meant for places without data, the pipeline that it judges has
 Our contributions are as follows.
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
 \item We introduce a label-free test for accepting localizations that uses mirror images as decoys. We show geometrically why these are wrong almost everywhere, even at the photo's own place, and bound the share of wrong accepted answers under a stated assumption (Section~\ref{sec:compete}).
-\item We describe a search that needs no training and reads only image and map, followed by a second pass at the scale on which the photos of a flight agree. We prove that the second pass preserves the assumption behind the test (Sections~\ref{sec:search} and~\ref{sec:second}).
+\item We describe a search that needs no training and reads only image and map, and a second pass that pools the photos of a flight to find their common scale. We prove that the second pass preserves the assumption behind the test (Sections~\ref{sec:search} and~\ref{sec:second}).
 \item We evaluate the method on four public datasets with 20 hypotheses, fixed in advance and evaluated once, of which seven are rejected. We also check the error estimate on answers of which up to a third are wrong, where it is hardest to get right (Section~\ref{sec:exp}).
 \item We report a labelling error in a public benchmark: \vBLabRowN\ photos of UAV-VisLoc carry positions that are about \vBLabDist\,m off (Section~\ref{sec:labels}).
 \end{itemize}
@@ -83,7 +83,7 @@ Our contributions are as follows.
 \section{Method}
 \label{sec:method}
 
-Given a north-up satellite map and one photo taken looking down, the task is to find the ground position at the photo's centre and decide whether to accept it. No label, height, heading, camera parameter or neighbouring photo is given. The networks are pretrained and not adapted: DINOv2 ViT-S/14 for the search, SuperPoint with LightGlue~\citep{detone2018superpoint,lindenberger2023lightglue} for registration. All settings are listed in Appendix~\ref{app:details}.
+Given a north-up satellite map and one photo taken looking down, the task is to find the ground position at the photo's centre and decide whether to accept it. No label, height, heading or camera parameter is given. The first pass processes every photo on its own. The second pass (Section~\ref{sec:second}) also uses the other photos of the flight, but not their order, times or positions. The networks are pretrained and not adapted: DINOv2 ViT-S/14 for the search, SuperPoint with LightGlue~\citep{detone2018superpoint,lindenberger2023lightglue} for registration. All settings are listed in Appendix~\ref{app:details}.
 
 \subsection{Token search over place, heading and scale}
 \label{sec:search}
@@ -112,12 +112,12 @@ At each candidate the photo is drawn at the candidate's heading and width and ma
 \end{equation}
 and photos that win with $x_i\ge t$ are accepted. The left side estimates the share of wrong answers among them without a label. We set $q=1\%$ throughout, which means that nothing can be accepted before 100 photos have won.
 
-\begin{proposition}[error control~\citep{barber2015knockoffs,he2018nullfree}]
+\begin{proposition}[error control, after~\citep{barber2015knockoffs,he2018nullfree}]
 \label{prop:fdr}
-Let $W$ be a set of photos such that an accepted photo is wrong only if it is in $W$. Suppose that, given the larger count $\max(x_i,d_i)$ of every photo and the outcome of every photo outside $W$, the photos in $W$ win independently and each with probability at most $1/2$. Then the expected share of wrong answers among the accepted ones is at most $q$.
+Let $W$ be a set of photos such that an accepted photo is wrong only if it is in $W$. Suppose that, given the larger count $\max(x_i,d_i)$ of every photo and the outcome of every photo outside $W$, the photos in $W$ win independently and each with probability at most $p<1$. Then the expected share of wrong answers among the accepted ones is at most $q\,p/(1-p)$.
 \end{proposition}
 
-This is the known guarantee of target-decoy competition and of the knockoff filter. Its assumption has to be justified: a photo at a wrong place must not beat its mirror image more often than it loses.
+For $p=1/2$ this is the known guarantee of target-decoy competition and of the knockoff filter, and the bound is $q$. We state it for any $p$ because a mirror image need not be a perfect decoy. A small bias costs little: with $p=0.55$, a target of 1\% becomes about 1.2\%. The value of $p$ can also be measured without labels. A photo that is searched on the map of another region has no right answer, so the share of such photos that beat their mirror image estimates $p$ (Section~\ref{sec:calib}).
 
 \paragraph{Validity of the assumption.} Flipping is its own inverse, and a mirrored landscape is about as natural as the original, with the same texture, the same density of roads and the same repeated structures. Lettering, shadows and the side of the road on which cars drive are exceptions. The mirror image would be too weak a rival only if wrong places resembled the photo but not its mirror image, for example in rows of identical houses. We test this directly in Section~\ref{sec:calib}.
 
@@ -163,7 +163,7 @@ Neighbouring photos overlap, so a repeated structure can mislead several at once
 Fix $t$. If each photo in $W$ wins with a count of at least $t$ no more often than its mirror image beats it with a count of at least $t$, then the expected number of wrong accepted photos at $t$ is at most the expected number of mirror images that win at $t$, however the photos depend on one another.
 \end{proposition}
 
-Under dependence, errors can arrive together~\citep{kanduri2025beware}, so a count of zero says less than it would for independent photos. We therefore also count errors by blocks of consecutive photos. Appendix~\ref{app:proofs} gives the proofs. All statements except Proposition~\ref{prop:fdr}, which we cite, are also checked in Lean~4.
+Under dependence, errors can arrive together~\citep{kanduri2025beware}, so a count of zero says less than it would for independent photos. We therefore also count errors by blocks of consecutive photos. Appendix~\ref{app:proofs} gives the proofs. All four are also checked in Lean~4.
 
 \section{Experiments}
 \label{sec:exp}
@@ -171,7 +171,7 @@ Under dependence, errors can arrive together~\citep{kanduri2025beware}, so a cou
 \subsection{Protocol}
 \label{sec:protocol}
 
-\paragraph{Datasets.} \emph{AerialVL}~\citep{he2024aerialvl} publishes nadir photos and their positions, without height, heading or camera data; we use 25 evenly spaced photos of each of ten sequences over one map of 19\,km$^2$. \emph{UAV-VisLoc}~\citep{xu2024visloc} has eleven flights over different regions of China, each with its own map; we use 36 photos of each of seven flights (maps of 2 to 114\,km$^2$). \emph{XIAN-VisLoc}~\citep{bi2026coarse} has an official test on a city absent from its training data; we use 100 photos of each of its two test flights (28.8\,km$^2$). On these three sets the method sees image and map only. \emph{AirLock+}~\citep{deng2026airlock} was our first dataset. The version evaluated there is an earlier one that reads the known height, keeps ten candidates and accepts photos above a fixed threshold of \vZAirThr\ inliers, calibrated on mirrored development photos. We give the result of the competition on its counts, computed after the fact.
+\paragraph{Datasets.} \emph{AerialVL}~\citep{he2024aerialvl} publishes nadir photos and their positions, without height, heading or camera data; we use 25 evenly spaced photos of each of ten sequences over one map of 19\,km$^2$. \emph{UAV-VisLoc}~\citep{xu2024visloc} has eleven flights over different regions of China, each with its own map; we use 36 photos of each of seven flights (maps of 2 to 114\,km$^2$). Flights 01, 03 and 04 served for development, and flight 07 is left out because its map is 50\,m wide, less than a fifth of one search tile. \emph{XIAN-VisLoc}~\citep{bi2026coarse} has an official test on a city absent from its training data; we use 100 photos of each of its two test flights (28.8\,km$^2$). On these three sets the method sees images and maps only. \emph{AirLock+}~\citep{deng2026airlock} was our first dataset. The version evaluated there is an earlier one that reads the known height, keeps ten candidates and accepts photos above a fixed threshold of \vZAirThr\ inliers, calibrated on mirrored development photos. We give the result of the competition on its counts, computed after the fact.
 
 \paragraph{Pre-registration.} The method was developed on one AerialVL sequence, one AirLock+ flight and two UAV-VisLoc flights that appear in no test. Methods, test photos and decision rules were then committed to version control, and each evaluation was made once. Of the 20 hypotheses, 13 hold and 7 fail (Table~\ref{tab:hyp} in the appendix). Appendix~\ref{app:data} lists what was known at each point. Analyses made afterwards are marked as such.
 
@@ -184,7 +184,7 @@ Under dependence, errors can arrive together~\citep{kanduri2025beware}, so a cou
 \centering
 \small
 \setlength{\tabcolsep}{4.2pt}
-\caption{Localization without training, from one image and one map (AirLock+: height known, one pass). The second pass raises the share of photos placed right, and no accepted photo is wrong except where the published labels are. Accepted: by the competition with the mirror image at $q=1\%$. Repaired labels: positions of one stretch of flight~06 corrected (Section~\ref{sec:labels}).}
+\caption{Localization without training. One pass uses one image and one map (AirLock+: also the height); two passes also use which photos share a flight. The second pass raises the share of photos placed right, and no accepted photo is wrong except where the published labels are. Accepted: by the competition with the mirror image at $q=1\%$. Repaired labels: positions of one stretch of flight~06 corrected (Section~\ref{sec:labels}).}
 \label{tab:main}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule

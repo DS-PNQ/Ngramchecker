@@ -129,3 +129,11 @@ and the registration failed. No registration at a wrong place passed both stages
 mirror images. All 8 mirrored counts, the largest of them 39, come from the photo's own place, where the ground happens to be
 nearly symmetric. The search is less strict about the flip than the registration: the own place of the flipped photo is its
 first candidate for 35% of the photos (79% unflipped) and among the five for 58% (87%).
+
+**2026-12-22, 07:58 UTC, after the fact** (`c25_axis.py`, written after the scoring; it reads the positions and the time stamps).
+Where does the error of the registered photos come from? All 155 of them have a heading between 86.7 and 96.1 degrees: the drone
+always faces east, also when it flies west. So AerialVL does not test the search over heading. On the 124 photos taken in straight
+flight, 123 registered positions lie *behind* the logged one: 16.6 m along the track and 5.2 m across it in the median, 17.3 m when
+flying east and 17.0 m when flying west. A shifted map would push both directions the same way. One common delay of 2.1 s (the speed
+is 8.0 m/s) brings the median error of these photos from 17.8 to 7.4 m. A stamp that comes late, or a drone that leans into its
+flight, both explain this; the data do not tell them apart. The scored numbers above stay as they are.

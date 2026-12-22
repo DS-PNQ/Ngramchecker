@@ -107,4 +107,12 @@ C25 and C26 are scored by their own scripts, unchanged, after this file is commi
 
 ## Amendments and run log
 
-(none yet)
+All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c27/progress.txt`.
+
+- 07:51 the ten AerialVL runs started, after this file had been committed (a329c9b), one process at a time.
+- 07:59 **development, flight 01 complete.** All 32 photos to process again are done. Within 100 m: 23 of 34 photos after the second
+  pass (67.6%), 6 after the first (17.6%); 17 gained, none lost. Median error 26.9 m. 19 photos have a registration, 17 of them
+  processed again, all right; no mirror image has one. The consensus of 388.9 m implies a field of view of 51.2 degrees at the
+  logged heights; the calibration with 24 positioned photos gives 50.5 degrees.
+- 08:04 the development run on AerialVL's development sequence was killed for lack of memory once more, after five of its 8 photos
+  (counts 0, 21, 52, 20 and 26, mirror images 0). It was started by a separate script and does not concern the registered runs.

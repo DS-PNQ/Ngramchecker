@@ -98,4 +98,10 @@ by anything C26 finds.
 
 ## Amendments and run log
 
-(none yet)
+All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c26/progress.txt`.
+
+- 06:16-08:06 the token rasters of the seven maps, one after the other.
+- 08:06 the first two photo runs (flights 05 and 10) were stopped 28 s after their start, before they had processed a photo: with
+  the other experiments on the same machine, two more processes would not have fitted into its memory. A second part of the driver
+  started them again and went on with the same runs in the same order, one process at a time at first. A run that is killed for
+  lack of memory writes no output; it is started again, and the log says so.

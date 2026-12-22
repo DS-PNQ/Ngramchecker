@@ -1,0 +1,107 @@
+{
+ "source": "arXiv:2506.09748v1, Table I, averages over eleven sequences",
+ "published": {
+  "SIFT": {
+   "success": 0.41,
+   "mle": 28.09
+  },
+  "SuperPoint": {
+   "success": 0.48,
+   "mle": 26.42
+  },
+  "Deep-LK": {
+   "success": 0.48,
+   "mle": 26.95
+  },
+  "HIM": {
+   "success": 0.81,
+   "mle": 18.73
+  }
+ },
+ "C25": {
+  "per_sequence": {
+   "2023-03-11-11-48-35": {
+    "photos": 25,
+    "success": 0.2,
+    "within50": 14,
+    "mle": 28.235714285714288,
+    "success_within50": 0.35714285714285715
+   },
+   "2023-03-16-18-04-01": {
+    "photos": 25,
+    "success": 0.36,
+    "within50": 20,
+    "mle": 21.839999999999996,
+    "success_within50": 0.45
+   },
+   "2023-03-18-12-18-25": {
+    "photos": 25,
+    "success": 0.8,
+    "within50": 20,
+    "mle": 16.419999999999998,
+    "success_within50": 1.0
+   },
+   "2023-03-18-12-47-05": {
+    "photos": 25,
+    "success": 0.56,
+    "within50": 21,
+    "mle": 21.233333333333334,
+    "success_within50": 0.6666666666666666
+   },
+   "2023-03-18-14-38-32": {
+    "photos": 25,
+    "success": 0.56,
+    "within50": 22,
+    "mle": 17.46818181818182,
+    "success_within50": 0.6363636363636364
+   },
+   "2023-03-18-15-01-14": {
+    "photos": 25,
+    "success": 0.56,
+    "within50": 15,
+    "mle": 15.02,
+    "success_within50": 0.9333333333333333
+   },
+   "2023-03-18-15-40-18": {
+    "photos": 25,
+    "success": 0.72,
+    "within50": 19,
+    "mle": 14.415789473684212,
+    "success_within50": 0.9473684210526315
+   },
+   "2023-03-18-16-30-27": {
+    "photos": 25,
+    "success": 0.68,
+    "within50": 20,
+    "mle": 19.155,
+    "success_within50": 0.85
+   },
+   "2023-03-18-16-43-16": {
+    "photos": 25,
+    "success": 0.88,
+    "within50": 25,
+    "mle": 19.328000000000003,
+    "success_within50": 0.88
+   },
+   "2023-03-18-16-55-37": {
+    "photos": 25,
+    "success": 0.8,
+    "within50": 23,
+    "mle": 20.17391304347826,
+    "success_within50": 0.8695652173913043
+   }
+  },
+  "mean": {
+   "success": 0.612,
+   "mle": 19.32899319543919,
+   "success_within50": 0.7590440131950429
+  },
+  "pooled": {
+   "photos": 250,
+   "success": 0.612,
+   "within50": 199,
+   "mle": 19.196984924623116,
+   "success_within50": 0.7688442211055276
+  }
+ }
+}

@@ -170,3 +170,6 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   inliers on flight 03 and 19 on flight 04. Two are too few for the tail model, so C15's rule applies, twice the largest count:
   the threshold is 220. It was committed before any UAV-VisLoc test photo was scored. It is high, so many right answers on
   flight 03 will probably stay unverified; H4 is about the answers, verified or not, and is not affected.
+- 07:55 change of order, for time: once flight 03 is complete, a fourth part of the driver runs the controls of UAV-VisLoc and the
+  flipped AirLock+ test photos (S1) before the descriptive runs on flights 04 and 01, which come last. Scripts, thresholds and photos
+  are unchanged. H4 needs flight 03 only and H3 the AirLock+ controls only, so neither depends on the order.

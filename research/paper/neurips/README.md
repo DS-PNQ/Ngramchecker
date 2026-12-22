@@ -13,6 +13,9 @@ pdflatex neurips && bibtex neurips && pdflatex neurips && pdflatex neurips
 `figures/overview.pdf` comes from `figures/make_overview.py`, which also needs AerialVL and the token raster. All numbers of the text and the
 tables are macros from `../data/` and `numbers.tex`; the published results of other methods and the text of figure captions are typed.
 
+`refs.bib` holds only the works cited here, in one form (preprints as "arXiv preprint", published versions where they exist); the long paper
+keeps `../refs.bib`. The line numbers in the margin belong to the submission mode of the style file and disappear with its `final` option.
+
 Names here and in the long paper: one pass = C25 (AerialVL), C26 (UAV-VisLoc), first pass of C28 (XIAN-VisLoc); two passes = C27, C28; height
 known = C24; tokens against one vector = C29; search margin = C30. The check on the search alone (Figure 4, Table 10) was made for this version,
 after the fact: `../../prototypes/proto/search_only_fdr.py`, outputs in `../../prototypes/proto/search_only/`.

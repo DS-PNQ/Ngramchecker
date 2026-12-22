@@ -109,3 +109,18 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   runs in progress (flight 02, 15 and 10 of 18 photos) had written no output. Flight 02 starts again from its beginning at 12:46, and it and the
   flights 11, 08 and 09 are cut into four parts each, so that another stop would cost less. Each photo is processed by itself, so the cut
   changes no result. Nothing has been scored.
+- 14:09 flight 09 done, all seven flights complete. **Scoring, 14:09** (once; importing the script in a later analysis ran it again, with the
+  same output). **H1, H2 and H3 fail.**
+  - H1: 116 of 246 answerable photos (47.2%) within 100 m, 95% interval 37.3 to 56.8%; the lower end had to be above 50%.
+  - H2: no photo is accepted. 95 photos register, no mirror image does, and at q = 1% the competition needs 100 winners. At 2, 5 and 10% it
+    accepts all 95, and 5 of them count as wrong.
+  - H3: 66.7% on flight 06, 32.4% on flight 10; both had to be above 50%.
+  - By flight: 02 33.3%, 05 68.8%, 06 66.7%, 08 16.7%, 09 13.9%, 10 32.4%, 11 100%. The right place is among the five candidates for 55.3%.
+- **After the fact (`c26_labels.py`): the five are errors of the data set, not of the method.** All five are on flight 06, in rows 119 to 176 of its
+  table, with 8 to 189 inliers, 359 to 378 m from their logged positions, and always ahead in the direction of flight, whichever way the
+  drone flies. Each lies 5 to 25 m from the position logged exactly six rows further on. The four confident self-fixes of C22 that
+  were 340 to 372 m off on this flight (rows 104, 119, 149, 164) fit the same six rows, to 18 to 84 m. Outside this stretch 26 registered photos of the
+  flight, rows 14 to 52 and 186 to 339, fit their own rows to 40 m. So in the photos taken from 10:43:23 to 10:48:25 (rows 98 to 183 of 344),
+  table and photos are shifted by six rows. No other flight shows a shift: their 71 registered photos lie within 74 m of their own rows.
+- With the repaired table (`fix_labels_06.py`) 123 of the 246 photos are right (50.0%), and none of the 95 registered ones is wrong. The scoring
+  above stays the result. The interval would still reach below 50%, so H1 fails either way, and so do H2 and H3.

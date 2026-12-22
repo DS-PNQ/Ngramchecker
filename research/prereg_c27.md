@@ -134,3 +134,8 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   place; none passed.
 - 09:38 flight 05 of UAV-VisLoc done. About 09:45 the machine was stopped, and at 12:44 started again. The run in progress (flight 10, 9 of
   its 36 photos) had written no output and starts again from its beginning at 12:46.
+- 14:12, before the UAV-VisLoc part is scored: C26's scoring uncovered an error of the data set. On flight 06 the photos of rows 98 to 183 show the
+  places logged six rows further on (`prereg_c26.md`, run log). The registered scoring uses the table as published and stays the result, so
+  H3 will probably fail on this set because of these labels. Fixed now: the same scoring script is then run a second time on the
+  repaired table (`fix_labels_06.py`; of the test photos it changes the nine of rows 100 to 176), and that outcome is reported beside the first as
+  an analysis after the fact. Neither C27's outputs nor its scores on this set have been looked at.

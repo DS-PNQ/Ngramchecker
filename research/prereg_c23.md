@@ -117,3 +117,6 @@ hours. The run log below is filled in from that run's outputs (`full_outputs.zip
 - **Effect:** six same-area test photos of flight 07 count as not localized. No rule, threshold or endpoint changes.
 - **Checked:** `c23_check.py` and `c23_score.py` on flight 07's CSV (status "calibration failed", 0 of 6 within
   100 m); every code cell of the notebook parses.
+- 2026-12-22, before any result of C23 is known: C26 found that UAV-VisLoc's table is wrong on a stretch of flight 06. The photos of rows 98 to 183 of 344
+  show the places logged six rows further on, about 360 m away (`prereg_c26.md`, run log; `prototypes/proto/c26_labels.py`). Nothing in C23 changes. Its result on flight 06
+  is scored on the table as published; photos of this stretch, labels of its calibration included, will be reported apart.

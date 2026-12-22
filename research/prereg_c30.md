@@ -90,3 +90,6 @@ All times are UTC, 2026-12-22.
 
 - 12:50 development, `c30_score.py aerialvl` -> `proto/c30/c30_aerialvl_results.json`, the numbers above.
 - 12:53 the script was run on random numbers in the layouts of the two test sets, to check that it reads them.
+- 14:12, before the UAV-VisLoc part is scored: nine test photos of flight 06 (rows 100 to 176) carry positions that are six rows off, about 360 m
+  (`prereg_c26.md`, run log). The registered scoring uses the table as published and stays the result; the same script is run a second time on the repaired table
+  (`fix_labels_06.py`) and reported beside it as an analysis after the fact.

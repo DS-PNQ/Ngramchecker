@@ -113,3 +113,6 @@ All times are UTC, 2026-12-22.
   descriptor would add little to the token search (90.8%).
 - 09:40 flight 05 of UAV-VisLoc searched. About 09:45 the machine was stopped, and at 12:44 started again; no search was in progress. The
   remaining flights follow as before, each after its C27 run.
+- 14:12, before the UAV-VisLoc part is scored: nine test photos of flight 06 (rows 100 to 176) carry positions that are six rows off, about 360 m
+  (`prereg_c26.md`, run log). The registered scoring uses the table as published and stays the result; the same script is run a second time on the repaired table
+  (`fix_labels_06.py`) and reported beside it as an analysis after the fact.

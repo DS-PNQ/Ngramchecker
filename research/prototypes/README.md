@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C22)
+# CPU prototypes (C8–C25)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -13,6 +13,13 @@ so they are not packaged. Each one is short, and each reads and writes files rel
   visloc/03/      UAV-VisLoc flight 03: 03.csv, drone/, satellite03.tif
   visloc_full/01/, visloc_full/04/   flights 01 and 04, same layout (paths in proto/fine.py ROOTS)
 ```
+
+C24 and C25 use two more datasets, each found through an environment variable:
+
+- `AIRLOCK=<dir>`: AirLock+ (`zhiyundeng/AirLock-WACV2026` on Hugging Face, CC BY 4.0), with the release's own folders
+  `uav-video/`, `telemetry/` and `reference-map/`. `proto/airlock.py` reads it.
+- `AERIALVL=<dir>`: AerialVL (`hmf21/AerialVL` on Hugging Face, CC BY 4.0). `python proto/aerialvl_fetch.py <dir>` downloads the maps and 49 evenly
+  spaced frames of each of the 11 sequences without the rest of the 57.8 GB; `proto/aerialvl.py` reads them.
 
 Get UAV-VisLoc from its authors and put each flight under `visloc/`. `nbdev/uavloc_utils.py` has `visloc_fetch`,
 which downloads one flight. Python packages: torch, timm (DINOv2), transformers (SuperPoint and LightGlue), opencv-python, numpy,
@@ -55,6 +62,11 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | **C20** pitch/roll errors, **C21** real frame-to-frame VO, **C22** camera self-calibration (pre-registered, [`../prereg_c20.md`](../prereg_c20.md), [`../prereg_c21.md`](../prereg_c21.md), [`../prereg_c22.md`](../prereg_c22.md)) | `bash qR.sh` | `c20_results.json`, `c21_results.json`, `c22_results.json` |
 | collect C20 / C21 / C22 for the paper (run inside `c20/`, `c21/`, `c22/`) | `python ../collect_c20.py` (likewise c21, c22) | `../../paper/data/v2_c20.tex`, `v2_c21.tex`, `v2_c22.tex` |
 | **C23** C16 on every flight (pre-registered, [`../prereg_c23.md`](../prereg_c23.md)): initial guess, GT calibration (failure recorded), labels and development data per flight, one joint freeze, evaluation, scoring | notebook stages `c23prep`, `c23eval` (`c23_init.py`, `p_v2_prep_fl.py` with `INIT_OFFSET`/`INIT_HFOV`, `c16_freeze.py` with `OUT=c23_params.json`, `c23_score.py`) | `c23_params.json`, `c23_results.json` |
+| **C24** zero-shot search over a raster of DINOv2 tokens, threshold from mirrored photos (pre-registered, [`../prereg_c24.md`](../prereg_c24.md)): null, freeze, evaluation, old retrieval, control and mirrored test photos | `DATA=airlock:1003 python p_c24.py null` (likewise `eval`, `control`, `decoy`; `ARM=global … pairs`; `DATA=visloc:03 …`), `python c24_freeze.py airlock 1001 1003 1004 1006` | `c24_params.json`, `c24_{mode}_{dataset}_{flight}*.json` |
+| C24: scoring, the only step that reads positions; macros for the paper (run inside `c24/`) | `python c24_score.py`; `python ../collect_c24.py` | `c24_results.json`; `../../paper/data/v2_c24.tex` |
+| **C25** one image and one map: search over six footprint widths, competition of every photo with its mirror image (pre-registered, [`../prereg_c25.md`](../prereg_c25.md)) | `SEQ=2023-03-16-18-04-01 python p_c25.py`, once per test sequence | `c25_{sequence}.json` |
+| C25: scoring, run once when all ten sequences are complete; after-the-fact analysis; macros (run inside `c25/`) | `python c25_score.py`; `python c25_after.py`; `python ../collect_c25.py` | `c25_results.json`, `c25_after.json`; `../../paper/data/v2_c25.tex` |
+| after the fact: C25's competition on C24's AirLock+ outputs | `python c25_on_c24.py` | `c25_on_c24.json` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)
 on Kaggle (GPU T4 ×2, internet on). It clones this branch, fetches the data, re-runs the steps above (flight 04 in `quick`

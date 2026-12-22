@@ -28,7 +28,12 @@ for q, r in R["other_q"].items():
     t = {"0.02": "Two", "0.05": "Five", "0.1": "Ten"}[q]; m(f"vAQ{t}Thr", r["threshold"] if r["threshold"] is not None else "--"); m(f"vAQ{t}Acc", r["verified"]); m(f"vAQ{t}Fa", r["false"])
 m("vAHOne", "holds" if R["H1"]["holds"] else "fails"); m("vAHTwo", "holds" if R["H2"]["holds"] else "fails")
 if os.path.exists("c25_after.json"):
-    A = json.load(open("c25_after.json"))
-    for k, v in A["macros"].items():
-        m(k, v)
+    A = json.load(open("c25_after.json")); M, X, F = A["mirror_registrations"], A["misses"], A["right_but_not_accepted"]
+    for w, t in (("photo", "vAOwn"), ("mirror", "vAMirOwn")):
+        m(t + "One", pc(A["own_place"][w]["1"])); m(t + "Five", pc(A["own_place"][w]["5"]))
+    for v, t in ((M["own_place"], "vAMirReg"), (M["elsewhere"], "vAMirElse"), (A["photo_registrations_far"], "vAFar")):
+        m(t + "N", v["pairs"]); m(t + "Nz", v["nonzero"]); m(t + "Max", v["largest"])
+    m("vAMissN", X["total"]); m("vAMissSearch", X["right_place_not_found"]); m("vAMissReg", X["found_not_registered"]); m("vALost", F["total"]); m("vALostZero", F["count_zero"])
+    if A["median_residual_range"]:
+        m("vAResLo", num(A["median_residual_range"][0])); m("vAResHi", num(A["median_residual_range"][1]))
 open("../../../paper/data/v2_c25.tex", "w").write("\n".join(lines) + "\n"); print("\n".join(lines))

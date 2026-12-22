@@ -17,7 +17,7 @@ tables are macros from `../data/` and `numbers.tex`; the published results of ot
 keeps `../refs.bib`. The line numbers in the margin belong to the submission mode of the style file and disappear with its `final` option.
 
 Names here and in the long paper: one pass = C25 (AerialVL), C26 (UAV-VisLoc), first pass of C28 (XIAN-VisLoc); two passes = C27, C28; height
-known = C24; tokens against one vector = C29; search margin = C30. The check on the search alone (Figure 4, Table 10) was made for this version,
+known = C24; tokens against one vector = C29; search margin = C30. The check on the search alone (Figure 3, Table 10) was made for this version,
 after the fact: `../../prototypes/proto/search_only_fdr.py`, outputs in `../../prototypes/proto/search_only/`.
 
 ## Before submission
@@ -32,8 +32,8 @@ after the fact: `../../prototypes/proto/search_only_fdr.py`, outputs in `../../p
 
 | claim | evidence | status |
 |---|---|---|
-| the share of wrong answers can be estimated without labels | Prop. 1 (cited), Table 1, Figure 4, Table 10 | supported on three datasets; needs an assumption, which is stated; the score as statistic is not safe on UAV-VisLoc, reported |
-| the mirror image is wrong almost everywhere | Prop. 2, Figure 2 (the exception) | supported |
+| the share of wrong answers can be estimated without labels | Prop. 1 (cited), Table 1, Figure 3, Table 10 | supported on three datasets; needs an assumption, which is stated; the score as statistic is not safe on UAV-VisLoc, reported |
+| the mirror image is wrong almost everywhere | Prop. 2, Figure 4 (the exception) | supported |
 | the second pass keeps the test intact | Prop. 3, Lean | supported |
 | no training, camera data or labels are needed for most photos | Table 1 | supported with two passes, which use the other photos of the flight; one pass places 47.2% (UAV-VisLoc) to 95.0% (XIAN-VisLoc), and two bars for one pass were missed, reported |
 | better than trained methods in an unseen city | Table 3 | supported by the mean distance; 200 of 943 photos and another kind of answer, stated |

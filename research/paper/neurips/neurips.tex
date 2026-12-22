@@ -128,16 +128,7 @@ The mirror image could also be too strong, because the search often sends it to 
 Write points of the plane as complex numbers, with $\alpha,\gamma\ne0$. The points $z$ at which a similarity $\alpha z+\beta$ agrees within $\varepsilon$ with a reversing similarity $\gamma\bar z+\delta$ lie in a strip of width $2\varepsilon/(|\alpha|+|\gamma|)$. If $\varepsilon=0$, they lie on a line.
 \end{proposition}
 
-With our tolerance and gate the strip is at most 3.6\,m wide at a footprint of 384\,m, so true correspondences can support a flipped photo only along one line of the scene. The exception is a scene that is itself symmetric. A straight road or a symmetric building matches its own mirror image, as a palindrome matches its reversal (Figure~\ref{fig:palindrome}). Such cases raise the counts of the mirror images, so that fewer photos are accepted while the error control still holds. They are also why a threshold calibrated on mirrored photos of one place can be far too high for another.
-
-\begin{figure}[t]
-\centering
-\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
-\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_flipped.jpg}\\[2pt]\small\makebox[0pt]{(b) flipped, as registered}\end{minipage}\hspace{0.05\linewidth}
-\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_map.jpg}\\[2pt]\small\makebox[0pt]{(c) the map there}\end{minipage}
-\caption{A symmetric scene that matches its own mirror image (UAV-VisLoc flight~03, a photo in no test set). Forecourt, canals and road are symmetric, so the flipped photo (b) fits the map (c) as well as the photo itself (a) does, with 110 inliers in stage~1 and 128 in stage~2, the most of any flipped photo that we met. Cross: where it is placed, 45\,m from the logged position (circle).}
-\label{fig:palindrome}
-\end{figure}
+With our tolerance and gate the strip is at most 3.6\,m wide at a footprint of 384\,m, so true correspondences can support a flipped photo only along one line of the scene. The exception is a scene that is itself symmetric. A straight road or a symmetric building matches its own mirror image, as a palindrome matches its reversal (Figure~\ref{fig:palindrome} in the appendix). Such cases raise the counts of the mirror images, so that fewer photos are accepted while the error control still holds. They are also why a threshold calibrated on mirrored photos of one place can be far too high for another.
 
 \subsection{Second pass at the scale of the flight}
 \label{sec:second}
@@ -321,18 +312,9 @@ On UAV-VisLoc the scale matters about as much as the layout. Without the width, 
 \subsection{Wrong labels in UAV-VisLoc}
 \label{sec:labels}
 
-All \vWVFa\ accepted photos that count as wrong are on flight~06. They lie \vWVFaMin--\vWVFaMax\,m from their logged positions, always ahead in the direction of flight, and register with \vJLabInMin\ to \vJLabInMax\ inliers. After the fact we compared them with the other rows of the published table. Each lies \vJLabMin--\vJLabMax\,m from the position logged exactly \vBLabShift\ rows further on, and the \vJLabOutN\ other accepted photos of the flight agree with their own rows to \vJLabOutMax\,m (Figure~\ref{fig:label}). For five minutes of the flight, photos and positions are out of step, which affects \vBLabRowN\ of \vBLabOf\ photos by about \vBLabDist\,m each. ContinuLoc corrects the positions of single UAV-VisLoc photos by registration and finds that they can be substantially off~\citep{zhou2026continuloc}, but we found no earlier report of this shift. Label errors are common in test sets~\citep{northcutt2021pervasive}.
+All \vWVFa\ accepted photos that count as wrong are on flight~06. They lie \vWVFaMin--\vWVFaMax\,m from their logged positions, always ahead in the direction of flight, and register with \vJLabInMin\ to \vJLabInMax\ inliers. After the fact we compared them with the other rows of the published table. Each lies \vJLabMin--\vJLabMax\,m from the position logged exactly \vBLabShift\ rows further on, and the \vJLabOutN\ other accepted photos of the flight agree with their own rows to \vJLabOutMax\,m (Figure~\ref{fig:label} in the appendix). For five minutes of the flight, photos and positions are out of step, which affects \vBLabRowN\ of \vBLabOf\ photos by about \vBLabDist\,m each. ContinuLoc corrects the positions of single UAV-VisLoc photos by registration and finds that they can be substantially off~\citep{zhou2026continuloc}, but we found no earlier report of this shift. Label errors are common in test sets~\citep{northcutt2021pervasive}.
 
 The repaired labels come from the output of the method that is judged on them. The repair is, however, one number, six rows, for the whole stretch between two pauses of the flight, and it cannot be fitted to single photos. An earlier system of ours, with another search and the logged heading, had also seemed to fail on four photos of this flight, and they fit the same shift. The registered results remain those on the published table. With the repaired one, two of the seven rejected hypotheses would hold (Table~\ref{tab:hyp}).
-
-\begin{figure}[t]
-\centering
-\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
-\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_logged.jpg}\\[2pt]\small\makebox[0pt]{(b) map at its logged position}\end{minipage}\hspace{0.05\linewidth}
-\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_found.jpg}\\[2pt]\small\makebox[0pt]{(c) map where it registers}\end{minipage}
-\caption{A UAV-VisLoc photo with a wrong published position (\texttt{06\_0168}). The row of houses along the road appears in (a) and (c) but not in (b). Cross in (b): the logged position. Circle in (c): the place found, with \vBLabInlMax\ inliers. Cross in (c): the position logged six rows further on, 8\,m away. Each map is 420\,m wide.}
-\label{fig:label}
-\end{figure}
 
 \subsection{Re-run on other hardware}
 \label{sec:rerun}

@@ -33,6 +33,15 @@ Divide the assumption by $w$, which has modulus 1, and take real parts. This giv
 
 \paragraph{Width of the strip in our setting.} At a footprint of 384\,m the registration window is $1.25\cdot384+200=680$\,m wide and drawn on 832 pixels. With $\varepsilon=4$ pixels, $|\gamma|=1$ and $|\alpha|\ge0.85$, the strip is at most $\frac{2\cdot4}{1.85}\cdot\frac{680}{832}<3.6$\,m wide.
 
+\begin{figure}[ht]
+\centering
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_flipped.jpg}\\[2pt]\small\makebox[0pt]{(b) flipped, as registered}\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_map.jpg}\\[2pt]\small\makebox[0pt]{(c) the map there}\end{minipage}
+\caption{A symmetric scene that matches its own mirror image (UAV-VisLoc flight~03, a photo in no test set). Forecourt, canals and road are symmetric, so the flipped photo (b) fits the map (c) as well as the photo itself (a) does, with 110 inliers in stage~1 and 128 in stage~2, the most of any flipped photo that we met. Cross: where it is placed, 45\,m from the logged position (circle).}
+\label{fig:palindrome}
+\end{figure}
+
 \begin{proof}[Proof of Proposition~\ref{prop:second}]
 Let $(a_i,b_i)$ be the data of the two copies of photo $i$, and write the settings as a function of the unordered pairs,
 \[
@@ -255,6 +264,15 @@ XIAN-VisLoc & \vMXianOld & \vMXianOldFa & \vMXianNew & \vMXianNewFa & \vMXianAft
 \label{app:label}
 
 Of the \vBLabReg\ photos that register in the first pass, \vBLabWrong\ lie \vBLabOwnMin--\vBLabOwnMax\,m from their logged positions. All \vBLabWrong\ are on flight~06, taken within four minutes. Each is \vBLabBestMin--\vBLabBestMax\,m from the position logged \vBLabShift\ rows further on. The \vBLabOut\ registrations before and after this stretch agree with their own rows to \vBLabOutMax\,m, and the \vBLabOther\ registered photos of the other six flights to \vBLabOtherMax\,m. Between two pauses of the flight, from 10:43:23 to 10:48:25, photos and positions are thus out of step by \vBLabShift\ rows. This concerns the photos \texttt{06\_0099} to \texttt{06\_0184}. The repaired labels move the positions of these rows by \vBLabShift\ and change nothing else. Figure~\ref{fig:label} shows one of the photos.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_logged.jpg}\\[2pt]\small\makebox[0pt]{(b) map at its logged position}\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_found.jpg}\\[2pt]\small\makebox[0pt]{(c) map where it registers}\end{minipage}
+\caption{A UAV-VisLoc photo with a wrong published position (\texttt{06\_0168}). The row of houses along the road appears in (a) and (c) but not in (b). Cross in (b): the logged position. Circle in (c): the place found, with \vBLabInlMax\ inliers. Cross in (c): the position logged six rows further on, 8\,m away. Each map is 420\,m wide.}
+\label{fig:label}
+\end{figure}
 
 \section{Re-run and compute}
 \label{app:rerun}

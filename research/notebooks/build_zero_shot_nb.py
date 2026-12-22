@@ -48,8 +48,8 @@ inlier từ các ảnh lật. Từ C25, mỗi ảnh thi với ảnh lật của 
 tính theo bảng gốc; notebook chấm thêm một lần trên bảng đã sửa, ghi là *repaired labels* trong bảng cuối.
 
 **Lưu ý.** Bài chạy trên CPU. Ở đây DINOv2 và LightGlue chạy trên GPU, nên một ảnh nằm sát ngưỡng có thể đổi kết quả. Phần
-UAV-VisLoc của C24 (flight 03, 04, 01) không nằm trong notebook này vì cần dữ liệu và hiệu chuẩn của các vòng trước. Thời gian chạy trên Kaggle
-chưa được đo.
+UAV-VisLoc của C24 (flight 03, 04, 01) không nằm trong notebook này vì cần dữ liệu và hiệu chuẩn của các vòng trước. Lượt chạy đầu trên
+Kaggle (2× T4, 22/12) mất 1 giờ 12 phút.
 """)
 
 code(r"""
@@ -258,7 +258,9 @@ for c, name in [(c, n + x) for c in PARTS for n in {"c27": ["c27_aerialvl", "c27
         else:
             v = "ok" if abs(x - y) <= (0.03 if 0 <= x <= 1 and isinstance(x, float) else max(2, 0.15 * abs(x))) else "DIFFERS"
         rows.append(dict(round=name.upper() + ", repaired labels" * fixed, quantity=k, paper=x, rerun=y, verdict=v))
-T = pd.DataFrame(rows); pd.set_option("display.max_rows", 200); print("shares agree within 3 points, other numbers within 2 or 15 %"); display(T)
+T = pd.DataFrame(rows); print("shares agree within 3 points, other numbers within 2 or 15 %\n")
+print(T.groupby("round", sort=False)["verdict"].value_counts().unstack(fill_value=0).to_string())
+bad = T[T["verdict"] == "DIFFERS"]; print(f"\n{len(bad)} of {len(T)} numbers differ" + (":\n" + bad.to_string(index=False) if len(bad) else "")); print("\nall numbers:\n" + T.to_string(index=False))     # as text: a display cuts a long table
 T.to_csv(WORK + "/comparison.csv", index=False)
 """)
 

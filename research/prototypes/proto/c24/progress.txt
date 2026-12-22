@@ -26,3 +26,9 @@
 07:20:42 frozen visloc
 08:09:35 done control airlock:1006
 08:21:29 done control airlock:1001
+08:50:55 done eval visloc:03 token 1/4
+08:52:26 done eval visloc:03 token 0/4
+09:36:39 done eval visloc:03 token 2/4
+12:45:55 the machine was stopped about 09:45 and started again at 12:44; runs without an output start again from their beginning (sched.py)
+13:23:29 done eval visloc:03 token 3/4
+13:23:29 FLIGHT 03 COMPLETE

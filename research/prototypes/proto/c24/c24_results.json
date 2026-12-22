@@ -214,5 +214,122 @@
   "difference": -0.0379746835443038,
   "upper95": -0.02875,
   "holds": true
+ },
+ "visloc_03_same": {
+  "n": 154,
+  "r100": 0.9805194805194806,
+  "r50": 0.9805194805194806,
+  "r25": 0.9805194805194806,
+  "r10": 0.7727272727272727,
+  "median": 5.809431806661676,
+  "median_at_success": 5.724588415434741,
+  "verified": 0.5714285714285714,
+  "false_accepts": 0,
+  "unverified_right": 63,
+  "median_verified": 4.733291589551417,
+  "p90_verified": 10.066971383682644,
+  "max_verified": 14.9566926722926,
+  "top1_100": 0.9090909090909091,
+  "place160": {
+   "1": 0.9090909090909091,
+   "3": 0.9545454545454546,
+   "5": 0.9675324675324676,
+   "10": 0.9805194805194806
+  },
+  "heading_abs_median_verified": 2.6869678430443287,
+  "registrations_per_photo": 4.883116883116883,
+  "seconds_per_photo": 52.45940446853638,
+  "versus": {
+   "c15, map stage": {
+    "r100": 0.9675324675324676,
+    "difference": 0.012987012987012988,
+    "ci95": [
+     -0.012987012987012988,
+     0.045454545454545456
+    ],
+    "only_c24": 4,
+    "only_other": 2,
+    "mcnemar_p": 0.6875,
+    "non_inferior": true
+   },
+   "c15, with fallback": {
+    "r100": 1.0,
+    "difference": -0.01948051948051948,
+    "ci95": [
+     -0.045454545454545456,
+     0.0
+    ],
+    "only_c24": 0,
+    "only_other": 3,
+    "mcnemar_p": 0.25,
+    "non_inferior": true
+   }
+  },
+  "vs_continuloc_gim": {
+   "theirs": 0.9933,
+   "difference": -0.012780519480519392,
+   "two_se": 0.02595380933994562,
+   "verdict": "no clear winner"
+  }
+ },
+ "visloc_03_cross": {
+  "n": 154,
+  "r100": 0.9935064935064936,
+  "r50": 0.9935064935064936,
+  "r25": 0.9935064935064936,
+  "r10": 0.8636363636363636,
+  "median": 4.92109095944515,
+  "median_at_success": 4.871916033274712,
+  "verified": 0.7142857142857143,
+  "false_accepts": 0,
+  "unverified_right": 43,
+  "median_verified": 3.9649481764744783,
+  "p90_verified": 10.042180589632911,
+  "max_verified": 18.35438127660656,
+  "top1_100": 0.9805194805194806,
+  "place160": {
+   "1": 0.987012987012987,
+   "3": 0.9935064935064936,
+   "5": 0.9935064935064936,
+   "10": 0.9935064935064936
+  },
+  "heading_abs_median_verified": 2.5822442402081265,
+  "registrations_per_photo": 3.5714285714285716,
+  "seconds_per_photo": 44.440709352493286,
+  "versus": {
+   "c15, map stage": {
+    "r100": 1.0,
+    "difference": -0.006493506493506494,
+    "ci95": [
+     -0.01948051948051948,
+     0.0
+    ],
+    "only_c24": 0,
+    "only_other": 1,
+    "mcnemar_p": 1.0,
+    "non_inferior": true
+   },
+   "c15, with fallback": {
+    "r100": 1.0,
+    "difference": -0.006493506493506494,
+    "ci95": [
+     -0.01948051948051948,
+     0.0
+    ],
+    "only_c24": 0,
+    "only_other": 1,
+    "mcnemar_p": 1.0,
+    "non_inferior": true
+   }
+  },
+  "vs_continuloc_gim": {
+   "theirs": 0.98,
+   "difference": 0.013506493506493578,
+   "two_se": 0.026272304084557913,
+   "verdict": "no clear winner"
+  }
+ },
+ "H4": {
+  "holds": true
  }
 }

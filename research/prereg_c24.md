@@ -185,3 +185,10 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   written no output and starts again from its beginning at 12:46. A new queue (one process of one thread per job, four at a time) makes all the
   remaining runs in the order of the fourth part of the driver; flights 04 and 01 are cut into eight parts each instead of four, so that
   another stop would cost less.
+- 13:23 flight 03 is complete. **Third scoring, 13:25** (the AirLock+ part comes out unchanged).
+  - **H4 holds.** Same-area split: 98.1% of 154 photos within 100 m, against 100.0% for C15 with its fallback; difference -1.9 points
+    (95% interval -4.5 to 0.0; allowed: a lower end of -5). Cross-area split: 99.4% of 154 against 100.0%, -0.6 points (-1.9 to 0.0). No
+    verified photo is at a wrong place on either split. C24 uses no heading, no adapter and no neighbouring photo; C15 uses all three.
+  - Median error 5.8 and 4.9 m. As expected at 07:20, the threshold of 220 inliers leaves many right answers unverified: 57.1% and 71.4%
+    of the photos are verified, 63 and 43 right answers are not.
+  - Against ContinuLoc+GIM (99.33% and 98.00%, trained with the flight's positions): -1.3 and +1.4 points, both within two standard errors.

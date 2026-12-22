@@ -35,7 +35,7 @@ after the fact: `../../prototypes/proto/search_only_fdr.py`, outputs in `../../p
 | the share of wrong answers can be estimated without labels | Prop. 1 (cited), Table 1, Figure 4, Table 10 | supported on three datasets; needs an assumption, which is stated; the score as statistic is not safe on UAV-VisLoc, reported |
 | the mirror image is wrong almost everywhere | Prop. 2, Figure 2 (the exception) | supported |
 | the second pass keeps the test intact | Prop. 3, Lean | supported |
-| image and map alone are enough for most photos | Table 1 | supported; two bars for one pass missed, reported |
+| no training, camera data or labels are needed for most photos | Table 1 | supported with two passes, which use the other photos of the flight; one pass places 47.2% (UAV-VisLoc) to 95.0% (XIAN-VisLoc), and two bars for one pass were missed, reported |
 | better than trained methods in an unseen city | Table 3 | supported by the mean distance; 200 of 943 photos and another kind of answer, stated |
 | the layout of the tokens matters | Table 4 | supported against a pooled descriptor of the same network; no trained place-recognition descriptor tested, stated |
 | labels of 86 photos are wrong | Section 4.6, Appendix G, Figure 5 | supported |

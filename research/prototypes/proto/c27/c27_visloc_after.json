@@ -1,0 +1,588 @@
+{
+ "set": "visloc",
+ "photos": 252,
+ "answerable": 246,
+ "gained": {
+  "photos": 64,
+  "registered": 46,
+  "accepted": 46,
+  "largest_error": 49.5,
+  "list": [
+   {
+    "flight": "02",
+    "i": 14,
+    "error": 7.5,
+    "first_error": 164.1,
+    "count": 279,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 193,
+    "error": 14.3,
+    "first_error": 1319.2,
+    "count": 188,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 223,
+    "error": 15.3,
+    "first_error": 151.2,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "02",
+    "i": 282,
+    "error": 14.7,
+    "first_error": 4557.2,
+    "count": 52,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 401,
+    "error": 14.8,
+    "first_error": 1094.2,
+    "count": 149,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 431,
+    "error": 14.9,
+    "first_error": 1358.3,
+    "count": 181,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 818,
+    "error": 10.5,
+    "first_error": 568.6,
+    "count": 192,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 877,
+    "error": 5.8,
+    "first_error": 1972.3,
+    "count": 53,
+    "accepted": true
+   },
+   {
+    "flight": "02",
+    "i": 1056,
+    "error": 16.4,
+    "first_error": 2080.3,
+    "count": 13,
+    "accepted": true
+   },
+   {
+    "flight": "05",
+    "i": 19,
+    "error": 18.1,
+    "first_error": 1102.9,
+    "count": 162,
+    "accepted": true
+   },
+   {
+    "flight": "05",
+    "i": 85,
+    "error": 37.5,
+    "first_error": 935.6,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "05",
+    "i": 137,
+    "error": 13.4,
+    "first_error": 1378.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "05",
+    "i": 295,
+    "error": 33.0,
+    "first_error": 315.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "05",
+    "i": 374,
+    "error": 12.1,
+    "first_error": 893.8,
+    "count": 31,
+    "accepted": true
+   },
+   {
+    "flight": "05",
+    "i": 387,
+    "error": 17.9,
+    "first_error": 339.4,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "06",
+    "i": 281,
+    "error": 18.5,
+    "first_error": 125.0,
+    "count": 124,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 301,
+    "error": 32.8,
+    "first_error": 6785.4,
+    "count": 247,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 329,
+    "error": 8.5,
+    "first_error": 668.1,
+    "count": 383,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 358,
+    "error": 41.3,
+    "first_error": 938.7,
+    "count": 41,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 444,
+    "error": 5.6,
+    "first_error": 4263.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "08",
+    "i": 502,
+    "error": 25.3,
+    "first_error": 1660.9,
+    "count": 10,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 559,
+    "error": 13.7,
+    "first_error": 5672.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "08",
+    "i": 645,
+    "error": 49.5,
+    "first_error": 4589.4,
+    "count": 201,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 674,
+    "error": 19.4,
+    "first_error": 5805.6,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "08",
+    "i": 703,
+    "error": 13.7,
+    "first_error": 2676.9,
+    "count": 284,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 731,
+    "error": 3.8,
+    "first_error": 7113.1,
+    "count": 144,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 760,
+    "error": 15.4,
+    "first_error": 2338.8,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "08",
+    "i": 789,
+    "error": 17.2,
+    "first_error": 3625.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "08",
+    "i": 817,
+    "error": 10.8,
+    "first_error": 1418.3,
+    "count": 109,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 846,
+    "error": 14.1,
+    "first_error": 4216.7,
+    "count": 179,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 875,
+    "error": 14.2,
+    "first_error": 939.9,
+    "count": 109,
+    "accepted": true
+   },
+   {
+    "flight": "08",
+    "i": 932,
+    "error": 21.4,
+    "first_error": 1285.6,
+    "count": 61,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 31,
+    "error": 20.8,
+    "first_error": 8405.4,
+    "count": 72,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 53,
+    "error": 16.3,
+    "first_error": 4249.7,
+    "count": 316,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 95,
+    "error": 34.9,
+    "first_error": 9212.9,
+    "count": 14,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 138,
+    "error": 20.4,
+    "first_error": 2307.7,
+    "count": 145,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 180,
+    "error": 29.0,
+    "first_error": 7781.1,
+    "count": 119,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 202,
+    "error": 26.5,
+    "first_error": 3159.7,
+    "count": 311,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 223,
+    "error": 18.9,
+    "first_error": 6997.4,
+    "count": 102,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 308,
+    "error": 21.5,
+    "first_error": 3716.0,
+    "count": 123,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 329,
+    "error": 10.7,
+    "first_error": 2267.4,
+    "count": 12,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 351,
+    "error": 15.6,
+    "first_error": 3276.3,
+    "count": 160,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 372,
+    "error": 13.0,
+    "first_error": 490.6,
+    "count": 259,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 393,
+    "error": 30.8,
+    "first_error": 3436.8,
+    "count": 195,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 414,
+    "error": 7.8,
+    "first_error": 4624.4,
+    "count": 141,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 436,
+    "error": 24.2,
+    "first_error": 883.6,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "09",
+    "i": 457,
+    "error": 20.2,
+    "first_error": 2906.3,
+    "count": 207,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 563,
+    "error": 13.2,
+    "first_error": 2044.8,
+    "count": 367,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 606,
+    "error": 7.9,
+    "first_error": 4815.7,
+    "count": 169,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 627,
+    "error": 33.3,
+    "first_error": 1197.9,
+    "count": 150,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 648,
+    "error": 37.4,
+    "first_error": 4996.8,
+    "count": 241,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 670,
+    "error": 28.4,
+    "first_error": 9011.2,
+    "count": 152,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 712,
+    "error": 22.4,
+    "first_error": 2291.7,
+    "count": 358,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 734,
+    "error": 9.7,
+    "first_error": 1890.3,
+    "count": 22,
+    "accepted": true
+   },
+   {
+    "flight": "09",
+    "i": 755,
+    "error": 23.2,
+    "first_error": 7649.9,
+    "count": 156,
+    "accepted": true
+   },
+   {
+    "flight": "10",
+    "i": 22,
+    "error": 35.3,
+    "first_error": 772.5,
+    "count": 16,
+    "accepted": true
+   },
+   {
+    "flight": "10",
+    "i": 26,
+    "error": 46.4,
+    "first_error": 116.5,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "10",
+    "i": 50,
+    "error": 12.7,
+    "first_error": 547.8,
+    "count": 18,
+    "accepted": true
+   },
+   {
+    "flight": "10",
+    "i": 54,
+    "error": 40.5,
+    "first_error": 739.1,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "10",
+    "i": 74,
+    "error": 6.5,
+    "first_error": 350.7,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "10",
+    "i": 86,
+    "error": 7.4,
+    "first_error": 878.2,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "10",
+    "i": 110,
+    "error": 40.8,
+    "first_error": 323.4,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "10",
+    "i": 114,
+    "error": 26.1,
+    "first_error": 245.5,
+    "count": 0,
+    "accepted": false
+   },
+   {
+    "flight": "10",
+    "i": 122,
+    "error": 36.5,
+    "first_error": 362.2,
+    "count": 0,
+    "accepted": false
+   }
+  ]
+ },
+ "lost": {
+  "photos": 1,
+  "registered": 0,
+  "accepted_before": 0,
+  "list": [
+   {
+    "flight": "05",
+    "i": 321,
+    "error": 291.6,
+    "first_error": 17.8,
+    "count": 0,
+    "accepted": false
+   }
+  ]
+ },
+ "acceptance": {
+  "first": 0,
+  "final": 152,
+  "newly": 152,
+  "no_longer": 0,
+  "right_not_accepted": 34
+ },
+ "misses": {
+  "total": 67,
+  "right_place_not_found": 50,
+  "found_not_registered": 17
+ },
+ "registrations": {
+  "photo, own place": {
+   "tried": 268,
+   "passed": 158,
+   "largest": 544
+  },
+  "photo, elsewhere": {
+   "tried": 1389,
+   "passed": 8,
+   "largest": 225
+  },
+  "mirror, own place": {
+   "tried": 171,
+   "passed": 0,
+   "largest": 0
+  },
+  "mirror, elsewhere": {
+   "tried": 1959,
+   "passed": 0,
+   "largest": 0
+  }
+ },
+ "votes": {
+  "n": 95,
+  "within_2_percent": 0.3368421052631579,
+  "within_5_percent": 0.6421052631578947,
+  "widths": [
+   365.6921822301974,
+   391.09746451927805,
+   303.54169148943305,
+   542.065365648881,
+   567.3777686530739,
+   292.80148100243406,
+   778.8600112565568
+  ]
+ }
+}

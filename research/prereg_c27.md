@@ -139,3 +139,15 @@ All times are UTC, 2026-12-22. The runs' own log is `research/prototypes/proto/c
   H3 will probably fail on this set because of these labels. Fixed now: the same scoring script is then run a second time on the
   repaired table (`fix_labels_06.py`; of the test photos it changes the nine of rows 100 to 176), and that outcome is reported beside the first as
   an analysis after the fact. Neither C27's outputs nor its scores on this set have been looked at.
+- 14:40:53 all seven flights done. 14:40:59 **UAV-VisLoc scored**, once (`c27_score.py visloc` -> `proto/c27/c27_visloc_results.json`). **H2 holds:** 72.8% of
+  the 246 answerable photos within 100 m after both passes (interval 64.4-80.6%), 47.2% after the first; paired difference +25.6 points, interval +17.9 to +33.9.
+  64 photos gained, 1 lost. **H3 fails on this set:** 152 photos accepted, 7 of them (4.6%) more than 100 m from the published position, threshold 8, no mirror image
+  wins. H3 asked for at most 1% on each set, so as a whole it fails too, although it holds on AerialVL.
+- All seven wrong ones are on flight 06, 343-378 m off, in the shifted stretch.
+- Per flight, first pass -> both: 02 33 -> 58%, 05 69 -> 84%, 06 67 -> 69%, 08 17 -> 61%, 09 14 -> 78%, 10 32 -> 59%, 11 100 -> 100%. 174 photos were processed again,
+  none on flight 11. Every flight agreed on a width (293-779 m); on flights 08, 09 and 10 five votes decided it.
+- 14:50 after the fact, the same script on the repaired table (-> `c27_visloc_results_repaired_labels.json`): 76.4% within 100 m (69.0-83.5%), 50.0% after the first pass,
+  +26.4 (+18.8 to +34.7), 152 accepted and **none wrong** (upper bound of the share 2.0%). Flight 06: 94%.
+- After the fact (`c27_after.py visloc`), repaired table: 58 misses, 43 without the right place among five and 15 that do not register there; 36 right photos are not
+  accepted. 1,377 registrations of photos and 1,952 of mirror images were tried away from the photo's place; none passed. As published the first number is 1,389 with 8 passes, all of them
+  at the true place of a photo with a wrong label.

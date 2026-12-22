@@ -31,6 +31,12 @@ for st, T in (("aerialvl", "A"), ("visloc", "V")):
                          MissReg=A["misses"]["found_not_registered"], Far=f"{g('photo, elsewhere', 'tried'):,}".replace(",", "{,}"), FarPass=g("photo, elsewhere", "passed"), MirFar=f"{g('mirror, elsewhere', 'tried'):,}".replace(",", "{,}"), MirFarPass=g("mirror, elsewhere", "passed"),
                          WidthMin=num(min(x for x in A["votes"]["widths"] if x), 0), WidthMax=num(max(x for x in A["votes"]["widths"] if x), 0)).items():
             m(t + k, v)
+if os.path.exists("c27_visloc_results_repaired_labels.json"):    # after the fact: the same scores on the repaired table of flight 06 (fix_labels_06.py)
+    R = json.load(open("c27_visloc_results_repaired_labels.json")); b = R["final"]; X = json.load(open("c27_visloc_after_repaired_labels.json")); t = "vWVLab"
+    for k, v in dict(FirstRh=pc(R["first_pass"]["r100"]), Rh=pc(b["r100"]), RLo=pc(b["r100_ci95"][0]), RHi=pc(b["r100_ci95"][1]), Right=round(b["r100"] * R["answerable"]), Med=num(b["median"]), Acc=b["accepted"], Fa=b["false"], ShareUp=pc(b["false_share_upper95"]), D=sg(R["difference"]), Lo=sg(R["difference_ci95"][0]),
+                     Hi=sg(R["difference_ci95"][1]), Gain=R["gained"], Loss=R["lost"], SixFirst=pc(R["per_flight"]["06"]["first_r100"], 0), SixRh=pc(R["per_flight"]["06"]["r100"], 0), Miss=X["misses"]["total"], MissNone=X["misses"]["right_place_not_found"], MissReg=X["misses"]["found_not_registered"], Open=X["acceptance"]["right_not_accepted"]).items():
+        m(t + k, v)
+    E = json.load(open("c27_visloc_results.json"))["final"]["errors_false"]; m("vWVFaMin", num(min(E), 0)); m("vWVFaMax", num(max(E), 0))
 if len(lines) > 1:
     open("../../../paper/data/v2_c27.tex", "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))

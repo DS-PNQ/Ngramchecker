@@ -11,3 +11,12 @@
 09:19:28 done 2023-03-18-16-55-37
 09:19:28 AERIALVL COMPLETE
 09:19:28 start visloc
+09:38:55 done 05
+12:45:55 the machine was stopped about 09:45 and started again at 12:44; runs without an output start again from their beginning (sched.py)
+12:57:17 done 06
+13:10:39 done 10
+13:29:00 done 11
+13:37:08 done 02
+14:10:59 done 08
+14:40:53 done 09
+14:40:53 VISLOC COMPLETE

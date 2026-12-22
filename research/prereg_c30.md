@@ -93,3 +93,8 @@ All times are UTC, 2026-12-22.
 - 14:12, before the UAV-VisLoc part is scored: nine test photos of flight 06 (rows 100 to 176) carry positions that are six rows off, about 360 m
   (`prereg_c26.md`, run log). The registered scoring uses the table as published and stays the result; the same script is run a second time on the repaired table
   (`fix_labels_06.py`) and reported beside it as an analysis after the fact.
+- 14:41:01 **UAV-VisLoc scored**, once (`c30_score.py visloc` -> `proto/c30/c30_visloc_results.json`). **H1 fails:** 163 photos accepted instead of 152 at q = 1%, 8 wrong instead of 7 (4.9%;
+  at most 1% was asked). The other half of H1 is met: right and accepted 58.9 -> 63.0% of the answerable photos, +4.1 points, interval +1.5 to +7.4.
+- 14:50 after the fact, the same script on the repaired table (-> `c30_visloc_results_repaired_labels.json`): 163 accepted, 1 wrong (0.6%), +4.1 points, interval +1.5 to +7.4;
+  both halves of H1 would be met. The one wrong answer is real: photo 387 of flight 08, without a registration, 2,808 m off, margin 2.43 against 1.87 for its mirror image.
+- With q = 5% and 10% (repaired table) 4 of 180 and 17 of 196 are wrong, 2.2% and 8.7%. Of 64 wrong answers without a registration 35 beat their mirror image, so the decoy looks fair here.

@@ -23,6 +23,11 @@ for s, t in (("aerialvl", "Avl"), ("visloc", "Vis"), ("xian", "Xian")):
     if s == "visloc":
         for k, v in r["per_flight"].items():
             m(t + "Fl" + F[k] + "Old", v["before"]); m(t + "Fl" + F[k] + "New", v["after"]); m(t + "Fl" + F[k] + "Fa", v["false"])
+if os.path.exists("c30_visloc_results_repaired_labels.json"):    # after the fact: the same scores on the repaired table of flight 06 (fix_labels_06.py)
+    r = json.load(open("c30_visloc_results_repaired_labels.json")); w, c, d = r["with_margin"], r["counts_only"], r["right_and_accepted"]
+    for k, v in dict(Old=c["accepted"], OldFa=c["false"], New=w["accepted"], NewFa=w["false"], ShareUp=pc(w["false_share_upper95"]), Before=pc(d["before"]["mean"]), After=pc(d["after"]["mean"]), D=sg(d["difference"]["mean"]), Lo=sg(d["difference"]["ci95"][0]), Hi=sg(d["difference"]["ci95"][1]), **{n + "Fa": r["other_q"][q]["false"] for q, n in QS.items()},
+                     FairMar=r["wrong_answers_against_their_mirror"]["margin"]["wins"], FairN=r["wrong_answers_against_their_mirror"]["margin"]["wrong"]).items():
+        m("VisLab" + k, v)
 if have == 3:
     for a, n in NAMES.items():
         p = stats.binomtest(*tot[a]).pvalue; m("AllFair" + n, tot[a][0]); m("AllFair" + n + "Pc", pc(tot[a][0] / tot[a][1])); m("AllFair" + n + "P", f"{p:.3f}" if p >= 0.001 else "<0.001")

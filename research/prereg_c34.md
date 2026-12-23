@@ -87,3 +87,32 @@ I expect our system to be worse than ContinuLoc with GIM on the other three colu
 
 Four processes, one thread each, in this order: main system on the same-area set, second pass, `ZOOM=1` on its subset; then the cross-area set. `c34_score.py` runs once per set, when
 all runs of the set are complete. Logs are read before that for progress only. Finished parts are committed as they come. If the machine is lost, the finished parts are kept and the rest is run again.
+
+## Run log
+
+All times UTC, 2026-12-23. Registered in commits 17cf8b6 and 846d992. The runs started at 14:50.
+
+- Same-area set complete at about 20:00, without an error. Scored once, at 20:05 (`c34_same_results.json`).
+- `ZOOM=1` was run on 133 photos, 60 of Zurich and 73 of Zuchwil.
+
+## Results of the same-area set
+
+| within 50 m | photos | ContinuLoc | ContinuLoc with GIM | ours, first pass | ours, two passes | difference to ContinuLoc with GIM (two standard errors) |
+|---|---|---|---|---|---|---|
+| Zurich | 238 | 89.92% | 91.60% | 202, 84.9% | 231, 97.1% [94.0, 98.8] | +5.5 (4.2): better |
+| Zuchwil | 289 | 76.12% | 81.31% | 154, 53.3% | 235, 81.3% [76.3, 85.6] | 0.0 (6.5): level |
+
+| with heading; with heading and scale | ContinuLoc with GIM | ours, two passes |
+|---|---|---|
+| Zurich | 91.18%; 81.93% | 94.1%; 86.6% |
+| Zuchwil | 78.55%; 77.16% | 74.4%; 74.4% |
+
+- **H1 holds.** On the 133 photos the first pass is within 50 m for 46.6% at `ZOOM=1` and 64.7% at `ZOOM=2`: +18.0 points [7.9, 27.8], 30 photos gained and 6 lost. By scene: Zurich 56.7% and 88.3%, Zuchwil 38.4% and 45.2%.
+- **H2 holds.** The second pass adds 20.9 points [15.9, 26.2]: 112 photos gained, 2 lost.
+- **H3 holds on this set.** 335 of 527 photos are accepted at a threshold of 8 inliers, none of them wrong. 17 mirror images register, and 2 of them beat their photo.
+- **H4 holds.** 97.1% against 48.74% in Zurich, 81.3% against 50.87% in Zuchwil.
+- **My expectation was wrong.** I expected to be worse than ContinuLoc with GIM on both scenes. The training photos had suggested about 60% for the first pass, and the second pass adds more than I had seen on ten photos.
+- Median distance of the answers within 50 m: 2.4 m and 0.9 m. The released positions come from a fit of the same photos to a map, so this is the agreement of two registrations and says nothing about GPS.
+
+**After the fact.** `c34_check.py` repeats the errors from the raw answers with other formulas (great-circle distances to the released latitude and longitude) and without the scoring code: 231 of 238 and 235 of 289, the same
+photos counted as in the authors' split files. Paired with the position of another test photo, no answer is within 100 m. Eight answers were drawn on the map: five accepted ones and one right unaccepted one fit, two that count as wrong are wrong.

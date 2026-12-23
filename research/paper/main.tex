@@ -96,9 +96,9 @@ This paper makes eight contributions. All are tested on real flights except \cc{
 The probabilistic and geometric statements these methods rely on (the look-elsewhere correction, the conformal guarantee, the error budget of the thresholds, the heading grid, the argument behind \cc{C18}'s null, where a mirrored photo can match the map at all, the count behind \cc{C25}'s competition, and the symmetry that \cc{C27}'s vote keeps) are proved in Lean~4 with Mathlib. Appendix~\ref{app:lean} lists each statement with what it assumes and does not prove.
 The experiments were run in rounds, which we label \cc{C8}--\cc{C32} in the order they were planned. Table~\ref{tab:rounds} gives each round's descriptive name, the scale at which it was tested and whether the final system uses it; the rest of the paper uses the labels as short names.
 
-\begin{table}[t]
+\begin{table}[tp]
 \centering
-\small
+\footnotesize
 \caption{The rounds at a glance. Scale: \emph{full} is the GPU configuration, \emph{reduced} the CPU prototype on flight~03 (Section~\ref{sec:setup}); pre-registered rounds were run once with settings committed in advance. Final system: \cc{C15} with \cc{C16}'s thresholds for single photos, and \cc{C15} in the filter with \cc{C8}-gated recovery. Separate: tested on single photos, not built into the filter.}
 \label{tab:rounds}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}

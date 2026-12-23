@@ -38,6 +38,7 @@ def stress(d, s):
         for q, v in o["other_q"].items():
             rule(n + "Q" + Q[float(q)], v)
         rule(n + "OldComp", o["old_maps"]["competition"]); m(n + "OldRight", o["old_maps"]["right"])
+        R = [r["photo"] for r in d["rows"] if r["where"].startswith("y") and r["photo"][a] >= 1]; w = sum(not r[a + "_error"] < 100 for r in R); m(n + "OldAllAcc", len(R)); m(n + "OldAllFa", w); m(n + "OldAllSh", pc(w / len(R)))      # every registration on the old maps, counted from the stored rows
         for w, e in (("Mir", "mirror"), ("City", "other_city")):
             rule(n + "On" + w, d["other_city_decoy"]["counts"][a][e])
     m(s + "GateOffMax", h["largest"]["count"][0]); m(s + "GateOffMirMax", h["largest"]["count"][1]); m(s + "GateOffPass", sum(h["counts"]["count"][k] for k in ("beat", "lose")))

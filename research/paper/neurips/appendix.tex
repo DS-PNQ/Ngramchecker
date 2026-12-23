@@ -107,6 +107,8 @@ UAV-VisLoc & flights 02, 05, 06, 08, 09, 10, 11; 36 photos each & one per flight
 XIAN-VisLoc & 2 flights of its unseen-city test, 100 photos each & one, 28.8\,km$^2$ & photo, map & none stated \\
 AirLock+ & 4 flights, one frame every 10\,s, \vZAllN\ in all & one, 43\,km$^2$ & photo, map, height above take-off, camera & CC BY 4.0 \\
 UAV-VisLoc 03 & two published splits of 154 photos & one & photo, map, height, tilt, camera & none stated \\
+AirLock+, old maps & every third test frame of the 4 flights, \vUNMapbox\ in all & five orthophotos of the same 43\,km$^2$, 1981--2022 & photo, map & maps: none stated \\
+other city & the \vUNOff\ photos of the first three rows & of XIAN-VisLoc or AerialVL (Appendix~\ref{app:stress}) & photo, map & as above \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -118,7 +120,7 @@ UAV-VisLoc 03 & two published splits of 154 photos & one & photo, map, height, t
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
-\caption{All 20 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
+\caption{All 24 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
 \label{tab:hyp}
 \begin{tabular}{@{}L{3.1cm}L{8.9cm}L{1.2cm}@{}}
 \toprule
@@ -149,6 +151,11 @@ tokens or one vector & tokens have the right place first more often at the same 
 \midrule
 acceptance by margin & more photos right and accepted on UAV-VisLoc (7), at most 1\% wrong & fails$^\ast$ \\
  & the same on XIAN-VisLoc & fails \\
+\midrule
+map of another city & share of photos whose search margin beats their mirror image: interval ends below 55\% & \vUHOne \\
+plain registration & for each of three matchers, accepting every registration is wrong in more than 5\% of cases, with its interval, and the competition at $q=5\%$ accepts at least 20 photos and is consistent with 5\% & \vUHTwo \\
+search alone & on the same mixture and on the old maps, the competition by margin is consistent with $q=5$, 10, 20 and 30\% & \vUHThree \\
+old maps, two passes & some photos accepted at $q=1\%$, at most 1\% of them wrong & \vUHFour \\
 \bottomrule
 \multicolumn{3}{@{}l@{}}{$^\ast$ would hold with the repaired labels of flight~06 (Section~\ref{sec:labels})}
 \end{tabular}
@@ -217,7 +224,55 @@ all seven & & \vBAllOk & \vBAllTopOne & \vBAllTopFive & \vBAllRh & \rd{\vBAllMed
 \section{Details of the error estimate}
 \label{app:calib}
 
-Table~\ref{tab:searchonly} gives the comparison of Section~\ref{sec:calib} at four targets. The answer is the first place of the last search of a photo, it is wrong if it lies 160\,m or more from the logged position, and the two copies compete by the margin or by the standardized score of the first place. We fixed this design before computing anything, but it was not registered with the experiments and should be read as exploratory. The margin had been chosen on AerialVL for another purpose (Appendix~\ref{app:margin}). With the margin, the true share never exceeds the estimate at any threshold with at least 20 accepted photos on AerialVL, XIAN-VisLoc and the repaired UAV-VisLoc; with the published labels of UAV-VisLoc it does at one, by \vJSoVisPubMarWorst\ points. With the score it exceeds the estimate on UAV-VisLoc at \vJSoVisScoUnder\ of \vJSoVisScoCv\ thresholds, by up to \vJSoVisScoWorst\ points. The shares near the 5\% target rest on few photos, 41 accepted of which 3 are wrong.
+\paragraph{Counts of the four datasets.} Figure~\ref{fig:counts} shows the counts behind Table~\ref{tab:main}. The threshold is as low as it can be on every set: mirror images register now and then, with up to \vZCmpMirMax\ inliers, but each of them loses to its own photo.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth,trim=0 1 0 0,clip]{figures/counts.pdf}
+\caption{Number of photos and of mirror images with at least $t$ inliers. At $q=1\%$ the competition accepts from $t=8$, the left edge, on all four sets. The wrong places on UAV-VisLoc are those of the stretch with wrong labels. AirLock+: the count of a mirror image is an upper bound (first stage only).}
+\label{fig:counts}
+\end{figure}
+
+\paragraph{Fixed thresholds.} Table~\ref{tab:rules} compares the competition with thresholds on the photo's count alone. The thresholds 220 and 80 come from mirrored development photos of UAV-VisLoc and AirLock+, by a rule fixed in advance; the third was set by hand during development. All are safe on the repaired labels, and they accept \vJAllTBig\ to \vJAllTForty\ photos where the competition accepts \vJAllComp. A threshold of 8, the smallest count that a registration reports, would have accepted the same \vJAllTEight\ photos. Without labels, it takes the mirror images to see that 8 is enough on these data.
+
+\begin{figure}[ht]
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{figures/calibration.pdf}
+\caption{Accepting by the search alone, where many answers are wrong: share of wrong answers as estimated from the mirror images and in truth, for every threshold with at least 20 accepted photos. The estimate stays on the safe side. Dotted: UAV-VisLoc with the published labels.}
+\label{fig:calib}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\captionof{table}{Photos accepted after both passes. On the repaired labels only the search margin accepts a wrong answer, one on UAV-VisLoc. Thresholds taken over from other data reject many right answers; the competition finds its own on each set. The threshold 220 comes from UAV-VisLoc and 80 from AirLock+; 40 was set by hand.}
+\label{tab:rules}
+\vspace{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+rule & AerialVL & UAV-VisLoc & XIAN-VisLoc & all \\
+\midrule
+$t=220$ & \vJAvlTBig & \vJVisTBig & \vJXianTBig & \vJAllTBig \\
+$t=80$ & \vJAvlTEighty & \vJVisTEighty & \vJXianTEighty & \vJAllTEighty \\
+$t=40$ & \vJAvlTForty & \vJVisTForty & \vJXianTForty & \vJAllTForty \\
+\midrule
+competition & \textbf{\vJAvlComp} & \textbf{\vJVisComp} & \textbf{\vJXianComp} & \textbf{\vJAllComp} \\
+\quad with margin & \vMAvlNew$^\ast$ & \vMVisNew & \vMXianNew & \vJAllMargin \\
+\midrule
+placed right & \vJAvlRight & \vJVisRight & \vJXianRight & \vJAllRight \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\scriptsize $^\ast$development set of this variant}
+\vspace{4pt}
+\end{minipage}
+\end{figure}
+
+\paragraph{Estimates at high error rates.} With so few wrong answers, the accepted photos say little about the quality of the estimate. After the fact, we therefore removed the registration and accepted photos by the search alone, whose first place is wrong for \vJSoAvlWrong\ of \vJSoAvlN\ photos on AerialVL, \vJSoVisWrong\ of \vJSoVisN\ on UAV-VisLoc and \vJSoXianWrong\ of \vJSoXianN\ on XIAN-VisLoc. The two copies then compete by the margin between the standardized scores of the first and the second place. Figure~\ref{fig:calib} compares the estimate of \eqref{eq:compete} with the truth at every threshold. The estimate follows the true share and stays above it on all three sets, for UAV-VisLoc with the repaired labels. There it reads \vJSoVisMarTenEst, \vJSoVisMarTwentyEst\ and \vJSoVisMarThirtyEst\% where \vJSoVisMarTenTrue, \vJSoVisMarTwentyTrue\ and \vJSoVisMarThirtyTrue\% are wrong (published labels: \vJSoVisPubMarTenTrue, \vJSoVisPubMarTwentyTrue\ and \vJSoVisPubMarThirtyTrue\%). It is conservative because a right answer can lose to its mirror image too. Competing by the score of the first place is less safe than by the margin: on UAV-VisLoc the true share exceeds the estimate at some thresholds, by up to \vJSoVisScoWorst\ points (Table~\ref{tab:searchonly}).
+
+\paragraph{Four targets.} Table~\ref{tab:searchonly} gives the comparison of Section~\ref{sec:calib} at four targets. The answer is the first place of the last search of a photo, it is wrong if it lies 160\,m or more from the logged position, and the two copies compete by the margin or by the standardized score of the first place. We fixed this design before computing anything, but it was not registered with the experiments and should be read as exploratory. The margin had been chosen on AerialVL for another purpose (Appendix~\ref{app:margin}). With the margin, the true share never exceeds the estimate at any threshold with at least 20 accepted photos on AerialVL, XIAN-VisLoc and the repaired UAV-VisLoc; with the published labels of UAV-VisLoc it does at one, by \vJSoVisPubMarWorst\ points. With the score it exceeds the estimate on UAV-VisLoc at \vJSoVisScoUnder\ of \vJSoVisScoCv\ thresholds, by up to \vJSoVisScoWorst\ points. The shares near the 5\% target rest on few photos, 41 accepted of which 3 are wrong.
 
 \begin{table}[ht]
 \centering
@@ -235,6 +290,43 @@ dataset & statistic & acc. & est. & true & acc. & est. & true & acc. & est. & tr
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Mirror images at the photo's own place.} A check registered in advance on AirLock+ compares mirror images with wrong places. Real photos at places more than 600\,m from the truth passed stage~1 in none of \vZAirWPairs\ tries, and flipped photos passed it in \vZAirMRate\% of \vZAirMPairs. Mirror images are thus harder to reject than wrong places, so the test errs on the safe side.
+
+\section{Tests with wrong registrations: settings and further results}
+\label{app:stress}
+
+\paragraph{Other city.} The photos of AerialVL (Qingdao) are searched on the map of XIAN-VisLoc (Weinan), and those of UAV-VisLoc and XIAN-VisLoc on the map of AerialVL. Search and candidates are those of the first pass. The share of photos that beat their mirror image by the margin is \vUOffAvlSh\% [\vUOffAvlLo, \vUOffAvlHi] for AerialVL, \vUOffVisSh\% [\vUOffVisLo, \vUOffVisHi] for UAV-VisLoc and \vUOffXianSh\% [\vUOffXianLo, \vUOffXianHi] for XIAN-VisLoc. Wrong first places on the photos' own maps beat it in \vUMarOnWSh\% [\vUMarOnWLo, \vUMarOnWHi] of \vUMarOnWN\ cases, and those on the old maps in \vUMarOldWSh\% [\vUMarOldWLo, \vUMarOldWHi] of \vUMarOldWN.
+
+\paragraph{Plain registration.} The photo is drawn at the heading and width of a candidate, as in stage~1, and RANSAC fits one similarity of any rotation and scale. The answer is the candidate with the most inliers, however few. A pair of images with fewer than 8 matches has no registration. SuperPoint features are the same for LightGlue and for mutual nearest neighbours (at most 4096 per image, no ratio test); SIFT uses at most 4096 features and Lowe's ratio test at 0.8. The candidates are those that the first pass tried. The count of a registration competes with that of the mirror image, and no smallest threshold is imposed.
+
+\paragraph{Old maps.} The maps come from the public archive of the Texas Geographic Information Office: NHAP of September 1981 (0.75\,m, colour infrared), the state's orthophotos of January 1995 (1\,m, colour infrared), July 2008 and January 2015 (1\,m), and NAIP of June 2022 (0.6\,m). They were sampled at the pixels of the dataset's own map. Phase correlation between this map and each old one, on 35 squares of 0.8\,km, gives median offsets of 1.3 to 3.4\,m. The photos are the frames at 5, 35, 65, \dots\,s of the four test flights. The method is the one with unknown height, in two passes, and each combination of flight and map is treated as a flight of its own. The wrong accepted photo has \vUFullBad\ inliers on the map of 1995; the largest count of a mirror image is \vUFullMir.
+
+\paragraph{Published labels.} The results above use the repaired labels of UAV-VisLoc flight~06, as registered. With the published ones no verdict changes. The shares of wrong accepted answers at $q=5\%$ become \vUPLgCompSh\% [\vUPLgCompLo, \vUPLgCompHi] for LightGlue, \vUPNnCompSh\% [\vUPNnCompLo, \vUPNnCompHi] for nearest neighbours, \vUPSiCompSh\% [\vUPSiCompLo, \vUPSiCompHi] for SIFT and \vUPMarMixFiveSh\% [\vUPMarMixFiveLo, \vUPMarMixFiveHi] for the margin.
+
+\paragraph{A threshold learned from labels.} Table~\ref{tab:learn} compares the competition with a threshold learned from labels, the smallest one at which one plus the number of wrong accepted photos of AerialVL is at most 5\% of all that it accepts. The learned threshold is applied to the photos of the other two sets, on and off their maps, and to the old maps. For LightGlue and nearest neighbours both ways accept about the same photos. For SIFT no threshold reaches 5\% on AerialVL, and for the search margin the learned threshold is much stricter than needed elsewhere.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{A threshold learned from the labels of AerialVL against the competition, which uses no labels, both at $q=5\%$: accepted photos, of these wrong, and threshold $t$ of the competition.}
+\label{tab:learn}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{UAV-VisLoc} & \multicolumn{3}{c}{XIAN-VisLoc} & \multicolumn{3}{c}{old maps} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+statistic & learned $t$ & learned & comp. & $t$ & learned & comp. & $t$ & learned & comp. & $t$ \\
+\midrule
+LightGlue & \vULearnLgT & \vULearnLgVisAcc\,/\,\vULearnLgVisFa & \vULearnCompLgVisAcc\,/\,\vULearnCompLgVisFa & \vULearnCompLgVisT & \vULearnLgXianAcc\,/\,\vULearnLgXianFa & \vULearnCompLgXianAcc\,/\,\vULearnCompLgXianFa & \vULearnCompLgXianT & \vULearnLgOldAcc\,/\,\vULearnLgOldFa & \vULearnCompLgOldAcc\,/\,\vULearnCompLgOldFa & \vULearnCompLgOldT \\
+nearest neighbours & \vULearnNnT & \vULearnNnVisAcc\,/\,\vULearnNnVisFa & \vULearnCompNnVisAcc\,/\,\vULearnCompNnVisFa & \vULearnCompNnVisT & \vULearnNnXianAcc\,/\,\vULearnNnXianFa & \vULearnCompNnXianAcc\,/\,\vULearnCompNnXianFa & \vULearnCompNnXianT & \vULearnNnOldAcc\,/\,\vULearnNnOldFa & \vULearnCompNnOldAcc\,/\,\vULearnCompNnOldFa & \vULearnCompNnOldT \\
+SIFT & \vULearnSiT & -- & \vULearnCompSiVisAcc\,/\,\vULearnCompSiVisFa & \vULearnCompSiVisT & -- & \vULearnCompSiXianAcc\,/\,\vULearnCompSiXianFa & \vULearnCompSiXianT & -- & \vULearnCompSiOldAcc\,/\,\vULearnCompSiOldFa & \vULearnCompSiOldT \\
+search margin & \vULearnMarT & \vULearnMarVisAcc\,/\,\vULearnMarVisFa & \vULearnCompMarVisAcc\,/\,\vULearnCompMarVisFa & \vULearnCompMarVisT & \vULearnMarXianAcc\,/\,\vULearnMarXianFa & \vULearnCompMarXianAcc\,/\,\vULearnCompMarXianFa & \vULearnCompMarXianT & \vULearnMarOldAcc\,/\,\vULearnMarOldFa & \vULearnCompMarOldAcc\,/\,\vULearnCompMarOldFa & \vULearnCompMarOldT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Another decoy.} The search on the map of another city also offers a decoy for each photo: the photo itself, where it cannot be right. Of the \vUTwinMirN\ photos whose first place on their own map is wrong, \vUTwinMirSh\% [\vUTwinMirLo, \vUTwinMirHi] beat their mirror image by the margin and \vUTwinCitySh\% [\vUTwinCityLo, \vUTwinCityHi] beat themselves on the other map. The other map is thus the stricter decoy. A margin on one map need not be comparable with a margin on another, whereas a photo and its mirror image are judged on the same map.
 
 \section{Accepting photos without a registration}
 \label{app:margin}
@@ -273,6 +365,8 @@ Of the \vBLabReg\ photos that register in the first pass, \vBLabWrong\ lie \vBLa
 \caption{A UAV-VisLoc photo with a wrong published position (\texttt{06\_0168}). The row of houses along the road appears in (a) and (c) but not in (b). Cross in (b): the logged position. Circle in (c): the place found, with \vBLabInlMax\ inliers. Cross in (c): the position logged six rows further on, 8\,m away. Each map is 420\,m wide.}
 \label{fig:label}
 \end{figure}
+
+\paragraph{Logged heights.} The same published table shows why we do not read the height. In a later run of our earlier system, which uses the logged height and tilt, \vEPhHeight\ of \vEAcc\ accepted positions were 100\,m or more off although their photos had been matched at the right place. Flights 06 and 11 appear to log the height above sea level, which displaces the position computed for a tilted camera. After the fact, a height above ground fitted to our registrations predicts each of these errors to within \vEPhSizeMax\,m.
 
 \section{Re-run and compute}
 \label{app:rerun}

@@ -181,3 +181,22 @@ Published labels, as registered. Files: `prototypes/proto/c31/c31_baselines_resu
 - **What the comparison does not show.** The width given to the descriptors was found by our own second pass. Without it the token search (C29) has the right place first for 43.9% of
   the UAV-VisLoc photos and among the first five for 55.3%, no more than MegaLoc with the width (43.9% and 56.1%) and less than MegaLoc with the width and centring (54.5% and 63.8%).
   On AerialVL it stays ahead without the width (79.2% and 86.8%).
+
+## Results of H6
+
+All times UTC, 2026-12-23. The first pass on the 743 photos that C28 had left out ran in 82 parts of nine or ten photos and ended at 08:42 (flight 01) and 10:35 (flight 02), the second pass at 09:01 and 12:08.
+Scored once, at 12:09 UTC. Files: `prototypes/proto/c31/c31_xian_results.json`, `c26_{01,02}.json` and `c27_visloc_{01,02}.json`.
+
+- **H6 holds.** Mean distance after two passes 13.2 m [10.9, 15.7], against 285 m.
+
+| 943 photos | within 100 m | mean distance |
+|---|---|---|
+| one pass | 95.9% [90.1, 99.4] | 74 m [22, 159] |
+| two passes | 100% | 13.2 m [10.9, 15.7] |
+
+- The flights agree on 478 m (428 votes of 437) and 502 m (441 of 506); 20 and 94 photos were searched again. 901 photos are accepted at 1%, none wrong. 67 mirror images register (at most
+  50 inliers) and none beats its photo.
+- **After the fact.** (a) `prototypes/proto/c31_xian_check.py` computes the distances again from the raw answers, with great-circle distances and without the scoring code: 943 within 100 m, 929 within
+  25 m, mean 13.2 m, largest 30.1 m. Compared with the position of the photo 100 rows further on, none is within 100 m. (b) The 200 photos of C28 are part of the test and had been scored before; the
+  743 new ones have a mean distance of 13.2 m too. (c) Consecutive photos are about 12 m apart and cover about 490 m, so the full test adds photos more than places. (d) The re-run of C28 on GPUs had
+  misplaced one of the 200 photos; this run, on the CPU, uses C28's own first pass for them and misplaces none.

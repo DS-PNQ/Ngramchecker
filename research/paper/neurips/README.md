@@ -40,6 +40,6 @@ after the fact: `../../prototypes/proto/search_only_fdr.py`, outputs in `../../p
 | no training, camera data or labels are needed for most photos | Table 1 | supported with two passes, which use the other photos of the flight; one pass places 47.2% (UAV-VisLoc) to 95.0% (XIAN-VisLoc), and two bars for one pass were missed, reported |
 | the subsets are representative | Table 1, Table 12 | supported on UAV-VisLoc: 70.9% of all 4,421 photos against 72.8% of the subset; AerialVL was not run in full |
 | few accepted photos are wrong | Section 4.2, Table 12, Figure 4 | 12 of 2,481 on the repaired labels (0.48%, estimated 0.28%); after the fact, four of them are at a wrong place, three over a second camp of the same plan, which the mirror image cannot reveal, stated |
-| better than trained methods in an unseen city | Table 4 | supported by the mean distance; 200 of 943 photos and another kind of answer, stated |
+| better than trained methods in an unseen city | Table 4 | supported by the mean distance on all 943 photos (C31, H6); another kind of answer and a second pass that uses the other photos of the flight, stated |
 | the layout of the tokens matters | Tables 5 and 6 | supported against a pooled descriptor of the same network and, on two datasets, against Game4Loc and MegaLoc, all told the footprint width; without the width the tokens fall behind a centred MegaLoc that knows it on UAV-VisLoc, stated |
 | labels of 92 photos are wrong | Section 4.6, Appendix H, Figure 7 | supported |

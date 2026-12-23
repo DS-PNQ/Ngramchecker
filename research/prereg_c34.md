@@ -29,7 +29,7 @@ https://huggingface.co/datasets/wk666/ContinuScenes, state of 2026-12-05. Nothin
 
 - **Read:** the position tables, including the ranges of the footprint width and of the logged angles over all photos and the widths of the test photos; the split files.
 - **Positions.** The released latitude, longitude and LV95 coordinates are one and the same position, so the original GPS position is not in the file. On the training photos that register to
-  the map, our answer for the ground point under the photo's centre is close to the released position (21 photos, median 2 m, largest 6 m), north included, so the sign error of flights 03 and 04 is not there.
+  the map, our answer for the ground point under the photo's centre is close to the released position (21 photos, medians 2.0 m in Zurich and 0.8 m in Zuchwil, largest 6 m), north included, so the sign error of flights 03 and 04 is not there.
 - **Looked at:** four training photos beside the map.
 - **Development.** The system was run on training photos (evenly spaced, training photos in both splits) in two settings of one parameter, described next.
 

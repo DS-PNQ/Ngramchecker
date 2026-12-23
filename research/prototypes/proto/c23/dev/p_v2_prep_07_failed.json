@@ -1,0 +1,5 @@
+{
+ "failed": true,
+ "reason": "the CSV has no Omega, Kappa, Phi1: no logged attitude",
+ "registered": 0
+}

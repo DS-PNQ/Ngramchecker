@@ -1985,8 +1985,8 @@ partly by accident: a quarter of its published positions are wrong.
 ## 20. C23: C16 on all eleven flights (pre-registered)
 
 Pre-registration and run log: `research/prereg_c23.md`. What the run printed:
-`research/prototypes/proto/c23/`. Both executed notebooks are in
-`research/notebooks/runs/`.
+`research/prototypes/proto/c23/`, with the results per photo, which were received
+a day later. Both executed notebooks are in `research/notebooks/runs/`.
 
 ### 20a. What was tested
 
@@ -2019,9 +2019,9 @@ be calibrated counts with all its photos as not localized.
 - **H2 fails:** 366 of 891 same-area photos within 100 m, 41.1%. Cross-area:
   325 of 893, 36.4%.
 - 17 same-area photos of flight 06 have wrong published positions (section
-  19b). Without them H1's share is between 7.8% and 9.5% and H2's between
-  39.9% and 41.9%, so neither verdict can change. The exact count needs the
-  run's `full_outputs.zip`.
+  19b). Ten of them were accepted, and all ten count as false. Without the 17
+  photos H1's share is 57 of 709, 8.0%, and H2's 366 of 874, 41.9%. Neither
+  verdict changes.
 
 ### 20c. Flight 11 (after the fact)
 
@@ -2035,12 +2035,28 @@ be calibrated counts with all its photos as not localized.
   the median and up to 194 m.
 - From the logged tilts, 52 of the 236 test photos (95% range 44 to 60) would
   be 100 m or more off even if every photo were registered at its right place.
-  C23 counted 55 false accepts there. Most of them are probably right places with a
-  wrongly computed position. This has not been checked photo by photo.
+  C23 counted 55 false accepts there.
+
+**Photo by photo** (`c23_photos.py`, after the results per photo had arrived).
+None of the 67 false accepts shows a wrong place:
+
+| cause | false accepts | where | error against the predicted one |
+|---|---|---|---|
+| height logged above sea level | 57 | all 55 of flight 11, 2 of flight 06 | 17 m apart in the median, 38 m at most |
+| wrong published positions | 10 | flight 06, rows 98 to 183 | 13 m apart at most |
+
+- The prediction uses the logged tilt, C23's calibration, and the height above
+  ground fitted to C26's photos. No output of C23 enters it.
+- The stored results give only the size of an error. The self-labels of flight
+  11 give its direction too: all 488 lie within 43 m of the prediction, and
+  their own errors reach 210 m.
+- The heights come from logged positions, so this explains the errors and does
+  not repair them. A false accept stays a false accept.
 
 ### 20d. What this means
 
-C16's acceptance test compares a photo with a place on the map. It does not
+C16's acceptance test compares a photo with a place on the map, and on these
+flights it accepted 719 photos and none at a wrong place. It does not
 check the step from the place to the camera's position, and the self-labels
 used in development carry the same error, so development does not show it. The
 effective field of view of section 19 does not replace a height above the

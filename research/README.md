@@ -61,9 +61,10 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   that can be downloaded, and the results.
 - [`lacuna_next_directions.md`](lacuna_next_directions.md) (Vietnamese): an
   earlier search for next steps, with a note on what has been done since.
-- `prereg_c16.md` to `prereg_c30.md`: the pre-registrations. Each was committed
+- `prereg_c16.md` to `prereg_c32.md`: the pre-registrations. Each was committed
   before its first run and ends with a run log. C23 (C16 on all eleven flights of
-  UAV-VisLoc) was evaluated on 2026-12-22; both of its hypotheses fail.
+  UAV-VisLoc) was evaluated on 2026-12-22; both of its hypotheses fail. Its
+  results per photo came later: none of its false accepts is a wrong place (end of `prereg_c23.md`).
 - [`prototypes/README.md`](prototypes/README.md): every script behind the CPU
   results, in the order of the runs.
 - [`paper/neurips/neurips.pdf`](paper/neurips/neurips.pdf): the zero-shot part as a paper of nine pages in the NeurIPS style, with appendix and checklist

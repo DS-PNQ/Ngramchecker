@@ -49,8 +49,8 @@ def stats(e):
     ok = e < 100; return dict(n=len(e), within100=int(ok.sum()), within50=int((e < 50).sum()), within25=int((e < 25).sum()), median=round(float(np.median(e)), 1), median_at_success=round(float(np.median(e[ok])), 1), largest=round(float(e.max()), 1))
 
 
-out = {}
-for fl in FLIGHTS:
+def fit(fl):
+    """the photo's centre against the logged position, as a line in the logged tilt: height above ground and a constant (coef), with what it is made from"""
     P, A = table(fl); T = len(P); stored = {x["i"]: x["error"] for x in json.load(open("../c26/c26_results.json"))["per_photo"] if x["flight"] == fl}; D, S, H, L, EN = [], [], [], [], []
     for r in records(fl):
         a, i = r["photo"]["answer"], r["i"]
@@ -60,17 +60,24 @@ for fl in FLIGHTS:
         D.append(ahead(a["heading"], d)); S.append(tilt(a["heading"], A[i, 2], A[i, 3])); H.append(A[i, 0]); L.append(a["width"]); EN.append(d)
     D, S, H, L, EN = map(np.array, (D, S, H, L, EN)); n = len(D); C = D - H[:, None] * S; C -= np.median(C, 0)
     X = np.r_[np.c_[S[:, 0], np.ones(n), np.zeros(n)], np.c_[S[:, 1], np.zeros(n), np.ones(n)]]; y = np.r_[D[:, 0], D[:, 1]]; c, *_ = np.linalg.lstsq(X, y, rcond=None); e = y - X @ c; V = e @ e / (2 * n - 3) * np.linalg.inv(X.T @ X); E = np.c_[e[:n], e[n:]]
-    out[fl] = dict(logged_height=round(float(np.median(A[:, 0])), 1), tilt_median_deg=round(float(np.median(np.degrees(np.arctan(np.hypot(*np.array([tilt(0, *a[2:]) for a in A]).T))))), 1),
-                   height=dict(from_tilt=round(float(c[0]), 1), se=round(float(V[0, 0] ** 0.5), 1), from_width=round(float(np.median(L)) / 2 / math.tan(math.radians(LENS / 2)), 1), width=round(float(np.median(L)), 1),
-                               effective_fov=round(2 * math.degrees(math.atan(float(np.median(L / H)) / 2)), 1), r_ahead=round(float(np.corrcoef(S[:, 0], D[:, 0])[0, 1]), 2), r_right=round(float(np.corrcoef(S[:, 1], D[:, 1])[0, 1]), 2), residual_median=round(float(np.median(np.hypot(*E.T))), 1)),
-                   mean_offset_east_north=[round(float(v), 1) for v in EN.mean(0)], zero_shot=stats(np.hypot(*D.T)), as_c16=stats(np.hypot(*C.T)))
-    if fl == "11":
-        G = np.array([tilt(a[1], a[2], a[3]) for a in A]); cal = np.linspace(0, T - 1, 24).astype(int); splits = dict(same=np.arange(2, T, 5), cross=np.arange(int(0.8 * T), T)); rng = np.random.default_rng(0); R = {s: [] for s in splits}
-        for _ in range(DRAWS):
-            q = rng.multivariate_normal(c, V); z = -(A[:, :1] - q[0]) * G + q[1:] + E[rng.integers(0, n, T)]; k = cal[np.abs(z[cal]).max(1) < 150]; err = np.hypot(*(z - np.median(z[k], 0)).T)      # calibration: windows of +-150 m around the logged position
-            for s, ix in splits.items():
-                x = err[ix]; R[s].append((np.sum(x < 100), np.sum(x < 25), np.median(x[x < 100]), np.sum(x >= 100)))
-        q = lambda v: dict(mean=round(float(np.mean(v)), 1), range95=[round(float(w), 1) for w in np.percentile(v, [2.5, 97.5])])
-        out[fl]["predicted"] = dict({s: dict(n=len(splits[s]), **{m: q(np.array(R[s])[:, j]) for j, m in enumerate(("within100", "within25", "median_at_success", "beyond100"))}) for s in splits}, beyond100_both=q(np.array(R["same"])[:, 3] + np.array(R["cross"])[:, 3]))
-    print(fl, json.dumps(out[fl]))
-json.dump(out, open("c23_after.json", "w"), indent=1)
+    return dict(coef=c, P=P, A=A, T=T, D=D, S=S, H=H, L=L, EN=EN, C=C, V=V, E=E, n=n)
+
+
+if __name__ == "__main__":
+    out = {}
+    for fl in FLIGHTS:
+        r = fit(fl); c, P, A, T, D, S, H, L, EN, C, V, E, n = (r[k] for k in ("coef", "P", "A", "T", "D", "S", "H", "L", "EN", "C", "V", "E", "n"))
+        out[fl] = dict(logged_height=round(float(np.median(A[:, 0])), 1), tilt_median_deg=round(float(np.median(np.degrees(np.arctan(np.hypot(*np.array([tilt(0, *a[2:]) for a in A]).T))))), 1),
+                       height=dict(from_tilt=round(float(c[0]), 1), se=round(float(V[0, 0] ** 0.5), 1), from_width=round(float(np.median(L)) / 2 / math.tan(math.radians(LENS / 2)), 1), width=round(float(np.median(L)), 1),
+                                   effective_fov=round(2 * math.degrees(math.atan(float(np.median(L / H)) / 2)), 1), r_ahead=round(float(np.corrcoef(S[:, 0], D[:, 0])[0, 1]), 2), r_right=round(float(np.corrcoef(S[:, 1], D[:, 1])[0, 1]), 2), residual_median=round(float(np.median(np.hypot(*E.T))), 1)),
+                       mean_offset_east_north=[round(float(v), 1) for v in EN.mean(0)], zero_shot=stats(np.hypot(*D.T)), as_c16=stats(np.hypot(*C.T)))
+        if fl == "11":
+            G = np.array([tilt(a[1], a[2], a[3]) for a in A]); cal = np.linspace(0, T - 1, 24).astype(int); splits = dict(same=np.arange(2, T, 5), cross=np.arange(int(0.8 * T), T)); rng = np.random.default_rng(0); R = {s: [] for s in splits}
+            for _ in range(DRAWS):
+                q = rng.multivariate_normal(c, V); z = -(A[:, :1] - q[0]) * G + q[1:] + E[rng.integers(0, n, T)]; k = cal[np.abs(z[cal]).max(1) < 150]; err = np.hypot(*(z - np.median(z[k], 0)).T)      # calibration: windows of +-150 m around the logged position
+                for s, ix in splits.items():
+                    x = err[ix]; R[s].append((np.sum(x < 100), np.sum(x < 25), np.median(x[x < 100]), np.sum(x >= 100)))
+            q = lambda v: dict(mean=round(float(np.mean(v)), 1), range95=[round(float(w), 1) for w in np.percentile(v, [2.5, 97.5])])
+            out[fl]["predicted"] = dict({s: dict(n=len(splits[s]), **{m: q(np.array(R[s])[:, j]) for j, m in enumerate(("within100", "within25", "median_at_success", "beyond100"))}) for s in splits}, beyond100_both=q(np.array(R["same"])[:, 3] + np.array(R["cross"])[:, 3]))
+        print(fl, json.dumps(out[fl]))
+    json.dump(out, open("c23_after.json", "w"), indent=1)

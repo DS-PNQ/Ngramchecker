@@ -196,7 +196,7 @@ hours. The run log below is filled in from that run's outputs (`full_outputs.zip
 
 ### Flight 06 without the shifted stretch
 
-- This count was promised above. It needs the result of every photo, which the notebook does not print, so **it cannot be given yet**. The files that
+- This count was promised above. It needs the result of every photo, which the notebook does not print, so **it cannot be given yet** (given at the end of this file). The files that
   settle it are `proto/cache/p_c23_single_06_same.npy` and `proto/cache/p_d2d_c16_p_c23_single_06_same_hop2.npy` in `full_outputs.zip` (the same files
   are in `full_state.tar.gz`).
 - What the printed numbers bound: rows 98 to 183 hold 17 same-area test photos and no cross-area one, because the cross-area split starts at row 275.
@@ -245,3 +245,54 @@ Nothing in this part was pre-registered, and it changes no verdict. It was done 
   stretch had counted as right, the share would be at most 415 of 891, 46.6%.
 - A corrected projection (the height above ground from the footprint and the known lens) has not been run. It would be a new system with its own
   pre-registration.
+
+## Results per photo, received later
+
+- **2026-12-23, 01:35 UTC.** The user sent the output of run 2 (`results.zip`, 1.5 GB, by Google Drive). From it, `full_outputs.zip` and the self-labels were taken;
+  the rest is maps and descriptors. Stored in `prototypes/proto/c23/`: `c23_results.json`, `c23_params.json`, the results per photo (`per_photo/`), the
+  self-labels (`self_labels/`), and the calibrations and development data (`dev/`). `collect_c23.py` now compares `c23_results.json` with what the
+  notebook had printed, and both agree in every count. The verdicts stand: H1 and H2 fail.
+
+### The numbers promised above
+
+| flight | split | photos | < 100 m | < 50 m | < 25 m | < 10 m | Median@S (m) | accepted | of these by the fallback | false accepts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02 | same | 214 | 51.4% | 50.0% | 43.0% | 14.5% | 13.2 | 101 | 49 | 0 |
+| 02 | cross | 215 | 38.1% | 37.2% | 34.0% | 12.1% | 13.3 | 74 | 8 | 0 |
+| 06 | same | 69 | 43.5% | 34.8% | 15.9% | 5.8% | 32.8 | 36 | 1 | 10 |
+| 06 | cross | 69 | 78.3% | 65.2% | 27.5% | 4.3% | 32.3 | 55 | 0 | 2 |
+| 09 | same | 153 | 91.5% | 90.8% | 85.6% | 49.7% | 9.0 | 139 | 38 | 0 |
+| 09 | cross | 154 | 81.2% | 77.9% | 73.4% | 47.4% | 7.8 | 117 | 21 | 0 |
+| 11 | same | 118 | 72.9% | 34.7% | 11.0% | 1.7% | 51.0 | 111 | 15 | 25 |
+| 11 | cross | 118 | 54.2% | 19.5% | 6.8% | 1.7% | 59.0 | 86 | 3 | 30 |
+| 03 (development) | same | 154 | 98.7% | 98.7% | 98.7% | 77.3% | 5.4 | 152 | 16 | 0 |
+| 03 (development) | cross | 154 | 100.0% | 100.0% | 99.4% | 89.0% | 4.4 | 153 | 3 | 0 |
+
+- Self-labels: 311, 88, 506 and 488 on flights 02, 06, 09 and 11, with median errors of 13, 40, 8 and 58 m.
+- Calibration against C22's self-calibration: they agree (3 degrees, 2.5% of the footprint) on flights 02, 06 and 09. On flight 11 the footprints differ by 3.4%.
+- The calibrations that failed: flights 05, 08 and 10 registered 0, 1 and 0 of their 24 photos.
+
+### Flight 06 without the shifted stretch (promised above)
+
+- All 10 same-area false accepts of flight 06 lie in the stretch (rows 98 to 183), and none of its 17 same-area test photos counted as right. Without the stretch H1's share is
+  57 of 709, **8.0%** (upper bound 9.9%), and H2's 366 of 874, **41.9%**. Both still fail.
+
+### Which false accepts are wrong places? (after the fact, `c23_photos.py`, `c23/c23_photos.json`)
+
+The section on flight 11 above made two conjectures before these files were here: most of flight 11's 55 false accepts are right places with a wrongly computed position, and the
+12 of flight 06 may be photos of the shifted stretch. The prediction for a photo at its right place uses the logged tilt, C23's calibration, and the height above ground and constant
+offset fitted to C26's photos of the flight. No output of C23 enters it.
+
+- **None of the 67 false accepts shows a wrong place.** For 57 of them the size of the error is the one that the height logged above sea level predicts, within
+  17 m in the median and 38 m at most: all 55 of flight 11, and the two cross-area ones of flight 06 (109 and 112 m; predicted 113 and 111 m). The other 10 are those of the shifted
+  stretch, where the error is the one that a label six rows on predicts, within 13 m. The 67 are 61 different photos; six are in both splits.
+- **The direction fits as well.** The results per test photo store only the size of the error. The self-labels store positions. All 488 of flight 11 lie within 43 m of the
+  predicted error, 14 m in the median; without the prediction their errors are 58 m in the median and up to 210 m. Of the 57 false accepts, 50 have a self-label of their own, at most 38 m from the prediction.
+- **A correction.** The section above said that the logged height explains flight 06's accuracy "and not the 12 false accepts". It does explain two of them. That statement rested on
+  C26's 19 registered photos of the flight, none of which is tilted as much as these two.
+- **The stretch once more.** The 16 self-labels inside it fit the position six rows on, and they fit better with the attitude of that row too (median 10 m) than with the attitude of their own row (20 m).
+  So the whole row of the table belongs to another photo there, and not its position alone.
+- **What it changes.** No verdict: a position that is 100 m off is a false accept. It moves the cause. On these flights C16's rule accepted 719 photos and none at a wrong place, as on flights 01 and 04, and the step
+  from the place to the camera's position failed. With all these photos counted by their place, H2's share would be 401 of 891, 45.0%, and would still fail, because of the four flights that C16
+  cannot run on.
+- **What it does not show.** The heights above ground come from logged positions, so this explains the errors and does not repair them. A repair needs the height above ground from the footprint and a known lens, or from a terrain model, and a new pre-registration.

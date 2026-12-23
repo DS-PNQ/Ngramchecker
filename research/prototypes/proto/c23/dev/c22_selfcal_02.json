@@ -1,0 +1,280 @@
+{
+ "flight": "02",
+ "grid": [
+  {
+   "offset": 0.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 43.0,
+   "confident": 1,
+   "inl_med": 77.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 0.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 43.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 90.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 43.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 180.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 20.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 25.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 30.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 36.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 43.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 52.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 62.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  },
+  {
+   "offset": 270.0,
+   "hfov": 75.0,
+   "confident": 0,
+   "inl_med": 0.0,
+   "raw_med": 0.0
+  }
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "offset": 0.0,
+   "hfov": 43.0,
+   "confident": 2,
+   "rot_med": 0.4320994492359109,
+   "scale_med": 1.164038250392608
+  },
+  {
+   "round": 1,
+   "offset": 0.4320994492359109,
+   "hfov": 49.265454961713274,
+   "confident": 1,
+   "rot_med": 2.713787275818637,
+   "scale_med": 0.9797835505806542
+  },
+  {
+   "round": 2,
+   "offset": 3.145886725054548,
+   "hfov": 48.38467441016014,
+   "confident": 2,
+   "rot_med": -2.636783029447671,
+   "scale_med": 1.0274158826306148
+  }
+ ],
+ "calibration": {
+  "offset": 3.145886725054548,
+  "hfov": 48.38467441016014,
+  "fwd": 0.0,
+  "right": 0.0,
+  "confident_final": 2
+ },
+ "selffixes": {
+  "279": [
+   1056.5266598125052,
+   2830.1516081314358,
+   67,
+   -5.094373338768898,
+   1.0449357287273195
+  ],
+  "744": [
+   2076.386847683256,
+   1685.6013046886305,
+   115,
+   -0.1791927201264435,
+   1.00989603653391
+  ]
+ },
+ "seconds": 398.2879798412323,
+ "limit": 0
+}

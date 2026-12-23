@@ -1,0 +1,877 @@
+{
+ "flights": {
+  "02": {
+   "height_above_ground": 445.9,
+   "height_from_self_labels": 338.6,
+   "self_labels": {
+    "error": {
+     "n": 311,
+     "median": 12.7,
+     "p90": 20.6,
+     "largest": 32.0
+    },
+    "after_prediction": {
+     "n": 311,
+     "median": 9.7,
+     "p90": 18.3,
+     "largest": 37.3
+    },
+    "beyond100": 0,
+    "beyond50": 0,
+    "within25_after": 304,
+    "r": [
+     -0.33,
+     -0.29
+    ]
+   },
+   "same": {
+    "accepted": 101,
+    "false_accepts": 0,
+    "size_against_prediction": {
+     "n": 101,
+     "median": 4.8,
+     "p90": 14.9,
+     "largest": 35.6
+    },
+    "r": -0.1,
+    "not_accepted_beyond100": 104
+   },
+   "cross": {
+    "accepted": 74,
+    "false_accepts": 0,
+    "size_against_prediction": {
+     "n": 74,
+     "median": 5.0,
+     "p90": 13.6,
+     "largest": 23.1
+    },
+    "r": -0.11,
+    "not_accepted_beyond100": 133
+   }
+  },
+  "06": {
+   "height_above_ground": 252.6,
+   "height_from_self_labels": 279.3,
+   "self_labels": {
+    "error": {
+     "n": 72,
+     "median": 33.3,
+     "p90": 55.0,
+     "largest": 89.0
+    },
+    "after_prediction": {
+     "n": 72,
+     "median": 5.5,
+     "p90": 14.2,
+     "largest": 31.1
+    },
+    "beyond100": 0,
+    "beyond50": 11,
+    "within25_after": 71,
+    "r": [
+     0.95,
+     0.97
+    ]
+   },
+   "same": {
+    "accepted": 36,
+    "false_accepts": 10,
+    "size_against_prediction": {
+     "n": 26,
+     "median": 3.5,
+     "p90": 11.2,
+     "largest": 20.4
+    },
+    "r": 0.93,
+    "not_accepted_beyond100": 29
+   },
+   "cross": {
+    "accepted": 55,
+    "false_accepts": 2,
+    "size_against_prediction": {
+     "n": 55,
+     "median": 3.3,
+     "p90": 8.3,
+     "largest": 22.8
+    },
+    "r": 0.96,
+    "not_accepted_beyond100": 13
+   },
+   "stretch": {
+    "same_area": 17,
+    "accepted": 10,
+    "false_accepts": 10,
+    "within100": 0,
+    "self_labels_own_attitude": {
+     "n": 16,
+     "median": 19.7,
+     "p90": 32.6,
+     "largest": 34.8
+    },
+    "self_labels_attitude_six_on": {
+     "n": 16,
+     "median": 9.6,
+     "p90": 19.5,
+     "largest": 33.9
+    }
+   }
+  },
+  "09": {
+   "height_above_ground": 294.0,
+   "height_from_self_labels": 532.1,
+   "self_labels": {
+    "error": {
+     "n": 506,
+     "median": 7.9,
+     "p90": 17.7,
+     "largest": 32.9
+    },
+    "after_prediction": {
+     "n": 506,
+     "median": 9.2,
+     "p90": 20.0,
+     "largest": 35.5
+    },
+    "beyond100": 0,
+    "beyond50": 0,
+    "within25_after": 487,
+    "r": [
+     0.02,
+     0.03
+    ]
+   },
+   "same": {
+    "accepted": 139,
+    "false_accepts": 0,
+    "size_against_prediction": {
+     "n": 139,
+     "median": 3.9,
+     "p90": 14.0,
+     "largest": 32.1
+    },
+    "r": 0.24,
+    "not_accepted_beyond100": 13
+   },
+   "cross": {
+    "accepted": 117,
+    "false_accepts": 0,
+    "size_against_prediction": {
+     "n": 117,
+     "median": 4.3,
+     "p90": 10.7,
+     "largest": 22.4
+    },
+    "r": 0.1,
+    "not_accepted_beyond100": 29
+   }
+  },
+  "11": {
+   "height_above_ground": 739.3,
+   "height_from_self_labels": 696.6,
+   "self_labels": {
+    "error": {
+     "n": 488,
+     "median": 58.0,
+     "p90": 127.8,
+     "largest": 209.8
+    },
+    "after_prediction": {
+     "n": 488,
+     "median": 13.9,
+     "p90": 25.9,
+     "largest": 42.9
+    },
+    "beyond100": 99,
+    "beyond50": 289,
+    "within25_after": 427,
+    "r": [
+     0.95,
+     0.98
+    ]
+   },
+   "same": {
+    "accepted": 111,
+    "false_accepts": 25,
+    "size_against_prediction": {
+     "n": 111,
+     "median": 10.7,
+     "p90": 24.2,
+     "largest": 38.0
+    },
+    "r": 0.94,
+    "not_accepted_beyond100": 7
+   },
+   "cross": {
+    "accepted": 86,
+    "false_accepts": 30,
+    "size_against_prediction": {
+     "n": 86,
+     "median": 11.7,
+     "p90": 26.7,
+     "largest": 36.8
+    },
+    "r": 0.95,
+    "not_accepted_beyond100": 24
+   }
+  }
+ },
+ "false_accepts": [
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 102,
+   "error": 336.3,
+   "cause": "labels",
+   "predicted": 341.8,
+   "vector_residual": 10.3
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 107,
+   "error": 345.2,
+   "cause": "labels",
+   "predicted": 349.3,
+   "vector_residual": 6.3
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 112,
+   "error": 371.9,
+   "cause": "labels",
+   "predicted": 376.0,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 122,
+   "error": 329.5,
+   "cause": "labels",
+   "predicted": 328.4,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 147,
+   "error": 299.1,
+   "cause": "labels",
+   "predicted": 294.4,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 152,
+   "error": 363.5,
+   "cause": "labels",
+   "predicted": 367.4,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 157,
+   "error": 397.5,
+   "cause": "labels",
+   "predicted": 391.7,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 162,
+   "error": 305.8,
+   "cause": "labels",
+   "predicted": 297.0,
+   "vector_residual": 12.4
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 167,
+   "error": 322.0,
+   "cause": "labels",
+   "predicted": 335.4,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "same",
+   "row": 172,
+   "error": 347.0,
+   "cause": "labels",
+   "predicted": 352.2,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "cross",
+   "row": 290,
+   "error": 108.8,
+   "cause": "height",
+   "predicted": 112.6,
+   "vector_residual": null
+  },
+  {
+   "flight": "06",
+   "split": "cross",
+   "row": 308,
+   "error": 112.5,
+   "cause": "height",
+   "predicted": 111.1,
+   "vector_residual": null
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 62,
+   "error": 129.4,
+   "cause": "height",
+   "predicted": 127.2,
+   "vector_residual": 9.4
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 147,
+   "error": 147.2,
+   "cause": "height",
+   "predicted": 125.7,
+   "vector_residual": null
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 182,
+   "error": 103.4,
+   "cause": "height",
+   "predicted": 78.4,
+   "vector_residual": 25.5
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 187,
+   "error": 103.2,
+   "cause": "height",
+   "predicted": 83.6,
+   "vector_residual": 21.1
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 192,
+   "error": 133.1,
+   "cause": "height",
+   "predicted": 111.9,
+   "vector_residual": 21.6
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 222,
+   "error": 100.0,
+   "cause": "height",
+   "predicted": 62.0,
+   "vector_residual": 31.3
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 227,
+   "error": 138.1,
+   "cause": "height",
+   "predicted": 119.8,
+   "vector_residual": 12.6
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 267,
+   "error": 136.6,
+   "cause": "height",
+   "predicted": 147.0,
+   "vector_residual": 11.7
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 287,
+   "error": 144.4,
+   "cause": "height",
+   "predicted": 136.3,
+   "vector_residual": 8.7
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 312,
+   "error": 110.9,
+   "cause": "height",
+   "predicted": 97.2,
+   "vector_residual": 15.0
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 382,
+   "error": 115.2,
+   "cause": "height",
+   "predicted": 84.6,
+   "vector_residual": 36.4
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 392,
+   "error": 116.9,
+   "cause": "height",
+   "predicted": 96.5,
+   "vector_residual": 27.1
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 422,
+   "error": 158.8,
+   "cause": "height",
+   "predicted": 147.3,
+   "vector_residual": 13.8
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 432,
+   "error": 128.4,
+   "cause": "height",
+   "predicted": 129.1,
+   "vector_residual": 1.2
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 452,
+   "error": 120.4,
+   "cause": "height",
+   "predicted": 95.0,
+   "vector_residual": 25.9
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 457,
+   "error": 111.0,
+   "cause": "height",
+   "predicted": 124.5,
+   "vector_residual": null
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 462,
+   "error": 100.6,
+   "cause": "height",
+   "predicted": 79.0,
+   "vector_residual": 23.6
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 467,
+   "error": 199.5,
+   "cause": "height",
+   "predicted": 182.9,
+   "vector_residual": 18.9
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 472,
+   "error": 116.5,
+   "cause": "height",
+   "predicted": 89.1,
+   "vector_residual": 32.0
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 492,
+   "error": 199.7,
+   "cause": "height",
+   "predicted": 168.6,
+   "vector_residual": 24.4
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 527,
+   "error": 139.8,
+   "cause": "height",
+   "predicted": 126.0,
+   "vector_residual": 15.0
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 537,
+   "error": 197.5,
+   "cause": "height",
+   "predicted": 196.3,
+   "vector_residual": null
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 542,
+   "error": 123.4,
+   "cause": "height",
+   "predicted": 116.5,
+   "vector_residual": 11.2
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 552,
+   "error": 116.6,
+   "cause": "height",
+   "predicted": 89.2,
+   "vector_residual": 29.2
+  },
+  {
+   "flight": "11",
+   "split": "same",
+   "row": 582,
+   "error": 107.1,
+   "cause": "height",
+   "predicted": 105.2,
+   "vector_residual": 25.7
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 472,
+   "error": 116.7,
+   "cause": "height",
+   "predicted": 89.1,
+   "vector_residual": 32.0
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 475,
+   "error": 100.9,
+   "cause": "height",
+   "predicted": 85.3,
+   "vector_residual": 20.0
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 476,
+   "error": 169.3,
+   "cause": "height",
+   "predicted": 146.9,
+   "vector_residual": 26.3
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 478,
+   "error": 113.2,
+   "cause": "height",
+   "predicted": 81.4,
+   "vector_residual": null
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 479,
+   "error": 134.8,
+   "cause": "height",
+   "predicted": 112.1,
+   "vector_residual": 24.3
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 484,
+   "error": 115.7,
+   "cause": "height",
+   "predicted": 86.0,
+   "vector_residual": 32.1
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 488,
+   "error": 112.3,
+   "cause": "height",
+   "predicted": 94.9,
+   "vector_residual": 20.6
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 494,
+   "error": 148.6,
+   "cause": "height",
+   "predicted": 127.1,
+   "vector_residual": 23.6
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 498,
+   "error": 159.3,
+   "cause": "height",
+   "predicted": 144.5,
+   "vector_residual": 17.0
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 500,
+   "error": 131.0,
+   "cause": "height",
+   "predicted": 105.1,
+   "vector_residual": 28.3
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 501,
+   "error": 132.4,
+   "cause": "height",
+   "predicted": 124.1,
+   "vector_residual": 18.1
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 503,
+   "error": 102.4,
+   "cause": "height",
+   "predicted": 81.0,
+   "vector_residual": 22.3
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 504,
+   "error": 119.4,
+   "cause": "height",
+   "predicted": 96.1,
+   "vector_residual": 24.5
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 511,
+   "error": 131.3,
+   "cause": "height",
+   "predicted": 119.2,
+   "vector_residual": 11.3
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 519,
+   "error": 143.4,
+   "cause": "height",
+   "predicted": 114.9,
+   "vector_residual": 29.2
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 523,
+   "error": 104.5,
+   "cause": "height",
+   "predicted": 97.8,
+   "vector_residual": 16.2
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 527,
+   "error": 139.8,
+   "cause": "height",
+   "predicted": 126.0,
+   "vector_residual": 15.0
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 528,
+   "error": 129.4,
+   "cause": "height",
+   "predicted": 128.5,
+   "vector_residual": 5.4
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 531,
+   "error": 101.3,
+   "cause": "height",
+   "predicted": 94.1,
+   "vector_residual": 16.3
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 537,
+   "error": 197.5,
+   "cause": "height",
+   "predicted": 196.3,
+   "vector_residual": null
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 542,
+   "error": 125.1,
+   "cause": "height",
+   "predicted": 116.5,
+   "vector_residual": 11.2
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 548,
+   "error": 134.6,
+   "cause": "height",
+   "predicted": 109.9,
+   "vector_residual": 25.9
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 552,
+   "error": 116.7,
+   "cause": "height",
+   "predicted": 89.2,
+   "vector_residual": 29.2
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 555,
+   "error": 114.9,
+   "cause": "height",
+   "predicted": 85.7,
+   "vector_residual": 30.4
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 569,
+   "error": 153.5,
+   "cause": "height",
+   "predicted": 143.8,
+   "vector_residual": 10.7
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 574,
+   "error": 172.7,
+   "cause": "height",
+   "predicted": 142.9,
+   "vector_residual": 31.9
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 578,
+   "error": 101.3,
+   "cause": "height",
+   "predicted": 95.6,
+   "vector_residual": 14.7
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 579,
+   "error": 127.2,
+   "cause": "height",
+   "predicted": 90.4,
+   "vector_residual": 37.5
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 580,
+   "error": 137.1,
+   "cause": "height",
+   "predicted": 124.0,
+   "vector_residual": 20.2
+  },
+  {
+   "flight": "11",
+   "split": "cross",
+   "row": 582,
+   "error": 107.1,
+   "cause": "height",
+   "predicted": 105.2,
+   "vector_residual": 25.7
+  }
+ ],
+ "total": {
+  "accepted": 719,
+  "false": 67,
+  "height": 57,
+  "labels": 10,
+  "unexplained": 0
+ },
+ "distinct_photos": 61,
+ "size_against_prediction": {
+  "height": {
+   "n": 57,
+   "median": 17.4,
+   "p90": 29.7,
+   "largest": 38.0
+  },
+  "labels": {
+   "n": 10,
+   "median": 5.0,
+   "p90": 9.3,
+   "largest": 13.4
+  }
+ },
+ "vector_residual": {
+  "height": {
+   "n": 50,
+   "median": 22.0,
+   "p90": 31.9,
+   "largest": 37.5
+  },
+  "labels": {
+   "n": 3,
+   "median": 10.3,
+   "p90": 12.0,
+   "largest": 12.4
+  }
+ },
+ "without_stretch": {
+  "H1": {
+   "false_accepts": 57,
+   "accepted": 709,
+   "rate": 0.08039492242595205,
+   "upper95": 0.09923088727998447
+  },
+  "H2": {
+   "within100": 366,
+   "n": 874,
+   "share": 0.41876430205949655
+  }
+ },
+ "by_place": {
+  "same_area_right": 401,
+  "n": 891,
+  "share": 0.4500561167227834
+ }
+}

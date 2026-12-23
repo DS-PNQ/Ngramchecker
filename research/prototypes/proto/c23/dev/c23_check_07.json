@@ -1,0 +1,17 @@
+{
+ "flight": "07",
+ "columns": [
+  "num",
+  "filename",
+  "date",
+  "lat",
+  "lon",
+  "height"
+ ],
+ "missing": [
+  "Omega",
+  "Kappa",
+  "Phi1"
+ ],
+ "attitude": false
+}

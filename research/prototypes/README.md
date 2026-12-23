@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C31)
+# CPU prototypes (C8–C32)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -87,6 +87,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | **C30** the margin between the first and the second place of the search as a second statistic of the competition; reads the outputs of C25 to C28, processes no photo (pre-registered, [`../prereg_c30.md`](../prereg_c30.md)) | where C27's outputs are: `python c30_score.py visloc`, `aerialvl` (development); in C28's directory `python c30_score.py xian`; macros (inside `c30/`): `python ../collect_c30.py` | `c30_{set}_results.json`; `../../paper/data/v2_c30.tex` |
 | **C31** the competition where registrations err: photos on the map of another city, three matchers without gates, maps of 1981 to 2022, two trained descriptors, all of XIAN-VisLoc's unseen-city test (pre-registered, [`../prereg_c31.md`](../prereg_c31.md)) | data: `python austin.py DIR SHEETS.json YEAR ...`, `python xian_rest.py fetch DIR`; the calls, in order, are in the pre-registration (`p_c31.py`, `p_c31_more.py`, `p_c31_base.py`); test of the plain registration: `test_c31.py` | `c26_*`, `c27_*`, `c31_*` in [`proto/c31/`](proto/c31/) |
 | C31: scoring, once per part; macros (run inside `c31/`) | `python c31_score.py stress\|baselines\|xian`, `LABELS=repaired` for the repaired labels of flight 06; `python ../collect_c31.py` | `c31_*_results*.json`; `../../paper/data/v2_c31.tex` |
+| **C32** C25 and C27 unchanged on all 4,421 photos of seven UAV-VisLoc flights; runs on Kaggle with [`../notebooks/uav_c32_full_kaggle.ipynb`](../notebooks/uav_c32_full_kaggle.ipynb) (pre-registered, [`../prereg_c32.md`](../prereg_c32.md)) | `p_c32.py` calls `p_c26.py` and `p_c27.py` on every row (`visloc_full.py`); `python c32_score.py`, and `LABELS=repaired` for the repaired labels | [`proto/c32/`](proto/c32/): `c32_results*.json`, all outputs in `c32_outputs.zip` |
+| C32: why accepted photos count as wrong (after the fact); macros (run inside `c32/`) | beside the unpacked outputs `python c32_after.py DIR`; `python ../collect_c32.py` | `c32_after.json`; `../../paper/data/v2_c32.tex` |
 | the competition with the registration taken away: accept by the search alone, estimate against truth (after the fact, for the NeurIPS version of the paper) | see the docstring of `search_only_fdr.py` | `search_only/{set}.json`; figure and macros: `../../paper/neurips/collect.py` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)

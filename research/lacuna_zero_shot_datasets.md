@@ -25,10 +25,13 @@ Tám vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm �
 | C31 | 702 ảnh trên bản đồ đúng cộng 702 ảnh trên bản đồ sai, bỏ cổng, ba bộ khớp, mục tiêu 5% sai | không gì | – | LightGlue 10 trong 468, láng giềng gần nhất 22 trong 507, SIFT 2 trong 23 | H2 đúng cho cả ba; H3 (chỉ dùng điểm tìm kiếm) đúng ở 8 ô |
 | C31 | AirLock+, 80 ảnh trên năm bản đồ cũ (1981 đến 2022) | ảnh nào cùng chuyến | 2022: 100%, 2015: 96,2%, 2008: 97,5%, 1995 (hồng ngoại): 51,2%, 1981 (hồng ngoại): 28,7% | 1 trong 241 | H4 đúng |
 | C31 | AerialVL và UAV-VisLoc, đối chứng bằng hai mô hình **đã huấn luyện** | bề rộng mà C27 tìm được | đúng chỗ ở hạng nhất: Game4Loc 26,4% và 35,8%, MegaLoc 46,8% và 43,9%, trường token 84,4% và 66,7% | – | H5 đúng: cả bốn hiệu số đều có khoảng tin cậy trên 0 |
+| [C32](prereg_c32.md) | UAV-VisLoc, **cả 4.421 ảnh** của bảy chuyến (chạy trên Kaggle, 4,4 giờ) | ảnh nào cùng chuyến | 43,5% sau một lượt, 70,9% sau hai lượt (64,7 đến 76,9); nhãn đã sửa: 74,1% | 79 trong 2.481; nhãn đã sửa: 12 | cả bốn giả thuyết đúng |
 
 **Chạy lại trên Kaggle (2× T4, 22/12, 72 phút):** 223 trong 226 số so được nằm trong dung sai và cả 28 kết luận giả thuyết giữ nguyên. Khác biệt đáng kể duy nhất: trên XIAN-VisLoc một ảnh bị đặt sai khoảng 1,7 km (không được nhận), nên độ lệch trung bình của C28 là 22 m thay vì 13 m, trung vị vẫn 13 m. Chi tiết: [`notebooks/runs/zero_shot_rerun_2026-12-22.md`](notebooks/runs/zero_shot_rerun_2026-12-22.md).
 
 Ở C24, 236 ảnh thử của AirLock+ được lật gương và chạy lại với ngưỡng cũ: không ảnh lật nào được nhận (cao nhất 53 điểm khớp ở bước một, ngưỡng là 80). Phần mô tả của C24 trên flight 04 và 01 của UAV-VisLoc **chưa chạy xong**; cách tìm được chọn trên chính hai chuyến này nên số của chúng không phải bằng chứng độc lập.
+
+**C32: chạy hết ảnh thì thấy gì mới.** Tập con 252 ảnh là đại diện tốt (72,8% so với 70,9%). Trong 79 ảnh được nhận mà bị tính là sai, 74 ảnh do bảng vị trí của flight 06 sai, một ảnh chụp nghiêng 24° khi máy bay còn đang lên cao, và **bốn ảnh nhầm chỗ thật** (0,16%). Ba trong bốn ảnh đó chụp liên tiếp một khu nhà tạm ở flight 09: trên bản đồ khu này đã bị dỡ, còn cách đó 1,4 km có một khu xây theo cùng thiết kế. Ảnh gương không báo được lỗi kiểu này, vì khu thứ hai giống ảnh gốc chứ không giống ảnh gương. Các phần giải thích này làm sau khi đã biết kết quả.
 
 **C31 cho biết ảnh gương cần đến đâu.** Ở các vòng trước ngưỡng luôn rơi xuống 8 inlier, nên nhận mọi ảnh khớp được cũng ra đúng các ảnh đó. Khi bỏ cổng và trộn thêm bản đồ sai, 46,9% (LightGlue), 63,3% (láng giềng gần nhất) và 84,9% (SIFT) số lần khớp là sai:
 
@@ -88,7 +91,7 @@ Trên XIAN-VisLoc, năm phương pháp đã huấn luyện ở Tây An báo lệ
 
 | Lỗi | Sửa |
 |---|---|
-| **Lỗi trong chính UAV-VisLoc:** ở flight 06, 86 ảnh liên tiếp (06_0099 đến 06_0184) mang vị trí lệch sáu hàng, khoảng 360 m. Vì thế C22 từng kết luận sai rằng 4 trong 11 fix trên chuyến này là nhầm chỗ và ngưỡng 60 inlier không an toàn | Phát hiện nhờ năm ảnh của C26 lệch cùng một khoảng về phía trước. Đã sửa kết luận của C22 ở bài, báo cáo và nhật ký; thêm mục và hình riêng trong bài; thêm script `fix_labels_06.py` để sửa bảng. Tìm trên web và Lacuna chưa thấy ai báo lỗi này |
+| **Lỗi trong chính UAV-VisLoc:** ở flight 06, 86 ảnh liên tiếp (06_0099 đến 06_0184) mang vị trí lệch sáu hàng, khoảng 360 m. Vì thế C22 từng kết luận sai rằng 4 trong 11 fix trên chuyến này là nhầm chỗ và ngưỡng 60 inlier không an toàn | Phát hiện nhờ năm ảnh của C26 lệch cùng một khoảng về phía trước. Đã sửa kết luận của C22 ở bài, báo cáo và nhật ký; thêm mục và hình riêng trong bài; thêm script `fix_labels_06.py` để sửa bảng. Tìm trên web và Lacuna chưa thấy ai báo lỗi này. C32 tìm ra chỗ bắt đầu: sáu dòng 92 đến 97 của bảng được ghi khi máy bay còn ở dưới đất, còn sáu ảnh cùng số lại chụp trên không, nên lỗi gồm 92 ảnh (06_0093 đến 06_0184) |
 | Chặn trên cho tỉ lệ lọt của C16 đếm ba lần registration của một ảnh như thể độc lập | Đếm theo ảnh: 0 trên 80 ảnh chỉ chặn được ở 3,7%, không phải 1,2% |
 | Đoạn "Full re-run on GPUs" nói mọi kết luận của C17–C21 đều tái lập | Sai với C18: giả thuyết của C18 đúng ở lần chạy lại, sai ở lần chạy của bài. Đã sửa ở mọi chỗ nhắc tới |
 | Bài viết "không có kết quả đã công bố nào khác" trên các chuyến bay này | GeoAnchor có báo cáo flight 03, 04 và 01; đã thêm bảng so sánh theo giao thức của họ |

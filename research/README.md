@@ -56,7 +56,7 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
   the resulting system with the state of the art on UAV-VisLoc flight 03.
   Sections 13–20 cover the pre-registered rounds C16–C23.
 - [`lacuna_zero_shot_datasets.md`](lacuna_zero_shot_datasets.md) (Vietnamese):
-  the zero-shot rounds C24–C31 on AirLock+, AerialVL, UAV-VisLoc and XIAN-VisLoc. Lists the
+  the zero-shot rounds C24–C32 on AirLock+, AerialVL, UAV-VisLoc and XIAN-VisLoc. Lists the
   papers behind them, the errors found in the paper and the code, the datasets
   that can be downloaded, and the results.
 - [`lacuna_next_directions.md`](lacuna_next_directions.md) (Vietnamese): an
@@ -150,3 +150,6 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
     run in two sessions, and both executed notebooks are in [`notebooks/runs/`](notebooks/runs/).
   - [`notebooks/uav_zero_shot_c24_c30_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c30_kaggle.ipynb):
     the zero-shot rounds C24 to C30.
+- [`notebooks/uav_c32_full_kaggle.ipynb`](notebooks/uav_c32_full_kaggle.ipynb): C32, a new
+  pre-registered experiment on all 4,421 photos of seven UAV-VisLoc flights. Run once, in 4.4
+  hours; the executed notebook is in [`notebooks/runs/`](notebooks/runs/).

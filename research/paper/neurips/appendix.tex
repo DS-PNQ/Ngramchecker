@@ -110,7 +110,7 @@ acceptance & rule \eqref{eq:compete} over all photos of a dataset, $q=1\%$, $t\g
 \section{Data, development and hypotheses}
 \label{app:data}
 
-Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, except in the run on all photos of UAV-VisLoc, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions. Of the eleven flights of UAV-VisLoc, 01, 03 and 04 had been used in development. Flight 07 has 30 photos and a map of $0.68\times0.05$\,km, on which a search over places has nothing to decide.
+Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, except in the runs on all photos of UAV-VisLoc and XIAN-VisLoc, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions. Of the eleven flights of UAV-VisLoc, 01, 03 and 04 had been used in development. Flight 07 has 30 photos and a map of $0.68\times0.05$\,km, on which a search over places has nothing to decide.
 
 \begin{table}[ht]
 \centering
@@ -125,7 +125,7 @@ dataset & test photos & map & given to the method & licence \\
 \midrule
 AerialVL & 10 sequences, 25 photos each & one, 19\,km$^2$ & photo, map & CC BY 4.0 \\
 UAV-VisLoc & flights 02, 05, 06, 08, 09, 10, 11; 36 photos each, then all \vCFN & one per flight, 2--114\,km$^2$ & photo, map & none stated \\
-XIAN-VisLoc & 2 flights of its unseen-city test, 100 photos each & one, 28.8\,km$^2$ & photo, map & none stated \\
+XIAN-VisLoc & 2 flights of its unseen-city test, 100 photos each, then all \vUXiN & one, 28.8\,km$^2$ & photo, map & none stated \\
 AirLock+ & 4 flights, one frame every 10\,s, \vZAllN\ in all & one, 43\,km$^2$ & photo, map, height above take-off, camera & CC BY 4.0 \\
 UAV-VisLoc 03 & two published splits of 154 photos & one & photo, map, height, tilt, camera & none stated \\
 AirLock+, old maps & every third test frame of the 4 flights, \vUNMapbox\ in all & five orthophotos of the same 43\,km$^2$, 1981--2022 & photo, map & maps: none stated \\
@@ -134,14 +134,14 @@ other city & the \vUNOff\ photos of the first three rows & of XIAN-VisLoc or Aer
 \end{tabular}
 \end{table}
 
-\paragraph{Order of events.} The search was chosen on UAV-VisLoc flights 01 and 04, and its range of scales on one further AerialVL sequence. AirLock+ flight 1007 served to test the code. The second pass was developed on flights 01 and 04 and on the same AerialVL sequence, and it was registered after the first pass had been run on the AerialVL test photos and before any of these results was scored. By then we had seen inlier counts and, for two sequences, widths in the logs. The fixed thresholds of 80 and 220 inliers come from mirrored photos of the test flights of AirLock+ and of UAV-VisLoc flight~03 that belong to no test set, and no position was used for them. Flights 06 and 10 had served earlier, with their logged heading and height, in an unrelated attempt to calibrate the camera. The margin of Appendix~\ref{app:margin} was chosen among four statistics on AerialVL, which is therefore not a test set for it.
+\paragraph{Order of events.} The search was chosen on UAV-VisLoc flights 01 and 04, and its range of scales on one further AerialVL sequence. AirLock+ flight 1007 served to test the code. The second pass was developed on flights 01 and 04 and on the same AerialVL sequence, and it was registered after the first pass had been run on the AerialVL test photos and before any of these results was scored. By then we had seen inlier counts and, for two sequences, widths in the logs. The fixed thresholds of 80 and 220 inliers come from mirrored photos of the test flights of AirLock+ and of UAV-VisLoc flight~03 that belong to no test set, and no position was used for them. The run on all photos of XIAN-VisLoc was registered after its 200 photos had been scored, and it includes them; on the \fpeval{\vUXiN-\vXN} new photos the mean distance is also 13\,m. Flights 06 and 10 had served earlier, with their logged heading and height, in an unrelated attempt to calibrate the camera. The margin of Appendix~\ref{app:margin} was chosen among four statistics on AerialVL, which is therefore not a test set for it.
 
 \begin{table}[ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
-\caption{All 29 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
+\caption{All 30 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
 \label{tab:hyp}
 \begin{tabular}{@{}L{3.1cm}L{8.9cm}L{1.2cm}@{}}
 \toprule
@@ -170,6 +170,7 @@ UAV-VisLoc, all photos & two passes: interval of the average share within 100\,m
 XIAN-VisLoc & interval of the share within 100\,m above 80\% & holds \\
  & mean distance below 632\,m, with its interval & holds \\
  & at least 100 photos accepted, at most 1\% of them wrong & holds \\
+XIAN-VisLoc, all photos & mean distance below 285\,m, with its interval & \vUXiHSix \\
 \midrule
 tokens or one vector & tokens have the right place first more often at the same width: AerialVL & holds \\
  & UAV-VisLoc (7) & holds \\

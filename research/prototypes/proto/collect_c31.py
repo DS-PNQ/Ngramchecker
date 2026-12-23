@@ -73,7 +73,7 @@ def baselines(d, s):
 
 
 def xian(d, s):
-    m("XiN", d["photos"]); m("XiHSix", holds(d["H6"]["holds"])); ci("XiOne", d["one_pass"]); ci("XiBoth", d["two_passes"]); m("XiMed", f"{d['median']:.1f}"); m("XiAcc", d["accepted"]); m("XiFa", d["accepted_wrong"]); m("XiMiss", len(d["misses"])); m("XiT", "--" if d["threshold"] is None else COUNT(d["threshold"]))
+    m("XiN", d["photos"]); m("XiHSix", holds(d["H6"]["holds"])); ci("XiOne", d["one_pass"]); ci("XiBoth", d["two_passes"]); m("XiMed", f"{d['median']:.1f}"); m("XiAcc", d["accepted"]); m("XiFa", d["accepted_wrong"]); m("XiMiss", len(d["misses"])); m("XiOneMiss", round((1 - d["one_pass"][0]) * d["photos"])); m("XiMax", f"{max(d['errors']):.0f}"); m("XiRt", sum(e < 25 for e in d["errors"])); m("XiMirReg", sum(c >= 8 for c in d["mirror"])); m("XiT", "--" if d["threshold"] is None else COUNT(d["threshold"]))
     for n, v in (("XiMeanOne", d["mean_one_pass"]), ("XiMean", d["mean_two_passes"])):
         for e, x in zip(("", "Lo", "Hi"), v):
             m(n + e, f"{x:.0f}")

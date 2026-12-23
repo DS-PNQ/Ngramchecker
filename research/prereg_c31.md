@@ -126,6 +126,8 @@ All times are UTC.
   Nothing was changed because of them. The code for the figure and the tables of the paper was written and tested on made-up results.
 - **Stress part scored on 2026-12-23 at 04:42**, once with the repaired and once with the published labels of flight 06, after all of its runs were complete
   (57 runs of `p_c31_more.py`, 80 off the map, 60 + 24 on old maps). No job failed.
+- **Trained descriptors scored on 2026-12-23 at 07:54**, once with the published and once with the repaired labels of flight 06, after all 34 runs were complete.
+  No job failed.
 
 ## Results of H1-H4
 
@@ -160,3 +162,22 @@ Repaired labels, as registered; the published labels change no verdict. Files: `
 - **Reported without a hypothesis.** (a) A threshold learned from the labels of AerialVL (5% target, photos on and off the map): 5 for LightGlue, 7 for nearest neighbours, and none for SIFT,
   where no threshold reaches 5%. (b) The same photo searched in another city as the decoy: of the 208 photos whose first place is wrong, 38.5% [30.6, 46.4]
   beat it, and 48.6% [42.7, 55.0] beat the mirror image. The other city is thus the stricter decoy and accepts less at the same target: 217 against 415 at 5%.
+
+## Results of H5
+
+Published labels, as registered. Files: `prototypes/proto/c31/c31_baselines_results.json`, `c31_baselines_results_repaired_labels.json`.
+
+- **H5 holds.** All methods are told the same footprint width. Share of photos with the right place (within 160 m) first, and the difference token search minus descriptor in points:
+
+| set | photos | token search | Game4Loc | MegaLoc | difference to Game4Loc | difference to MegaLoc |
+|---|---|---|---|---|---|---|
+| AerialVL | 250 | 84.4% | 26.4% | 46.8% | 58.0 [50.8, 64.4] | 37.6 [30.4, 44.4] |
+| UAV-VisLoc | 246 | 66.7% | 35.8% | 43.9% | 30.9 [23.8, 37.9] | 22.8 [15.3, 30.2] |
+| UAV-VisLoc, repaired labels | 246 | 69.5% | 37.4% | 46.3% | 32.1 [24.9, 39.2] | 23.2 [15.7, 30.6] |
+
+- **Centred on the means of photos and tiles**, which was to be reported too, both descriptors do better: Game4Loc 32.0% and 38.2%, MegaLoc 57.2% and 54.5%. The token search stays ahead,
+  by 27.2 [21.2, 33.2] points of MegaLoc on AerialVL and by 12.2 [6.0, 18.4] on UAV-VisLoc.
+- **Among the first five** places: token search 90.8% and 79.7%, Game4Loc 51.2% and 52.0%, MegaLoc 67.2% and 56.1% (centred 71.2% and 63.8%).
+- **What the comparison does not show.** The width given to the descriptors was found by our own second pass. Without it the token search (C29) has the right place first for 43.9% of
+  the UAV-VisLoc photos and among the first five for 55.3%, no more than MegaLoc with the width (43.9% and 56.1%) and less than MegaLoc with the width and centring (54.5% and 63.8%).
+  On AerialVL it stays ahead without the width (79.2% and 86.8%).

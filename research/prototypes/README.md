@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C32)
+# CPU prototypes (C8–C33)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -89,6 +89,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | C31: scoring, once per part; macros (run inside `c31/`) | `python c31_score.py stress\|baselines\|xian`, `LABELS=repaired` for the repaired labels of flight 06; `python ../collect_c31.py` | `c31_*_results*.json`; `../../paper/data/v2_c31.tex` |
 | **C32** C25 and C27 unchanged on all 4,421 photos of seven UAV-VisLoc flights; runs on Kaggle with [`../notebooks/uav_c32_full_kaggle.ipynb`](../notebooks/uav_c32_full_kaggle.ipynb) (pre-registered, [`../prereg_c32.md`](../prereg_c32.md)) | `p_c32.py` calls `p_c26.py` and `p_c27.py` on every row (`visloc_full.py`); `python c32_score.py`, and `LABELS=repaired` for the repaired labels | [`proto/c32/`](proto/c32/): `c32_results*.json`, all outputs in `c32_outputs.zip` |
 | C32: why accepted photos count as wrong (after the fact); macros (run inside `c32/`) | beside the unpacked outputs `python c32_after.py DIR`; `python ../collect_c32.py` | `c32_after.json`; `../../paper/data/v2_c32.tex` |
+| Check of ContinuLoc's release (after the fact, [`../continuloc_check.md`](../continuloc_check.md)); needs `splits/`, `03/*.csv` and `04/*.csv` of [ContinuScenes](https://huggingface.co/datasets/wk666/ContinuScenes) in `$CONTINUSCENES` | `python continuloc_splits.py`; `python continuloc_affine.py 03 24` and `04 24`; `python collect_continuloc.py`; `python ../../paper/figures/make_continuloc_figure.py` | `c33/continuloc_compare.json`; `c33/affine_{03,04}.json`; `../../paper/data/v2_continuloc.tex`; `../../paper/figures/continuloc_sign.pdf` |
+| **C33** C24 unchanged on ContinuLoc's released test photos of flights 03 and 04 (pre-registered, [`../prereg_c33.md`](../prereg_c33.md)) | `DATA=visloc:03 PART=i/4 python p_c33.py`, `DATA=visloc:04 PART=i/8 python p_c33.py`; then `python continuloc_splits.py c33` | `c33/` |
 | the competition with the registration taken away: accept by the search alone, estimate against truth (after the fact, for the NeurIPS version of the paper) | see the docstring of `search_only_fdr.py` | `search_only/{set}.json`; figure and macros: `../../paper/neurips/collect.py` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)

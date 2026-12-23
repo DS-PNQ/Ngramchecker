@@ -68,8 +68,23 @@ def labels(fl):
     return dict(correction=s(d[~np.isnan(d)]), label_error_if_reversed={sp: s(x[test_photos(fl, sp)]) for sp in ("same", "cross")})
 
 
-def main():
+def earlier():
+    """the single-photo systems of the long paper on their cross-area photos (all covered by our last 20 %), logged GPS only: their stored rows hold no position"""
+    def final(a, d2d):                                                 # as in c24_score.py: the map stage's rows with the fallback's put in
+        a = np.load(a, allow_pickle=False); e = a[:, 2].copy()
+        for r in np.load(d2d, allow_pickle=False):
+            e[a[:, 0] == r[0]] = r[2]
+        return a[:, 0].astype(int), e
     out = {}
+    for fl, name, a, b in (("03", "c15", "p_v2_single_cross_self_r200c280f_qv2", "p_d2d_p_v2_single_cross_self_r200c280f_qv2_hop2"), ("04", "c15", "p_v2_single_04_cross_self_r200c280f_qv2", "p_d2d_p_v2_single_04_cross_self_r200c280f_qv2_hop2"),
+                           ("04", "c16", "p_c16_single_04_cross", "p_d2d_c16_p_c16_single_04_cross_hop2"), ("04", "c17", "p_c17_single_04_cross", "p_d2d_c17_p_c17_single_04_cross_hop2")):
+        k, e = final(f"cache/{a}.npy", f"cache/{b}.npy"); t = test_photos(fl, "cross"); m = np.isin(k, t); assert m.sum() == len(t); r = recall(e[m]); g, N = PUBLISHED[fl]["cross"]; se = math.sqrt(r["r100"] * (1 - r["r100"]) / r["n"] + g / N * (1 - g / N) / N)
+        out[f"{fl}_{name}"] = dict(ours_all=recall(e), theirs=r, continuloc_gim=g / N, difference=r["r100"] - g / N, two_se=2 * se)
+    return out
+
+
+def main():
+    out = {"earlier": earlier()}
     # the photos they left out of flight 06, against the 92 whose logged position is shifted (06_0093 to 06_0184)
     s = samples("06"); bad = np.array([x["profiles"]["quality"]["exclude_reason"] is not None for x in s]); shift = np.zeros(len(s), bool); shift[92:184] = True
     out["flight06"] = dict(photos=len(s), left_out=int(bad.sum()), of_the_shifted_92=int((bad & shift).sum()), of_the_other=int((bad & ~shift).sum()), shifted_kept=[s[i]["filename"] for i in np.where(shift & ~bad)[0]])

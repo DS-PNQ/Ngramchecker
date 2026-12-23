@@ -68,13 +68,18 @@ caveats are at the end.
     is within 100 m on our stand-ins for ContinuLoc's two test sets. That
     holds as single photos and in the filter.
   - **Against ContinuLoc.** ContinuLoc with GIM reports 99.33% and 98.00%,
-    which is within noise of 100%. Our median error is about 5 m, against its
-    31–36 m without GIM. We use no ground truth from the flight, and the
-    protocols differ (see 12a).
+    which is within noise of 100%. We use no ground truth from the flight, and the
+    protocols differ (see 12a). **Correction, 2026-12-23:** its data are public now.
+    On its own 150 cross-area photos of flight 03, C24 places 149 and ContinuLoc with
+    GIM 147. Its corrected positions of flights 03 and 04 have a sign error in the
+    north component, so its medians (31–36 m) cannot be set against ours (about 5 m),
+    and its recall on flight 04 may be too low
+    ([`continuloc_check.md`](continuloc_check.md)).
   - **Second flight, Taizhou04 (flight 04), settings unchanged.** Single
     photos reach 100% (same-area) and 82.4% (cross-area) within 100 m,
-    against 88.03% and 81.12% for ContinuLoc with GIM. That is a clear win on
-    same-area and a tie on cross-area. An independent GPU re-run gives 99.3% and
+    against 88.03% and 81.12% for ContinuLoc with GIM. By the published numbers that is a clear
+    win on same-area and a tie on cross-area; because of the sign error above, the win is
+    not established. An independent GPU re-run gives 99.3% and
     79.7%, so the cross-area tie can fall either way. The filter keeps 737 of 738 photos
     within 100 m (median 8.9 m), missing only the first photo (12a-2).
   - **Flight 03 is a development set.** C15 was refined after inspecting its
@@ -1243,7 +1248,9 @@ alone showed what drift tracking does: median 12.6 →
   fallback) and in the filter. ContinuLoc with GIM reaches 99.33% (same-area)
   and 98.00% (cross-area).
 - **That gap is noise.** On about 150 photos, one photo is 0.7 points.
-- **Accuracy is the clear gain.**
+- **Accuracy was read as the clear gain; that comparison is withdrawn.** The positions
+  released with ContinuLoc are off by 14 and 22 m in the median on the two splits
+  ([`continuloc_check.md`](continuloc_check.md)), so its medians are not comparable with ours.
   - Single photos: Median@Success of 5.7 m and
     4.5 m.
   - Filter: 5.7 m and 5.2 m.
@@ -1255,7 +1262,9 @@ alone showed what drift tracking does: median 12.6 →
   settings, C15 beats ContinuLoc with GIM clearly on the same-area split
   (100% against 88.03%; 99.3% in an independent GPU re-run). It ties it on
   cross-area single photos (82.4%, and 79.7% in the re-run, against 81.12%).
-  In the filter it keeps every photo of both test sets within 100 m.
+  In the filter it keeps every photo of both test sets within 100 m. About a tenth of
+  ContinuLoc's released test positions of this flight are more than 100 m off, which may
+  have lowered its numbers, so the gain is one over the published numbers only.
 - **Flight 03 is a development set (12a-3).** Several parts of C15 were
   added after inspecting its test results. As first frozen, the design
   reaches 94.8% and 97.4% on single photos, below or
@@ -1263,11 +1272,13 @@ alone showed what drift tracking does: median 12.6 →
   flight 04 results, run once with the design frozen, are the fair measure.
 - **What this does not show.** It does not show that C15 beats ContinuLoc in
   general:
-  - the test photos are not the same;
+  - the test photos in these tables are not the same (the released ones are scored in
+    [`continuloc_check.md`](continuloc_check.md) and C33);
   - we are given heading and attitude, which ContinuLoc must search;
   - the same-area split rewards any method that sees the training photos;
   - on Taizhou04's cross-area split, single photos only tie ContinuLoc with GIM;
-  - ContinuLoc's Zurich and Zuchwil areas could not be tested.
+  - ContinuLoc's Zurich and Zuchwil areas are not tested. Their images have been public
+    since December 2026.
 
 ### 12a-2. Second flight: ContinuLoc's Taizhou04 (UAV-VisLoc flight 04)
 

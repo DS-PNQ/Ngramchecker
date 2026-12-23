@@ -150,6 +150,10 @@ environment drops `HTTPS_PROXY` and `SSL_CERT_FILE`.
     run in two sessions, and both executed notebooks are in [`notebooks/runs/`](notebooks/runs/).
   - [`notebooks/uav_zero_shot_c24_c30_kaggle.ipynb`](notebooks/uav_zero_shot_c24_c30_kaggle.ipynb):
     the zero-shot rounds C24 to C30.
+- [`continuloc_check.md`](continuloc_check.md): check of ContinuLoc's public release (code, splits, corrected
+  positions) against what we had written about it. Corrects three statements of ours, scores stored answers on its test
+  photos, and shows a sign error in its corrected positions of UAV-VisLoc flights 03 and 04.
+  [`prereg_c33.md`](prereg_c33.md) registers a run of C24 on the rest of its test photos.
 - [`notebooks/uav_c32_full_kaggle.ipynb`](notebooks/uav_c32_full_kaggle.ipynb): C32, a new
   pre-registered experiment on all 4,421 photos of seven UAV-VisLoc flights. Run once, in 4.4
   hours; the executed notebook is in [`notebooks/runs/`](notebooks/runs/).

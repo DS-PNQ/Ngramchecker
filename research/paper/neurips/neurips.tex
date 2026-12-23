@@ -34,6 +34,7 @@
 \input{../data/v2_c30.tex}
 \input{../data/v2_c31.tex}
 \input{../data/v2_c32.tex}
+\input{../data/v2_continuloc.tex}
 \input{../data/v2_blocks.tex}
 \input{../data/v2_zrr.tex}
 \input{numbers.tex}
@@ -337,7 +338,7 @@ Table~\ref{tab:plain} searches the same photos with one vector per image, at the
 \subsection{Wrong labels in UAV-VisLoc}
 \label{sec:labels}
 
-All \vWVFa\ accepted photos of the subset that count as wrong are on flight~06. They lie \vWVFaMin--\vWVFaMax\,m from their logged positions, with \vJLabInMin\ to \vJLabInMax\ inliers. After the fact we compared them with the other rows of the table. Each lies \vJLabMin--\vJLabMax\,m from the position logged exactly \vBLabShift\ rows further on, and the \vJLabOutN\ other accepted photos of the flight agree with their own rows to \vJLabOutMax\,m (Figure~\ref{fig:label}). The table itself suggests the cause. Its rows 92 to 97 were logged on the ground before take-off, but the photos with these numbers show the first \vBLabShift\ places of the next strip. From there to the next pause of the flight, photos and positions are out of step, for \vCFLabN\ of \vBLabOf\ photos. ContinuLoc corrects positions of single UAV-VisLoc photos by registration~\citep{zhou2026continuloc}, but we found no earlier report of this shift. Label errors are common in test sets~\citep{northcutt2021pervasive}.
+All \vWVFa\ accepted photos of the subset that count as wrong are on flight~06. They lie \vWVFaMin--\vWVFaMax\,m from their logged positions, with \vJLabInMin\ to \vJLabInMax\ inliers. After the fact we compared them with the other rows of the table. Each lies \vJLabMin--\vJLabMax\,m from the position logged exactly \vBLabShift\ rows further on, and the \vJLabOutN\ other accepted photos of the flight agree with their own rows to \vJLabOutMax\,m (Figure~\ref{fig:label}). The table itself suggests the cause. Its rows 92 to 97 were logged on the ground before take-off, but the photos with these numbers show the first \vBLabShift\ places of the next strip. From there to the next pause of the flight, photos and positions are out of step, for \vCFLabN\ of \vBLabOf\ photos. ContinuLoc corrects UAV-VisLoc positions by registration and leaves out photos that fail it~\citep{zhou2026continuloc}. Its released lists leave out \vCnSixShift\ of these \vCFLabN\ photos and \vCnSixOther\ of the flight's other \vCnSixRest, without giving a cause. We found no earlier report of the shift. Label errors are common in test sets~\citep{northcutt2021pervasive}.
 
 The repaired labels come from the method that is judged on them. The repair is, however, one number, six rows, for a whole stretch, and as registered it was tested on photos that had not suggested it: all \vCFStretchN\ further accepted photos of the stretch lie within 100\,m of the position logged six rows further on, and none lies within 100\,m of its own. The registered results of the subset remain those on the published table. With the repaired one, two of the eight rejected hypotheses would hold (Table~\ref{tab:hyp}).
 

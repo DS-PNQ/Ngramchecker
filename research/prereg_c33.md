@@ -15,7 +15,7 @@ C24 already cover all 150 cross-area photos of flight 03, and 38 of its 149 same
   reports 98.00% (147 of 150). Of the 38 same-area photos already answered, all 38.
 - The published positions of flights 03 and 04 have the wrong sign in their north correction (`continuloc_check.md`). If that is their only
   error, 12 of the 145 same-area and 18 of the 145 cross-area positions of flight 04 are more than 100 m off.
-- Flight 04 is a development flight of C24: its search was chosen on 62 photos of flights 04 and its answers are not a held-out test. An
+- Flight 04 is a development flight of C24: its search was chosen on 62 photos of flight 04 (and on flight 01), so its answers there are not a held-out test. An
   evaluation of C24 on flight 04 was started on 2026-12-22 and stopped after 14 photos without writing an answer; its log shows only how
   many photos were verified.
 

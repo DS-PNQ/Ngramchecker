@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C30)
+# CPU prototypes (C8–C31)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -85,6 +85,8 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | **C29** baseline on the photos of C25, C26 and C28: the same network pooled into one vector per image, at the widths of C27 (pre-registered, [`../prereg_c29.md`](../prereg_c29.md)) | `SET=aerialvl KEY=<sequence> python p_c29.py`, `SET=visloc KEY=05 python p_c29.py`; in C28's directory `SET=xian KEY=01 python p_c29.py` | `c29_{set}_{key}.json` |
 | C29: scoring, once per set; macros (run inside `c29/`) | `python c29_score.py aerialvl\|visloc\|xian`; `python ../collect_c29.py` | `c29_{set}_results.json`; `../../paper/data/v2_c29.tex` |
 | **C30** the margin between the first and the second place of the search as a second statistic of the competition; reads the outputs of C25 to C28, processes no photo (pre-registered, [`../prereg_c30.md`](../prereg_c30.md)) | where C27's outputs are: `python c30_score.py visloc`, `aerialvl` (development); in C28's directory `python c30_score.py xian`; macros (inside `c30/`): `python ../collect_c30.py` | `c30_{set}_results.json`; `../../paper/data/v2_c30.tex` |
+| **C31** the competition where registrations err: photos on the map of another city, three matchers without gates, maps of 1981 to 2022, two trained descriptors, all of XIAN-VisLoc's unseen-city test (pre-registered, [`../prereg_c31.md`](../prereg_c31.md)) | data: `python austin.py DIR SHEETS.json YEAR ...`, `python xian_rest.py fetch DIR`; the calls, in order, are in the pre-registration (`p_c31.py`, `p_c31_more.py`, `p_c31_base.py`); test of the plain registration: `test_c31.py` | `c26_*`, `c27_*`, `c31_*` in [`proto/c31/`](proto/c31/) |
+| C31: scoring, once per part; macros (run inside `c31/`) | `python c31_score.py stress\|baselines\|xian`, `LABELS=repaired` for the repaired labels of flight 06; `python ../collect_c31.py` | `c31_*_results*.json`; `../../paper/data/v2_c31.tex` |
 | the competition with the registration taken away: accept by the search alone, estimate against truth (after the fact, for the NeurIPS version of the paper) | see the docstring of `search_only_fdr.py` | `search_only/{set}.json`; figure and macros: `../../paper/neurips/collect.py` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)

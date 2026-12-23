@@ -1,11 +1,11 @@
 # Zero-shot trên nhiều dataset: kết nối tìm bằng Lacuna, dữ liệu và kết quả
 
-Cập nhật 2026-12-22 (bản đầu 2026-12-21). Yêu cầu: (1) kiểm tra lỗi; (2) dùng Lacuna nối với nhiều bài hơn; (3) cải thiện paper bằng cách chạy zero-shot trên nhiều dataset hơn.
+Cập nhật 2026-12-23 (bản đầu 2026-12-21). Yêu cầu: (1) kiểm tra lỗi; (2) dùng Lacuna nối với nhiều bài hơn; (3) cải thiện paper bằng cách chạy zero-shot trên nhiều dataset hơn.
 
 ## 1. Tóm tắt
 
 <!-- RESULTS -->
-Bảy vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm đúng một lần. Đúng nghĩa là lệch dưới 100 m.
+Tám vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm đúng một lần. Đúng nghĩa là lệch dưới 100 m.
 
 | Vòng | Dataset | Biết gì ngoài ảnh và bản đồ | Đúng chỗ | Ảnh được nhận mà sai | Giả thuyết |
 |---|---|---|---|---|---|
@@ -21,10 +21,20 @@ Bảy vòng thí nghiệm đã đăng ký trước. Mỗi tập được chấm 
 | [C28](prereg_c28.md) | XIAN-VisLoc, hai chuyến ở Vị Nam (thành phố chưa thấy), 200 trong 943 ảnh, bản đồ 28,8 km² | ảnh nào cùng chuyến | 100%, lệch trung bình 13 m (lượt đầu một mình: 95,0%) | 0 trong 193 | H1, H2, H3 đều đúng |
 | C29 | cũng các ảnh đó, đối chứng gộp ảnh thành một vector | tỉ lệ mà C27 tìm được | đúng chỗ ở hạng nhất: 31,5%, so với 95,5% của trường token | – | H3 đúng |
 | C30 | cũng các ảnh đó, nhận thêm nhờ khoảng cách hạng nhất–hạng nhì | như C27 | ảnh đúng và được nhận: 96,5% → 100% | 0 trong 200 | H2 **sai**: tăng 3,5 điểm nhưng khoảng tin cậy chạm 0 (0,0 đến 8,0) |
+| [C31](prereg_c31.md) | 702 ảnh của C25, C26, C28 tìm trên bản đồ **thành phố khác** | không gì | không ảnh nào có chỗ đúng | 0 ảnh và 0 ảnh gương qua được hai cổng | H1 **sai** sát nút: ảnh thắng ảnh gương 51,4% số lần (47,6 đến 55,2), mốc là dưới 55% |
+| C31 | 702 ảnh trên bản đồ đúng cộng 702 ảnh trên bản đồ sai, bỏ cổng, ba bộ khớp, mục tiêu 5% sai | không gì | – | LightGlue 10 trong 468, láng giềng gần nhất 22 trong 507, SIFT 2 trong 23 | H2 đúng cho cả ba; H3 (chỉ dùng điểm tìm kiếm) đúng ở 8 ô |
+| C31 | AirLock+, 80 ảnh trên năm bản đồ cũ (1981 đến 2022) | ảnh nào cùng chuyến | 2022: 100%, 2015: 96,2%, 2008: 97,5%, 1995 (hồng ngoại): 51,2%, 1981 (hồng ngoại): 28,7% | 1 trong 241 | H4 đúng |
 
 **Chạy lại trên Kaggle (2× T4, 22/12, 72 phút):** 223 trong 226 số so được nằm trong dung sai và cả 28 kết luận giả thuyết giữ nguyên. Khác biệt đáng kể duy nhất: trên XIAN-VisLoc một ảnh bị đặt sai khoảng 1,7 km (không được nhận), nên độ lệch trung bình của C28 là 22 m thay vì 13 m, trung vị vẫn 13 m. Chi tiết: [`notebooks/runs/zero_shot_rerun_2026-12-22.md`](notebooks/runs/zero_shot_rerun_2026-12-22.md).
 
 Ở C24, 236 ảnh thử của AirLock+ được lật gương và chạy lại với ngưỡng cũ: không ảnh lật nào được nhận (cao nhất 53 điểm khớp ở bước một, ngưỡng là 80). Phần mô tả của C24 trên flight 04 và 01 của UAV-VisLoc **chưa chạy xong**; cách tìm được chọn trên chính hai chuyến này nên số của chúng không phải bằng chứng độc lập.
+
+**C31 cho biết ảnh gương cần đến đâu.** Ở các vòng trước ngưỡng luôn rơi xuống 8 inlier, nên nhận mọi ảnh khớp được cũng ra đúng các ảnh đó. Khi bỏ cổng và trộn thêm bản đồ sai, 46,9% (LightGlue), 63,3% (láng giềng gần nhất) và 84,9% (SIFT) số lần khớp là sai:
+
+- Với LightGlue và láng giềng gần nhất, ảnh gương chọn ngưỡng 6; ngưỡng 8 đặt tay cũng an toàn như vậy (sai 0,2% và 0%).
+- Với SIFT, ngưỡng 8 để lọt 17,5% sai. Ảnh gương nâng ngưỡng lên 25 mà không cần nhãn, nhưng chỉ còn nhận 23 ảnh, nên khoảng tin cậy rất rộng (0 đến 28,6%).
+- Nhận ảnh chỉ bằng điểm tìm kiếm thì tỉ lệ sai thật vượt mục tiêu ở bốn trong tám ô, nhiều nhất 5,5 điểm (35,5% khi mục tiêu là 30%). Ước lượng đúng trong vài điểm, không phải chặn trên.
+- Mồi nhử khác, chính ảnh đó tìm trên bản đồ thành phố khác, khắt khe hơn: câu trả lời sai chỉ thắng nó 38,5% số lần, và ở mục tiêu 5% nó nhận 217 ảnh so với 415 của ảnh gương.
 
 Trên XIAN-VisLoc, năm phương pháp đã huấn luyện ở Tây An báo lệch trung bình từ 285 m (StructGeo) đến 1808 m (DenseUAV) khi sang Vị Nam. Số của họ tính trên cả 943 ảnh và đo tới tâm ô bản đồ; số của C28 tính trên 200 ảnh lấy đều và đo tới vị trí tìm được, nên hai bên không đo hoàn toàn giống nhau.
 <!-- /RESULTS -->

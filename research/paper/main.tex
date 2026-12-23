@@ -50,6 +50,7 @@
 \IfFileExists{data/v2_c28.tex}{\input{data/v2_c28.tex}}{}
 \IfFileExists{data/v2_c29.tex}{\input{data/v2_c29.tex}}{}
 \IfFileExists{data/v2_c30.tex}{\input{data/v2_c30.tex}}{}
+\input{data/v2_c31.tex}
 \input{data/v2_him.tex}
 \input{data/v2_blocks.tex}
 \input{data/v2_zrr.tex}
@@ -430,6 +431,8 @@ Taking a setting from the same data that is then tested can spoil the control of
 \end{figure}
 
 The statistic was chosen on AerialVL, which had been scored before the idea came up and is therefore no test of it. Against a fair decoy a wrong answer wins half of the time. Of the 52 photos whose first place is wrong in the first pass, 33 beat their mirror image when the best place's score itself is compared and 28 with the margin, so we took the margin. The hypotheses, committed before any photo of \cc{C26} or \cc{C28} was scored, are that on the seven UAV-VisLoc flights (H1) and on XIAN-VisLoc (H2) the margin raises the share of photos that are both right and accepted, with the whole 95\% interval of the paired difference above zero, while at most 1\% of the accepted photos are wrong. No photo is processed again for this.
+
+\paragraph{Where registrations err (\cc{C31}, pre-registered).} On every set so far the competition settled on 8 inliers, the least that a registration can have. It accepted every photo that registers, and any other rule would have done as well. \cc{C31} makes answers wrong on purpose. (i)~All 702 photos of \cc{C25}, \cc{C26} and \cc{C28} are searched once more on the map of another city, where every answer is wrong and no label is needed to know it. (ii)~The two gated stages give way to a \emph{plain registration}: one RANSAC similarity per candidate, of any rotation, scale and inlier count, with three matchers. These are LightGlue, mutual nearest neighbours on the same SuperPoint points, and SIFT with the ratio test~\citep{lowe2004sift}. (iii)~80 frames of AirLock+ (Austin, 2025) are placed on five older maps of the same 43\,km$^2$, from the public archive of the Texas Geographic Information Office: 2022, 2015, 2008, and two infrared ones of 1995 and 1981. Six hypotheses were committed before any run. H1: off the map, the share of photos that beat their mirror image by the margin of the search has an interval ending below 55\%. H2: with each matcher, accepting everything is wrong more often than 5\% of the time, and the competition at $q=5\%$ is consistent with its target. H3: the same for the margin of the search at 5, 10, 20 and 30\%. H4: on the old maps, the whole method at $q=1\%$ accepts some photos and at most 1\% of these are wrong. H5: the token search has the right place first more often than two trained descriptors, Game4Loc~\citep{ji2024game4loc} and MegaLoc~\citep{berton2025megaloc}, on AerialVL and on UAV-VisLoc. H6: with all 943 photos of XIAN-VisLoc's unseen-city test instead of 200, the mean distance stays below 285\,m, with its interval. ``Consistent'' means that at least 20 photos are accepted and the 95\% block-bootstrap interval of the share of wrong ones starts at or below the target. H1 to H4 use the repaired labels of flight~06, H5 the published ones, and the other version is reported as well.
 
 \section{Experimental setup}
 \label{sec:setup}
@@ -1182,6 +1185,73 @@ XIAN-VisLoc & 200 & \vMXianOld & \vMXianOldFa & \vMXianNew & \vMXianNewFa & \vMX
 Table~\ref{tab:c30} gives the evaluation, run once per set. Both hypotheses fail. On UAV-VisLoc the margin adds \vMVisAdd\ photos to the \vMVisOld\ accepted ones, and the share of photos that are right and accepted rises by \vMVisD\ points (\vMVisLo\ to \vMVisHi), which is one half of H1. The other half allowed 1\% of the accepted photos to be wrong, and \vMVisNewFa\ of \vMVisNew\ are. Seven of these are the photos of flight~06 whose published positions are wrong (Section~\ref{sec:labels}). The eighth is a real error: a photo of flight~08 without a registration, answered 2.8\,km from its place. On the repaired table that leaves \vMVisLabNewFa\ wrong of \vMVisLabNew\ (95\% upper bound \vMVisLabShareUp\%). On XIAN-VisLoc \vMXianUnreg\ photos have no registration. All \vMXianAdd\ are accepted, and all are right, so that all \vXN\ photos are accepted and none is wrong. But H2 asked for an interval above zero, and that of the gain (\vMXianD\ points) starts at zero, because the \vMXianUnreg\ photos lie in three of the 20 blocks. On both datasets the gain is smaller than on the development dataset, where the margin added \vMAvlAdd\ photos and \vMAvlD\ points.
 
 \paragraph{Is the decoy fair for this statistic?} Of the \vMAllFairN\ wrong answers without a registration on the three sets, \vMAllFairMar\ (\vMAllFairMarPc\%) beat their mirror image with the margin, and \vMAllFairSco\ (\vMAllFairScoPc\%) with the score of the best place; half would be fair. So we see no sign that the mirror image is a weaker rival than a wrong place is, neither for this statistic nor for the score.
+
+\subsection{Where registrations err: another city, other matchers, old maps (\cc{C31}, pre-registered)}
+\label{sec:res-c31}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Accepting answers when many are wrong (\cc{C31}). Upper part: \vUNOn\ photos on their own map and again on the map of another city. Lower part: \vUNMapbox\ photos on each of five old maps. Every answer: all registrations of a matcher, without gates, or all first places of the search. Wrong: true share among the accepted answers, in \%, with its 95\% block-bootstrap interval. $t$: threshold that the competition sets.}
+\label{tab:c31stress}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{every answer} & \multicolumn{2}{c}{8 inliers or more} & \multicolumn{4}{c}{competition with the mirror image, $q=5\%$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-9}
+statistic & accepted & wrong & accepted & wrong & $t$ & accepted & estimated & wrong \\
+\midrule
+LightGlue & \vULgAllAcc & \vULgAllSh & \vULgFixEightAcc & \vULgFixEightSh & \vULgCompT & \vULgCompAcc & \vULgCompEst & \vULgCompSh\ [\vULgCompLo, \vULgCompHi] \\
+nearest neighbours & \vUNnAllAcc & \vUNnAllSh & \vUNnFixEightAcc & \vUNnFixEightSh & \vUNnCompT & \vUNnCompAcc & \vUNnCompEst & \vUNnCompSh\ [\vUNnCompLo, \vUNnCompHi] \\
+SIFT & \vUSiAllAcc & \vUSiAllSh & \vUSiFixEightAcc & \vUSiFixEightSh & \vUSiCompT & \vUSiCompAcc & \vUSiCompEst & \vUSiCompSh\ [\vUSiCompLo, \vUSiCompHi] \\
+search margin & \fpeval{\vUNOn+\vUNOff} & \fpeval{round(100*\vUMarMixWrong/(\vUNOn+\vUNOff),1)} & -- & -- & \vUMarMixFiveT & \vUMarMixFiveAcc & \vUMarMixFiveEst & \vUMarMixFiveSh\ [\vUMarMixFiveLo, \vUMarMixFiveHi] \\
+\midrule
+LightGlue & \vULgOldAllAcc & \vULgOldAllSh & \vULgOldFixEightAcc & \vULgOldFixEightSh & \vULgOldCompT & \vULgOldCompAcc & \vULgOldCompEst & \vULgOldCompSh\ [\vULgOldCompLo, \vULgOldCompHi] \\
+nearest neighbours & \vUNnOldAllAcc & \vUNnOldAllSh & \vUNnOldFixEightAcc & \vUNnOldFixEightSh & \vUNnOldCompT & \vUNnOldCompAcc & \vUNnOldCompEst & \vUNnOldCompSh\ [\vUNnOldCompLo, \vUNnOldCompHi] \\
+SIFT & \vUSiOldAllAcc & \vUSiOldAllSh & \vUSiOldFixEightAcc & \vUSiOldFixEightSh & \vUSiOldCompT & \vUSiOldCompAcc & \vUSiOldCompEst & \vUSiOldCompSh \\
+search margin & \vUNOld & \fpeval{round(100*\vUMarOldWrong/\vUNOld,1)} & -- & -- & \vUMarOldFiveT & \vUMarOldFiveAcc & \vUMarOldFiveEst & \vUMarOldFiveSh\ [\vUMarOldFiveLo, \vUMarOldFiveHi] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The assumption (H1).} H1 fails, by \fpeval{round(\vUOffHi-55,1)} points. Off the map \vUOffSh\% [\vUOffLo, \vUOffHi] of the \vUOffN\ photos beat their mirror image by the margin, where the interval had to end below 55\%. The count gives no sign that wrong answers win more than half of the time, but it does not exclude \vUOffHi\%, at which a target of 5\% becomes \fpeval{round(5*\vUOffHi/(100-\vUOffHi),1)}\%. By dataset the share is \vUOffAvlSh\% for AerialVL, \vUOffVisSh\% for UAV-VisLoc and \vUOffXianSh\% for XIAN-VisLoc. No photo and no mirror image passes the two gated stages off the map.
+
+\paragraph{Registrations that fail (H2).} H2 holds for all three matchers (Table~\ref{tab:c31stress}, upper part; Figure~\ref{fig:c31stress}). Without gates, \vULgAllSh\ to \vUSiAllSh\% of the registrations are wrong. At a target of 5\% the competition sets a threshold of \vULgCompT\ inliers for LightGlue and \vUNnCompT\ for nearest neighbours. It keeps \fpeval{\vULgCompAcc-\vULgCompFa} of \vULgRight\ and \fpeval{\vUNnCompAcc-\vUNnCompFa} of \vUNnRight\ right registrations, and \vULgCompSh\ and \vUNnCompSh\% of what it accepts is wrong. For these two matchers the minimum of 8, which we had set by hand, would have been as safe. For SIFT it would not: \vUSiFixEightSh\% of the answers that it accepts are wrong. There the competition moves to \vUSiCompT\ inliers without having seen a label, and it pays with recall, since it accepts \vUSiCompAcc\ photos only. Two of them are wrong, too few to say more than that the target is not contradicted. At $q=1\%$ it accepts none.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{neurips/figures/stress.pdf}
+\caption{The mirror image as a decoy where registrations fail (\cc{C31}). Left three: \vUNOff\ photos on the map of another city, where every registration is wrong, their mirror images, and the photos that register at the right place on their own map. Right: share of wrong accepted answers, estimated and true, at every threshold with at least 20 accepted photos.}
+\label{fig:c31stress}
+\end{figure}
+
+\paragraph{The search alone (H3).} H3 holds in all eight cells, but not by much. With the margin of the search as the statistic, at targets of 5, 10, 20 and 30\%, \vUMarMixFiveSh, \vUMarMixTenSh, \vUMarMixTwentySh\ and \vUMarMixThirtySh\% of the accepted answers are wrong on the mixture and \vUMarOldFiveSh, \vUMarOldTenSh, \vUMarOldTwentySh\ and \vUMarOldThirtySh\% on the old maps. Four of the eight shares lie above their target, by up to \fpeval{round(\vUMarOldThirtySh-30,1)} points. The estimate is right to within a few points and is not an upper bound.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{The whole method on maps of other years (\cc{C31}): \vUNMapbox\ photos of 2025 per map. Wrong: of the registered photos. Accepted: by the competition over the five old maps together, at $q=1\%$. The method does not read the height here, unlike \cc{C24} on the same dataset.}
+\label{tab:c31old}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{placed within 100\,m (\%)} & & & \\
+\cmidrule(lr){3-4}
+map & condition & one pass & two passes & registered & wrong & accepted \\
+\midrule
+of the dataset & recent & \vUMapNowOneSh & \vUMapNowBothSh\ [\vUMapNowBothLo, \vUMapNowBothHi] & \vUMapNowReg & \vUMapNowRegFa & -- \\
+June 2022 & & \vUMapTwentyTwoOneSh & \vUMapTwentyTwoBothSh\ [\vUMapTwentyTwoBothLo, \vUMapTwentyTwoBothHi] & \vUMapTwentyTwoReg & \vUMapTwentyTwoRegFa & \vUMapTwentyTwoAcc \\
+January 2015 & bare trees & \vUMapFifteenOneSh & \vUMapFifteenBothSh\ [\vUMapFifteenBothLo, \vUMapFifteenBothHi] & \vUMapFifteenReg & \vUMapFifteenRegFa & \vUMapFifteenAcc \\
+July 2008 & & \vUMapEightOneSh & \vUMapEightBothSh\ [\vUMapEightBothLo, \vUMapEightBothHi] & \vUMapEightReg & \vUMapEightRegFa & \vUMapEightAcc \\
+January 1995 & infrared, bare trees & \vUMapNinetyFiveOneSh & \vUMapNinetyFiveBothSh\ [\vUMapNinetyFiveBothLo, \vUMapNinetyFiveBothHi] & \vUMapNinetyFiveReg & \vUMapNinetyFiveRegFa & \vUMapNinetyFiveAcc \\
+September 1981 & infrared & \vUMapEightyOneOneSh & \vUMapEightyOneBothSh\ [\vUMapEightyOneBothLo, \vUMapEightyOneBothHi] & \vUMapEightyOneReg & \vUMapEightyOneRegFa & \vUMapEightyOneAcc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Old maps (H4).} H4 holds (Table~\ref{tab:c31old}). At $q=1\%$ the competition accepts \vUFullAcc\ of \vUNOld\ answers on the five maps, and \vUFullFa\ is wrong: \vUFullBad\ inliers on the map of 1995, 1.4\,km from the logged position. On the colour maps, up to 17 years older than the flight, two passes place at least \vUMapFifteenBothSh\% of the photos. The infrared maps of 1995 and 1981 leave \vUMapNinetyFiveBothSh\ and \vUMapEightyOneBothSh\%, and there the method mostly gives no answer instead of a wrong one.
+
+\paragraph{Other references.} Two rivals of the mirror image need more than it does. A threshold learned from the labels of AerialVL exists for LightGlue (\vULearnLgT) and nearest neighbours (\vULearnNnT) and accepts about the same photos of the other sets as the competition. For SIFT no threshold meets the target there, and for the margin the learned one is much stricter than the competition and makes no error. The second rival is the same photo searched on the map of another city. Of \vUTwinMirN\ photos whose first place on their own map is wrong, \vUTwinCitySh\% [\vUTwinCityLo, \vUTwinCityHi] beat that decoy and \vUTwinMirSh\% [\vUTwinMirLo, \vUTwinMirHi] beat their mirror image. The other city is the stricter decoy, and at $q=5\%$ it accepts \vUTwinCityFiveAcc\ photos by the margin instead of \vUTwinMirFiveAcc. The published labels of flight~06 in the place of the repaired ones change no verdict.
 
 \subsection{A re-run of the zero-shot rounds on GPUs}
 \label{sec:zerorerun}

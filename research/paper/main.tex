@@ -1159,7 +1159,7 @@ A registration looks for the photo within 100\,m of a candidate, so it can only 
 
 \paragraph{What the scale is worth.} The baseline is told the width that the photos of a flight agree on, which only the registrations of the token field's candidates revealed. When the token field has to search over the scale as well, it still leads for the first place, by \vLAvlUOne\ points on AerialVL, \vLXianUOne\ on XIAN-VisLoc and \vLVisUOne\ on UAV-VisLoc (\vLVisULoOne\ to \vLVisUHiOne). Among five, UAV-VisLoc shows no difference any more (\vLVisUFive\ points, \vLVisULoFive\ to \vLVisUHiFive), and on flight~09, over the largest map, the pooled descriptor that knows the scale is ahead (right place first for \vLVisNinePlOne\% of the photos against \vLVisNineUnkOne\%). On XIAN-VisLoc, where the first pass already finds nearly everything, the token field loses little (\vLXianUnkOne\% without the scale). On the UAV-VisLoc flights, then, knowing the scale is worth about as much as keeping the tokens apart, which is why the second pass gains so much there.
 
-Centring the descriptor on the map instead of the photos, and correcting for hubs, move the baseline to between \vLAvlMapOne\ and \vLAvlOwnCOne\% on AerialVL, \vLVisMapOne\ and \vLVisOwnCOne\% on UAV-VisLoc, and \vLXianMapOne\ and \vLXianOwnCOne\% on XIAN-VisLoc. We did not test a descriptor trained for place recognition.
+Centring the descriptor on the map instead of the photos, and correcting for hubs, move the baseline to between \vLAvlMapOne\ and \vLAvlOwnCOne\% on AerialVL, \vLVisMapOne\ and \vLVisOwnCOne\% on UAV-VisLoc, and \vLXianMapOne\ and \vLXianOwnCOne\% on XIAN-VisLoc. \cc{C31} adds two trained descriptors to this comparison (Section~\ref{sec:res-c31}).
 
 \subsection{Accepting photos without a registration (\cc{C30}, pre-registered)}
 \label{sec:res-c30}
@@ -1250,6 +1250,29 @@ September 1981 & infrared & \vUMapEightyOneOneSh & \vUMapEightyOneBothSh\ [\vUMa
 \end{table}
 
 \paragraph{Old maps (H4).} H4 holds (Table~\ref{tab:c31old}). At $q=1\%$ the competition accepts \vUFullAcc\ of \vUNOld\ answers on the five maps, and \vUFullFa\ is wrong: \vUFullBad\ inliers on the map of 1995, 1.4\,km from the logged position. On the colour maps, up to 17 years older than the flight, two passes place at least \vUMapFifteenBothSh\% of the photos. The infrared maps of 1995 and 1981 leave \vUMapNinetyFiveBothSh\ and \vUMapEightyOneBothSh\%, and there the method mostly gives no answer instead of a wrong one.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{The token search against two trained descriptors (\cc{C31}), all told the footprint width on which the flight agrees: share of photos with the right place (within 160\,m) first and among the first five, in \%, and the lead of the token search for the first place, in points, with a paired 95\% block-bootstrap interval. The hypothesis concerns the rows that are not centred. Published labels.}
+\label{tab:c31desc}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{AerialVL} & \multicolumn{3}{c}{UAV-VisLoc (7)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+search by & first & top 5 & lead of the tokens & first & top 5 & lead of the tokens \\
+\midrule
+Game4Loc~\citep{ji2024game4loc} & \vUDescAvlGaOneSh & \vUDescAvlGaFiveSh & \vUDescAvlGaOneD\ [\vUDescAvlGaOneDLo, \vUDescAvlGaOneDHi] & \vUDescVisGaOneSh & \vUDescVisGaFiveSh & \vUDescVisGaOneD\ [\vUDescVisGaOneDLo, \vUDescVisGaOneDHi] \\
+Game4Loc, centred & \vUDescAvlGaOwnOneSh & \vUDescAvlGaOwnFiveSh & \vUDescAvlGaOwnOneD\ [\vUDescAvlGaOwnOneDLo, \vUDescAvlGaOwnOneDHi] & \vUDescVisGaOwnOneSh & \vUDescVisGaOwnFiveSh & \vUDescVisGaOwnOneD\ [\vUDescVisGaOwnOneDLo, \vUDescVisGaOwnOneDHi] \\
+MegaLoc~\citep{berton2025megaloc} & \vUDescAvlMeOneSh & \vUDescAvlMeFiveSh & \vUDescAvlMeOneD\ [\vUDescAvlMeOneDLo, \vUDescAvlMeOneDHi] & \vUDescVisMeOneSh & \vUDescVisMeFiveSh & \vUDescVisMeOneD\ [\vUDescVisMeOneDLo, \vUDescVisMeOneDHi] \\
+MegaLoc, centred & \vUDescAvlMeOwnOneSh & \vUDescAvlMeOwnFiveSh & \vUDescAvlMeOwnOneD\ [\vUDescAvlMeOwnOneDLo, \vUDescAvlMeOwnOneDHi] & \vUDescVisMeOwnOneSh & \vUDescVisMeOwnFiveSh & \vUDescVisMeOwnOneD\ [\vUDescVisMeOwnOneDLo, \vUDescVisMeOwnOneDHi] \\
+token field & \vUDescAvlTokOneSh & \vUDescAvlTokFiveSh & & \vUDescVisTokOneSh & \vUDescVisTokFiveSh & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Trained descriptors (H5).} H5 holds (Table~\ref{tab:c31desc}). Game4Loc is trained on drone and satellite views from a game, MegaLoc on five sets for place recognition. Both take the place of the pooled vector in \cc{C29}'s protocol, and all four intervals of the difference lie above zero. Centring photos and tiles on their means, which \cc{C29} does as well, helps both. The token search then leads MegaLoc, the stronger of the two, by \fpeval{\vUDescAvlMeOwnOneD} points on AerialVL and \fpeval{\vUDescVisMeOwnOneD} on UAV-VisLoc. The comparison gives the descriptors a width that only our second pass finds. A token search that has to find the width itself has the right place first for \vLVisUnkOne\% of the UAV-VisLoc photos (Table~\ref{tab:plain}), fewer than the centred MegaLoc that is told it. With the repaired labels of flight~06 the shares on UAV-VisLoc are \vUDescRVisGaOneSh, \vUDescRVisMeOneSh\ and \vUDescRVisTokOneSh\% for Game4Loc, MegaLoc and the token field, and the hypothesis holds as well.
 
 \paragraph{Other references.} Two rivals of the mirror image need more than it does. A threshold learned from the labels of AerialVL exists for LightGlue (\vULearnLgT) and nearest neighbours (\vULearnNnT) and accepts about the same photos of the other sets as the competition. For SIFT no threshold meets the target there, and for the margin the learned one is much stricter than the competition and makes no error. The second rival is the same photo searched on the map of another city. Of \vUTwinMirN\ photos whose first place on their own map is wrong, \vUTwinCitySh\% [\vUTwinCityLo, \vUTwinCityHi] beat that decoy and \vUTwinMirSh\% [\vUTwinMirLo, \vUTwinMirHi] beat their mirror image. The other city is the stricter decoy, and at $q=5\%$ it accepts \vUTwinCityFiveAcc\ photos by the margin instead of \vUTwinMirFiveAcc. The published labels of flight~06 in the place of the repaired ones change no verdict.
 

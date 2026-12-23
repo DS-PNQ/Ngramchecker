@@ -65,6 +65,27 @@ The right side is at most the expected number of all mirror images that win at $
 
 Table~\ref{tab:hyper} lists all settings. They are the same on every dataset and were fixed before the evaluations. The pooled baseline of Section~\ref{sec:tokens} uses the same network on square tiles whose side is the short side of the agreed footprint, rounded to 20\,m and at most 280\,m, one every 80\,m. Its descriptor concatenates class token and mean patch token and is whitened with exponent 0.5 on the map's tiles. Photos are centred on the mean of their flight, tiles on the mean of the map; twelve headings are tried, and the scores of three crop sizes are averaged. This variant was the best of four on development photos.
 
+The two trained descriptors take the place of the pooled one in the same protocol. Game4Loc~\citep{ji2024game4loc} is a ViT-B/16 trained on drone and satellite views from a game, in its cross-area version, at 384 pixels. MegaLoc~\citep{berton2025megaloc} is a DINOv2 ViT-B/14 with an optimal-transport head, trained on five sets for place recognition, at 322 pixels. They rank places by cosine similarity, as they were trained, and this is the registered comparison. Table~\ref{tab:desc} also gives the result after centring photos and tiles on their means.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Lead of the token search over descriptors with one vector per image, all told the same footprint width: difference in the share of photos with the right place first, in points, with paired 95\% intervals.}
+\label{tab:desc}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+descriptor & AerialVL & UAV-VisLoc & XIAN-VisLoc \\
+\midrule
+pooled DINOv2, whitened & \vLAvlDOne\ [\vLAvlDLoOne, \vLAvlDHiOne] & \vLVisDOne\ [\vLVisDLoOne, \vLVisDHiOne] & \vLXianDOne\ [\vLXianDLoOne, \vLXianDHiOne] \\
+Game4Loc & \vUDescAvlGaOneD\ [\vUDescAvlGaOneDLo, \vUDescAvlGaOneDHi] & \vUDescVisGaOneD\ [\vUDescVisGaOneDLo, \vUDescVisGaOneDHi] & -- \\
+Game4Loc, centred & \vUDescAvlGaOwnOneD\ [\vUDescAvlGaOwnOneDLo, \vUDescAvlGaOwnOneDHi] & \vUDescVisGaOwnOneD\ [\vUDescVisGaOwnOneDLo, \vUDescVisGaOwnOneDHi] & -- \\
+MegaLoc & \vUDescAvlMeOneD\ [\vUDescAvlMeOneDLo, \vUDescAvlMeOneDHi] & \vUDescVisMeOneD\ [\vUDescVisMeOneDLo, \vUDescVisMeOneDHi] & -- \\
+MegaLoc, centred & \vUDescAvlMeOwnOneD\ [\vUDescAvlMeOwnOneDLo, \vUDescAvlMeOwnOneDHi] & \vUDescVisMeOwnOneD\ [\vUDescVisMeOwnOneDLo, \vUDescVisMeOwnOneDHi] & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{table}[ht]
 \centering
 \footnotesize
@@ -120,7 +141,7 @@ other city & the \vUNOff\ photos of the first three rows & of XIAN-VisLoc or Aer
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
-\caption{All 24 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
+\caption{All 25 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
 \label{tab:hyp}
 \begin{tabular}{@{}L{3.1cm}L{8.9cm}L{1.2cm}@{}}
 \toprule
@@ -148,6 +169,7 @@ XIAN-VisLoc & interval of the share within 100\,m above 80\% & holds \\
 tokens or one vector & tokens have the right place first more often at the same width: AerialVL & holds \\
  & UAV-VisLoc (7) & holds \\
  & XIAN-VisLoc & holds \\
+ & more often than Game4Loc and than MegaLoc, on AerialVL and on UAV-VisLoc (7), each of the four intervals above 0 & \vUDescHFive \\
 \midrule
 acceptance by margin & more photos right and accepted on UAV-VisLoc (7), at most 1\% wrong & fails$^\ast$ \\
  & the same on XIAN-VisLoc & fails \\
@@ -392,7 +414,7 @@ dataset & variant & CPU & GPU & CPU & GPU & CPU & GPU \\
 
 \paragraph{Compute.} The registered runs used a machine with four CPU cores and 15\,GB of memory. The first pass takes about a minute per photo and mirror image on one core; the second pass repeats a part of the photos at one width. The GPU re-run took 72 minutes for all datasets, about two seconds per photo and mirror image. Development and dropped variants took additional compute, which we did not log.
 
-\paragraph{Software and weights.} DINOv2 and LightGlue are released under Apache-2.0. The SuperPoint weights may be used for non-commercial research only.
+\paragraph{Software and weights.} DINOv2 and LightGlue are released under Apache-2.0. The SuperPoint weights may be used for non-commercial research only. Of the baselines, Game4Loc is released under Apache-2.0 and MegaLoc under the MIT licence.
 
 \section{Broader impact}
 \label{app:impact}

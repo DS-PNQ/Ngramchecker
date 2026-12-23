@@ -141,7 +141,7 @@ other city & the \vUNOff\ photos of the first three rows & of XIAN-VisLoc or Aer
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
-\caption{All 30 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
+\caption{All 33 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
 \label{tab:hyp}
 \begin{tabular}{@{}L{3.1cm}L{8.9cm}L{1.2cm}@{}}
 \toprule
@@ -184,6 +184,10 @@ map of another city & share of photos whose search margin beats their mirror ima
 plain registration & for each of three matchers, accepting every registration is wrong in more than 5\% of cases, with its interval, and the competition at $q=5\%$ accepts at least 20 photos and is consistent with 5\% & \vUHTwo \\
 search alone & on the same mixture and on the old maps, the competition by margin is consistent with $q=5$, 10, 20 and 30\% & \vUHThree \\
 old maps, two passes & some photos accepted at $q=1\%$, at most 1\% of them wrong & \vUHFour \\
+\midrule
+ContinuLoc's test photos & flight 03, every fifth photo: share within 100\,m no worse than ContinuLoc's (two standard errors) & \vCnHOne \\
+ & the same on both splits of flight 04, a development flight & \vCnHTwo \\
+ & flight 04: more answers within 100\,m of the positions with the north correction reversed than of the released ones & \vCnHThree \\
 \bottomrule
 \multicolumn{3}{@{}l@{}}{$^\ast$ would hold with the repaired labels of flight~06 (Section~\ref{sec:labels})}
 \end{tabular}
@@ -194,9 +198,30 @@ old maps, two passes & some photos accepted at $q=1\%$, at most 1\% of them wron
 
 Tables~\ref{tab:avl} and~\ref{tab:vis} split the results of Table~\ref{tab:main}. On AirLock+, all photos of each of the four flights are placed within 100\,m and accepted, with median errors of \vZAMed, \vZCMed, \vZDMed\ and \vZFMed\,m. The pooled baseline has the right place first for \vZOldTopOne\% of these photos.
 
-\paragraph{UAV-VisLoc flight 03.} Most published results on UAV-VisLoc are for this flight. Our one-pass system with the logged height was run on every fifth photo and on the last fifth of the flight, 154 photos each, and places \vZThreeSameRh\% and \vZThreeCrossRh\% within 100\,m of the logged position. ContinuLoc~\citep{zhou2026continuloc}, trained on the other 80\% of the flight, reports 99.3 and 98.0\% with an added matcher on splits of the same kind. Its test photos have since been released, and our stored answers cover all \vCnThreeCrossOf\ of its second split. Measured after the fact against its own positions, \vCnThreeCrossIn\ of them are within 100\,m, against 147 for ContinuLoc, a difference within two standard errors. With the fixed threshold of \vZVisThr\ inliers only \vZThreeSameVer\% and \vZThreeCrossVer\% of the photos were accepted, none of them wrong, which was our reason for replacing fixed thresholds by the competition.
+\paragraph{UAV-VisLoc flights 03 and 04.} Most published results on UAV-VisLoc are for flight~03. Our one-pass system with the logged height and tilt was first run on every fifth photo and on the last fifth of this flight, 154 photos each, and places \vZThreeSameRh\% and \vZThreeCrossRh\% within 100\,m of the logged position. With the fixed threshold of \vZVisThr\ inliers only \vZThreeSameVer\% and \vZThreeCrossVer\% of the photos were accepted, none of them wrong, which was our reason for replacing fixed thresholds by the competition. ContinuLoc~\citep{zhou2026continuloc} is trained on 80\% of a flight and tested on the rest, and its test photos have since been released. We registered a run of the same system on all of them (Table~\ref{tab:clphotos}). Our answers for \fpeval{\vCnThreeCrossOf+38} of the photos of flight~03 were known by then, and flight~04 is one of the two flights on which the search was chosen. Against ContinuLoc's own positions the system, without training, places between \vCnThreeSameDiff\ and \vCnFourCrossDiff\ points more photos than ContinuLoc, a difference within two standard errors on each split. All accepted photos are right.
 
-\paragraph{Positions released with ContinuLoc.} ContinuLoc replaces the logged position of a photo by the map point under the image centre, which it finds by an affine fit of the photo to the map. We repeated this fit with SuperPoint and LightGlue on 24 evenly spaced photos of each of flights 03 and 04, of which \vCnAffThreeN\ and \vCnAffFourN\ could be fitted (Figure~\ref{fig:clsign}). The east components of the released corrections agree with ours, with a slope of \vCnAffThreeESlope\ on both flights. The north components have the opposite sign, with slopes of \vCnAffThreeNoSlope\ and \vCnAffFourNoSlope\ and correlations of \vCnAffThreeNoR\ and \vCnAffFourNoR. With the north components reversed, released and measured positions are \vCnAffThreeRev\ and \vCnAffFourRev\,m apart in the median, and our answers for the \vCnThreeCrossOf\ photos above lie \vCnThreeCrossRevMed\,m from the released positions in the median, compared with \vCnThreeCrossMed\,m as released. If the sign is the only error, no test position of flight~03 is off by more than \vCnLabThreeSameMax\,m, so recall within 100\,m hardly changes there. On flight~04, \vCnLabFourSameOver\ and \vCnLabFourCrossOver\ of the \vCnLabFourSameN\ test positions of the two splits are off by more than 100\,m. Recall measured against them can understate any method, ContinuLoc included, and median errors against them are not comparable with errors against GPS.
+\begin{table}[ht]
+\centering
+\small
+\caption{Test photos of ContinuLoc: share within 100\,m (\%). ContinuLoc with GIM was trained on the other photos of the flight, and its numbers are the published ones. Ours: one pass with the logged height and tilt, without training or heading. Released, reversed, logged: measured against the positions released with ContinuLoc, against the same with the north correction reversed, and against the logged ones. Median: of our distances to the reversed positions. Brackets: exact 95\% intervals.}
+\label{tab:clphotos}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & & ContinuLoc & \multicolumn{3}{c}{ours} & \\
+\cmidrule(lr){5-7}
+flight & split & photos & + GIM & released & reversed & logged & median (m) \\
+\midrule
+03 & every fifth & \vCnThreeSameOf & 99.33 & \vCnThreeSameRh\ [\vCnThreeSameLo, \vCnThreeSameHi] & \vCnThreeSameRevRh & \vCnThreeSameGpsRh & \vCnThreeSameRevMed \\
+03 & last fifth & \vCnThreeCrossOf & 98.00 & \vCnThreeCrossRh\ [\vCnThreeCrossLo, \vCnThreeCrossHi] & \vCnThreeCrossRevRh & \vCnThreeCrossGpsRh & \vCnThreeCrossRevMed \\
+04 & every fifth & \vCnFourSameOf & 88.03 & \vCnFourSameRh\ [\vCnFourSameLo, \vCnFourSameHi] & \vCnFourSameRevRh & \vCnFourSameGpsRh & \vCnFourSameRevMed \\
+04 & last fifth & \vCnFourCrossOf & 81.12 & \vCnFourCrossRh\ [\vCnFourCrossLo, \vCnFourCrossHi] & \vCnFourCrossRevRh & \vCnFourCrossGpsRh & \vCnFourCrossRevMed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Positions released with ContinuLoc.} ContinuLoc replaces the logged position of a photo by the map point under the image centre, which it finds by an affine fit of the photo to the map. We repeated this fit with SuperPoint and LightGlue on 24 evenly spaced photos of each of the two flights, of which \vCnAffThreeN\ and \vCnAffFourN\ could be fitted (Figure~\ref{fig:clsign}). The east components of the released corrections agree with ours, with a slope of \vCnAffThreeESlope\ on both flights. The north components have the opposite sign, with slopes of \vCnAffThreeNoSlope\ and \vCnAffFourNoSlope\ and correlations of \vCnAffThreeNoR\ and \vCnAffFourNoR. With the north components reversed, released and measured positions are \vCnAffThreeRev\ and \vCnAffFourRev\,m apart in the median.
+
+If the sign is the only error, no test position of flight~03 is off by more than \vCnLabThreeSameMax\,m, but \vCnLabFourSameOver\ and \vCnLabFourCrossOver\ of the \vCnLabFourSameN\ positions of the two splits of flight~04 are off by more than 100\,m. The run on the released photos confirms this. On flight~04 our answers are more than 100\,m from the released position for exactly these \fpeval{\vCnLabFourSameOver+\vCnLabFourCrossOver} photos and one more, the only one that is also far from the logged position. A third registered hypothesis, that more answers agree with the reversed positions than with the released ones, therefore holds. Recall measured against the released positions of flight~04 can understate any method, ContinuLoc included, which was also trained on such positions, and median errors against them are not comparable with errors against GPS.
 
 \begin{figure}[ht]
 \centering

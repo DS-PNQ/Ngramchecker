@@ -1,6 +1,6 @@
 # NeurIPS version
 
-`neurips.pdf` is a paper of its own on the zero-shot part of the project (rounds C24 to C32), in the NeurIPS 2026 style:
+`neurips.pdf` is a paper of its own on the zero-shot part of the project (rounds C24 to C33), in the NeurIPS 2026 style:
 nine content pages, references, appendix, checklist. The long paper stays as it is.
 
 Build, in this directory:
@@ -17,7 +17,7 @@ tables are macros from `../data/` and `numbers.tex`; the published results of ot
 keeps `../refs.bib`. The line numbers in the margin belong to the submission mode of the style file and disappear with its `final` option.
 
 Names here and in the long paper: one pass = C25 (AerialVL), C26 (UAV-VisLoc), first pass of C28 (XIAN-VisLoc); two passes = C27, C28; height
-known = C24; tokens against one vector = C29 and, for the trained descriptors, C31; search margin = C30; registrations made to fail (Section 4.3) = C31, whose macros come from `collect_c31.py` in `../../prototypes/proto/`; comparison with ContinuLoc's released photos and positions = `collect_continuloc.py`; all photos of seven UAV-VisLoc flights = C32 (`collect_c32.py`). The check on the search alone (Figure 6, Table 14) was made for this version,
+known = C24; tokens against one vector = C29 and, for the trained descriptors, C31; search margin = C30; registrations made to fail (Section 4.3) = C31, whose macros come from `collect_c31.py` in `../../prototypes/proto/`; comparison with ContinuLoc's released photos and positions = C33 and `collect_continuloc.py`; all photos of seven UAV-VisLoc flights = C32 (`collect_c32.py`). The check on the search alone (Figure 6, Table 14) was made for this version,
 after the fact: `../../prototypes/proto/search_only_fdr.py`, outputs in `../../prototypes/proto/search_only/`.
 
 ## Before submission

@@ -56,3 +56,28 @@ Starts when the last run of C31 is finished, flight 03 first, four processes. Sc
 complete. Logs are not read before that, except for progress.
 
 ## Run log
+
+All times UTC, 2026-12-23. Registered in commit b55cda9. The 12 parts (4 of flight 03, 8 of flight 04) ran from 11:23 to 12:47 without an error.
+
+- **Deviation.** They were started before the last step of C31 had ended, because that step used one of the four cores, and with three processes instead of four. Nothing else was changed, and no
+  number depends on the time a run takes.
+- Scored once, at 12:48. Files: `prototypes/proto/c33/c33_results.json` and `c24_eval_visloc_{03,04}_c33_token_part*.json`.
+
+## Results
+
+Photos within 100 m:
+
+| flight | split | photos | ContinuLoc + GIM (published) | ours, (a) their positions | ours, (b) north reversed | ours, (c) logged GPS | median to (b) |
+|---|---|---|---|---|---|---|---|
+| 03 | same-area | 149 | 99.33% | 149, 100% [97.6, 100] | 149 | 149 | 1.6 m |
+| 03 | cross-area | 150 | 98.00% | 149, 99.3% [96.3, 100] | 149 | 149 | 1.4 m |
+| 04 | same-area | 145 | 88.03% | 132, 91.0% [85.2, 95.1] | 144 | 144 | 1.8 m |
+| 04 | cross-area | 145 | 81.12% | 127, 87.6% [81.1, 92.5] | 145 | 145 | 2.1 m |
+
+- **H1 holds**: +0.7 points, two standard errors 1.3.
+- **H2 holds**: +3.0 (7.2) and +6.5 (8.5) points. Flight 04 is a development flight: the search was chosen on every 12th of its photos.
+- **H3 holds**: 289 of 290 photos are within 100 m of (b) and 259 of (a).
+- None of the comparisons shows that our system is better: every difference is within two standard errors, and ContinuLoc was trained and tested on positions with the sign error.
+- The fixed threshold of 220 inliers verifies 57.0%, 70.7%, 51.0% and 46.9% of the photos, none of them wrong.
+- **After the fact.** The sign error predicts which 12 and 18 positions of flight 04 are more than 100 m off. Our answers miss exactly these 30 and one more, 04_0535, which is 1.2 km from its GPS position
+  and not verified.

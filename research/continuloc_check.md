@@ -20,14 +20,15 @@ code is under a licence of its own (MIT with an exclusion of Anthropic, MITNC-1.
 - Their positions come from matching each photo to the map around its GPS position (GIM with DKM), ours are the raw GPS positions. Photos whose match
   failed are left out of training and test: 12 of 768 on flight 03, 8 of 738 on flight 04. Our counts include such photos.
 
-## Result on the same photos (after the fact)
+## Result on the same photos (cross-area after the fact, same-area in C33)
 
 | flight 03, within 100 m | ours, one pass, logged height, untrained | ContinuLoc + GIM, trained on the flight |
 |---|---|---|
 | cross-area, their 150 photos | 149 (99.3%) | 147 (98.0%) |
-| same-area, 38 of their 149 photos | 38 | complete with C33 |
+| same-area, their 149 photos (C33) | 149 (100%) | 148 (99.33%) |
 
-The difference is within two standard errors. The one photo that we miss, 03_0633, is 216 m from their position and 247 m from GPS.
+Both differences are within two standard errors. C33 ([`prereg_c33.md`](prereg_c33.md)) also ran flight 04, a development flight of this system: 132 and 127 of 145 against their positions, 144 and 145 with the
+north correction reversed; ContinuLoc + GIM reports 88.03% and 81.12%. The one photo that we miss, 03_0633, is 216 m from their position and 247 m from GPS.
 
 ## The north corrections of flights 03 and 04 have the wrong sign
 
@@ -48,7 +49,7 @@ If the sign is the only error, the positions of the test photos are off by 14 m 
 38 m and 39 m on flight 04, where 12 and 18 of 145 are off by more than 100 m. Consequences:
 
 - Recall within 100 m on flight 03 is hardly affected.
-- On flight 04 a method that finds the right place is counted wrong for about a tenth of the photos. ContinuLoc's numbers there may be too low. Whether they are is not known, because it was also trained
+- On flight 04 a method that finds the right place is counted wrong for about a tenth of the photos. C33 tested this on new answers: they miss exactly the 30 photos that the sign error predicts, and one more. ContinuLoc's numbers there may be too low. Whether they are is not known, because it was also trained
   on these positions.
 - Medians against these positions cannot be compared with medians against GPS. Our earlier remark that our Median@Success is lower than ContinuLoc's must say so.
 

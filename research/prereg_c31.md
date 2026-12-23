@@ -124,3 +124,39 @@ All times are UTC.
 - **Seen before scoring.** The progress lines of the running jobs print the inlier count of each photo and of its mirror image. While checking after
   the restart that the jobs advance, we saw these lines for about ten photos (flight 05 off the map, and flights 1001 and 1003 on the map of 2015).
   Nothing was changed because of them. The code for the figure and the tables of the paper was written and tested on made-up results.
+- **Stress part scored on 2026-12-23 at 04:42**, once with the repaired and once with the published labels of flight 06, after all of its runs were complete
+  (57 runs of `p_c31_more.py`, 80 off the map, 60 + 24 on old maps). No job failed.
+
+## Results of H1-H4
+
+Repaired labels, as registered; the published labels change no verdict. Files: `prototypes/proto/c31/c31_stress_results_repaired_labels.json`, `c31_stress_results.json`.
+
+- **H1 fails, by 0.2 points.** Off the map 361 of 702 photos beat their mirror image by the search margin: 51.4% [47.6, 55.2], and the upper end had to lie below
+  55%. Nothing says that wrong answers win more than half of the time, but the experiment does not exclude 55.2%, at which a target of 5% becomes 6.2%.
+  By place: 54.0% for AerialVL, 47.6% for UAV-VisLoc, 53.0% for XIAN-VisLoc. Both gated stages: none of the 702 photos and none of their mirror images passes.
+- **H2 holds.** 702 photos on their map and 702 off it, target 5%:
+
+| matcher | right registrations | wrong if all are accepted | competition: threshold | accepted | wrong | share wrong | fixed threshold of 8 |
+|---|---|---|---|---|---|---|---|
+| LightGlue | 475 | 46.9% [40.2, 54.0] | 6 | 468 | 10 | 2.1% [0.9, 3.7] | 1 of 449 wrong |
+| nearest neighbours | 513 | 63.3% [57.3, 69.3] | 6 | 507 | 22 | 4.3% [2.5, 6.6] | 0 of 462 wrong |
+| SIFT | 161 | 84.9% [80.8, 88.8] | 25 | 23 | 2 | 8.7% [0.0, 28.6] | 14 of 80 wrong, 17.5% [8.3, 30.5] |
+
+  With SIFT the competition accepts only 23 photos and the interval is too wide to say much; at 1% and 2% it accepts none.
+- **H3 holds** in all eight cells by the registered rule (the interval starts at or below the target). The point values are above the target in four:
+  on the mixture 5.3% at 5% [2.0, 9.7], 13.8% at 10% [9.4, 19.4] and 23.0% at 20% [17.6, 29.5]; on the old maps 35.5% at 30% [27.1, 44.7]. The others are 28.9% at 30% on
+  the mixture, and 4.0%, 8.4% and 17.0% at 5%, 10% and 20% on the old maps.
+- **H4 holds.** On the five old maps the whole method accepts 241 of 400 at a threshold of 8, and one of them is wrong (0.4% [0.0, 1.4]; estimate 0.8%).
+
+| map | within 100 m after one pass | after two | accepted | wrong |
+|---|---|---|---|---|
+| the dataset's own, 2025 | 80.0% | 100% | (80 registered) | 0 |
+| 2022 | 75.0% | 100% | 79 | 0 |
+| 2015, trees bare | 72.5% | 96.2% | 63 | 0 |
+| 2008 | 67.5% | 97.5% | 61 | 0 |
+| 1995, infrared, trees bare | 33.8% | 51.2% | 24 | 1 |
+| 1981, infrared | 13.8% | 28.7% | 14 | 0 |
+
+- **Reported without a hypothesis.** (a) A threshold learned from the labels of AerialVL (5% target, photos on and off the map): 5 for LightGlue, 7 for nearest neighbours, and none for SIFT,
+  where no threshold reaches 5%. (b) The same photo searched in another city as the decoy: of the 208 photos whose first place is wrong, 38.5% [30.6, 46.4]
+  beat it, and 48.6% [42.7, 55.0] beat the mirror image. The other city is thus the stricter decoy and accepts less at the same target: 217 against 415 at 5%.

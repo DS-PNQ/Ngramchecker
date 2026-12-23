@@ -1,0 +1,89 @@
+# C34: ContinuLoc's Swiss scenes, Zurich and Zuchwil (pre-registration)
+
+Written on 2026-12-23 and committed before any test photo of the two scenes was processed or looked at. After that commit nothing above the run log changes.
+
+## Why
+
+C33 compared us with ContinuLoc on UAV-VisLoc flights 03 and 04. Flight 04 is a development flight of ours, and most cross-area photos of flight 03 had been answered
+before. ContinuLoc's other two test areas, Zurich and Zuchwil, are new to our system. They are also a different kind of photo: low survey flights over
+towns, with a footprint of about 165 m by 110 m. The flights of our earlier rounds have footprints 183 to 779 m wide (AerialVL 183-324 m).
+
+## Data
+
+https://huggingface.co/datasets/wk666/ContinuScenes, state of 2026-12-05. Nothing of it is copied into this repository.
+
+| scene | map | flights | same-area test photos | cross-area test photos |
+|---|---|---|---|---|
+| Zurich | 3 km x 4 km | 1 | 238 | 239 |
+| Zuchwil | 4 km x 3 km | 4 | 289 | 290 |
+
+- **Test photos.** The split files that the authors name for the Swiss columns of their Table 3 (`splits_wingtra_oldVersion`, profile `april_2026_scale120m`). The counts
+  agree with the paper: every published share is a whole number of photos out of 238, 239, 289 or 290. "Same-area" is every tenth photo, "cross-area" the last tenth of the scene.
+  In both, the other 90% are ContinuLoc's training photos, taken on the same flights about 20 m apart. 26 (Zurich) and 506 (Zuchwil) photos that could not be registered to the map are
+  left out by the authors, and in Zuchwil another 606 with an unusual footprint.
+- **Photos.** The released copies, 576 x 384 pixels, read whole.
+- **Map.** One map per scene, the first that the authors list: SWISSIMAGE 2019 for Zurich (flown in April 2021) and SWISSIMAGE 2018 for Zuchwil. ContinuLoc uses three and four maps.
+- **Truth.** The released positions, headings and footprint widths. They are read by `c34_score.py` only.
+
+## What is known when this is written
+
+- **Read:** the position tables, including the ranges of the footprint width and of the logged angles over all photos and the widths of the test photos; the split files.
+- **Positions.** The released latitude, longitude and LV95 coordinates are one and the same position, so the original GPS position is not in the file. On the training photos that register to
+  the map, our answer for the ground point under the photo's centre is close to the released position (21 photos, median 2 m, largest 6 m), north included, so the sign error of flights 03 and 04 is not there.
+- **Looked at:** four training photos beside the map.
+- **Development.** The system was run on training photos (evenly spaced, training photos in both splits) in two settings of one parameter, described next.
+
+| first pass on training photos | photos | right place first / in the first five (100 m) | registered | of these within 50 m | answer within 50 m | mirror images registered |
+|---|---|---|---|---|---|---|
+| Zurich, `ZOOM=1` | 10 | 2 / 5 | 0 | - | 2 | 0 |
+| Zuchwil, `ZOOM=1` | 10 | 3 / 5 | 1 | 1 | 3 | 0 |
+| Zurich, `ZOOM=2` | 23 | 13 / 19 | 10 | 10 | 16 | 0 |
+| Zuchwil, `ZOOM=2` | 29 | 13 / 20 | 10 | 10 | 15 | 1 |
+
+  On the 20 photos run in both settings, 5 answers are within 50 m at `ZOOM=1` and 11 at `ZOOM=2`. The runs were planned for 40 photos per scene and stopped when this was clear. The second pass was tried on ten of the
+  Zurich photos, to test the scripts: 7 answers within 50 m became 9.
+
+No test photo has been searched, registered or looked at.
+
+## System
+
+C25's first pass and C27's second pass, through the scripts of C26 and C27 without a change (`c34.py`, `swiss.py`): image and map only, no height, heading, camera or position, every photo
+also as its mirror image, five candidates, two gated registrations, a stop at 40 inliers. Nothing is trained.
+
+One thing is changed, and it was chosen on the training photos above. The system reads its maps at 0.8 m per pixel and looks at 280 m of ground at a time, which is too coarse for a footprint of 165 m. At `ZOOM=2` the unit of length is
+half a metre: the map is resampled to 0.4 m per pixel and passed on as if it had 0.8 m. Every length in the system then covers half the ground (tile 140 m, footprint widths 60-322 m,
+search radius 50 m, separation of candidates 200 m). No other value was tried. Using it needs one piece of prior knowledge, the rough height above ground of the flight.
+
+- **Main system:** `ZOOM=2`, two passes, on all 1056 entries of the two test sets.
+- **As frozen:** `ZOOM=1`, first pass, on every fourth same-area photo of each flight.
+
+Each test set is processed on its own: the second pass uses the footprint width that the photos of one flight in this test set agree on. 53 photos are in both sets and are run twice.
+
+## Measures
+
+As ContinuLoc measures: share of all test photos of a scene within 50 m (D), with a heading within 10 degrees (D&H), and with a footprint width within a factor of 1.2 (D&H&S).
+Intervals: exact, and block bootstrap with blocks of ten consecutive test photos of a flight. Accepted: C25's competition at 1% over both scenes of a test set. An accepted photo is wrong when it is
+more than 50 m from the released position.
+
+| published, within 50 m | Zurich same | Zuchwil same | Zurich cross | Zuchwil cross |
+|---|---|---|---|---|
+| ContinuLoc | 89.92% | 76.12% | 84.94% | 45.86% |
+| ContinuLoc with GIM | 91.60% | 81.31% | 89.12% | 60.69% |
+| better of QDFL and SeLaVPR, with GIM | 48.74% | 50.87% | 56.90% | 48.62% |
+
+"Better" and "worse" mean a difference of more than two standard errors, as in C33; otherwise "level".
+
+## Hypotheses
+
+- **H1 (unit of length).** On the subset, the first pass at `ZOOM=2` has more answers within 50 m than at `ZOOM=1`: the 95% interval of the paired difference lies above 0.
+- **H2 (second pass).** On the same-area set, both scenes together, the second pass adds answers within 50 m: the 95% interval of the difference lies above 0.
+- **H3 (error control).** On each of the two test sets at least 100 photos are accepted, and at most 1% of them are wrong.
+- **H4 (against trained retrieval).** On each scene of the same-area set our final answers are no worse than the better of QDFL and SeLaVPR with GIM, which are trained on the other photos of the same flights.
+- **H5 (against ContinuLoc where it is weakest).** On Zuchwil's cross-area set our final answers are no worse than ContinuLoc without GIM (45.86%).
+
+I expect our system to be worse than ContinuLoc with GIM on the other three columns: it has seen nothing of these flights, ContinuLoc has seen photos taken 20 m away, and on the training photos above only 20 of 52 register. All eight comparisons are reported.
+
+## Order and scoring
+
+Four processes, one thread each, in this order: main system on the same-area set, second pass, `ZOOM=1` on its subset; then the cross-area set. `c34_score.py` runs once per set, when
+all runs of the set are complete. Logs are read before that for progress only. Finished parts are committed as they come. If the machine is lost, the finished parts are kept and the rest is run again.

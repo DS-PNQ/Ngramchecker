@@ -90,7 +90,7 @@ was not explained in the introduction.
   - V0, V1 and V2 queries, chosen by cross-validation without ground truth.
   - The fallback with and without label propagation.
 - **Fair baselines: needs new experiment (not possible here).**
-  - ContinuLoc's code and test splits are unreleased, so we use stand-ins
+  - (Corrected 2026-12-23: ContinuLoc's code and test splits are public now, see `../continuloc_check.md`.) They were not when we ran, so we use stand-ins
     of the same size.
   - Its Zurich and Zuchwil areas use Wingtra imagery we could not obtain.
   - Running GIM itself on our stand-ins would make the recall comparison

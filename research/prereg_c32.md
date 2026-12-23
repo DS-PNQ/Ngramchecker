@@ -87,7 +87,7 @@ Files: `prototypes/proto/c32/c32_results.json` (published labels) and `c32_resul
 
 ## After the fact: the 79 accepted photos that count as wrong
 
-`prototypes/proto/c32_after.py`, `c32_after.json`; we also looked at ten photos beside the map. All of this was done after the results were known.
+`prototypes/proto/c32_after.py`, `c32_after.json`; we also looked at 14 photos beside the map. All of this was done after the results were known.
 
 - **74 are on flight 06, and the table is wrong for all of them.** 68 show the place logged six rows further on (15 m off in the median, 47 m at most). The other six are rows 178 to 183, whose
   positions the table does not hold; their answers continue the track in steps of 50 to 75 m up to row 184, whose answer is right (the drone flies about 60 m per photo).
@@ -100,4 +100,4 @@ Files: `prototypes/proto/c32/c32_results.json` (published labels) and `c32_resul
 - **Four are registered at a wrong place, all on flight 09:** 0.16% of the accepted photos [0.00, 0.40]. Row 398 shows fish ponds and is matched to other ponds 290 m away (10 inliers). Rows 693 to 695 show a camp of
   prefabricated buildings. The map is newer than the photos: at the true place the camp is gone, and a camp of the same plan stands 1.4 km away, where all three photos are placed (22 to 29 inliers).
   A mirror image does not protect against this, because the wrong place resembles the photo and not its mirror image. The three are consecutive, so such errors are not independent.
-- **All six mirror images that win do so at their photo's own place** (62 to 137 m from it), over scenes that are nearly symmetric: a campus square, a road junction. They make the estimate too high, not too low.
+- **All six mirror images that win do so at their photo's own place** (62 to 137 m from it), and the two that we looked at show nearly symmetric scenes, a campus square and a road junction. Such wins make the estimate too high, not too low.

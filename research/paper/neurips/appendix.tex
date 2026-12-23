@@ -110,7 +110,7 @@ acceptance & rule \eqref{eq:compete} over all photos of a dataset, $q=1\%$, $t\g
 \section{Data, development and hypotheses}
 \label{app:data}
 
-Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions. Of the eleven flights of UAV-VisLoc, 01, 03 and 04 had been used in development. Flight 07 has 30 photos and a map of $0.68\times0.05$\,km, on which a search over places has nothing to decide.
+Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, except in the run on all photos of UAV-VisLoc, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions. Of the eleven flights of UAV-VisLoc, 01, 03 and 04 had been used in development. Flight 07 has 30 photos and a map of $0.68\times0.05$\,km, on which a search over places has nothing to decide.
 
 \begin{table}[ht]
 \centering
@@ -124,7 +124,7 @@ Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly space
 dataset & test photos & map & given to the method & licence \\
 \midrule
 AerialVL & 10 sequences, 25 photos each & one, 19\,km$^2$ & photo, map & CC BY 4.0 \\
-UAV-VisLoc & flights 02, 05, 06, 08, 09, 10, 11; 36 photos each & one per flight, 2--114\,km$^2$ & photo, map & none stated \\
+UAV-VisLoc & flights 02, 05, 06, 08, 09, 10, 11; 36 photos each, then all \vCFN & one per flight, 2--114\,km$^2$ & photo, map & none stated \\
 XIAN-VisLoc & 2 flights of its unseen-city test, 100 photos each & one, 28.8\,km$^2$ & photo, map & none stated \\
 AirLock+ & 4 flights, one frame every 10\,s, \vZAllN\ in all & one, 43\,km$^2$ & photo, map, height above take-off, camera & CC BY 4.0 \\
 UAV-VisLoc 03 & two published splits of 154 photos & one & photo, map, height, tilt, camera & none stated \\
@@ -141,7 +141,7 @@ other city & the \vUNOff\ photos of the first three rows & of XIAN-VisLoc or Aer
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
-\caption{All 25 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
+\caption{All 29 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
 \label{tab:hyp}
 \begin{tabular}{@{}L{3.1cm}L{8.9cm}L{1.2cm}@{}}
 \toprule
@@ -161,6 +161,11 @@ UAV-VisLoc (7), one pass & interval of the share within 100\,m above 50\% & fail
 second pass & raises the share within 100\,m on AerialVL (interval of the difference above 0) & holds \\
  & the same on UAV-VisLoc (7) & holds \\
  & at least 100 accepted and at most 1\% wrong, on both datasets & fails$^\ast$ \\
+\midrule
+UAV-VisLoc, all photos & two passes: interval of the average share within 100\,m above 60\% & \vCFHOne \\
+ & the second pass raises this average (interval of the difference above 0) & \vCFHTwo \\
+ & at least 1{,}000 photos accepted, at most 1\% of them wrong on the repaired labels & \vCFRHThree \\
+ & of the newly accepted photos of the shifted stretch, at least 95\% within 100\,m of the position logged six rows further on & \vCFRHFour \\
 \midrule
 XIAN-VisLoc & interval of the share within 100\,m above 80\% & holds \\
  & mean distance below 632\,m, with its interval & holds \\
@@ -243,6 +248,50 @@ all seven & & \vBAllOk & \vBAllTopOne & \vBAllTopFive & \vBAllRh & \rd{\vBAllMed
 \end{tabular}
 \end{table}
 
+\subsection*{All photos of the seven UAV-VisLoc flights}
+
+Table~\ref{tab:full} gives the run on all \vCFN\ photos by flight. The method is unchanged; now all photos of a flight vote on its footprint width. Of the \vCFSameN\ photos of the subset, \vCFSameNow\ are placed right where the subset run placed \vCFSameThen\ (published labels). Over all photos instead of flights, the share is \vCFAllSh\% [\vCFAllLo, \vCFAllHi] on the published labels and \vCFRAllSh\% [\vCFRAllLo, \vCFRAllHi] on the repaired ones.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{All photos of seven UAV-VisLoc flights. $n$: photos whose logged position is at least 100\,m inside the map; votes: pairs that agree on the width. Wrong: accepted photos that count as wrong on the published and on the repaired labels. The last row averages the shares over the flights, with 95\% intervals.}
+\label{tab:full}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{within 100\,m (\%)} & median & & & & \multicolumn{2}{c}{wrong} \\
+\cmidrule(lr){3-4}\cmidrule(l){9-10}
+flight & $n$ & one pass & two passes & (m) & width (m) & votes & accepted & published & repaired \\
+\midrule
+02 & \vCFFTwoN & \vCFFTwoOne & \vCFFTwoTwo & \vCFFTwoMed & \vCFFTwoWidth & \vCFFTwoVotes & \vCFFTwoAcc & \vCFFTwoFa & \vCFRFTwoFa \\
+05 & \vCFFFiveN & \vCFFFiveOne & \vCFFFiveTwo & \vCFFFiveMed & \vCFFFiveWidth & \vCFFFiveVotes & \vCFFFiveAcc & \vCFFFiveFa & \vCFRFFiveFa \\
+06 & \vCFFSixN & \vCFFSixOne & \vCFFSixTwo & \vCFFSixMed & \vCFFSixWidth & \vCFFSixVotes & \vCFFSixAcc & \vCFFSixFa & \vCFRFSixFa \\
+08 & \vCFFEightN & \vCFFEightOne & \vCFFEightTwo & \vCFFEightMed & \vCFFEightWidth & \vCFFEightVotes & \vCFFEightAcc & \vCFFEightFa & \vCFRFEightFa \\
+09 & \vCFFNineN & \vCFFNineOne & \vCFFNineTwo & \vCFFNineMed & \vCFFNineWidth & \vCFFNineVotes & \vCFFNineAcc & \vCFFNineFa & \vCFRFNineFa \\
+10 & \vCFFTenN & \vCFFTenOne & \vCFFTenTwo & \vCFFTenMed & \vCFFTenWidth & \vCFFTenVotes & \vCFFTenAcc & \vCFFTenFa & \vCFRFTenFa \\
+11 & \vCFFElevenN & \vCFFElevenOne & \vCFFElevenTwo & \vCFFElevenMed & \vCFFElevenWidth & \vCFFElevenVotes & \vCFFElevenAcc & \vCFFElevenFa & \vCFRFElevenFa \\
+\midrule
+all & \vCFOk & \vCFOneSh\ [\vCFOneLo, \vCFOneHi] & \vCFTwoSh\ [\vCFTwoLo, \vCFTwoHi] & \rd{\vCFMedAll} & & & \vCFAccRaw & \vCFFa & \vCFRFa \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The following was examined after the fact. Of the \vCFFa\ accepted photos that count as wrong, \vCFWhyTable\ belong to the stretch of flight~06 with wrong labels (Appendix~\ref{app:label}). Of these, \vCFWhyShift\ lie within \vCFShiftMax\,m of the position logged six rows further on. The table does not hold the positions of the other six, whose answers continue the track of the flight. One photo of flight~11 was taken while the drone was still climbing, with a logged tilt of \vCFTiltDeg$^\circ$. It registers with \vCFTiltInl\ inliers, and the ground at its centre is \vCFTiltPred\,m from the drone by the logged height and tilt; the error is \vCFTiltErr\,m.
+
+The four others are registered at a wrong place, all on flight~09. This is \vCFPlaceShare\% [\vCFPlaceLo, \vCFPlaceHi] of the accepted photos. One shows fish ponds and is matched to other ponds \vCFPondErr\,m away with \vCFPondInl\ inliers. The other three are consecutive and have \vCFCampMin\ to \vCFCampMax\ inliers (Figure~\ref{fig:lookalike}). A repeated structure is the case in which a mirror image is a poor stand-in for a wrong answer.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/lookalike_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/lookalike_found.jpg}\\[2pt]\small\makebox[0pt]{(b) map where it registers}\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/lookalike_logged.jpg}\\[2pt]\small\makebox[0pt]{(c) map at its logged position}\end{minipage}
+\caption{An accepted photo at a wrong place (UAV-VisLoc \texttt{09\_0694}). The camp above the road in (a) has the plan of the one in (b), \vCFCampDist\,km away, and is gone from the map in (c), which shows the same shore, road and roundabout. The map is apparently newer than the photo.}
+\label{fig:lookalike}
+\end{figure}
+
+All six mirror images that beat their photo register within \vCFMirOwnMax\,m of the photo's own position. The two that we looked at show nearly symmetric scenes, as in Figure~\ref{fig:palindrome}: a campus square and a road junction. Such wins raise the estimate without an error behind them.
+
 \section{Details of the error estimate}
 \label{app:calib}
 
@@ -322,7 +371,7 @@ dataset & statistic & acc. & est. & true & acc. & est. & true & acc. & est. & tr
 
 \paragraph{Plain registration.} The photo is drawn at the heading and width of a candidate, as in stage~1, and RANSAC fits one similarity of any rotation and scale. The answer is the candidate with the most inliers, however few. A pair of images with fewer than 8 matches has no registration. SuperPoint features are the same for LightGlue and for mutual nearest neighbours (at most 4096 per image, no ratio test); SIFT uses at most 4096 features and Lowe's ratio test at 0.8. The candidates are those that the first pass tried. The count of a registration competes with that of the mirror image, and no smallest threshold is imposed.
 
-\paragraph{Old maps.} The maps come from the public archive of the Texas Geographic Information Office: NHAP of September 1981 (0.75\,m, colour infrared), the state's orthophotos of January 1995 (1\,m, colour infrared), July 2008 and January 2015 (1\,m), and NAIP of June 2022 (0.6\,m). They were sampled at the pixels of the dataset's own map. Phase correlation between this map and each old one, on 35 squares of 0.8\,km, gives median offsets of 1.3 to 3.4\,m. The photos are the frames at 5, 35, 65, \dots\,s of the four test flights. The method is the one with unknown height, in two passes, and each combination of flight and map is treated as a flight of its own. The wrong accepted photo has \vUFullBad\ inliers on the map of 1995; the largest count of a mirror image is \vUFullMir.
+\paragraph{Old maps.} The maps come from the public archive of the Texas Geographic Information Office: NHAP of September 1981 (0.75\,m, colour infrared), the state's orthophotos of January 1995 (1\,m, colour infrared), July 2008 and January 2015 (1\,m), and NAIP of June 2022 (0.6\,m). They were sampled at the pixels of the dataset's own map. Phase correlation between this map and each old one, on 35 squares of 0.8\,km, gives median offsets of 1.3 to 3.4\,m. The photos are the frames at 5, 35, 65, \dots\,s of the four test flights. The method is the one with unknown height, in two passes, and each combination of flight and map is treated as a flight of its own. On the maps of 2022, 2015, 2008, 1995 and 1981, \vUMapTwentyTwoReg, \vUMapFifteenReg, \vUMapEightReg, \vUMapNinetyFiveReg\ and \vUMapEightyOneReg\ photos register, and all of them are accepted. The wrong accepted photo has \vUFullBad\ inliers on the map of 1995; the largest count of a mirror image is \vUFullMir.
 
 \paragraph{Published labels.} The results above use the repaired labels of UAV-VisLoc flight~06, as registered. With the published ones no verdict changes. The shares of wrong accepted answers at $q=5\%$ become \vUPLgCompSh\% [\vUPLgCompLo, \vUPLgCompHi] for LightGlue, \vUPNnCompSh\% [\vUPNnCompLo, \vUPNnCompHi] for nearest neighbours, \vUPSiCompSh\% [\vUPSiCompLo, \vUPSiCompHi] for SIFT and \vUPMarMixFiveSh\% [\vUPMarMixFiveLo, \vUPMarMixFiveHi] for the margin.
 
@@ -377,7 +426,9 @@ XIAN-VisLoc & \vMXianOld & \vMXianOldFa & \vMXianNew & \vMXianNewFa & \vMXianAft
 \section{Labelling error of UAV-VisLoc flight 06}
 \label{app:label}
 
-Of the \vBLabReg\ photos that register in the first pass, \vBLabWrong\ lie \vBLabOwnMin--\vBLabOwnMax\,m from their logged positions. All \vBLabWrong\ are on flight~06, taken within four minutes. Each is \vBLabBestMin--\vBLabBestMax\,m from the position logged \vBLabShift\ rows further on. The \vBLabOut\ registrations before and after this stretch agree with their own rows to \vBLabOutMax\,m, and the \vBLabOther\ registered photos of the other six flights to \vBLabOtherMax\,m. Between two pauses of the flight, from 10:43:23 to 10:48:25, photos and positions are thus out of step by \vBLabShift\ rows. This concerns the photos \texttt{06\_0099} to \texttt{06\_0184}. The repaired labels move the positions of these rows by \vBLabShift\ and change nothing else. Figure~\ref{fig:label} shows one of the photos.
+Of the \vBLabReg\ photos that register in the first pass, \vBLabWrong\ lie \vBLabOwnMin--\vBLabOwnMax\,m from their logged positions. All \vBLabWrong\ are on flight~06, taken within four minutes. Each is \vBLabBestMin--\vBLabBestMax\,m from the position logged \vBLabShift\ rows further on. The \vBLabOut\ registrations before and after this stretch agree with their own rows to \vBLabOutMax\,m, and the \vBLabOther\ registered photos of the other six flights to \vBLabOtherMax\,m. Between two pauses of the flight, from 10:43:23 to 10:48:25, photos and positions are thus out of step by \vBLabShift\ rows. This concerns the photos \texttt{06\_0099} to \texttt{06\_0184}. The repaired labels move the positions of these rows by \vBLabShift\ and change nothing else. The last six photos keep theirs, because the table does not hold their positions.
+
+The run on all photos adds the start of the error. Rows 92 to 97 of the table (photos \texttt{06\_0093} to \texttt{06\_0098}) are logged between 10:29 and 10:39 at the launch point and at a height of \vCFGroundH\,m, against \vCFAirH\,m in flight. The photos of these names were taken in the air and show the places logged in rows 98 to 103. One of them was accepted, \vCFShiftFirst\,m from the position of row 103. It seems that six photos taken on the ground were removed from the published set while their rows stayed in the table. The error then covers \vCFLabN\ photos, \texttt{06\_0093} to \texttt{06\_0184}. We left the repaired labels as they were registered. An earlier system of ours, with another search and the logged heading, accepted \vEPhStretchAcc\ test photos of the stretch in a later run, and their errors fit the shift to within \vEPhLabelsMax\,m. Figure~\ref{fig:label} shows a photo of the stretch.
 
 \begin{figure}[ht]
 \centering
@@ -412,7 +463,7 @@ dataset & variant & CPU & GPU & CPU & GPU & CPU & GPU \\
 \end{tabular}
 \end{table}
 
-\paragraph{Compute.} The registered runs used a machine with four CPU cores and 15\,GB of memory. The first pass takes about a minute per photo and mirror image on one core; the second pass repeats a part of the photos at one width. The GPU re-run took 72 minutes for all datasets, about two seconds per photo and mirror image. Development and dropped variants took additional compute, which we did not log.
+\paragraph{Compute.} The registered runs used a machine with four CPU cores and 15\,GB of memory. The first pass takes about a minute per photo and mirror image on one core; the second pass repeats a part of the photos at one width. The GPU re-run took 72 minutes for all datasets, about two seconds per photo and mirror image. The run on all \vCFN\ photos of UAV-VisLoc took \vCFHours\ hours on two T4 GPUs, \vCFPairSec\ seconds per photo and mirror image. Development and dropped variants took additional compute, which we did not log.
 
 \paragraph{Software and weights.} DINOv2 and LightGlue are released under Apache-2.0. The SuperPoint weights may be used for non-commercial research only. Of the baselines, Game4Loc is released under Apache-2.0 and MegaLoc under the MIT licence.
 

@@ -94,6 +94,7 @@ All times UTC, 2026-12-23. Registered in commits 17cf8b6 and 846d992. The runs s
 
 - Same-area set complete at about 20:00, without an error. Scored once, at 20:05 (`c34_same_results.json`).
 - `ZOOM=1` was run on 133 photos, 60 of Zurich and 73 of Zuchwil.
+- Cross-area set complete at 00:06 on 2026-12-24, without an error. The raw parts were committed unread (fcf6397), then scored once (`c34_cross_results.json`).
 
 ## Results of the same-area set
 
@@ -116,3 +117,34 @@ All times UTC, 2026-12-23. Registered in commits 17cf8b6 and 846d992. The runs s
 
 **After the fact.** `c34_check.py` repeats the errors from the raw answers with other formulas (great-circle distances to the released latitude and longitude) and without the scoring code: 231 of 238 and 235 of 289, the same
 photos counted as in the authors' split files. Paired with the position of another test photo, no answer is within 100 m. Eight answers were drawn on the map: five accepted ones and one right unaccepted one fit, two that count as wrong are wrong.
+
+## Results of the cross-area set
+
+| within 50 m | photos | ContinuLoc | ContinuLoc with GIM | ours, first pass | ours, two passes | difference to ContinuLoc with GIM (two standard errors) |
+|---|---|---|---|---|---|---|
+| Zurich | 239 | 84.94% | 89.12% | 238, 99.6% | 239, 100% [98.5, 100] | +10.9 (4.0): better |
+| Zuchwil | 290 | 45.86% | 60.69% | 123, 42.4% | 250, 86.2% [81.7, 90.0] | +25.5 (7.0): better |
+
+| with heading; with heading and scale | ContinuLoc with GIM | ours, two passes |
+|---|---|---|
+| Zurich | 89.12%; 83.26% | 98.7%; 93.3% |
+| Zuchwil | 59.31%; 57.59% | 80.7%; 77.9% |
+
+- **H3 holds.** 408 of 529 photos are accepted at a threshold of 8 inliers, none of them wrong; the largest error of an accepted photo is 10 m. 7 mirror images register and none beats its photo. Over both sets 743 of 1056 entries are accepted and none is wrong.
+- **H5 holds.** 86.2% against 45.86%.
+- **All five hypotheses hold.** My expectation was wrong again: I expected to be worse than ContinuLoc with GIM on the cross-area photos of Zurich as well.
+- The second pass adds 24.2 points [16.1, 32.8]: 128 photos gained, none lost. By flight, Zuchwil 03 goes from 43.2% to 89.9% (199 photos) and Zuchwil 04 from 40.7% to 78.0% (91 photos).
+- Consecutive photos succeed and fail together, so the exact intervals are too narrow. With blocks of ten photos Zuchwil is 86.2% [77.9, 93.4], still above 60.69%.
+- Median distance of the answers within 50 m: 1.6 m and 1.0 m, with the caveat given above.
+
+**What the second pass is worth in this comparison.** ContinuLoc sees one photo at a time, our second pass uses the test photos of the flight together. With the first pass alone, against ContinuLoc without and with GIM:
+
+| first pass minus published, points (two standard errors) | without GIM | with GIM |
+|---|---|---|
+| Zurich same-area | -5.0 (6.1): level | -6.7 (5.9): worse |
+| Zuchwil same-area | -22.8 (7.7): worse | -28.0 (7.4): worse |
+| Zurich cross-area | +14.6 (4.7): better | +10.5 (4.1): better |
+| Zuchwil cross-area | -3.4 (8.2): level | -18.3 (8.2): worse |
+
+**After the fact.** `c34_check.py` counts the same 239 and 250 photos. Paired with the position of another photo, 3 of the 239 answers in Zurich fall within 50 m, because the photos there are close together, and none of the 290 in Zuchwil.
+Eight answers were drawn on the map: four accepted and two right unaccepted ones fit, two that count as wrong are wrong (a field and a forest).

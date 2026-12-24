@@ -30,6 +30,18 @@ code is under a licence of its own (MIT with an exclusion of Anthropic, MITNC-1.
 Both differences are within two standard errors. C33 ([`prereg_c33.md`](prereg_c33.md)) also ran flight 04, a development flight of this system: 132 and 127 of 145 against their positions, 144 and 145 with the
 north correction reversed; ContinuLoc + GIM reports 88.03% and 81.12%. The one photo that we miss, 03_0633, is 216 m from their position and 247 m from GPS.
 
+## Zurich and Zuchwil (C34, pre-registered)
+
+| within 50 m | photos | ContinuLoc | ContinuLoc + GIM | ours, one pass | ours, two passes |
+|---|---|---|---|---|---|
+| Zurich, same-area | 238 | 89.92% | 91.60% | 84.9% | 97.1% |
+| Zurich, cross-area | 239 | 84.94% | 89.12% | 99.6% | 100% |
+| Zuchwil, same-area | 289 | 76.12% | 81.31% | 53.3% | 81.3% |
+| Zuchwil, cross-area | 290 | 45.86% | 60.69% | 42.4% | 86.2% |
+
+Ours is untrained and sees image and map; the two passes use the test photos of a flight together, ContinuLoc sees one photo at a time. Details, intervals and limits: [`prereg_c34.md`](prereg_c34.md).
+The released positions of these scenes do not have the sign error described next.
+
 ## The north corrections of flights 03 and 04 have the wrong sign
 
 Their table gives, for every photo, the GPS position and a corrected one: the point of the map under the image centre. We computed the same point in

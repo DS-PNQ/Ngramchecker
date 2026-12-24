@@ -1277,8 +1277,7 @@ alone showed what drift tracking does: median 12.6 →
   - we are given heading and attitude, which ContinuLoc must search;
   - the same-area split rewards any method that sees the training photos;
   - on Taizhou04's cross-area split, single photos only tie ContinuLoc with GIM;
-  - ContinuLoc's Zurich and Zuchwil areas are not tested. Their images have been public
-    since December 2026.
+  - on ContinuLoc's Zurich and Zuchwil areas (C34) it is the zero-shot system that was run, not C15.
 
 ### 12a-2. Second flight: ContinuLoc's Taizhou04 (UAV-VisLoc flight 04)
 
@@ -1331,8 +1330,13 @@ photos, 57 of 61 registered, with a median error of
   2-standard-error band of about 6). On cross-area there is no winner: our
   recall falls on both sides of ContinuLoc's 81.12%. The run is in
   `notebooks/runs/`.
-- **Not testable.** ContinuLoc's other two areas, Zurich and Zuchwil, use
-  Wingtra survey imagery that we could not obtain.
+- **Other areas (C34, 2026-12-24).** ContinuLoc's other two areas, Zurich and Zuchwil, became public in
+  December 2026. The zero-shot system (C25 and C27, image and map only, every length halved for their small
+  footprints) was registered and run on all 1,056 entries of the two test sets. Within 50 m, after two passes: Zurich 97.1% and 100%,
+  Zuchwil 81.3% and 86.2% (same-, cross-area), against 91.60%, 89.12%, 81.31% and 60.69% for ContinuLoc with GIM, which is
+  trained on the same flights. 743 photos are accepted, none of them wrong. The second pass uses the other photos of the flight; with one pass
+  the shares are 84.9%, 99.6%, 53.3% and 42.4%, behind ContinuLoc with GIM on three of the four sets. All five
+  hypotheses hold ([`prereg_c34.md`](prereg_c34.md)).
 
 ### 12a-3. Flight 03 is a development set: the design as first frozen
 

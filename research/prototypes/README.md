@@ -1,4 +1,4 @@
-# CPU prototypes (C8–C33)
+# CPU prototypes (C8–C34)
 
 These are the scripts behind the CPU numbers in the report and the paper. They were written to test ideas quickly,
 so they are not packaged. Each one is short, and each reads and writes files relative to its own folder.
@@ -91,6 +91,7 @@ pandas, scipy, tifffile, Pillow. A virtual environment with CPU torch is enough.
 | C32: why accepted photos count as wrong (after the fact); macros (run inside `c32/`) | beside the unpacked outputs `python c32_after.py DIR`; `python ../collect_c32.py` | `c32_after.json`; `../../paper/data/v2_c32.tex` |
 | Check of ContinuLoc's release (after the fact, [`../continuloc_check.md`](../continuloc_check.md)); needs `splits/`, `03/*.csv` and `04/*.csv` of [ContinuScenes](https://huggingface.co/datasets/wk666/ContinuScenes) in `$CONTINUSCENES` | `python continuloc_splits.py`; `python continuloc_affine.py 03 24` and `04 24`; `python collect_continuloc.py`; `python ../../paper/figures/make_continuloc_figure.py` | `c33/continuloc_compare.json`; `c33/affine_{03,04}.json`; `../../paper/data/v2_continuloc.tex`; `../../paper/figures/continuloc_sign.pdf` |
 | **C33** C24 unchanged on ContinuLoc's released test photos of flights 03 and 04 (pre-registered, [`../prereg_c33.md`](../prereg_c33.md)) | `DATA=visloc:03 PART=i/4 python p_c33.py`, `DATA=visloc:04 PART=i/8 python p_c33.py`; then `python continuloc_splits.py c33` | `c33/` |
+| **C34** C25 and C27 with a halved unit of length (`ZOOM=2`) on ContinuLoc's test photos of Zurich and Zuchwil (pre-registered, [`../prereg_c34.md`](../prereg_c34.md)); photos, tables and maps are fetched into `$SWISS` | `python swiss.py DIR`; `ZOOM=2 SWISS=DIR python c34.py queue 4 c26:zurich_01_same:0/16 ...`, second pass `c27:zurich_01_same:0/8 ...` (docstring); `python c34_score.py same\|cross [frozen DIR]`; `python -I c34_check.py RUNDIR DIR same\|cross` (after the fact); `python collect_c34.py` | [`proto/c34/`](proto/c34/): raw parts, `z1/` for the original unit, `c34_{same,cross}_results.json`; `../../paper/data/v2_c34.tex` |
 | the competition with the registration taken away: accept by the search alone, estimate against truth (after the fact, for the NeurIPS version of the paper) | see the docstring of `search_only_fdr.py` | `search_only/{set}.json`; figure and macros: `../../paper/neurips/collect.py` |
 
 To verify these results independently, run [`../notebooks/uav_c15_verify_kaggle.ipynb`](../notebooks/uav_c15_verify_kaggle.ipynb)

@@ -92,7 +92,7 @@ was not explained in the introduction.
 - **Fair baselines: needs new experiment (not possible here).**
   - (Corrected 2026-12-23: ContinuLoc's code and test splits are public now, see `../continuloc_check.md`.) They were not when we ran, so we use stand-ins
     of the same size.
-  - Its Zurich and Zuchwil areas use Wingtra imagery we could not obtain.
+  - (Updated 2026-12-24: its Zurich and Zuchwil photos are public now. C34 runs the zero-shot system on its own test photos there, see `../prereg_c34.md`.)
   - Running GIM itself on our stand-ins would make the recall comparison
     exact on our photos. This is the most valuable missing experiment.
 - **Standard metrics: pass.** ContinuLoc's own metrics: recall within

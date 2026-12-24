@@ -33,7 +33,7 @@ Divide the assumption by $w$, which has modulus 1, and take real parts. This giv
 
 \paragraph{Width of the strip in our setting.} At a footprint of 384\,m the registration window is $1.25\cdot384+200=680$\,m wide and drawn on 832 pixels. With $\varepsilon=4$ pixels, $|\gamma|=1$ and $|\alpha|\ge0.85$, the strip is at most $\frac{2\cdot4}{1.85}\cdot\frac{680}{832}<3.6$\,m wide.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
 \begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/palindrome_flipped.jpg}\\[2pt]\small\makebox[0pt]{(b) flipped, as registered}\end{minipage}\hspace{0.05\linewidth}
@@ -63,11 +63,11 @@ The right side is at most the expected number of all mirror images that win at $
 \section{Settings}
 \label{app:details}
 
-Table~\ref{tab:hyper} lists all settings. They are the same on every dataset and were fixed before the evaluations. The pooled baseline of Section~\ref{sec:tokens} uses the same network on square tiles whose side is the short side of the agreed footprint, rounded to 20\,m and at most 280\,m, one every 80\,m. Its descriptor concatenates class token and mean patch token and is whitened with exponent 0.5 on the map's tiles. Photos are centred on the mean of their flight, tiles on the mean of the map; twelve headings are tried, and the scores of three crop sizes are averaged. This variant was the best of four on development photos.
+Table~\ref{tab:hyper} lists all settings. They are the same on every dataset, up to the unit of length on the Swiss scenes (Appendix~\ref{app:swiss}), and were fixed before the evaluations. The pooled baseline of Section~\ref{sec:tokens} uses the same network on square tiles whose side is the short side of the agreed footprint, rounded to 20\,m and at most 280\,m, one every 80\,m. Its descriptor concatenates class token and mean patch token and is whitened with exponent 0.5 on the map's tiles. Photos are centred on the mean of their flight, tiles on the mean of the map; twelve headings are tried, and the scores of three crop sizes are averaged. This variant was the best of four on development photos.
 
-The two trained descriptors take the place of the pooled one in the same protocol. Game4Loc~\citep{ji2024game4loc} is a ViT-B/16 trained on drone and satellite views from a game, in its cross-area version, at 384 pixels. MegaLoc~\citep{berton2025megaloc} is a DINOv2 ViT-B/14 with an optimal-transport head, trained on five sets for place recognition, at 322 pixels. They rank places by cosine similarity, as they were trained, and this is the registered comparison. Table~\ref{tab:desc} also gives the result after centring photos and tiles on their means.
+The two trained descriptors take the place of the pooled one in the same protocol. Game4Loc~\citep{ji2024game4loc} is a ViT-B/16 trained on drone and satellite views from a game, in its cross-area version, at 384 pixels. MegaLoc~\citep{berton2025megaloc} is a DINOv2 ViT-B/14 with an optimal-transport head, trained on five sets for place recognition, at 322 pixels. They rank places by cosine similarity, as they were trained, and this is the registered comparison. Table~\ref{tab:desc} also gives the result after centring photos and tiles on their means, which brings MegaLoc to \vUDescAvlMeOwnOneSh\% on AerialVL and \vUDescVisMeOwnOneSh\% on UAV-VisLoc.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \small
 \setlength{\tabcolsep}{5pt}
@@ -86,7 +86,7 @@ MegaLoc, centred & \vUDescAvlMeOwnOneD\ [\vUDescAvlMeOwnOneDLo, \vUDescAvlMeOwnO
 \end{tabular}
 \end{table}
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \renewcommand{\arraystretch}{1.12}
@@ -110,9 +110,9 @@ acceptance & rule \eqref{eq:compete} over all photos of a dataset, $q=1\%$, $t\g
 \section{Data, development and hypotheses}
 \label{app:data}
 
-Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, except in the runs on all photos of UAV-VisLoc and XIAN-VisLoc, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions. Of the eleven flights of UAV-VisLoc, 01, 03 and 04 had been used in development. Flight 07 has 30 photos and a map of $0.68\times0.05$\,km, on which a search over places has nothing to decide.
+Table~\ref{tab:data} lists the datasets. The photos of a flight are evenly spaced over the whole flight, except in the runs on all photos of UAV-VisLoc and XIAN-VisLoc and on ContinuLoc's test sets, and the lists were fixed together with the hypotheses. Only the scoring scripts read the logged positions. Of the eleven flights of UAV-VisLoc, 01, 03 and 04 had been used in development. Flight 07 has 30 photos and a map of $0.68\times0.05$\,km, on which a search over places has nothing to decide.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -129,21 +129,22 @@ XIAN-VisLoc & 2 flights of its unseen-city test, 100 photos each, then all \vUXi
 AirLock+ & 4 flights, one frame every 10\,s, \vZAllN\ in all & one, 43\,km$^2$ & photo, map, height above take-off, camera & CC BY 4.0 \\
 UAV-VisLoc 03 & two published splits of 154 photos & one & photo, map, height, tilt, camera & none stated \\
 AirLock+, old maps & every third test frame of the 4 flights, \vUNMapbox\ in all & five orthophotos of the same 43\,km$^2$, 1981--2022 & photo, map & maps: none stated \\
+Zurich, Zuchwil & ContinuLoc's two test sets, \vSwSameZhN\ and \vSwCrossZhN\ photos, \vSwSameZwN\ and \vSwCrossZwN\ photos & one per scene, 12\,km$^2$ & photo, map, halved unit of length & none stated \\
 other city & the \vUNOff\ photos of the first three rows & of XIAN-VisLoc or AerialVL (Appendix~\ref{app:stress}) & photo, map & as above \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Order of events.} The search was chosen on UAV-VisLoc flights 01 and 04, and its range of scales on one further AerialVL sequence. AirLock+ flight 1007 served to test the code. The second pass was developed on flights 01 and 04 and on the same AerialVL sequence, and it was registered after the first pass had been run on the AerialVL test photos and before any of these results was scored. By then we had seen inlier counts and, for two sequences, widths in the logs. The fixed thresholds of 80 and 220 inliers come from mirrored photos of the test flights of AirLock+ and of UAV-VisLoc flight~03 that belong to no test set, and no position was used for them. The run on all photos of XIAN-VisLoc was registered after its 200 photos had been scored, and it includes them; on the \fpeval{\vUXiN-\vXN} new photos the mean distance is also 13\,m. Flights 06 and 10 had served earlier, with their logged heading and height, in an unrelated attempt to calibrate the camera. The margin of Appendix~\ref{app:margin} was chosen among four statistics on AerialVL, which is therefore not a test set for it.
+\paragraph{Order of events.} The search was chosen on UAV-VisLoc flights 01 and 04, and its range of scales on one further AerialVL sequence. AirLock+ flight 1007 served to test the code. The second pass was developed on flights 01 and 04 and on the same AerialVL sequence, and it was registered after the first pass had been run on the AerialVL test photos and before any of these results was scored. By then we had seen inlier counts and, for two sequences, widths in the logs. The fixed thresholds of 80 and 220 inliers come from mirrored photos of the test flights of AirLock+ and of UAV-VisLoc flight~03 that belong to no test set, and no position was used for them. The run on all photos of XIAN-VisLoc was registered after its 200 photos had been scored, and it includes them; on the \fpeval{\vUXiN-\vXN} new photos the mean distance is also 13\,m. Flights 06 and 10 had served earlier, with their logged heading and height, in an unrelated attempt to calibrate the camera. The margin of Appendix~\ref{app:margin} was chosen among four statistics on AerialVL, which is therefore not a test set for it. For the Swiss scenes we had read the published recalls and the positions and footprint widths in the released tables, and had run the method on 52 training photos, before the hypotheses were registered; no test photo had been processed or looked at.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.1}
-\caption{All 33 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
+\renewcommand{\arraystretch}{1.0}
+\caption{All 38 registered hypotheses. Intervals are 95\% block-bootstrap intervals.}
 \label{tab:hyp}
-\begin{tabular}{@{}L{3.1cm}L{8.9cm}L{1.2cm}@{}}
+\begin{tabular}{@{}L{2.9cm}L{9.6cm}L{0.9cm}@{}}
 \toprule
 experiment & hypothesis & verdict \\
 \midrule
@@ -188,6 +189,12 @@ old maps, two passes & some photos accepted at $q=1\%$, at most 1\% of them wron
 ContinuLoc's test photos & flight 03, every fifth photo: share within 100\,m no worse than ContinuLoc's (two standard errors) & \vCnHOne \\
  & the same on both splits of flight 04, a development flight & \vCnHTwo \\
  & flight 04: more answers within 100\,m of the positions with the north correction reversed than of the released ones & \vCnHThree \\
+\midrule
+Zurich and Zuchwil & one pass: more photos within 50\,m with the halved unit of length than with the original one (interval of the difference above 0) & holds \\
+ & every tenth photo: the second pass raises the share within 50\,m (interval of the difference above 0) & holds \\
+ & on each of the two test sets at least 100 photos accepted, at most 1\% of them wrong & holds \\
+ & every tenth photo, each scene: no worse than the better of two trained retrieval methods with GIM (two standard errors) & holds \\
+ & last tenth of Zuchwil: no worse than ContinuLoc without GIM & holds \\
 \bottomrule
 \multicolumn{3}{@{}l@{}}{$^\ast$ would hold with the repaired labels of flight~06 (Section~\ref{sec:labels})}
 \end{tabular}
@@ -200,7 +207,7 @@ Tables~\ref{tab:avl} and~\ref{tab:vis} split the results of Table~\ref{tab:main}
 
 \paragraph{UAV-VisLoc flights 03 and 04.} Most published results on UAV-VisLoc are for flight~03. Our one-pass system with the logged height and tilt was first run on every fifth photo and on the last fifth of this flight, 154 photos each, and places \vZThreeSameRh\% and \vZThreeCrossRh\% within 100\,m of the logged position. With the fixed threshold of \vZVisThr\ inliers only \vZThreeSameVer\% and \vZThreeCrossVer\% of the photos were accepted, none of them wrong, which was our reason for replacing fixed thresholds by the competition. ContinuLoc~\citep{zhou2026continuloc} is trained on 80\% of a flight and tested on the rest, and its test photos have since been released. We registered a run of the same system on all of them (Table~\ref{tab:clphotos}). Our answers for \fpeval{\vCnThreeCrossOf+38} of the photos of flight~03 were known by then, and flight~04 is one of the two flights on which the search was chosen. Against ContinuLoc's own positions the system, without training, places between \vCnThreeSameDiff\ and \vCnFourCrossDiff\ points more photos than ContinuLoc, a difference within two standard errors on each split. All accepted photos are right.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \small
 \caption{Test photos of ContinuLoc: share within 100\,m (\%). ContinuLoc with GIM was trained on the other photos of the flight, and its numbers are the published ones. Ours: one pass with the logged height and tilt, without training or heading. Released, reversed, logged: measured against the positions released with ContinuLoc, against the same with the north correction reversed, and against the logged ones. Median: of our distances to the reversed positions. Brackets: exact 95\% intervals.}
@@ -223,14 +230,14 @@ flight & split & photos & + GIM & released & reversed & logged & median (m) \\
 
 If the sign is the only error, no test position of flight~03 is off by more than \vCnLabThreeSameMax\,m, but \vCnLabFourSameOver\ and \vCnLabFourCrossOver\ of the \vCnLabFourSameN\ positions of the two splits of flight~04 are off by more than 100\,m. The run on the released photos confirms this. On flight~04 our answers are more than 100\,m from the released position for exactly these \fpeval{\vCnLabFourSameOver+\vCnLabFourCrossOver} photos and one more, the only one that is also far from the logged position. A third registered hypothesis, that more answers agree with the reversed positions than with the released ones, therefore holds. Recall measured against the released positions of flight~04 can understate any method, ContinuLoc included, which was also trained on such positions, and median errors against them are not comparable with errors against GPS.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \includegraphics[width=0.72\linewidth]{../figures/continuloc_sign.pdf}
 \caption{Position corrections released with ContinuLoc for UAV-VisLoc flights 03 and 04 against the offset of the image centre from the logged position that we measure on the map, for \vCnAffThreeN\ and \vCnAffFourN\ photos. Left: east components. Right: north components, which have the opposite sign.}
 \label{fig:clsign}
 \end{figure}
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.4pt}
@@ -258,7 +265,7 @@ all ten & \vAAllTopOne & \vAAllTopFive & \vAAllRh & \rd{\vAAllMed} & \vAAllAcc &
 \end{tabular}
 \end{table}
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.4pt}
@@ -287,7 +294,7 @@ all seven & & \vBAllOk & \vBAllTopOne & \vBAllTopFive & \vBAllRh & \rd{\vBAllMed
 
 Table~\ref{tab:full} gives the run on all \vCFN\ photos by flight. The method is unchanged; now all photos of a flight vote on its footprint width. Of the \vCFSameN\ photos of the subset, \vCFSameNow\ are placed right where the subset run placed \vCFSameThen\ (published labels). Over all photos instead of flights, the share is \vCFAllSh\% [\vCFAllLo, \vCFAllHi] on the published labels and \vCFRAllSh\% [\vCFRAllLo, \vCFRAllHi] on the repaired ones.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -316,7 +323,7 @@ The following was examined after the fact. Of the \vCFFa\ accepted photos that c
 
 The four others are registered at a wrong place, all on flight~09. This is \vCFPlaceShare\% [\vCFPlaceLo, \vCFPlaceHi] of the accepted photos. One shows fish ponds and is matched to other ponds \vCFPondErr\,m away with \vCFPondInl\ inliers. The other three are consecutive and have \vCFCampMin\ to \vCFCampMax\ inliers (Figure~\ref{fig:lookalike}). A repeated structure is the case in which a mirror image is a poor stand-in for a wrong answer.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/lookalike_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
 \begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/lookalike_found.jpg}\\[2pt]\small\makebox[0pt]{(b) map where it registers}\end{minipage}\hspace{0.05\linewidth}
@@ -327,12 +334,52 @@ The four others are registered at a wrong place, all on flight~09. This is \vCFP
 
 All six mirror images that beat their photo register within \vCFMirOwnMax\,m of the photo's own position. The two that we looked at show nearly symmetric scenes, as in Figure~\ref{fig:palindrome}: a campus square and a road junction. Such wins raise the estimate without an error behind them.
 
+\section{ContinuLoc's Swiss scenes}
+\label{app:swiss}
+
+\paragraph{Data.} ContinuLoc~\citep{zhou2026continuloc} was also tested on survey flights over Zurich (one flight) and Zuchwil (four flights). We use the released photos of $576\times384$ pixels, the first map that the authors list for each scene (SWISSIMAGE of 2019 and 2018, where ContinuLoc uses three and four maps), and the split files they name for these results. Their published shares are whole numbers of photos out of the sizes of these splits. The authors leave out photos that they could not register to the map. The released positions are the map points under the image centres, found by registration. Distances to them compare two registrations and do not measure accuracy against satellite navigation.
+
+\paragraph{Unit of length.} The settings of Table~\ref{tab:hyper} suit footprints of 120 to 645\,m, seen on a map at 0.8\,m per pixel. The Swiss photos show 156 to 200\,m of ground. We therefore resample the map to 0.4\,m per pixel and halve every length of the method: tiles of 140\,m, widths of 60 to 322\,m, places at least 200\,m apart. This was the only other value tried. On 20 labelled training photos the first pass placed 11 within 50\,m with it and 5 without, and we registered a comparison on every fourth test photo of the first set. There it raises the share of \vSwFrN\ photos within 50\,m from \vSwFrOne\ to \vSwFrTwo\%, by \vSwFrDiff\ points [\vSwFrDiffLo, \vSwFrDiffHi]. Choosing between the two values takes the rough height of the flight, not the height of a photo.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{ContinuLoc's Swiss test sets in detail: share (\%) within 50\,m, also with a heading within $10^\circ$, and also with a footprint width within a factor of 1.2. Published: \citet{zhou2026continuloc}. Brackets: 95\% intervals from a bootstrap over blocks of ten consecutive photos. Median: distance of the answers within 50\,m.}
+\label{tab:swissall}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Zurich} & \multicolumn{2}{c}{Zuchwil} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& every tenth photo & last tenth & every tenth photo & last tenth \\
+\midrule
+photos & \vSwSameZhN & \vSwCrossZhN & \vSwSameZwN & \vSwCrossZwN \\
+\midrule
+within 50\,m: ContinuLoc & \vSwSameZhAlRh & \vSwCrossZhAlRh & \vSwSameZwAlRh & \vSwCrossZwAlRh \\
+\quad ContinuLoc with GIM & \vSwSameZhGimRh & \vSwCrossZhGimRh & \vSwSameZwGimRh & \vSwCrossZwGimRh \\
+\quad ours, one pass & \vSwSameZhOne\ [\vSwSameZhOneLo, \vSwSameZhOneHi] & \vSwCrossZhOne\ [\vSwCrossZhOneLo, \vSwCrossZhOneHi] & \vSwSameZwOne\ [\vSwSameZwOneLo, \vSwSameZwOneHi] & \vSwCrossZwOne\ [\vSwCrossZwOneLo, \vSwCrossZwOneHi] \\
+\quad ours, two passes & \vSwSameZhRh\ [\vSwSameZhRhLo, \vSwSameZhRhHi] & \vSwCrossZhRh\ [\vSwCrossZhRhLo, \vSwCrossZhRhHi] & \vSwSameZwRh\ [\vSwSameZwRhLo, \vSwSameZwRhHi] & \vSwCrossZwRh\ [\vSwCrossZwRhLo, \vSwCrossZwRhHi] \\
+and heading: ContinuLoc with GIM & \vSwSameZhGimHd & \vSwCrossZhGimHd & \vSwSameZwGimHd & \vSwCrossZwGimHd \\
+\quad ours, two passes & \vSwSameZhHd & \vSwCrossZhHd & \vSwSameZwHd & \vSwCrossZwHd \\
+and width: ContinuLoc with GIM & \vSwSameZhGimSc & \vSwCrossZhGimSc & \vSwSameZwGimSc & \vSwCrossZwGimSc \\
+\quad ours, two passes & \vSwSameZhSc & \vSwCrossZhSc & \vSwSameZwSc & \vSwCrossZwSc \\
+\midrule
+ours: median (m) & \vSwSameZhMed & \vSwCrossZhMed & \vSwSameZwMed & \vSwCrossZwMed \\
+\quad accepted\,/\,wrong & \vSwSameZhAcc\,/\,\vSwSameZhFa & \vSwCrossZhAcc\,/\,\vSwCrossZhFa & \vSwSameZwAcc\,/\,\vSwSameZwFa & \vSwCrossZwAcc\,/\,\vSwCrossZwFa \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:swissall} gives all measures. The second pass adds \vSwSameDiff\ points [\vSwSameDiffLo, \vSwSameDiffHi] on every tenth photo and \vSwCrossDiff\ [\vSwCrossDiffLo, \vSwCrossDiffHi] on the last tenth, both scenes together. With one pass, the difference to ContinuLoc with GIM is \vSwSameZhOneGapGim, \vSwCrossZhOneGapGim, \vSwSameZwOneGapGim\ and \vSwCrossZwOneGapGim\ points in the order of the table, and to ContinuLoc alone \vSwSameZhOneGapAl, \vSwCrossZhOneGapAl, \vSwSameZwOneGapAl\ and \vSwCrossZwOneGapAl. With two passes, heading included, our method is \fpeval{round(\vSwSameZwGimHd-\vSwSameZwHd,1)} points behind ContinuLoc with GIM on every tenth photo of Zuchwil and ahead on the other three sets. The threshold is 8 inliers on both sets. Of the mirror images \fpeval{\vSwSameMir+\vSwCrossMir} register and \fpeval{\vSwSameMirWin+\vSwCrossMirWin} beat their photo, and no accepted answer is more than \vSwSameAccMax\,m off. We had expected to be worse than ContinuLoc with GIM on three of the four sets.
+
+\paragraph{What the comparison cannot show.} ContinuLoc's numbers are the published ones and we did not run it. Its results per photo are not published, so the differences are not paired. The photos of a flight are about 20\,m apart, neighbours succeed and fail together, and both scenes are Swiss towns with recent maps of high quality.
+
 \section{Details of the error estimate}
 \label{app:calib}
 
 \paragraph{Counts of the four datasets.} Figure~\ref{fig:counts} shows the counts behind Table~\ref{tab:main}. The threshold is as low as it can be on every set: mirror images register now and then, with up to \vZCmpMirMax\ inliers, but each of them loses to its own photo.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth,trim=0 1 0 0,clip]{figures/counts.pdf}
 \caption{Number of photos and of mirror images with at least $t$ inliers. At $q=1\%$ the competition accepts from $t=8$, the left edge, on all four sets. The wrong places on UAV-VisLoc are those of the stretch with wrong labels. AirLock+: the count of a mirror image is an upper bound (first stage only).}
@@ -341,7 +388,7 @@ All six mirror images that beat their photo register within \vCFMirOwnMax\,m of 
 
 \paragraph{Fixed thresholds.} Table~\ref{tab:rules} compares the competition with thresholds on the photo's count alone. The thresholds 220 and 80 come from mirrored development photos of UAV-VisLoc and AirLock+, by a rule fixed in advance; the third was set by hand during development. All are safe on the repaired labels, and they accept \vJAllTBig\ to \vJAllTForty\ photos where the competition accepts \vJAllComp. A threshold of 8, the smallest count that a registration reports, would have accepted the same \vJAllTEight\ photos. Without labels, it takes the mirror images to see that 8 is enough on these data.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \begin{minipage}[t]{0.42\linewidth}
 \vspace{0pt}\centering
 \includegraphics[width=\linewidth]{figures/calibration.pdf}
@@ -380,7 +427,7 @@ placed right & \vJAvlRight & \vJVisRight & \vJXianRight & \vJAllRight \\
 
 \paragraph{Four targets.} Table~\ref{tab:searchonly} gives the comparison of Section~\ref{sec:calib} at four targets. The answer is the first place of the last search of a photo, it is wrong if it lies 160\,m or more from the logged position, and the two copies compete by the margin or by the standardized score of the first place. We fixed this design before computing anything, but it was not registered with the experiments and should be read as exploratory. The margin had been chosen on AerialVL for another purpose (Appendix~\ref{app:margin}). With the margin, the true share never exceeds the estimate at any threshold with at least 20 accepted photos on AerialVL, XIAN-VisLoc and the repaired UAV-VisLoc; with the published labels of UAV-VisLoc it does at one, by \vJSoVisPubMarWorst\ points. With the score it exceeds the estimate on UAV-VisLoc at \vJSoVisScoUnder\ of \vJSoVisScoCv\ thresholds, by up to \vJSoVisScoWorst\ points. The shares near the 5\% target rest on few photos, 41 accepted of which 3 are wrong.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.3pt}
@@ -406,13 +453,32 @@ dataset & statistic & acc. & est. & true & acc. & est. & true & acc. & est. & tr
 
 \paragraph{Plain registration.} The photo is drawn at the heading and width of a candidate, as in stage~1, and RANSAC fits one similarity of any rotation and scale. The answer is the candidate with the most inliers, however few. A pair of images with fewer than 8 matches has no registration. SuperPoint features are the same for LightGlue and for mutual nearest neighbours (at most 4096 per image, no ratio test); SIFT uses at most 4096 features and Lowe's ratio test at 0.8. The candidates are those that the first pass tried. The count of a registration competes with that of the mirror image, and no smallest threshold is imposed.
 
-\paragraph{Old maps.} The maps come from the public archive of the Texas Geographic Information Office: NHAP of September 1981 (0.75\,m, colour infrared), the state's orthophotos of January 1995 (1\,m, colour infrared), July 2008 and January 2015 (1\,m), and NAIP of June 2022 (0.6\,m). They were sampled at the pixels of the dataset's own map. Phase correlation between this map and each old one, on 35 squares of 0.8\,km, gives median offsets of 1.3 to 3.4\,m. The photos are the frames at 5, 35, 65, \dots\,s of the four test flights. The method is the one with unknown height, in two passes, and each combination of flight and map is treated as a flight of its own. On the maps of 2022, 2015, 2008, 1995 and 1981, \vUMapTwentyTwoReg, \vUMapFifteenReg, \vUMapEightReg, \vUMapNinetyFiveReg\ and \vUMapEightyOneReg\ photos register, and all of them are accepted. The wrong accepted photo has \vUFullBad\ inliers on the map of 1995; the largest count of a mirror image is \vUFullMir.
+\paragraph{Old maps.} The maps come from the public archive of the Texas Geographic Information Office: NHAP of September 1981 (0.75\,m, colour infrared), the state's orthophotos of January 1995 (1\,m, colour infrared), July 2008 and January 2015 (1\,m), and NAIP of June 2022 (0.6\,m). They were sampled at the pixels of the dataset's own map. Phase correlation between this map and each old one, on 35 squares of 0.8\,km, gives median offsets of 1.3 to 3.4\,m. The photos are the frames at 5, 35, 65, \dots\,s of the four test flights. The method is the one with unknown height, in two passes (Table~\ref{tab:old}), and each combination of flight and map is treated as a flight of its own. On the maps of 2022, 2015, 2008, 1995 and 1981, \vUMapTwentyTwoReg, \vUMapFifteenReg, \vUMapEightReg, \vUMapNinetyFiveReg\ and \vUMapEightyOneReg\ photos register, and all of them are accepted. The wrong accepted photo has \vUFullBad\ inliers on the map of 1995; the largest count of a mirror image is \vUFullMir.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{The whole method on maps of other years: share within 100\,m (\%) of \vUNMapbox\ photos of 2025 per map. Acc.: accepted by the competition over the five old maps together, at $q=1\%$.}
+\label{tab:old}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+map & one pass & two passes & acc. \\
+\midrule
+of the dataset, recent & \vUMapNowOneSh & \vUMapNowBothSh\ [\vUMapNowBothLo, \vUMapNowBothHi] & -- \\
+June 2022 & \vUMapTwentyTwoOneSh & \vUMapTwentyTwoBothSh\ [\vUMapTwentyTwoBothLo, \vUMapTwentyTwoBothHi] & \vUMapTwentyTwoAcc \\
+January 2015, bare trees & \vUMapFifteenOneSh & \vUMapFifteenBothSh\ [\vUMapFifteenBothLo, \vUMapFifteenBothHi] & \vUMapFifteenAcc \\
+July 2008 & \vUMapEightOneSh & \vUMapEightBothSh\ [\vUMapEightBothLo, \vUMapEightBothHi] & \vUMapEightAcc \\
+January 1995, infrared & \vUMapNinetyFiveOneSh & \vUMapNinetyFiveBothSh\ [\vUMapNinetyFiveBothLo, \vUMapNinetyFiveBothHi] & \vUMapNinetyFiveAcc \\
+September 1981, infrared & \vUMapEightyOneOneSh & \vUMapEightyOneBothSh\ [\vUMapEightyOneBothLo, \vUMapEightyOneBothHi] & \vUMapEightyOneAcc \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Published labels.} The results above use the repaired labels of UAV-VisLoc flight~06, as registered. With the published ones no verdict changes. The shares of wrong accepted answers at $q=5\%$ become \vUPLgCompSh\% [\vUPLgCompLo, \vUPLgCompHi] for LightGlue, \vUPNnCompSh\% [\vUPNnCompLo, \vUPNnCompHi] for nearest neighbours, \vUPSiCompSh\% [\vUPSiCompLo, \vUPSiCompHi] for SIFT and \vUPMarMixFiveSh\% [\vUPMarMixFiveLo, \vUPMarMixFiveHi] for the margin.
 
 \paragraph{A threshold learned from labels.} Table~\ref{tab:learn} compares the competition with a threshold learned from labels, the smallest one at which one plus the number of wrong accepted photos of AerialVL is at most 5\% of all that it accepts. The learned threshold is applied to the photos of the other two sets, on and off their maps, and to the old maps. For LightGlue and nearest neighbours both ways accept about the same photos. For SIFT no threshold reaches 5\% on AerialVL, and for the search margin the learned threshold is much stricter than needed elsewhere.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -439,7 +505,7 @@ search margin & \vULearnMarT & \vULearnMarVisAcc\,/\,\vULearnMarVisFa & \vULearn
 
 If neither copy of a photo registers, the pre-registered variant of Section~\ref{sec:calib} scores a copy by $m/(1+m)$, where $m$ is the difference between the standardized scores of its first and second place. These scores lie below 1 and hence below every inlier count, so registered photos are ranked first. Table~\ref{tab:margin} gives the result. The one real error is a photo of flight~08 without a registration, answered 2.8\,km from its place. On the repaired labels, \vMVisLabNewFa\ of \vMVisLabNew\ accepted photos is wrong (95\% upper bound \vMVisLabShareUp\%). Of all \vMAllFairN\ wrong answers without a registration on the three datasets, \vMAllFairMar\ beat their mirror image by the margin (\vMAllFairMarPc\%).
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -465,7 +531,7 @@ Of the \vBLabReg\ photos that register in the first pass, \vBLabWrong\ lie \vBLa
 
 The run on all photos adds the start of the error. Rows 92 to 97 of the table (photos \texttt{06\_0093} to \texttt{06\_0098}) are logged between 10:29 and 10:39 at the launch point and at a height of \vCFGroundH\,m, against \vCFAirH\,m in flight. The photos of these names were taken in the air and show the places logged in rows 98 to 103. One of them was accepted, \vCFShiftFirst\,m from the position of row 103. It seems that six photos taken on the ground were removed from the published set while their rows stayed in the table. The error then covers \vCFLabN\ photos, \texttt{06\_0093} to \texttt{06\_0184}. We left the repaired labels as they were registered. An earlier system of ours, with another search and the logged heading, accepted \vEPhStretchAcc\ test photos of the stretch in a later run, and their errors fit the shift to within \vEPhLabelsMax\,m. Figure~\ref{fig:label} shows a photo of the stretch.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_photo.jpg}\\[2pt]\small\makebox[0pt]{(a) the photo, north up}\end{minipage}\hspace{0.05\linewidth}
 \begin{minipage}{0.235\linewidth}\centering\includegraphics[width=\linewidth]{../figures/label_logged.jpg}\\[2pt]\small\makebox[0pt]{(b) map at its logged position}\end{minipage}\hspace{0.05\linewidth}
@@ -481,7 +547,7 @@ The run on all photos adds the start of the error. Rows 92 to 97 of the table (p
 
 \paragraph{Re-run.} Table~\ref{tab:rerun} compares the evaluation on a CPU with one re-run from a clean checkout on two T4 GPUs. The re-run repeats every step, including the mirror images and the competition; the threshold of AirLock+ is kept. Of \vYCmp\ numbers compared, \vYOk\ agree within 3 points for a share and within the larger of 2 and 15\% for other numbers. The mean distance on XIAN-VisLoc is among the rest. It goes from \vYXianMean\ to \vYXianMeanRe\,m through one misplaced photo that the competition does not accept.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
